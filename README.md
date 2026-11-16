@@ -1,6 +1,8 @@
 # Flight Day
 
-Flight Day is in development and going open source. It is a project for daily alarms, countdowns, briefings, and optional home integrations.
+Flight Day is free and open source (Apache-2.0). It is in development. It is a project for daily alarms, countdowns, briefings, and optional home integrations.
+
+[Flight Day source](https://github.com/CollinCraig/flightday) · [Website source](https://github.com/CollinCraig/flightday-site)
 
 - [Web app](apps/web/) and [Android wrapper](apps/android/)
 - [Apple apps](apps/apple/)
