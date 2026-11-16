@@ -1,0 +1,9 @@
+{
+  "event": "pair_approved",
+  "at": "2030-01-01T12:00:00Z",
+  "clientId": "sample_client",
+  "fingerprintHash": "e4003c46651e1267b50e0a89a5a8ad2f184c4f257f5c262dfc04d8f4046e31c3",
+  "agent": "sample_agent",
+  "by": "panel",
+  "code": "ok"
+}

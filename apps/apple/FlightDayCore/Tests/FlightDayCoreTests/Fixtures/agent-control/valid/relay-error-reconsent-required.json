@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "reconsent_required",
+    "message": "Pair again to renew access."
+  }
+}

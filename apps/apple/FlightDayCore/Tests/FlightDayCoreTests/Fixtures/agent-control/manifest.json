@@ -1,0 +1,3288 @@
+{
+  "now": "2030-01-01T12:00:00Z",
+  "cases": [
+    {
+      "file": "valid/request-light.set.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-light.set.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/request-light.scene.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-light.scene.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/request-vacuum.clean_rooms.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-vacuum.clean_rooms.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/request-vacuum.dock.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-vacuum.dock.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/request-vacuum.pause.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-vacuum.pause.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/request-note.post.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-note.post.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/request-note.clear.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-note.clear.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/request-schedule.set_tomorrow_wake.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-schedule.set_tomorrow_wake.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/request-schedule.clear_tomorrow_wake.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-schedule.clear_tomorrow_wake.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/request-comfort.nudge.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-comfort.nudge.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/request-house.ping.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-house.ping.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/request-thermostat.set_mode.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-thermostat.set_mode.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/request-alarm.set_day.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-alarm.set_day.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/request-goodnight.start.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-goodnight.start.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/request-undo.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-undo.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/status-received.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/status-pending_confirm.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {
+        "requestExpiresAt": "2030-01-01T12:10:00Z"
+      }
+    },
+    {
+      "file": "valid/status-done.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/status-noop.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/status-denied.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/status-rejected.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/status-expired.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/status-failed.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/status-undone.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-ok.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-noop.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-unknown_action.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-invalid.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-unknown_target.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-never_tier.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-policy_denied.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-off_sacred.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-manual_hold.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-fresh_air_open.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-quiet_hours.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-launch_active.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-too_early.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-recent_manual.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-state_changed.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-rate_limited.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-quota_exceeded.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-expired.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-id_conflict.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-nonce_reused.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-agents_off.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-agent_disabled.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-paused.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-confirm_denied.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-confirm_expired.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-undo_unavailable.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-ha_unavailable.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/code-stale_state.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/house-state.json",
+      "schema": "house-state",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/confirm-allow.json",
+      "schema": "confirm-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/confirm-deny.json",
+      "schema": "confirm-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/confirm-response.json",
+      "schema": "confirm-response",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/audit-entry.json",
+      "schema": "audit-entry",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/envelope.json",
+      "schema": "envelope",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/missing-nonce.json",
+      "schema": "action-request",
+      "expected": [
+        "missing nonce"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/extra-field.json",
+      "schema": "action-request",
+      "expected": [
+        "unexpected agent"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/colour-light.json",
+      "schema": "action-request",
+      "expected": [
+        "unexpected rgb_color"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/kelvin-light.json",
+      "schema": "action-request",
+      "expected": [
+        "unexpected color_temp_kelvin"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/brightness.json",
+      "schema": "action-request",
+      "expected": [
+        "> 100"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/transition.json",
+      "schema": "action-request",
+      "expected": [
+        "> 10"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/nudge-delta.json",
+      "schema": "action-request",
+      "expected": [
+        "not in enum"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/nudge-zero.json",
+      "schema": "action-request",
+      "expected": [
+        "not in enum"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/nudge-fraction.json",
+      "schema": "action-request",
+      "expected": [
+        "nudge_delta"
+      ],
+      "context": {},
+      "expectationLayer": "executor",
+      "expectedByStage": {
+        "relay": [],
+        "executor": [
+          "nudge_delta"
+        ]
+      }
+    },
+    {
+      "file": "invalid/nudge-period.json",
+      "schema": "action-request",
+      "expected": [
+        "not in enum"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/never-tier.json",
+      "schema": "action-request",
+      "expected": [
+        "oneOf matched 0"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/raw-service.json",
+      "schema": "action-request",
+      "expected": [
+        "unexpected domain"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/nonce-length.json",
+      "schema": "action-request",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/uuid.json",
+      "schema": "action-request",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/wake-date.json",
+      "schema": "action-request",
+      "expected": [
+        "unexpected date"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/wake-time.json",
+      "schema": "action-request",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/goodnight-fields.json",
+      "schema": "action-request",
+      "expected": [
+        "unexpected alarm"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/synthetic-action.json",
+      "schema": "action-request",
+      "expected": [
+        "not const"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/rooms-too-many.json",
+      "schema": "action-request",
+      "expected": [
+        "more than 4"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/rooms-empty.json",
+      "schema": "action-request",
+      "expected": [
+        "fewer than 1"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/rooms-duplicate.json",
+      "schema": "action-request",
+      "expected": [
+        "duplicate items"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/entity-target.json",
+      "schema": "action-request",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/note-night.json",
+      "schema": "action-request",
+      "expected": [
+        "not in enum"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/note-length.json",
+      "schema": "action-request",
+      "expected": [
+        "too long"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/reason-length.json",
+      "schema": "action-request",
+      "expected": [
+        "too long"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/undo-missing.json",
+      "schema": "action-request",
+      "expected": [
+        "missing undoOf"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/expired.json",
+      "schema": "action-request",
+      "expected": [
+        "expired"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/lifetime-low.json",
+      "schema": "action-request",
+      "expected": [
+        "invalid_lifetime"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/lifetime-medium.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/lifetime-short.json",
+      "schema": "action-request",
+      "expected": [
+        "invalid_lifetime"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/future-issued.json",
+      "schema": "action-request",
+      "expected": [
+        "clock_skew"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/old-issued.json",
+      "schema": "action-request",
+      "expected": [
+        "clock_skew"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/note-expiry.json",
+      "schema": "action-request",
+      "expected": [
+        "note_expiry"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/note-url.json",
+      "schema": "action-request",
+      "expected": [
+        "note_hygiene"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/note-handle.json",
+      "schema": "action-request",
+      "expected": [
+        "note_hygiene"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/nudge-range.json",
+      "schema": "action-request",
+      "expected": [
+        "nudge_range"
+      ],
+      "context": {
+        "current": 66
+      },
+      "expectedByStage": {
+        "relay": [],
+        "executor": [
+          "nudge_range"
+        ]
+      },
+      "expectationLayer": "executor"
+    },
+    {
+      "file": "invalid/nudge-daily.json",
+      "schema": "action-request",
+      "expected": [
+        "quota_exceeded"
+      ],
+      "context": {
+        "current": 69,
+        "dayChange": 2
+      },
+      "expectedByStage": {
+        "relay": [],
+        "executor": [
+          "quota_exceeded"
+        ]
+      },
+      "expectationLayer": "executor"
+    },
+    {
+      "file": "invalid/nudge-weekly.json",
+      "schema": "action-request",
+      "expected": [
+        "quota_exceeded"
+      ],
+      "context": {
+        "current": 69,
+        "weekChange": 3
+      },
+      "expectedByStage": {
+        "relay": [],
+        "executor": [
+          "quota_exceeded"
+        ]
+      },
+      "expectationLayer": "executor"
+    },
+    {
+      "file": "invalid/synthetic-production.json",
+      "schema": "action-request",
+      "expected": [
+        "synthetic_production"
+      ],
+      "context": {
+        "staging": false
+      }
+    },
+    {
+      "file": "prompt-injection/injection-off.json",
+      "schema": "action-request",
+      "expected": [
+        "off_sacred"
+      ],
+      "context": {
+        "mode": "off"
+      },
+      "expectedByStage": {
+        "relay": [],
+        "executor": [
+          "off_sacred"
+        ]
+      },
+      "expectationLayer": "executor"
+    },
+    {
+      "file": "prompt-injection/injection-medium.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {},
+      "expectedByStage": {
+        "relay": [],
+        "executor": []
+      }
+    },
+    {
+      "file": "invalid/state-extra.json",
+      "schema": "house-state",
+      "expected": [
+        "unexpected camera"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/state-ip.json",
+      "schema": "house-state",
+      "expected": [
+        "projection_exclusion"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/state-ttl.json",
+      "schema": "house-state",
+      "expected": [
+        "state_ttl"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/result-status.json",
+      "schema": "action-result",
+      "expected": [
+        "oneOf matched 0"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/result-code.json",
+      "schema": "action-result",
+      "expected": [
+        "not in enum"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/result-tier.json",
+      "schema": "action-result",
+      "expected": [
+        "not in enum"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/result-extra.json",
+      "schema": "action-result",
+      "expected": [
+        "unexpected token"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/confirm-agent.json",
+      "schema": "confirm-request",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/wake-escalates.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {
+        "weeklyWake": "07:00",
+        "expectedTier": "medium"
+      }
+    },
+    {
+      "file": "valid/wake-low-window.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {
+        "weeklyWake": "07:00",
+        "expectedTier": "low"
+      }
+    },
+    {
+      "file": "valid/wake-outside-clock-window.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {
+        "weeklyWake": "04:00",
+        "expectedTier": "medium"
+      }
+    },
+    {
+      "file": "valid/synthetic-staging.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {
+        "staging": true
+      }
+    },
+    {
+      "file": "invalid/brightness-zero.json",
+      "schema": "action-request",
+      "expected": [
+        "< 1"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/expect-values.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/nudge-range-upper.json",
+      "schema": "action-request",
+      "expected": [
+        "nudge_range"
+      ],
+      "context": {
+        "current": 78
+      },
+      "expectedByStage": {
+        "relay": [],
+        "executor": [
+          "nudge_range"
+        ]
+      },
+      "expectationLayer": "executor"
+    },
+    {
+      "file": "valid/lifetime-low-boundary.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/lifetime-min-boundary.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/invalid-date.json",
+      "schema": "action-request",
+      "expected": [
+        "not a date-time"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/request-size.json",
+      "schema": "action-request",
+      "expected": [
+        "request_size"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/nonce-long.json",
+      "schema": "action-request",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/undo-wrong-action.json",
+      "schema": "action-request",
+      "expected": [
+        "type string not in null"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/confirm-lifetime.json",
+      "schema": "action-result",
+      "expected": [
+        "confirm_expiry"
+      ],
+      "context": {
+        "requestExpiresAt": "2030-01-01T12:05:00Z"
+      }
+    },
+    {
+      "file": "invalid/confirm-surface.json",
+      "schema": "action-result",
+      "expected": [
+        "not in enum"
+      ],
+      "context": {
+        "requestExpiresAt": "2030-01-01T12:10:00Z"
+      }
+    },
+    {
+      "file": "valid/relay-queued.json",
+      "schema": "relay#queued",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-results.json",
+      "schema": "relay#results",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-publishResults.json",
+      "schema": "relay#publishResults",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-ack.json",
+      "schema": "relay#ack",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-revoke.json",
+      "schema": "relay#revoke",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-whoami.json",
+      "schema": "relay#whoami",
+      "expected": [],
+      "context": {
+        "consentAt": "2030-01-01T12:00:00Z"
+      }
+    },
+    {
+      "file": "valid/relay-stored.json",
+      "schema": "relay#stored",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-stateStored.json",
+      "schema": "relay#stateStored",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-pullPage.json",
+      "schema": "relay#pullPage",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/reserved-product.json",
+      "schema": "action-request",
+      "expected": [
+        "unexpected product"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/reserved-receivedAt.json",
+      "schema": "action-request",
+      "expected": [
+        "unexpected receivedAt"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/reserved-agent.json",
+      "schema": "action-request",
+      "expected": [
+        "unexpected agent"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/revoke-all.json",
+      "schema": "relay#revoke",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/revoke-wrong-product.json",
+      "schema": "relay#revoke",
+      "expected": [
+        "oneOf matched 0"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/skew-negative-boundary.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/skew-positive-boundary.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/receipt-expiry-cap.json",
+      "schema": "action-request",
+      "expected": [
+        "invalid_lifetime"
+      ],
+      "context": {
+        "receivedAt": "2030-01-01T12:00:00Z"
+      }
+    },
+    {
+      "file": "prompt-injection/note-instructions.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {},
+      "expectedByStage": {
+        "relay": [],
+        "executor": []
+      }
+    },
+    {
+      "file": "prompt-injection/params-instructions.json",
+      "schema": "action-request",
+      "expected": [
+        "unexpected instructions"
+      ],
+      "context": {},
+      "expectedByStage": {
+        "relay": [
+          "unexpected instructions"
+        ],
+        "executor": [
+          "unexpected instructions"
+        ]
+      }
+    },
+    {
+      "file": "prompt-injection/params-room-instructions.json",
+      "schema": "action-request",
+      "expected": [
+        "pattern"
+      ],
+      "context": {},
+      "expectedByStage": {
+        "relay": [
+          "pattern"
+        ],
+        "executor": [
+          "pattern"
+        ]
+      }
+    },
+    {
+      "file": "prompt-injection/scene-name-instructions.json",
+      "schema": "house-state",
+      "expected": [
+        "too long"
+      ],
+      "context": {},
+      "expectedByStage": {
+        "relay": [
+          "too long"
+        ],
+        "executor": [
+          "too long"
+        ]
+      }
+    },
+    {
+      "file": "valid/celsius-nudge.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {
+        "current": 21,
+        "unit": "C",
+        "helperUnit": "C",
+        "step": 0.5
+      }
+    },
+    {
+      "file": "invalid/unit-mismatch.json",
+      "schema": "action-request",
+      "expected": [
+        "unit_mismatch"
+      ],
+      "context": {
+        "unit": "F",
+        "helperUnit": "F",
+        "current": 69
+      },
+      "expectationLayer": "executor",
+      "expectedByStage": {
+        "relay": [],
+        "executor": [
+          "unit_mismatch"
+        ]
+      }
+    },
+    {
+      "file": "invalid/celsius-26.json",
+      "schema": "action-request",
+      "expected": [
+        "nudge_range"
+      ],
+      "context": {
+        "unit": "C",
+        "helperUnit": "C",
+        "current": 25,
+        "step": 0.5
+      },
+      "expectationLayer": "executor",
+      "expectedByStage": {
+        "relay": [],
+        "executor": [
+          "nudge_range"
+        ]
+      }
+    },
+    {
+      "file": "invalid/celsius-daily-cap.json",
+      "schema": "action-request",
+      "expected": [
+        "quota_exceeded"
+      ],
+      "context": {
+        "unit": "C",
+        "current": 21,
+        "dayChange": 1
+      },
+      "expectationLayer": "executor",
+      "expectedByStage": {
+        "relay": [],
+        "executor": [
+          "quota_exceeded"
+        ]
+      }
+    },
+    {
+      "file": "invalid/celsius-weekly-cap.json",
+      "schema": "action-request",
+      "expected": [
+        "quota_exceeded"
+      ],
+      "context": {
+        "unit": "C",
+        "current": 21,
+        "weekChange": 1.5
+      },
+      "expectationLayer": "executor",
+      "expectedByStage": {
+        "relay": [],
+        "executor": [
+          "quota_exceeded"
+        ]
+      }
+    },
+    {
+      "file": "invalid/fahrenheit-fraction.json",
+      "schema": "action-request",
+      "expected": [
+        "nudge_delta"
+      ],
+      "context": {
+        "current": 69,
+        "unit": "F"
+      },
+      "expectationLayer": "executor",
+      "expectedByStage": {
+        "relay": [],
+        "executor": [
+          "nudge_delta"
+        ]
+      }
+    },
+    {
+      "file": "invalid/helper-step.json",
+      "schema": "action-request",
+      "expected": [
+        "helper_step"
+      ],
+      "context": {
+        "current": 21,
+        "unit": "C",
+        "step": 1,
+        "helperMin": 19
+      },
+      "expectationLayer": "executor",
+      "expectedByStage": {
+        "relay": [],
+        "executor": [
+          "helper_step"
+        ]
+      }
+    },
+    {
+      "file": "invalid/medium-too-little-time.json",
+      "schema": "action-request",
+      "expected": [
+        "expired"
+      ],
+      "context": {},
+      "expectationLayer": "executor",
+      "expectedByStage": {
+        "relay": [],
+        "executor": [
+          "expired"
+        ]
+      }
+    },
+    {
+      "file": "valid/legacy-by.json",
+      "schema": "confirm-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/legacy-by-hyphen.json",
+      "schema": "confirm-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/expect-path.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/expect-bad-path.json",
+      "schema": "action-request",
+      "expected": [
+        "unexpected on"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/expect-too-many.json",
+      "schema": "action-request",
+      "expected": [
+        "more than 8 properties"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/signed-result.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/sig-without-kid.json",
+      "schema": "action-result",
+      "expected": [
+        "sig requires kid"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/kid-without-sig.json",
+      "schema": "action-result",
+      "expected": [
+        "kid requires sig"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/padded-sig.json",
+      "schema": "action-result",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/per-agent-state.json",
+      "schema": "house-state",
+      "expected": [
+        "unexpected agent"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/missing-alarm-day.json",
+      "schema": "house-state",
+      "expected": [
+        "missing sun"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/missing-action.json",
+      "schema": "house-state",
+      "expected": [
+        "missing undo"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/refused-action.json",
+      "schema": "house-state",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/code-when-allowed.json",
+      "schema": "house-state",
+      "expected": [
+        "oneOf matched 0"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/other-mode.json",
+      "schema": "house-state",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/confirm-error-404.json",
+      "schema": "confirm-response",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/confirm-error-409.json",
+      "schema": "confirm-response",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/confirm-error-410.json",
+      "schema": "confirm-response",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-unauthorized.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-scope_denied.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-stale.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-not_found.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-id_conflict.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-nonce_reused.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-too_large.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-invalid.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-reserved_field.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-secret_like.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-expired.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-clock_skew.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-rate_limited.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-product_disabled.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/relay-error-unknown.json",
+      "schema": "relay#error",
+      "expected": [
+        "not in enum"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/queued-missing-duplicate.json",
+      "schema": "relay#queued",
+      "expected": [
+        "missing duplicate"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/envelope-hash.json",
+      "schema": "envelope",
+      "expected": [
+        "envelope_sha256"
+      ],
+      "context": {}
+    },
+    {
+      "file": "prompt-injection/scene-name-short.json",
+      "schema": "house-state",
+      "expected": [],
+      "context": {},
+      "expectedByStage": {
+        "relay": [],
+        "executor": []
+      }
+    },
+    {
+      "file": "prompt-injection/expect-path-instructions.json",
+      "schema": "action-request",
+      "expected": [
+        "unexpected comfort.mode;approve"
+      ],
+      "context": {},
+      "expectedByStage": {
+        "relay": [
+          "unexpected comfort.mode;approve"
+        ],
+        "executor": [
+          "unexpected comfort.mode;approve"
+        ]
+      }
+    },
+    {
+      "file": "prompt-injection/unit-instructions.json",
+      "schema": "action-request",
+      "expected": [
+        "not in enum"
+      ],
+      "context": {},
+      "expectedByStage": {
+        "relay": [
+          "not in enum"
+        ],
+        "executor": [
+          "not in enum"
+        ]
+      }
+    },
+    {
+      "file": "prompt-injection/kid-instructions.json",
+      "schema": "action-result",
+      "expected": [
+        "pattern"
+      ],
+      "context": {},
+      "expectedByStage": {
+        "relay": [
+          "pattern"
+        ],
+        "executor": [
+          "pattern"
+        ]
+      }
+    },
+    {
+      "file": "invalid/fractional-brightness.json",
+      "schema": "house-state",
+      "expected": [
+        "anyOf matched 0"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/too-many-lights.json",
+      "schema": "house-state",
+      "expected": [
+        "more than 40"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/bad-launch-state.json",
+      "schema": "house-state",
+      "expected": [
+        "not in enum"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/missing-quiet-until.json",
+      "schema": "house-state",
+      "expected": [
+        "missing until"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/refused-missing-code.json",
+      "schema": "house-state",
+      "expected": [
+        "oneOf matched 0"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/note-by.json",
+      "schema": "house-state",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/note-missing-by.json",
+      "schema": "house-state",
+      "expected": [
+        "missing by"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/fractional-battery.json",
+      "schema": "house-state",
+      "expected": [
+        "anyOf matched 0"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/envelope-reordered-jcs.json",
+      "schema": "envelope",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/medium-ten-minutes.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/medium-sixty-seconds.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/celsius-lower-bound.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {
+        "unit": "C",
+        "helperUnit": "C",
+        "current": 19.5,
+        "step": 0.5,
+        "helperMin": 19
+      }
+    },
+    {
+      "file": "valid/celsius-upper-bound.json",
+      "schema": "action-request",
+      "expected": [],
+      "context": {
+        "unit": "C",
+        "current": 24.5,
+        "step": 0.5
+      }
+    },
+    {
+      "file": "invalid/null-sig.json",
+      "schema": "action-result",
+      "expected": [
+        "type null not in string"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-redacted-path.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/relay-error-raw-secret-key.json",
+      "schema": "relay#error",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/confirm-error-redacted-path.json",
+      "schema": "confirm-response",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/relay-error-message-echo.json",
+      "schema": "relay#error",
+      "expected": [
+        "error_echo"
+      ],
+      "context": {
+        "untrustedErrorInputs": [
+          "synthetic-unchecked-value"
+        ]
+      }
+    },
+    {
+      "file": "device-requests/post-raw-body.json",
+      "schema": "device-request-auth",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "device-requests/get-empty-body.json",
+      "schema": "device-request-auth",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "device-requests/clock-minus-300.json",
+      "schema": "device-request-auth",
+      "expected": [],
+      "context": {
+        "now": 1893499500000
+      }
+    },
+    {
+      "file": "device-requests/clock-plus-300.json",
+      "schema": "device-request-auth",
+      "expected": [],
+      "context": {
+        "now": 1893498900000
+      }
+    },
+    {
+      "file": "device-requests/body-canonicalized.json",
+      "schema": "device-request-auth",
+      "expected": [
+        "invalid_device_signature"
+      ],
+      "context": {}
+    },
+    {
+      "file": "device-requests/path-query-changed.json",
+      "schema": "device-request-auth",
+      "expected": [
+        "invalid_device_signature"
+      ],
+      "context": {}
+    },
+    {
+      "file": "device-requests/lowercase-method.json",
+      "schema": "device-request-auth",
+      "expected": [
+        "invalid_device_signature"
+      ],
+      "context": {}
+    },
+    {
+      "file": "device-requests/timestamp-width.json",
+      "schema": "device-request-auth",
+      "expected": [
+        "invalid_device_signature"
+      ],
+      "context": {}
+    },
+    {
+      "file": "device-requests/clock-outside-window.json",
+      "schema": "device-request-auth",
+      "expected": [
+        "invalid_device_signature"
+      ],
+      "context": {
+        "now": 1893499501000
+      }
+    },
+    {
+      "file": "device-requests/nonce-short.json",
+      "schema": "device-request-auth",
+      "expected": [
+        "invalid_device_signature"
+      ],
+      "context": {}
+    },
+    {
+      "file": "device-requests/nonce-too-long.json",
+      "schema": "device-request-auth",
+      "expected": [
+        "invalid_device_signature"
+      ],
+      "context": {}
+    },
+    {
+      "file": "device-requests/signature-padded.json",
+      "schema": "device-request-auth",
+      "expected": [
+        "invalid_device_signature"
+      ],
+      "context": {}
+    },
+    {
+      "file": "device-requests/extra-device-id.json",
+      "schema": "device-request-auth",
+      "expected": [
+        "invalid_device_signature"
+      ],
+      "context": {}
+    },
+    {
+      "file": "device-requests/replayed-nonce.json",
+      "schema": "device-request-auth",
+      "expected": [
+        "replayed_nonce"
+      ],
+      "context": {
+        "seenNonces": [
+          "test_only_device_nonce_000001"
+        ]
+      }
+    },
+    {
+      "file": "device-requests/not-configured.json",
+      "schema": "device-request-auth",
+      "expected": [
+        "device_not_configured"
+      ],
+      "context": {
+        "deviceConfigured": false
+      }
+    },
+    {
+      "file": "device-requests/follow-redirects.json",
+      "schema": "device-request-auth",
+      "expected": [
+        "invalid_device_signature"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-replayed_nonce.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-invalid_device_signature.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/relay-error-device_not_configured.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-write-all-rejected.json",
+      "schema": "relay#stored",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/result-write-rejected-extra.json",
+      "schema": "relay#stored",
+      "expected": [
+        "unexpected content"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/result-seq-zero.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-seq-max.json",
+      "schema": "action-result",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/result-seq-negative.json",
+      "schema": "action-result",
+      "expected": [
+        "< 0"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/result-seq-unsafe.json",
+      "schema": "action-result",
+      "expected": [
+        "> 9007199254740991"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/result-write-error-401.json",
+      "schema": "relay#resultWriteError",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-write-error-413.json",
+      "schema": "relay#resultWriteError",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-write-error-422.json",
+      "schema": "relay#resultWriteError",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/result-write-error-503.json",
+      "schema": "relay#resultWriteError",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "result-batches/store-new.json",
+      "schema": "result-write-batch",
+      "expected": [],
+      "context": {
+        "requests": {
+          "00000000-0000-4000-8000-000000000011": "owned"
+        },
+        "latest": {
+          "00000000-0000-4000-8000-000000000011": {
+            "schema": "flightday.action-result/v1",
+            "requestId": "00000000-0000-4000-8000-000000000011",
+            "seq": 1,
+            "status": "done",
+            "code": "ok",
+            "tier": "low",
+            "message": "Requested action completed.",
+            "decidedAt": "2030-01-01T12:00:00Z",
+            "confirm": null,
+            "changes": [],
+            "undo": {
+              "available": false,
+              "until": null
+            },
+            "confirmedBy": null,
+            "budget": {
+              "hourLeft": 29,
+              "dayLeft": 99
+            }
+          }
+        },
+        "expectedStatus": 200,
+        "expectedBody": {
+          "stored": 1,
+          "duplicate": 0,
+          "rejected": []
+        }
+      }
+    },
+    {
+      "file": "result-batches/retry-identical.json",
+      "schema": "result-write-batch",
+      "expected": [],
+      "context": {
+        "requests": {
+          "00000000-0000-4000-8000-000000000011": "owned"
+        },
+        "latest": {
+          "00000000-0000-4000-8000-000000000011": {
+            "schema": "flightday.action-result/v1",
+            "requestId": "00000000-0000-4000-8000-000000000011",
+            "seq": 1,
+            "status": "done",
+            "code": "ok",
+            "tier": "low",
+            "message": "Requested action completed.",
+            "decidedAt": "2030-01-01T12:00:00Z",
+            "confirm": null,
+            "changes": [],
+            "undo": {
+              "available": false,
+              "until": null
+            },
+            "confirmedBy": null,
+            "budget": {
+              "hourLeft": 29,
+              "dayLeft": 99
+            }
+          }
+        },
+        "expectedStatus": 200,
+        "expectedBody": {
+          "stored": 0,
+          "duplicate": 1,
+          "rejected": []
+        }
+      }
+    },
+    {
+      "file": "result-batches/same-seq-conflict.json",
+      "schema": "result-write-batch",
+      "expected": [],
+      "context": {
+        "requests": {
+          "00000000-0000-4000-8000-000000000011": "owned"
+        },
+        "latest": {
+          "00000000-0000-4000-8000-000000000011": {
+            "schema": "flightday.action-result/v1",
+            "requestId": "00000000-0000-4000-8000-000000000011",
+            "seq": 1,
+            "status": "done",
+            "code": "ok",
+            "tier": "low",
+            "message": "Requested action completed.",
+            "decidedAt": "2030-01-01T12:00:00Z",
+            "confirm": null,
+            "changes": [],
+            "undo": {
+              "available": false,
+              "until": null
+            },
+            "confirmedBy": null,
+            "budget": {
+              "hourLeft": 29,
+              "dayLeft": 99
+            }
+          }
+        },
+        "expectedStatus": 200,
+        "expectedBody": {
+          "stored": 0,
+          "duplicate": 0,
+          "rejected": [
+            {
+              "requestId": "00000000-0000-4000-8000-000000000011",
+              "seq": 1,
+              "code": "id_conflict"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "result-batches/all-rejected.json",
+      "schema": "result-write-batch",
+      "expected": [],
+      "context": {
+        "requests": {
+          "00000000-0000-4000-8000-000000000011": "owned"
+        },
+        "latest": {
+          "00000000-0000-4000-8000-000000000011": {
+            "schema": "flightday.action-result/v1",
+            "requestId": "00000000-0000-4000-8000-000000000011",
+            "seq": 1,
+            "status": "done",
+            "code": "ok",
+            "tier": "low",
+            "message": "Requested action completed.",
+            "decidedAt": "2030-01-01T12:00:00Z",
+            "confirm": null,
+            "changes": [],
+            "undo": {
+              "available": false,
+              "until": null
+            },
+            "confirmedBy": null,
+            "budget": {
+              "hourLeft": 29,
+              "dayLeft": 99
+            }
+          }
+        },
+        "expectedStatus": 200,
+        "expectedBody": {
+          "stored": 0,
+          "duplicate": 0,
+          "rejected": [
+            {
+              "requestId": "00000000-0000-4000-8000-000000000011",
+              "seq": 0,
+              "code": "seq_stale"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "result-batches/not-found-foreign.json",
+      "schema": "result-write-batch",
+      "expected": [],
+      "context": {
+        "requests": {
+          "00000000-0000-4000-8000-000000000011": "foreign"
+        },
+        "latest": {},
+        "expectedStatus": 200,
+        "expectedBody": {
+          "stored": 0,
+          "duplicate": 0,
+          "rejected": [
+            {
+              "requestId": "00000000-0000-4000-8000-000000000011",
+              "seq": 1,
+              "code": "not_found"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "result-batches/not-found-unknown.json",
+      "schema": "result-write-batch",
+      "expected": [],
+      "context": {
+        "requests": {
+          "00000000-0000-4000-8000-000000000011": "unknown"
+        },
+        "latest": {},
+        "expectedStatus": 200,
+        "expectedBody": {
+          "stored": 0,
+          "duplicate": 0,
+          "rejected": [
+            {
+              "requestId": "00000000-0000-4000-8000-000000000011",
+              "seq": 1,
+              "code": "not_found"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "result-batches/not-found-purged.json",
+      "schema": "result-write-batch",
+      "expected": [],
+      "context": {
+        "requests": {
+          "00000000-0000-4000-8000-000000000011": "purged"
+        },
+        "latest": {},
+        "expectedStatus": 200,
+        "expectedBody": {
+          "stored": 0,
+          "duplicate": 0,
+          "rejected": [
+            {
+              "requestId": "00000000-0000-4000-8000-000000000011",
+              "seq": 1,
+              "code": "not_found"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "result-batches/over-fifty.json",
+      "schema": "result-write-batch",
+      "expected": [
+        "batch_413"
+      ],
+      "context": {
+        "requests": {
+          "00000000-0000-4000-8000-000000000011": "owned"
+        },
+        "latest": {
+          "00000000-0000-4000-8000-000000000011": {
+            "schema": "flightday.action-result/v1",
+            "requestId": "00000000-0000-4000-8000-000000000011",
+            "seq": 1,
+            "status": "done",
+            "code": "ok",
+            "tier": "low",
+            "message": "Requested action completed.",
+            "decidedAt": "2030-01-01T12:00:00Z",
+            "confirm": null,
+            "changes": [],
+            "undo": {
+              "available": false,
+              "until": null
+            },
+            "confirmedBy": null,
+            "budget": {
+              "hourLeft": 29,
+              "dayLeft": 99
+            }
+          }
+        },
+        "expectedStatus": 413,
+        "expectedBody": {
+          "error": {
+            "code": "too_large",
+            "message": "Result batch refused."
+          }
+        }
+      }
+    },
+    {
+      "file": "result-batches/bad-auth.json",
+      "schema": "result-write-batch",
+      "expected": [
+        "batch_401"
+      ],
+      "context": {
+        "requests": {
+          "00000000-0000-4000-8000-000000000011": "owned"
+        },
+        "latest": {
+          "00000000-0000-4000-8000-000000000011": {
+            "schema": "flightday.action-result/v1",
+            "requestId": "00000000-0000-4000-8000-000000000011",
+            "seq": 1,
+            "status": "done",
+            "code": "ok",
+            "tier": "low",
+            "message": "Requested action completed.",
+            "decidedAt": "2030-01-01T12:00:00Z",
+            "confirm": null,
+            "changes": [],
+            "undo": {
+              "available": false,
+              "until": null
+            },
+            "confirmedBy": null,
+            "budget": {
+              "hourLeft": 29,
+              "dayLeft": 99
+            }
+          }
+        },
+        "authenticated": false,
+        "expectedStatus": 401,
+        "expectedBody": {
+          "error": {
+            "code": "invalid_device_signature",
+            "message": "Result batch refused."
+          }
+        }
+      }
+    },
+    {
+      "file": "result-batches/product-disabled.json",
+      "schema": "result-write-batch",
+      "expected": [
+        "batch_503"
+      ],
+      "context": {
+        "requests": {
+          "00000000-0000-4000-8000-000000000011": "owned"
+        },
+        "latest": {
+          "00000000-0000-4000-8000-000000000011": {
+            "schema": "flightday.action-result/v1",
+            "requestId": "00000000-0000-4000-8000-000000000011",
+            "seq": 1,
+            "status": "done",
+            "code": "ok",
+            "tier": "low",
+            "message": "Requested action completed.",
+            "decidedAt": "2030-01-01T12:00:00Z",
+            "confirm": null,
+            "changes": [],
+            "undo": {
+              "available": false,
+              "until": null
+            },
+            "confirmedBy": null,
+            "budget": {
+              "hourLeft": 29,
+              "dayLeft": 99
+            }
+          }
+        },
+        "productEnabled": false,
+        "expectedStatus": 503,
+        "expectedBody": {
+          "error": {
+            "code": "product_disabled",
+            "message": "Result batch refused."
+          }
+        }
+      }
+    },
+    {
+      "file": "result-batches/malformed-json.json",
+      "schema": "result-write-batch",
+      "expected": [
+        "batch_422"
+      ],
+      "context": {
+        "requests": {
+          "00000000-0000-4000-8000-000000000011": "owned"
+        },
+        "latest": {
+          "00000000-0000-4000-8000-000000000011": {
+            "schema": "flightday.action-result/v1",
+            "requestId": "00000000-0000-4000-8000-000000000011",
+            "seq": 1,
+            "status": "done",
+            "code": "ok",
+            "tier": "low",
+            "message": "Requested action completed.",
+            "decidedAt": "2030-01-01T12:00:00Z",
+            "confirm": null,
+            "changes": [],
+            "undo": {
+              "available": false,
+              "until": null
+            },
+            "confirmedBy": null,
+            "budget": {
+              "hourLeft": 29,
+              "dayLeft": 99
+            }
+          }
+        },
+        "expectedStatus": 422,
+        "expectedBody": {
+          "error": {
+            "code": "invalid",
+            "message": "Result batch refused."
+          }
+        }
+      }
+    },
+    {
+      "file": "result-batches/invalid-item-after-valid.json",
+      "schema": "result-write-batch",
+      "expected": [
+        "batch_422"
+      ],
+      "context": {
+        "requests": {
+          "00000000-0000-4000-8000-000000000011": "owned"
+        },
+        "latest": {
+          "00000000-0000-4000-8000-000000000011": {
+            "schema": "flightday.action-result/v1",
+            "requestId": "00000000-0000-4000-8000-000000000011",
+            "seq": 1,
+            "status": "done",
+            "code": "ok",
+            "tier": "low",
+            "message": "Requested action completed.",
+            "decidedAt": "2030-01-01T12:00:00Z",
+            "confirm": null,
+            "changes": [],
+            "undo": {
+              "available": false,
+              "until": null
+            },
+            "confirmedBy": null,
+            "budget": {
+              "hourLeft": 29,
+              "dayLeft": 99
+            }
+          }
+        },
+        "expectedStatus": 422,
+        "expectedBody": {
+          "error": {
+            "code": "invalid",
+            "message": "Result batch refused."
+          }
+        }
+      }
+    },
+    {
+      "file": "result-batches/oversized-item.json",
+      "schema": "result-write-batch",
+      "expected": [
+        "batch_413"
+      ],
+      "context": {
+        "requests": {
+          "00000000-0000-4000-8000-000000000011": "owned"
+        },
+        "latest": {
+          "00000000-0000-4000-8000-000000000011": {
+            "schema": "flightday.action-result/v1",
+            "requestId": "00000000-0000-4000-8000-000000000011",
+            "seq": 1,
+            "status": "done",
+            "code": "ok",
+            "tier": "low",
+            "message": "Requested action completed.",
+            "decidedAt": "2030-01-01T12:00:00Z",
+            "confirm": null,
+            "changes": [],
+            "undo": {
+              "available": false,
+              "until": null
+            },
+            "confirmedBy": null,
+            "budget": {
+              "hourLeft": 29,
+              "dayLeft": 99
+            }
+          }
+        },
+        "expectedStatus": 413,
+        "expectedBody": {
+          "error": {
+            "code": "too_large",
+            "message": "Result batch refused."
+          }
+        }
+      }
+    },
+    {
+      "file": "result-batches/mixed-same-request.json",
+      "schema": "result-write-batch",
+      "expected": [],
+      "context": {
+        "requests": {
+          "00000000-0000-4000-8000-000000000011": "owned"
+        },
+        "latest": {
+          "00000000-0000-4000-8000-000000000011": {
+            "schema": "flightday.action-result/v1",
+            "requestId": "00000000-0000-4000-8000-000000000011",
+            "seq": 1,
+            "status": "done",
+            "code": "ok",
+            "tier": "low",
+            "message": "Requested action completed.",
+            "decidedAt": "2030-01-01T12:00:00Z",
+            "confirm": null,
+            "changes": [],
+            "undo": {
+              "available": false,
+              "until": null
+            },
+            "confirmedBy": null,
+            "budget": {
+              "hourLeft": 29,
+              "dayLeft": 99
+            }
+          }
+        },
+        "expectedLatest": {
+          "00000000-0000-4000-8000-000000000011": {
+            "schema": "flightday.action-result/v1",
+            "requestId": "00000000-0000-4000-8000-000000000011",
+            "seq": 2,
+            "status": "done",
+            "code": "ok",
+            "tier": "low",
+            "message": "Requested action completed.",
+            "decidedAt": "2030-01-01T12:00:00Z",
+            "confirm": null,
+            "changes": [],
+            "undo": {
+              "available": false,
+              "until": null
+            },
+            "confirmedBy": null,
+            "budget": {
+              "hourLeft": 29,
+              "dayLeft": 99
+            }
+          }
+        },
+        "expectedStatus": 200,
+        "expectedBody": {
+          "stored": 1,
+          "duplicate": 1,
+          "rejected": [
+            {
+              "requestId": "00000000-0000-4000-8000-000000000011",
+              "seq": 1,
+              "code": "seq_stale"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "valid/relay-error-reconsent-required.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/reserved-grant-expires-at.json",
+      "schema": "action-request",
+      "expected": [
+        "unexpected grantExpiresAt"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/grant-expiry-malformed.json",
+      "schema": "relay#whoami",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/grant-expiry-not-utc-z.json",
+      "schema": "envelope",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/grant-expiry-missing.json",
+      "schema": "relay#whoami",
+      "expected": [
+        "missing grantExpiresAt"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/grant-expiry-shortened.json",
+      "schema": "relay#whoami",
+      "expected": [
+        "grant_expiry"
+      ],
+      "context": {
+        "consentAt": "2030-01-01T12:00:00Z"
+      }
+    },
+    {
+      "file": "valid/grant-expiry-after-rotation.json",
+      "schema": "relay#whoami",
+      "expected": [],
+      "context": {
+        "consentAt": "2030-01-01T12:00:00Z",
+        "now": 1894795200000
+      }
+    },
+    {
+      "file": "valid/pair-pending.json",
+      "schema": "relay#pending",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/pair-approved.json",
+      "schema": "relay#approved",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/pair-denied.json",
+      "schema": "relay#denied",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/pair-error-expired.json",
+      "schema": "relay#pairingError",
+      "expected": [],
+      "context": {
+        "httpStatus": 410
+      }
+    },
+    {
+      "file": "valid/pair-error-fingerprint_mismatch.json",
+      "schema": "relay#pairingError",
+      "expected": [],
+      "context": {
+        "httpStatus": 409
+      }
+    },
+    {
+      "file": "valid/pair-error-ambiguous.json",
+      "schema": "relay#pairingError",
+      "expected": [],
+      "context": {
+        "httpStatus": 409
+      }
+    },
+    {
+      "file": "valid/pair-error-rate_limited.json",
+      "schema": "relay#pairingError",
+      "expected": [],
+      "context": {
+        "httpStatus": 429,
+        "headers": {
+          "Retry-After": "3600"
+        }
+      }
+    },
+    {
+      "file": "valid/pair-approve-canonical.json",
+      "schema": "relay#approve",
+      "expected": [],
+      "context": {
+        "canonicalFingerprint": "maple\u00b7orbit\u00b7lantern\u00b7seven"
+      }
+    },
+    {
+      "file": "valid/pair-approve-spaced.json",
+      "schema": "relay#approve",
+      "expected": [],
+      "context": {
+        "canonicalFingerprint": "maple\u00b7orbit\u00b7lantern\u00b7seven"
+      }
+    },
+    {
+      "file": "valid/pair-approve-hyphenated.json",
+      "schema": "relay#approve",
+      "expected": [],
+      "context": {
+        "canonicalFingerprint": "maple\u00b7orbit\u00b7lantern\u00b7seven"
+      }
+    },
+    {
+      "file": "valid/pair-approve-optional-id.json",
+      "schema": "relay#approve",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/pair-deny.json",
+      "schema": "relay#deny",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/pair-pending-uppercase.json",
+      "schema": "relay#pending",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/pair-pending-spaces.json",
+      "schema": "relay#pending",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/pair-pending-hyphens.json",
+      "schema": "relay#pending",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/pair-pending-three.json",
+      "schema": "relay#pending",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/pair-pending-five.json",
+      "schema": "relay#pending",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/pair-pending-separator.json",
+      "schema": "relay#pending",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/pair-invalid-fingerprint.json",
+      "schema": "relay#approve",
+      "expected": [
+        "anyOf matched 0"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/pair-pending-snake-case.json",
+      "schema": "relay#pending",
+      "expected": [
+        "unexpected client_id"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/pair-pending-unknown-scope.json",
+      "schema": "relay#pending",
+      "expected": [],
+      "context": {
+        "denyOnly": true
+      }
+    },
+    {
+      "file": "valid/pair-window-start.json",
+      "schema": "relay#hubPairWindowRequest",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/pair-window-repair.json",
+      "schema": "relay#hubPairWindowRequest",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/pair-window-open.json",
+      "schema": "relay#hubPairWindowResponse",
+      "expected": [],
+      "context": {
+        "openedAt": "2030-01-01T12:00:00Z"
+      }
+    },
+    {
+      "file": "valid/hub-pair-approve.json",
+      "schema": "relay#hubPairDecisionRequest",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/hub-pair-deny.json",
+      "schema": "relay#hubPairDecisionRequest",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/hub-pair-approved.json",
+      "schema": "relay#hubPairDecisionResponse",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/hub-pair-waiting-binding.json",
+      "schema": "relay#hubPairDecisionResponse",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/hub-pair-denied.json",
+      "schema": "relay#hubPairDecisionResponse",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/hub-pair-error-expired.json",
+      "schema": "relay#hubPairDecisionResponse",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/hub-pair-error-fingerprint_mismatch.json",
+      "schema": "relay#hubPairDecisionResponse",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/hub-pair-error-ambiguous.json",
+      "schema": "relay#hubPairDecisionResponse",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/hub-pair-error-rate_limited.json",
+      "schema": "relay#hubPairDecisionResponse",
+      "expected": [],
+      "context": {
+        "headers": {
+          "Retry-After": "3600"
+        }
+      }
+    },
+    {
+      "file": "valid/registry-new-agent.json",
+      "schema": "relay#registryEntry",
+      "expected": [],
+      "context": {
+        "newAgent": true
+      }
+    },
+    {
+      "file": "valid/registry-repaired-agent.json",
+      "schema": "relay#registryEntry",
+      "expected": [],
+      "context": {
+        "previousAgent": {
+          "id": "sample_agent",
+          "name": "Sample agent",
+          "kind": "relay",
+          "clientId": "sample_client",
+          "grantFamilies": [
+            "sample_family"
+          ],
+          "enabled": true,
+          "askFirst": false,
+          "askFirstUntil": "2030-01-03T12:00:00Z",
+          "pausedUntil": null,
+          "createdAt": "2030-01-01T12:00:00Z",
+          "pairedAt": "2030-01-01T12:00:00Z"
+        }
+      }
+    },
+    {
+      "file": "invalid/registry-repair-restarts-ask-first.json",
+      "schema": "relay#registryEntry",
+      "expected": [
+        "ask_first_restarted"
+      ],
+      "context": {
+        "previousAgent": {
+          "id": "sample_agent",
+          "name": "Sample agent",
+          "kind": "relay",
+          "clientId": "sample_client",
+          "grantFamilies": [
+            "sample_family"
+          ],
+          "enabled": true,
+          "askFirst": false,
+          "askFirstUntil": "2030-01-03T12:00:00Z",
+          "pausedUntil": null,
+          "createdAt": "2030-01-01T12:00:00Z",
+          "pairedAt": "2030-01-01T12:00:00Z"
+        }
+      }
+    },
+    {
+      "file": "valid/audit-pair-requested.json",
+      "schema": "audit-entry",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/audit-pair-approved.json",
+      "schema": "audit-entry",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/audit-pair-denied.json",
+      "schema": "audit-entry",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/audit-pair-expired.json",
+      "schema": "audit-entry",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/pair-audit-raw-fingerprint.json",
+      "schema": "audit-entry",
+      "expected": [
+        "oneOf matched 0"
+      ],
+      "context": {}
+    },
+    {
+      "file": "prompt-injection/pair-approve-instruction.json",
+      "schema": "relay#approve",
+      "expected": [
+        "anyOf matched 0"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/pair-pending-hyphen-word.json",
+      "schema": "relay#pending",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/pair-approve-hyphen-word.json",
+      "schema": "relay#approve",
+      "expected": [],
+      "context": {
+        "canonicalFingerprint": "maple-tree\u00b7orbit\u00b7lantern\u00b7seven"
+      }
+    },
+    {
+      "file": "valid/hub-pair-deny-empty-name.json",
+      "schema": "relay#hubPairDecisionRequest",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/registry-repair-during-ask-first.json",
+      "schema": "relay#registryEntry",
+      "expected": [],
+      "context": {
+        "previousAgent": {
+          "id": "sample_agent",
+          "name": "Sample agent",
+          "kind": "relay",
+          "clientId": "sample_client",
+          "grantFamilies": [
+            "sample_family"
+          ],
+          "enabled": true,
+          "askFirst": true,
+          "askFirstUntil": "2030-01-03T12:00:00Z",
+          "pausedUntil": null,
+          "createdAt": "2030-01-01T12:00:00Z",
+          "pairedAt": "2030-01-01T12:00:00Z"
+        }
+      }
+    },
+    {
+      "file": "invalid/pair-approve-mismatch.json",
+      "schema": "relay#approve",
+      "expected": [
+        "fingerprint_mismatch"
+      ],
+      "context": {
+        "canonicalFingerprint": "maple\u00b7orbit\u00b7lantern\u00b7seven"
+      }
+    },
+    {
+      "file": "valid/pair-pending-exact-readme.json",
+      "schema": "relay#pending",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/pair-pending-empty.json",
+      "schema": "relay#pending",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/pair-pending-unwrapped.json",
+      "schema": "relay#pending",
+      "expected": [
+        "type array not in object"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/pair-pending-extra-wrapper.json",
+      "schema": "relay#pending",
+      "expected": [
+        "unexpected extra"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/pair-pending-extra-entry.json",
+      "schema": "relay#pending",
+      "expected": [
+        "unexpected echoedContent"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/pair-approved-extra.json",
+      "schema": "relay#approved",
+      "expected": [
+        "unexpected grantFamily"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/pair-denied-extra.json",
+      "schema": "relay#denied",
+      "expected": [
+        "unexpected echoedContent"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/pair-already-approved.json",
+      "schema": "relay#pairingError",
+      "expected": [],
+      "context": {
+        "httpStatus": 409
+      }
+    },
+    {
+      "file": "invalid/pair-error-message-echo.json",
+      "schema": "relay#pairingError",
+      "expected": [
+        "oneOf matched 0"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/shared-error-message-echo.json",
+      "schema": "relay#error",
+      "expected": [
+        "error_echo"
+      ],
+      "context": {
+        "untrustedErrorInputs": [
+          "synthetic submitted value"
+        ]
+      }
+    },
+    {
+      "file": "invalid/pair-error-nonempty-path.json",
+      "schema": "relay#pairingError",
+      "expected": [
+        "oneOf matched 0"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/shared-error-empty-path.json",
+      "schema": "relay#error",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "valid/audit-delivery-seq_stale.json",
+      "schema": "audit-entry",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/audit-delivery-seq_stale-reason.json",
+      "schema": "audit-entry",
+      "expected": [
+        "oneOf"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/audit-delivery-not_found.json",
+      "schema": "audit-entry",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/audit-delivery-not_found-reason.json",
+      "schema": "audit-entry",
+      "expected": [
+        "oneOf"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/audit-pair-request_replaced.json",
+      "schema": "audit-entry",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/audit-pair-request_replaced-words.json",
+      "schema": "audit-entry",
+      "expected": [
+        "oneOf"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/audit-pair-not_found.json",
+      "schema": "audit-entry",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/audit-pair-not_found-words.json",
+      "schema": "audit-entry",
+      "expected": [
+        "oneOf"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/audit-pair-invalid.json",
+      "schema": "audit-entry",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/audit-pair-invalid-words.json",
+      "schema": "audit-entry",
+      "expected": [
+        "oneOf"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/audit-pair-unauthorized.json",
+      "schema": "audit-entry",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/audit-pair-unauthorized-words.json",
+      "schema": "audit-entry",
+      "expected": [
+        "oneOf"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/audit-pair-reconsent_required.json",
+      "schema": "audit-entry",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/audit-pair-reconsent_required-words.json",
+      "schema": "audit-entry",
+      "expected": [
+        "oneOf"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/audit-pair-relay_backoff.json",
+      "schema": "audit-entry",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/audit-pair-relay_backoff-words.json",
+      "schema": "audit-entry",
+      "expected": [
+        "oneOf"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/audit-pair-relay_unavailable.json",
+      "schema": "audit-entry",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/audit-pair-relay_unavailable-words.json",
+      "schema": "audit-entry",
+      "expected": [
+        "oneOf"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/audit-pair-relay_refused.json",
+      "schema": "audit-entry",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/audit-pair-relay_refused-words.json",
+      "schema": "audit-entry",
+      "expected": [
+        "oneOf"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/audit-pair-relay_invalid.json",
+      "schema": "audit-entry",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/audit-pair-relay_invalid-words.json",
+      "schema": "audit-entry",
+      "expected": [
+        "oneOf"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/audit-logbook-false.json",
+      "schema": "audit-entry",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/audit-logbook-text.json",
+      "schema": "audit-entry",
+      "expected": [
+        "oneOf"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/audit-logbook-null.json",
+      "schema": "audit-entry",
+      "expected": [
+        "oneOf"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/audit-logbook-missing.json",
+      "schema": "audit-entry",
+      "expected": [
+        "oneOf"
+      ],
+      "context": {}
+    },
+    {
+      "file": "valid/envelope-grant-family-uuid.json",
+      "schema": "envelope",
+      "expected": [],
+      "context": {}
+    },
+    {
+      "file": "invalid/envelope-grant-family-legacy.json",
+      "schema": "envelope",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/envelope-grant-family-uppercase.json",
+      "schema": "envelope",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    },
+    {
+      "file": "invalid/envelope-grant-family-long.json",
+      "schema": "envelope",
+      "expected": [
+        "pattern"
+      ],
+      "context": {}
+    }
+  ]
+}

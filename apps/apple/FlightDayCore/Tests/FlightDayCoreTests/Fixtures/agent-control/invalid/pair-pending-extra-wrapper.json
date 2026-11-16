@@ -1,0 +1,17 @@
+{
+  "pending": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "clientId": "sample_client",
+      "scopes": [
+        "flightday:actions:request",
+        "flightday:results:read",
+        "flightday:state:read"
+      ],
+      "fingerprint": "abacus\u00b7abdomen\u00b7abdominal\u00b7abide",
+      "createdAt": "2030-01-01T12:00:00.000Z",
+      "expiresAt": "2030-01-01T12:10:00.000Z"
+    }
+  ],
+  "extra": "test-only"
+}

@@ -1,0 +1,37 @@
+{
+  "provenance": "Pre-entity_info canonical demo control lists, recorded for the Apple no-hidden-tiles merge gate. Updating metadata must not shrink these lists.",
+  "source": "omarchy-wall/fixtures/demo-house/model.json",
+  "source_sha256": "fb26e62ec84a8b9f0aba950e873fad098a94030993b836a1c9ccdebee90da0a6",
+  "scenario": "clear",
+  "lists": {
+    "lights": [
+      "light.bedroom_ceiling",
+      "light.bedroom_lamp",
+      "light.hallway",
+      "light.kitchen",
+      "light.living_room_ceiling",
+      "light.living_room_lamp",
+      "light.office_desk",
+      "switch.coffee_maker",
+      "switch.porch_string_lights"
+    ],
+    "scenes": [
+      "scene.dinner",
+      "scene.morning",
+      "scene.movie_night"
+    ],
+    "speakers": [
+      "media_player.bedroom_speaker",
+      "media_player.kitchen_speaker"
+    ],
+    "tvs": [
+      "media_player.living_room_tv"
+    ]
+  },
+  "counts": {
+    "lights": 9,
+    "scenes": 3,
+    "speakers": 2,
+    "tvs": 1
+  }
+}

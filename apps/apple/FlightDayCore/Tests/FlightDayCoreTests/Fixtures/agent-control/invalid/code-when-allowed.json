@@ -1,0 +1,161 @@
+{
+  "schema": "flightday.house-state/v1",
+  "asOf": "2030-01-01T12:00:00Z",
+  "expiresAt": "2030-01-01T12:15:00Z",
+  "home": {
+    "timeZone": "Etc/UTC",
+    "timeFormat": "12h",
+    "units": "imperial"
+  },
+  "quiet": {
+    "active": false,
+    "reason": null,
+    "from": "22:00",
+    "until": null
+  },
+  "sleep": {
+    "sleepMode": false,
+    "launchState": "idle",
+    "tomorrow": {
+      "date": "2030-01-02",
+      "weekday": "wed",
+      "alarmOn": true,
+      "wake": "07:00",
+      "override": null,
+      "setBy": null
+    }
+  },
+  "alarmDays": {
+    "mon": {
+      "on": true,
+      "wake": "07:00"
+    },
+    "tue": {
+      "on": true,
+      "wake": "07:00"
+    },
+    "wed": {
+      "on": true,
+      "wake": "07:00"
+    },
+    "thu": {
+      "on": true,
+      "wake": "07:00"
+    },
+    "fri": {
+      "on": true,
+      "wake": "07:00"
+    },
+    "sat": {
+      "on": true,
+      "wake": "07:00"
+    },
+    "sun": {
+      "on": true,
+      "wake": "07:00"
+    }
+  },
+  "comfort": {
+    "status": "manual_off",
+    "line": "Off",
+    "mode": "off",
+    "targets": {
+      "night": 69,
+      "wake": 74,
+      "day": 73
+    },
+    "holdUntil": null,
+    "indoor": null,
+    "outdoor": null,
+    "unit": "F",
+    "nudge": {
+      "min": 66,
+      "max": 78,
+      "step": 1,
+      "leftToday": {
+        "night": 2,
+        "wake": 2,
+        "day": 2
+      }
+    }
+  },
+  "lights": [
+    {
+      "key": "sample_lamp",
+      "name": "Sample lamp",
+      "on": false,
+      "brightness_pct": null,
+      "area": "sample_room",
+      "bedroom": false
+    }
+  ],
+  "scenes": [],
+  "vacuum": null,
+  "notes": [],
+  "actions": {
+    "light.set": {
+      "tier": "low",
+      "now": "allowed"
+    },
+    "light.scene": {
+      "tier": "low",
+      "now": "allowed"
+    },
+    "vacuum.clean_rooms": {
+      "tier": "low",
+      "now": "allowed"
+    },
+    "vacuum.dock": {
+      "tier": "low",
+      "now": "allowed"
+    },
+    "vacuum.pause": {
+      "tier": "low",
+      "now": "allowed"
+    },
+    "note.post": {
+      "tier": "low",
+      "now": "allowed"
+    },
+    "note.clear": {
+      "tier": "low",
+      "now": "allowed"
+    },
+    "schedule.set_tomorrow_wake": {
+      "tier": "low",
+      "now": "allowed"
+    },
+    "schedule.clear_tomorrow_wake": {
+      "tier": "low",
+      "now": "allowed"
+    },
+    "comfort.nudge": {
+      "tier": "low",
+      "now": "allowed"
+    },
+    "house.ping": {
+      "tier": "low",
+      "now": "allowed",
+      "code": "ok"
+    },
+    "thermostat.set_mode": {
+      "tier": "medium",
+      "now": "confirm"
+    },
+    "alarm.set_day": {
+      "tier": "medium",
+      "now": "confirm"
+    },
+    "goodnight.start": {
+      "tier": "medium",
+      "now": "confirm"
+    },
+    "undo": {
+      "tier": "low",
+      "now": "allowed"
+    }
+  },
+  "agents": {
+    "enabled": true
+  }
+}

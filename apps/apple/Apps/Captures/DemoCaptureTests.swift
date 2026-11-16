@@ -9,19 +9,28 @@ final class DemoCaptureTests: XCTestCase {
         #if os(iOS)
         if ProcessInfo.processInfo.environment["FD_HOUSE_IPAD"] == "1" { XCUIDevice.shared.orientation = .landscapeLeft }
         #endif
-        app.launchArguments = ["-FDDemo", "YES", "-FDScenario", "clear", "-FDNow", "2026-11-16T06:41", "-FDSpace", "snapshot"]
+        app.launchArguments = ["-FDDemo", "YES", "-FDScenario", ProcessInfo.processInfo.environment["FD_HOUSE_SCENARIO"] ?? "clear", "-FDNow", "2026-11-16T14:00", "-FDSpace", "snapshot"]
         app.launchEnvironment = ["OW_OPEN": "omarchywall://house", "OW_PAGE": "2", "OMARCHY_CAPTURE_READ_ONLY": "1", "OW_REDUCE_MOTION": "1"]
         app.launch()
         XCTAssertTrue(app.buttons["demo-house-chip"].firstMatch.waitForExistence(timeout: 20))
+        #if os(watchOS)
+        XCTAssertTrue(app.descendants(matching: .any)["house-watch-vitals"].firstMatch.waitForExistence(timeout: 15))
+        let vitals = app.descendants(matching: .any)["house-watch-vitals"].firstMatch
+        XCTAssertGreaterThanOrEqual(vitals.frame.minY, app.buttons["demo-house-chip"].firstMatch.frame.maxY, "Demo label must not cover vitals")
+        XCTAssertLessThanOrEqual(vitals.frame.maxY, app.frame.maxY, "All four vitals must fit on Watch")
+        if let directory = ProcessInfo.processInfo.environment["CAP_DIR"] {
+            try app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: directory).appendingPathComponent(ProcessInfo.processInfo.environment["FD_HOUSE_SCENARIO"] == "night" ? "house-night.png" : "house-board.png"))
+        }
+        #else
         XCTAssertTrue(app.descendants(matching: .any)["house-room-board"].firstMatch.waitForExistence(timeout: 15))
         for id in ["house-vital-climate", "house-vital-controls", "house-vital-checks", "house-room-bedroom"] {
             XCTAssertTrue(app.descendants(matching: .any)[id].firstMatch.exists, id)
         }
         if let directory = ProcessInfo.processInfo.environment["CAP_DIR"] {
             #if os(iOS)
-            try XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: directory).appendingPathComponent("house-board.png"))
+            try XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: directory).appendingPathComponent((ProcessInfo.processInfo.environment["FD_HOUSE_SCENARIO"] == "night" ? "house-night.png" : "house-board.png")))
             #else
-            try app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: directory).appendingPathComponent("house-board.png"))
+            try app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: directory).appendingPathComponent((ProcessInfo.processInfo.environment["FD_HOUSE_SCENARIO"] == "night" ? "house-night.png" : "house-board.png")))
             #endif
         }
         #if os(tvOS)
@@ -34,6 +43,7 @@ final class DemoCaptureTests: XCTestCase {
         if card.exists { card.tap() } else { app.buttons["house-room-open-bedroom"].firstMatch.tap() }
         #endif
         XCTAssertTrue(app.buttons["Done"].firstMatch.waitForExistence(timeout: 5), "Room entry opens details")
+        #endif
     }
     @MainActor func testDemoScenarios() throws {
         let app = XCUIApplication()

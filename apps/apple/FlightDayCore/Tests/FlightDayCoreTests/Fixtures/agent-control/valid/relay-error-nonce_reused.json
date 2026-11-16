@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "nonce_reused",
+    "message": "Request refused."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "scope_denied",
+    "message": "Request refused."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "ambiguous",
+    "message": "Specify pendingId to select one request.",
+    "path": ""
+  }
+}

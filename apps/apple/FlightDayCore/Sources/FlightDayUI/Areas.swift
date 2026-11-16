@@ -25,7 +25,7 @@ public struct HouseArea: View {
                 }
             }
         } else {
-            HouseRoomBoard(wide: wide)
+            HouseRoomBoard(wide: wide).environment(\.theme, model.houseBoardQuiet ? .houseQuiet : t)
         }
     }
 }

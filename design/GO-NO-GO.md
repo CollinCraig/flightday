@@ -4,7 +4,7 @@
 checks, and the Concept frames.*
 
 - **Voice:** BRAND §2.1 (Go/No-Go row).
-- **Test vectors:** ``../fixtures/go-no-go/cases.json``. Web and Apple must produce
+- **Test vectors:** [`../fixtures/go-no-go/cases.json`](../fixtures/go-no-go/cases.json). Web and Apple must produce
   identical `verdict` and `text` for every case.
 
 ## 1. What it is

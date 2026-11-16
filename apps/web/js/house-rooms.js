@@ -45,9 +45,9 @@ function group(model={},states={},areas=[]){
   const target=room||wholeHouse;target.devices.push(device);
   if(['light','switch'].includes(e.kind)){
    const on=s?.state==='on',b=s?.attributes?.brightness;
-   const level=on?(e.kind==='switch'||!Number.isFinite(b)?100:Math.max(0,Math.min(100,b/255*100))):0;
+   const level=on?(e.kind==='switch'?100:!Number.isFinite(b)?null:Math.max(0,Math.min(100,b/255*100))):0;
    target.lights.push({...device,on,level});
-   if(on){target.lit=true;target.strength=Math.max(target.strength,Math.max(25,Math.round(level/25)*25));}
+   if(on){target.lit=true;target.strength=Math.max(target.strength,Math.max(25,Math.round((level??0)/25)*25));}
   }
  }
  for(const reading of array(r.indoor_temperature)){

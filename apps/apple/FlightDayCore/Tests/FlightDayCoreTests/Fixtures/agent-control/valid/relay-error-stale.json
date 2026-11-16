@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "stale",
+    "message": "Request refused."
+  }
+}

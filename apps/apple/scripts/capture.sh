@@ -63,6 +63,8 @@ if [ "${2:-}" = widgets ]; then ONLY=testPlaceWidgets; export TEST_RUNNER_CAP_NA
 # on a Lock Screen with room left, so run rounds 2 and 3 on simulators whose Lock Screen is empty (OW_IPHONE=…).
 if [ "${2:-}" = lockwidgets ]; then ONLY=testLockScreenWidgets; export TEST_RUNNER_CAP_NAME="${CAP_NAME:-lockwidget-$1}"; [ -n "${CAP_ROUND:-}" ] && export TEST_RUNNER_CAP_ROUND="$CAP_ROUND"; fi
 [ -n "${3:-}" ] && export TEST_RUNNER_OW_OPEN="$3"
+# Watch uses a separate page binding for its Crown pages.
+if [ "$1" = watch ] && [ "${3:-}" = omarchywall://house ]; then export TEST_RUNNER_OW_PAGE=2; fi
 export TEST_RUNNER_CAP_ARGS="${CAP_ARGS:-}"
 if [ "${FD_DEMO:-}" = 1 ]; then
   export TEST_RUNNER_CAP_ARGS="-FDDemo YES -FDScenario ${FD_SCENARIO:-clear} -FDNow ${FD_NOW:-2026-11-16T06:41} -FDSpace ${FD_SPACE:-snapshot} ${CAP_ARGS:-}"
@@ -144,6 +146,7 @@ if [ "${FD_GOODNIGHT:-}" = 1 ]; then
 fi
 if [ "${FD_HOUSE_BOARD:-}" = 1 ]; then
   TEST_CLASS=DemoCaptureTests; ONLY=testHouseBoard
+  export TEST_RUNNER_FD_HOUSE_SCENARIO="${FD_HOUSE_SCENARIO:-clear}"
   mkdir -p "screenshots/house-board/$1"
   export TEST_RUNNER_CAP_DIR="$PWD/screenshots/house-board/$1"
   if [ "$1" = ipad ]; then export TEST_RUNNER_FD_HOUSE_IPAD=1; export TEST_RUNNER_CAP_STEPS=landscape; fi
@@ -178,6 +181,7 @@ fi
 case "$TEST_RUNNER_CAP_STEPS" in *landscape*)
   find screenshots -name '*.png' -newer "$STAMP" | while read -r f; do
     [ "$(sips -g pixelWidth "$f" | awk '/pixelWidth/{print $2}')" -lt "$(sips -g pixelHeight "$f" | awk '/pixelHeight/{print $2}')" ] && sips -r 270 "$f" >/dev/null 2>&1
+    python3 scripts/normalize-capture-metadata.py "$f" >/dev/null 2>&1
   done ;;
 esac
 find screenshots \( -name '*.png' -o -name '*.txt' \) -newer "$STAMP" | sort | sed 's/^/  /'

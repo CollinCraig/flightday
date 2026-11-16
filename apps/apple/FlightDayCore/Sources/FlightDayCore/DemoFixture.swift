@@ -124,9 +124,7 @@ public struct DemoFixture: Sendable {
         let zone = TimeZone(identifier: rawModel["home"]["time_zone"].string ?? "America/New_York")!
         var calendar = Calendar(identifier: .gregorian); calendar.timeZone = zone
         let reference = selection.now ?? .now
-        let clock: Date
-        if selection.now == nil, let time = scenario["clock"].string, let h = Int(time.prefix(2)), let m = Int(time.suffix(2)) { clock = calendar.date(bySettingHour: h, minute: m, second: 0, of: reference) ?? reference }
-        else { clock = reference }
+        let clock = reference
         let rawStates = ha["states"].array.compactMap(HAEntity.init(json:))
         let states = Dictionary(rawStates.map { ($0.id, $0) }, uniquingKeysWith: { _, new in new })
         func wake(on date: Date) -> Date {
@@ -191,6 +189,7 @@ public struct DemoFixture: Sendable {
         let weather = resolver.resolve(scenario["weather"])
         for i in resolvedStates.indices {
             let id = resolvedStates[i].id
+            resolvedStates[i].lastUpdated = clock.addingTimeInterval(-Double(5 + (i % 11) * 5) * 60)
             if let override = scenario["states"][id].stateString { resolvedStates[i].state = override }
             if case .object(let attrs) = resolver.resolve(scenario["states"][id]["attributes"]) { resolvedStates[i].attributes.merge(attrs) { _, new in new } }
             if id == model["entities"]?["sleep_mode"].string { resolvedStates[i].state = scenario["sleep_mode"].bool == true ? "on" : "off" }

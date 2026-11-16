@@ -15,13 +15,14 @@ struct DashboardRoot: View {
     @State private var lastInput = Date.now
 
     var body: some View {
-        let theme = Theme.named(model.themeID)
+        let houseQuiet = router.workspace == .house && model.houseBoardQuiet
+        let theme = houseQuiet ? Theme.houseQuiet : Theme.named(model.themeID)
         GeometryReader { geo in
             let wide = geo.size.width >= 880 && geo.size.width > geo.size.height
             let medium = !wide && geo.size.width >= 680
             let scale = (wide ? min(1.45, max(0.86, geo.size.width / 1280)) : medium ? min(1.3, geo.size.width / 800) : 1.0) * typeSize.omarchyFactor
             ZStack {
-                BackdropView(model.backgrounds.current, fullBleed: router.ambient)
+                if houseQuiet { Color.black.ignoresSafeArea() } else { BackdropView(model.backgrounds.current, fullBleed: router.ambient) }
                 if router.ambient {
                     AmbientView()
                         .contentShape(Rectangle())
@@ -46,7 +47,7 @@ struct DashboardRoot: View {
                     }
                 }
             }
-            .overlay(alignment: .topTrailing) { DemoHouseChip(night: !night.isAwake || router.workspace == .night).padding(8) }
+            .safeAreaInset(edge: .top) { HStack { Spacer(); DemoHouseChip(night: !night.isAwake || router.workspace == .night || houseQuiet) }.padding(.horizontal, 8) }
             .omarchy(theme, scale: scale)
             .simultaneousGesture(TapGesture().onEnded { lastInput = .now })
             .task(id: wide) {
@@ -116,8 +117,8 @@ struct DashboardRoot: View {
         let content = VStack(spacing: 10 * scale) {
             Group {
                 if let live = model.space.selection.live { LiveBanner(live).padding(.horizontal, 16 * scale) }
-                else { Color.clear }
-            }.frame(height: 62 * scale, alignment: .top).clipped()
+                else if router.workspace != .house { Color.clear.frame(height: 62 * scale) }
+            }
             AreaContent(wide: wide, medium: medium)
                 .padding(.horizontal, 16 * scale)
                 .padding(.bottom, wide ? 14 * scale : 0)
@@ -192,7 +193,7 @@ struct TabStrip: View {
                 }
                 Spacer(minLength: 6 * u)
                 TimelineView(.periodic(from: .now, by: 15)) { ctx in
-                    TimeText("\(Fmt.dayLine(ctx.date))  \(Fmt.time(ctx.date))").ofont(.secondary, .medium, mono: true).foregroundStyle(t.fg)
+                    TimeText("\(Fmt.dayLine(DisplayClock.now))  \(Fmt.time(DisplayClock.now))").ofont(.secondary, .medium, mono: true).foregroundStyle(t.fg)
                 }
                 if let w = model.weather ?? model.home.weather {
                     Label("\(Int(w.temperature.rounded()))\(w.unit)", systemImage: w.symbol).ofont(.secondary, .medium).foregroundStyle(t.fg).labelStyle(.titleAndIcon).padding(.leading, 10 * u)
@@ -249,7 +250,7 @@ struct Sidebar: View {
                 TimelineView(.periodic(from: .now, by: 15)) { ctx in
                     VStack(alignment: .leading, spacing: 2 * u) {
                         ClockLabel(ClockPreferences.parts(ctx.date)).ofont(.title, .bold, mono: true).foregroundStyle(t.fg2)
-                        Text(Fmt.dayLine(ctx.date)).ofont(.chip, .medium).foregroundStyle(t.fg)
+                        Text(Fmt.dayLine(DisplayClock.now)).ofont(.chip, .medium).foregroundStyle(t.fg)
                     }
                 }
                 .padding(.horizontal, 10 * u).padding(.top, 34 * u).padding(.bottom, 14 * u)

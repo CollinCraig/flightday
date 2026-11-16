@@ -314,6 +314,10 @@
     async set(key,value){key=wireKey(key);if(!this.model.entities[key])throw error('unavailable','This setting is unavailable');return this.action('set',{key,value});}
     async control(domain,service,entity,data={}){
       this.requireWrite();
+      if(domain==='scene'&&service==='turn_on'&&this.info.principal!=='screen'&&this.p.states[this.model?.config?.roles?.thermostat]?.state==='off'){
+        const ids=Array.isArray(entity)?entity:[entity];
+        if(!ids.length||ids.some(id=>{const members=this.p.states[id]?.attributes?.entity_id;return !Array.isArray(members)||members.some(member=>typeof member!=='string'||!/^\w+\.[\w]+$/.test(member)||member.startsWith('climate.'));}))throw error('domain','Thermostat is Off. Choose Heat or Cool before running a scene.');
+      }
       if(domain==='flightday'&&service==='tv_picture'){if(entity!=null||Object.keys(data).some(k=>k!=='on'))throw error('invalid','Picture control uses this screen’s own TV');return this.tvPicture(data.on);}
       if(this.info.principal==='screen'&&!this.metadataReady)throw error('policy_denied','Device controls are unavailable without screen metadata');
       const ids=Array.isArray(entity)?entity:[entity];if(!ids.length||ids.some(id=>typeof id!=='string'))throw error('invalid','Choose a device');
@@ -449,7 +453,7 @@
       const settings={'alarm.upBy':['up_by_'+p.day,p.time],'alarm.crew':['crew_'+p.day,p.crew],'alarm.master':['alarm_enabled',p.on],'sleep.sound':['sleep_sound',p.option],'sleep.volume':['sleep_volume',p.value],'sleep.timer':['sleep_timer',p.value],'alarm.max':['alarm_max_volume',p.value],'briefing.hours':['briefing_hours',p.hours],'time.format':['time_format',p.value],'climate.comfort.enabled':['comfort_schedule',p.enabled]};
       if(settings[action])return this.set(...settings[action]);
       if(action==='climate.mode')return this.control('climate','set_hvac_mode',O.roles.get('thermostat'),{hvac_mode:p.mode});
-      if(action==='climate.step'){const c=s.climate;if(!c?.available||c.target==null||![-1,1].includes(p.delta))throw error('unavailable','Choose Heat or Cool to see its setpoint');return this.control('climate','set_temperature',c.id,{temperature:O.clamp(c.target+p.delta*c.step,c.min,c.max)});}
+      if(action==='climate.step'){const c=s.climate;if(c?.mode==='off'||this.p.states[this.model?.config?.roles?.thermostat]?.state==='off'||!c?.available||c.target==null||![-1,1].includes(p.delta))throw error('unavailable','Choose Heat or Cool to see its setpoint');return this.control('climate','set_temperature',c.id,{temperature:O.clamp(c.target+p.delta*c.step,c.min,c.max)});}
       if(action==='climate.day.time'){const value=O.sleepSchedule.time(this.setting('day_starts')?.state);if(!value||![-15,15].includes(p.delta))throw error('unavailable','Day start time is unavailable');return this.set('day_starts',O.sleepSchedule.shift(value,p.delta));}
       const temp=/^climate\.(night|wake|day)\.step$/.exec(action);if(temp){const key='temp_'+temp[1],row=this.setting(key),value=number(row),a=row?.attributes;if(value==null||![-1,1].includes(p.delta)||!Number.isFinite(+a?.step))throw error('unavailable','Temperature setting is unavailable');return this.set(key,+O.clamp(value+p.delta*(+a.step),+a.min,+a.max).toFixed(2));}
       if(action==='sleep.unmute')return this.control('media_player','volume_mute',O.roles.get('sleep_speaker'),{is_volume_muted:false});

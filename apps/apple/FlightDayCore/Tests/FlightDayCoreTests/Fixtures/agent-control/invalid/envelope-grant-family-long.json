@@ -1,0 +1,27 @@
+{
+  "id": "00000000-0000-4000-8000-000000000001",
+  "product": "flightday",
+  "type": "flightday.action-request/v1",
+  "agent": {
+    "clientId": "sample_client",
+    "grantFamily": "00000000-0000-4000-8000-000000000010x",
+    "grantExpiresAt": "2030-01-31T12:00:00Z"
+  },
+  "receivedAt": "2030-01-01T12:00:00Z",
+  "sha256": "f5af8d971f5bf7cbe2bbdfe983b691536573b1d6cf6fb914afd78bacf4e2a3f2",
+  "body": {
+    "schema": "flightday.action-request/v1",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "nonce": "sample_nonce_0000000001",
+    "issuedAt": "2030-01-01T12:00:00Z",
+    "expiresAt": "2030-01-01T12:05:00Z",
+    "action": "light.set",
+    "params": {
+      "target": "sample_lamp",
+      "on": true,
+      "brightness_pct": 60
+    },
+    "reason": "Requested change",
+    "synthetic": false
+  }
+}

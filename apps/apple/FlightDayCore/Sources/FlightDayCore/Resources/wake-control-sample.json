@@ -1,0 +1,29 @@
+{
+  "events": [
+    {
+      "minutes_ago": 20,
+      "action": "Up",
+      "by": "Sam"
+    },
+    {
+      "minutes_ago": 60,
+      "action": "Delayed",
+      "by": "Riley"
+    },
+    {
+      "minutes_ago": 100,
+      "action": "Snoozed",
+      "by": "Sam"
+    },
+    {
+      "minutes_ago": 140,
+      "action": "Wake started",
+      "by": "Riley"
+    },
+    {
+      "minutes_ago": 180,
+      "action": "Cancelled",
+      "by": "Sam"
+    }
+  ]
+}

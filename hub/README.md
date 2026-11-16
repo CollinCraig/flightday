@@ -225,7 +225,8 @@ Mount your TOML at `/etc/wallhub.toml` and set `WALLHUB_CONFIG` to that path.
 Mount private credential files separately and ensure uid 65532 can read them.
 Back up the named volume to retain preferences and usage. Corrupt stored usage or
 preferences fail startup rather than being overwritten. `examples/wallhub.service`
-is a generic systemd alternative. Keep household collector and AI configuration outside the public source tree.
+is a generic systemd alternative. Private household collector/AI templates live in
+`deploy/house/` and are excluded from public exports.
 
 ## Verification and release limits
 
@@ -234,9 +235,10 @@ cargo fmt --all --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
 cargo build --locked --bins
+python3 deploy/house/scripts/smoke.py  # opt-in real APIs + real local dry-run, localhost only
 ```
 
-CI runs Rust checks on Linux/macOS/Windows plus Docker build; CI has not run remotely. Docker and Linux/Windows runtime validation remain deployment gates.
+The smoke script uses cached responses across runs, tests REST, WebSocket snapshot/preferences pushes, synthetic authenticated upload, then runs the local collector without uploading real results. It writes sanitized status results to ignored `.local/`. CI runs Rust checks on Linux/macOS/Windows plus Docker build; CI has not run remotely. Docker and Linux/Windows runtime validation remain deployment gates.
 
 See [VALIDATION.md](VALIDATION.md) for observed results. Choose the production API/NASA key, home timezone, HA calendar/weather entities, client CORS origins and optional price table before installation. NASA/LL media credits remain attached; API metadata/catalog references are not a blanket license to redistribute third-party imagery. API references: [LL docs](https://ll.thespacedevs.com/docs/), [NASA APIs](https://api.nasa.gov/), [Axum](https://docs.rs/axum/latest/axum/). The supplied local `SPEC.md` is ignored and excluded from Docker because it contains private deployment context.
 
@@ -360,7 +362,7 @@ Every item has `id`: 16 hex digits of SHA-256 over the normalized URL, stable ac
 They queue bounded signals only when `WALLHUB_COMFORT_TRIGGER_DIR` is explicitly set.
 Each allows two requests per local day; house-check returns 409 while pending. A daily
 cap returns 429 with `next_allowed`; absent trigger configuration returns 503.
-Deployment-specific generators, units and runbooks are configured separately.
+House-only generators, units and runbooks are preserved in `deploy/house/` for private export.
 
 ## Flight Day Hub: first run
 
@@ -372,7 +374,7 @@ The image tag is delivered by FE-B2. No config file is required. Expected ready 
 `Flight Day Hub ready on 0.0.0.0:8787 — Home Assistant → Flight Day → Hub`.
 The token is never logged; `/data/prefs-token` is generated with mode 0600. Explicit
 `WALLHUB_PREFS_TOKEN[_FILE]` takes precedence. Keep the volume for restart persistence.
-Enter the hub URL in
+See `compose.yaml` for the equivalent Compose example. Enter the hub URL in
 Home Assistant → Flight Day → Hub; automatic integration pairing belongs to FE-B4.
 
 Optional TOML `[weatherkit]`: `team_id`, `key_id`, `service_id`, `country_code`
@@ -384,7 +386,9 @@ budget zone; otherwise it follows HA home time zone, system `TZ`/zoneinfo, then 
 Existing trigger caps, ledgers and dispatch behavior remain unchanged.
 
 No telemetry, accounts or Flight Day cloud. Traffic is local plus the public APIs
-listed in this README and source. Keep personal deployment files outside the public source tree. Review configuration for private data before publication.
+listed in this README and source. Private house deployment files are quarantined in
+`deploy/house/` for private export; never include that folder in a public release.
+Use the project shared `oss/privacy-guard/` on the exportable hub tree before release.
 
 ## Agent control
 

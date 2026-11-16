@@ -1,0 +1,17 @@
+{
+  "at": "2030-01-01T12:00:00Z",
+  "agent": "sample_agent",
+  "requestId": "00000000-0000-4000-8000-000000000001",
+  "action": "house.ping",
+  "params": {},
+  "tier": "low",
+  "decision": "done",
+  "code": "ok",
+  "confirmedBy": null,
+  "calls": [],
+  "before": [],
+  "after": [],
+  "undoOf": null,
+  "latencyMs": 10,
+  "logbook": null
+}

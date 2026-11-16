@@ -8,8 +8,9 @@ state and decides. House rules are enforced server-side on every action and Allo
 
 Low runs when guards pass; quiet hours, sleep or Ask first can escalate it to
 medium. Medium requires a person's local tap. Never is refused and audited even
-with a tap. No relay route can approve an action: approval exists only locally
-on Omarchy. Undo inherits the original tier and guards.
+with a tap. No relay route can approve an action: approval exists only locally,
+on the house host that runs the agent-control service. Undo inherits the
+original tier and guards.
 
 | Action | Tier | Params |
 |---|---|---|

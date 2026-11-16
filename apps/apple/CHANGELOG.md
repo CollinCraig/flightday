@@ -6,6 +6,7 @@ Flight Day is in development. These notes describe development changes, not publ
 
 ### Added
 - Room-based House views and device detail sheets across the Apple apps.
+- House vitals on Apple Watch and a quieter House view at night.
 - Next wake, quiet wake-delay confirmation and a seven-day wake activity view.
 - Standalone alarms, calendars, city weather and Space on iPhone and iPad.
 - Optional Home Assistant pairing, per-screen permissions and safe credential renewal.

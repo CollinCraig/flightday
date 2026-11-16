@@ -149,8 +149,8 @@ public actor DemoTransport {
         let id = resolve(id)
         guard !id.isEmpty else { return }
         var value = entities[id] ?? HAEntity(entityID: id, state: state)
-        value.state = state; value.attributes.merge(attributes) { _, new in new }; value.lastUpdated = .now; entities[id] = value
-        let compact: JSONValue = ["c": .object([id: ["+": ["s": .string(state), "a": .object(value.attributes), "lu": .number(Date.now.timeIntervalSince1970)]]])]
+        value.state = state; value.attributes.merge(attributes) { _, new in new }; value.lastUpdated = logicalNow; entities[id] = value
+        let compact: JSONValue = ["c": .object([id: ["+": ["s": .string(state), "a": .object(value.attributes), "lu": .number(logicalNow.timeIntervalSince1970)]]])]
         broadcast(compact, type: "subscribe_entities")
         if selectionOverride == nil, let loaded { DemoHouse.publish(Array(entities.values), selection: loaded) }
     }

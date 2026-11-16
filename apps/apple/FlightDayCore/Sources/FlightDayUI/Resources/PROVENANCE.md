@@ -15,12 +15,12 @@ Source: https://weatherkit.apple.com/assets/branding/en/Apple_Weather_wht_en_3X_
   "schema": "flightday.asset-provenance/v1",
   "assets": [
     {
-      "asset": "Images/earth-night.jpg",
+      "asset": "earth-night.jpg",
       "sha256": "7f266445bf26e6c7327d0aa6ea22acc091c7ef22079f991b4ee6381ff6e45194",
       "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg",
       "terms_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "licence": "NASA public domain (United States); NASA media usage guidelines",
-      "credit": "NASA / NASA Earth Observatory; Joshua Stevens; Suomi NPP VIIRS data from Miguel Rom\u00e1n, NASA GSFC",
+      "credit": "NASA / NASA Earth Observatory; Joshua Stevens; Suomi NPP VIIRS data from Miguel Román, NASA GSFC",
       "fetched_utc": "2026-11-14T22:13:41.109741+00:00"
     },
     {

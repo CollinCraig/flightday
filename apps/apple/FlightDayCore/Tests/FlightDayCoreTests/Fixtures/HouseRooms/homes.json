@@ -1,0 +1,4092 @@
+{
+  "version": 1,
+  "description": "Frozen synthetic demo/FE-D5 inputs and expected projection for HC-A1. No private data.",
+  "vectors": [
+    {
+      "name": "canonical demo",
+      "model": {
+        "config": {
+          "rooms": [
+            {
+              "area": "bedroom",
+              "kind": "bedroom"
+            },
+            {
+              "area": "hallway",
+              "kind": "hallway"
+            },
+            {
+              "area": "kitchen",
+              "kind": "kitchen"
+            },
+            {
+              "area": "living_room",
+              "kind": "living"
+            },
+            {
+              "area": "office",
+              "kind": "office"
+            },
+            {
+              "area": "porch",
+              "kind": "outdoor"
+            }
+          ],
+          "roles": {
+            "vacuum": "vacuum.robot",
+            "cameras": [
+              {
+                "entity": "camera.driveway",
+                "slot": "drive",
+                "last_event": "image.driveway_last_event",
+                "battery": false
+              },
+              {
+                "entity": "camera.front_door",
+                "slot": "front",
+                "last_event": "image.front_door_last_event",
+                "battery": false
+              }
+            ],
+            "thermostat": "climate.hallway",
+            "security": "alarm_control_panel.home",
+            "indoor_temperature": [
+              {
+                "temperature": "sensor.bedroom_temperature",
+                "humidity": "sensor.bedroom_humidity",
+                "area": "bedroom",
+                "weight": 1
+              },
+              {
+                "temperature": "sensor.living_room_temperature",
+                "humidity": "sensor.living_room_humidity",
+                "area": "living_room",
+                "weight": 1
+              },
+              {
+                "temperature": "sensor.office_temperature",
+                "humidity": null,
+                "area": "office",
+                "weight": 0.5
+              }
+            ]
+          }
+        },
+        "rooms": {
+          "bedroom": {
+            "name": "Bedroom",
+            "kind": "bedroom"
+          },
+          "living_room": {
+            "name": "Living room",
+            "kind": "living"
+          },
+          "kitchen": {
+            "name": "Kitchen",
+            "kind": "kitchen"
+          },
+          "office": {
+            "name": "Office",
+            "kind": "office"
+          },
+          "hallway": {
+            "name": "Hallway",
+            "kind": "hallway"
+          },
+          "porch": {
+            "name": "Porch",
+            "kind": "outdoor"
+          }
+        },
+        "lists": {
+          "lights": [
+            "light.bedroom_ceiling",
+            "light.bedroom_lamp",
+            "light.hallway",
+            "light.kitchen",
+            "light.living_room_ceiling",
+            "light.living_room_lamp",
+            "light.office_desk",
+            "switch.coffee_maker",
+            "switch.porch_string_lights"
+          ],
+          "scenes": [
+            "scene.dinner",
+            "scene.morning",
+            "scene.movie_night"
+          ],
+          "speakers": [
+            "media_player.bedroom_speaker",
+            "media_player.kitchen_speaker"
+          ],
+          "tvs": [
+            "media_player.living_room_tv"
+          ]
+        },
+        "entity_info": {
+          "alarm_control_panel.home": {
+            "name": "Home alarm",
+            "domain": "alarm_control_panel",
+            "area_id": "hallway",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "calendar.family": {
+            "name": "Family",
+            "domain": "calendar",
+            "area_id": null,
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "calendar.riley": {
+            "name": "Riley",
+            "domain": "calendar",
+            "area_id": null,
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "calendar.sam": {
+            "name": "Sam",
+            "domain": "calendar",
+            "area_id": null,
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "camera.driveway": {
+            "name": "Driveway camera",
+            "domain": "camera",
+            "area_id": null,
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "camera.front_door": {
+            "name": "Front door camera",
+            "domain": "camera",
+            "area_id": "porch",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "climate.hallway": {
+            "name": "Hallway thermostat",
+            "domain": "climate",
+            "area_id": "hallway",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "event.front_door_ding": {
+            "name": "Front door doorbell",
+            "domain": "event",
+            "area_id": "porch",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "image.driveway_last_event": {
+            "name": "Driveway camera last event",
+            "domain": "image",
+            "area_id": null,
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "image.front_door_last_event": {
+            "name": "Front door camera last event",
+            "domain": "image",
+            "area_id": "porch",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "image.robot_map": {
+            "name": "Robot vacuum map",
+            "domain": "image",
+            "area_id": "living_room",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "light.bedroom_ceiling": {
+            "name": "Bedroom ceiling",
+            "domain": "light",
+            "area_id": "bedroom",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "light.bedroom_lamp": {
+            "name": "Bedroom lamp",
+            "domain": "light",
+            "area_id": "bedroom",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "light.hallway": {
+            "name": "Hallway",
+            "domain": "light",
+            "area_id": "hallway",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "light.kitchen": {
+            "name": "Kitchen",
+            "domain": "light",
+            "area_id": "kitchen",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "light.living_room_ceiling": {
+            "name": "Living room ceiling",
+            "domain": "light",
+            "area_id": "living_room",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "light.living_room_lamp": {
+            "name": "Living room lamp",
+            "domain": "light",
+            "area_id": "living_room",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "light.office_desk": {
+            "name": "Desk light",
+            "domain": "light",
+            "area_id": "office",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "media_player.bedroom_speaker": {
+            "name": "Bedroom speaker",
+            "domain": "media_player",
+            "area_id": "bedroom",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "media_player.kitchen_speaker": {
+            "name": "Kitchen speaker",
+            "domain": "media_player",
+            "area_id": "kitchen",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "media_player.living_room_streamer": {
+            "name": "Living room streamer",
+            "domain": "media_player",
+            "area_id": "living_room",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "media_player.living_room_tv": {
+            "name": "Living room TV",
+            "domain": "media_player",
+            "area_id": "living_room",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "remote.living_room_tv": {
+            "name": "Living room TV remote",
+            "domain": "remote",
+            "area_id": "living_room",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "scene.dinner": {
+            "name": "Dinner",
+            "domain": "scene",
+            "area_id": null,
+            "platform": "demo",
+            "controllable": true,
+            "reason": null,
+            "scene": {
+              "opaque": false
+            }
+          },
+          "scene.morning": {
+            "name": "Morning",
+            "domain": "scene",
+            "area_id": null,
+            "platform": "demo",
+            "controllable": true,
+            "reason": null,
+            "scene": {
+              "opaque": false
+            }
+          },
+          "scene.movie_night": {
+            "name": "Movie night",
+            "domain": "scene",
+            "area_id": null,
+            "platform": "demo",
+            "controllable": true,
+            "reason": null,
+            "scene": {
+              "opaque": false
+            }
+          },
+          "sensor.bedroom_humidity": {
+            "name": "Bedroom humidity",
+            "domain": "sensor",
+            "area_id": "bedroom",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "sensor.bedroom_temperature": {
+            "name": "Bedroom temperature",
+            "domain": "sensor",
+            "area_id": "bedroom",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "sensor.living_room_humidity": {
+            "name": "Living room humidity",
+            "domain": "sensor",
+            "area_id": "living_room",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "sensor.living_room_temperature": {
+            "name": "Living room temperature",
+            "domain": "sensor",
+            "area_id": "living_room",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "sensor.office_temperature": {
+            "name": "Office temperature",
+            "domain": "sensor",
+            "area_id": "office",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "switch.coffee_maker": {
+            "name": "Coffee maker",
+            "domain": "switch",
+            "area_id": "kitchen",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "switch.porch_string_lights": {
+            "name": "Porch string lights",
+            "domain": "switch",
+            "area_id": "porch",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "todo.chores": {
+            "name": "Chores",
+            "domain": "todo",
+            "area_id": null,
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "vacuum.robot": {
+            "name": "Robot vacuum",
+            "domain": "vacuum",
+            "area_id": "living_room",
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          },
+          "weather.home": {
+            "name": "Home",
+            "domain": "weather",
+            "area_id": null,
+            "platform": "demo",
+            "controllable": true,
+            "reason": null
+          }
+        }
+      },
+      "states": [
+        {
+          "entity_id": "media_player.bedroom_speaker",
+          "state": "idle",
+          "attributes": {
+            "friendly_name": "Bedroom speaker",
+            "supported_features": 410125,
+            "volume_level": 0.2,
+            "is_volume_muted": false,
+            "source_list": [
+              "Favourites"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "media_player.kitchen_speaker",
+          "state": "playing",
+          "attributes": {
+            "friendly_name": "Kitchen speaker",
+            "supported_features": 410125,
+            "volume_level": 0.3,
+            "is_volume_muted": false,
+            "media_title": "Morning mix",
+            "media_artist": "Demo Radio",
+            "media_content_type": "music",
+            "media_duration": 3600,
+            "media_position": 1260,
+            "media_position_updated_at": "@now-1m"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "media_player.living_room_tv",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Living room TV",
+            "device_class": "tv",
+            "supported_features": 17293,
+            "source_list": [
+              "Streamer",
+              "Antenna"
+            ],
+            "source": "Streamer"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "remote.living_room_tv",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Living room TV remote",
+            "activity_list": [
+              "Flight Day",
+              "Streamer"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "media_player.living_room_streamer",
+          "state": "standby",
+          "attributes": {
+            "friendly_name": "Living room streamer",
+            "supported_features": 17293
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "light.bedroom_lamp",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Bedroom lamp",
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "color_mode": "color_temp",
+            "min_color_temp_kelvin": 2200,
+            "max_color_temp_kelvin": 6500
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "light.bedroom_ceiling",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Bedroom ceiling",
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "color_mode": "color_temp",
+            "min_color_temp_kelvin": 2200,
+            "max_color_temp_kelvin": 6500
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "light.living_room_lamp",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Living room lamp",
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "color_mode": "color_temp",
+            "min_color_temp_kelvin": 2200,
+            "max_color_temp_kelvin": 6500,
+            "brightness": 178,
+            "color_temp_kelvin": 2200
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "light.living_room_ceiling",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Living room ceiling",
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "color_mode": "color_temp",
+            "min_color_temp_kelvin": 2200,
+            "max_color_temp_kelvin": 6500
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "light.kitchen",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Kitchen",
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "color_mode": "color_temp",
+            "min_color_temp_kelvin": 2200,
+            "max_color_temp_kelvin": 6500,
+            "brightness": 217,
+            "color_temp_kelvin": 2200
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "light.office_desk",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Desk light",
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "color_mode": "color_temp",
+            "min_color_temp_kelvin": 2200,
+            "max_color_temp_kelvin": 6500,
+            "brightness": 255,
+            "color_temp_kelvin": 2200
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "light.hallway",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Hallway",
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "color_mode": "color_temp",
+            "min_color_temp_kelvin": 2200,
+            "max_color_temp_kelvin": 6500
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "switch.porch_string_lights",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Porch string lights"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "switch.coffee_maker",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Coffee maker"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "scene.movie_night",
+          "state": "@now-1d",
+          "attributes": {
+            "friendly_name": "Movie night",
+            "entity_id": [
+              "light.living_room_lamp",
+              "light.living_room_ceiling",
+              "light.kitchen"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "scene.dinner",
+          "state": "@now-1d",
+          "attributes": {
+            "friendly_name": "Dinner",
+            "entity_id": [
+              "light.kitchen",
+              "light.living_room_lamp"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "scene.morning",
+          "state": "@now-1d",
+          "attributes": {
+            "friendly_name": "Morning",
+            "entity_id": [
+              "light.kitchen",
+              "light.hallway"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "climate.hallway",
+          "state": "cool",
+          "attributes": {
+            "friendly_name": "Hallway thermostat",
+            "hvac_modes": [
+              "off",
+              "heat",
+              "cool"
+            ],
+            "supported_features": 385,
+            "current_temperature": 74,
+            "temperature": 73,
+            "min_temp": 50,
+            "max_temp": 90,
+            "target_temp_step": 1,
+            "hvac_action": "idle"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.bedroom_temperature",
+          "state": "72",
+          "attributes": {
+            "friendly_name": "Bedroom temperature",
+            "device_class": "temperature",
+            "unit_of_measurement": "°F",
+            "state_class": "measurement"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.bedroom_humidity",
+          "state": "51",
+          "attributes": {
+            "friendly_name": "Bedroom humidity",
+            "device_class": "humidity",
+            "unit_of_measurement": "%",
+            "state_class": "measurement"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.living_room_temperature",
+          "state": "74",
+          "attributes": {
+            "friendly_name": "Living room temperature",
+            "device_class": "temperature",
+            "unit_of_measurement": "°F",
+            "state_class": "measurement"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.living_room_humidity",
+          "state": "49",
+          "attributes": {
+            "friendly_name": "Living room humidity",
+            "device_class": "humidity",
+            "unit_of_measurement": "%",
+            "state_class": "measurement"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.office_temperature",
+          "state": "75",
+          "attributes": {
+            "friendly_name": "Office temperature",
+            "device_class": "temperature",
+            "unit_of_measurement": "°F",
+            "state_class": "measurement"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.porch_temperature",
+          "state": "79",
+          "attributes": {
+            "friendly_name": "Porch temperature",
+            "device_class": "temperature",
+            "unit_of_measurement": "°F",
+            "state_class": "measurement"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "weather.home",
+          "state": "sunny",
+          "attributes": {
+            "friendly_name": "Home",
+            "supported_features": 3,
+            "temperature": 76,
+            "apparent_temperature": 78,
+            "humidity": 62,
+            "wind_speed": 9,
+            "wind_bearing": 110,
+            "temperature_unit": "°F",
+            "wind_speed_unit": "mph",
+            "pressure_unit": "inHg",
+            "visibility_unit": "mi",
+            "precipitation_unit": "in",
+            "attribution": "Sample data"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "calendar.family",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Family"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "calendar.sam",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Sam"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "calendar.riley",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Riley"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "todo.chores",
+          "state": "3",
+          "attributes": {
+            "friendly_name": "Chores",
+            "supported_features": 87
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "todo.shopping_list",
+          "state": "2",
+          "attributes": {
+            "friendly_name": "Shopping list",
+            "supported_features": 15
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "vacuum.robot",
+          "state": "docked",
+          "attributes": {
+            "friendly_name": "Robot vacuum",
+            "supported_features": 14204,
+            "battery_level": 100,
+            "fan_speed": "Standard",
+            "fan_speed_list": [
+              "Quiet",
+              "Standard",
+              "Max"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "image.robot_map",
+          "state": "@now-3h",
+          "attributes": {
+            "friendly_name": "Robot vacuum map",
+            "url": "stills/robot-map.svg"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.robot_battery",
+          "state": "100",
+          "attributes": {
+            "friendly_name": "Robot vacuum battery",
+            "device_class": "battery",
+            "unit_of_measurement": "%"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "camera.front_door",
+          "state": "idle",
+          "attributes": {
+            "friendly_name": "Front door camera",
+            "supported_features": 2,
+            "still": "stills/front-door.svg"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "image.front_door_last_event",
+          "state": "@now-11m",
+          "attributes": {
+            "friendly_name": "Front door camera last event",
+            "url": "stills/front-door.svg",
+            "event": "person"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "camera.driveway",
+          "state": "idle",
+          "attributes": {
+            "friendly_name": "Driveway camera",
+            "supported_features": 2,
+            "still": "stills/driveway.svg"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "image.driveway_last_event",
+          "state": "@now-2h",
+          "attributes": {
+            "friendly_name": "Driveway camera last event",
+            "url": "stills/driveway.svg",
+            "event": "motion"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "event.front_door_ding",
+          "state": "@now-1d",
+          "attributes": {
+            "friendly_name": "Front door doorbell",
+            "device_class": "doorbell",
+            "event_types": [
+              "ring"
+            ],
+            "event_type": "ring"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "alarm_control_panel.home",
+          "state": "disarmed",
+          "attributes": {
+            "friendly_name": "Home alarm",
+            "supported_features": 3,
+            "code_arm_required": false
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "device_tracker.sams_phone",
+          "state": "home",
+          "attributes": {
+            "friendly_name": "Sam's phone",
+            "source_type": "gps"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "person.sam",
+          "state": "home",
+          "attributes": {
+            "friendly_name": "Sam",
+            "user_id": "demo_user_sam",
+            "device_trackers": [
+              "device_tracker.sams_phone"
+            ],
+            "id": "sam"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "person.riley",
+          "state": "home",
+          "attributes": {
+            "friendly_name": "Riley",
+            "user_id": "demo_user_riley",
+            "device_trackers": [],
+            "id": "riley"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "zone.home",
+          "state": "2",
+          "attributes": {
+            "friendly_name": "Home",
+            "latitude": 28.5244,
+            "longitude": -80.6823,
+            "radius": 100,
+            "passive": false,
+            "icon": "mdi:home"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sun.sun",
+          "state": "above_horizon",
+          "attributes": {
+            "friendly_name": "Sun",
+            "next_rising": "@derived",
+            "next_setting": "@derived"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "switch.flightday_alarm_enabled",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Flight Day alarm enabled"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_wake_mon",
+          "state": "06:45:00",
+          "attributes": {
+            "friendly_name": "Flight Day wake mon"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "switch.flightday_alarm_mon",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Flight Day alarm mon"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_bedtime_mon",
+          "state": "22:45:00",
+          "attributes": {
+            "friendly_name": "Flight Day bedtime mon"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_up_by_mon",
+          "state": "00:00:00",
+          "attributes": {
+            "friendly_name": "Flight Day up by mon"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "select.flightday_crew_mon",
+          "state": "everyone",
+          "attributes": {
+            "friendly_name": "Flight Day crew mon",
+            "options": [
+              "everyone",
+              "riley",
+              "sam"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_wake_tue",
+          "state": "06:45:00",
+          "attributes": {
+            "friendly_name": "Flight Day wake tue"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "switch.flightday_alarm_tue",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Flight Day alarm tue"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_bedtime_tue",
+          "state": "22:45:00",
+          "attributes": {
+            "friendly_name": "Flight Day bedtime tue"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_up_by_tue",
+          "state": "00:00:00",
+          "attributes": {
+            "friendly_name": "Flight Day up by tue"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "select.flightday_crew_tue",
+          "state": "everyone",
+          "attributes": {
+            "friendly_name": "Flight Day crew tue",
+            "options": [
+              "everyone",
+              "riley",
+              "sam"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_wake_wed",
+          "state": "06:45:00",
+          "attributes": {
+            "friendly_name": "Flight Day wake wed"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "switch.flightday_alarm_wed",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Flight Day alarm wed"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_bedtime_wed",
+          "state": "22:45:00",
+          "attributes": {
+            "friendly_name": "Flight Day bedtime wed"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_up_by_wed",
+          "state": "00:00:00",
+          "attributes": {
+            "friendly_name": "Flight Day up by wed"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "select.flightday_crew_wed",
+          "state": "sam",
+          "attributes": {
+            "friendly_name": "Flight Day crew wed",
+            "options": [
+              "everyone",
+              "riley",
+              "sam"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_wake_thu",
+          "state": "06:45:00",
+          "attributes": {
+            "friendly_name": "Flight Day wake thu"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "switch.flightday_alarm_thu",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Flight Day alarm thu"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_bedtime_thu",
+          "state": "22:45:00",
+          "attributes": {
+            "friendly_name": "Flight Day bedtime thu"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_up_by_thu",
+          "state": "00:00:00",
+          "attributes": {
+            "friendly_name": "Flight Day up by thu"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "select.flightday_crew_thu",
+          "state": "everyone",
+          "attributes": {
+            "friendly_name": "Flight Day crew thu",
+            "options": [
+              "everyone",
+              "riley",
+              "sam"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_wake_fri",
+          "state": "06:45:00",
+          "attributes": {
+            "friendly_name": "Flight Day wake fri"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "switch.flightday_alarm_fri",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Flight Day alarm fri"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_bedtime_fri",
+          "state": "22:45:00",
+          "attributes": {
+            "friendly_name": "Flight Day bedtime fri"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_up_by_fri",
+          "state": "00:00:00",
+          "attributes": {
+            "friendly_name": "Flight Day up by fri"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "select.flightday_crew_fri",
+          "state": "everyone",
+          "attributes": {
+            "friendly_name": "Flight Day crew fri",
+            "options": [
+              "everyone",
+              "riley",
+              "sam"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_wake_sat",
+          "state": "08:30:00",
+          "attributes": {
+            "friendly_name": "Flight Day wake sat"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "switch.flightday_alarm_sat",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Flight Day alarm sat"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_bedtime_sat",
+          "state": "00:30:00",
+          "attributes": {
+            "friendly_name": "Flight Day bedtime sat"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_up_by_sat",
+          "state": "00:00:00",
+          "attributes": {
+            "friendly_name": "Flight Day up by sat"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "select.flightday_crew_sat",
+          "state": "everyone",
+          "attributes": {
+            "friendly_name": "Flight Day crew sat",
+            "options": [
+              "everyone",
+              "riley",
+              "sam"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_wake_sun",
+          "state": "08:30:00",
+          "attributes": {
+            "friendly_name": "Flight Day wake sun"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "switch.flightday_alarm_sun",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Flight Day alarm sun"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_bedtime_sun",
+          "state": "00:30:00",
+          "attributes": {
+            "friendly_name": "Flight Day bedtime sun"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_up_by_sun",
+          "state": "00:00:00",
+          "attributes": {
+            "friendly_name": "Flight Day up by sun"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "select.flightday_crew_sun",
+          "state": "everyone",
+          "attributes": {
+            "friendly_name": "Flight Day crew sun",
+            "options": [
+              "everyone",
+              "riley",
+              "sam"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "datetime.flightday_wake_override",
+          "state": "unknown",
+          "attributes": {
+            "friendly_name": "Flight Day wake override"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "button.flightday_clear_override",
+          "state": "unknown",
+          "attributes": {
+            "friendly_name": "Flight Day clear override"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "number.flightday_snooze_minutes",
+          "state": "10",
+          "attributes": {
+            "friendly_name": "Flight Day snooze minutes",
+            "min": 3,
+            "max": 20,
+            "step": 1,
+            "mode": "box",
+            "unit_of_measurement": "min"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "number.flightday_snooze_window",
+          "state": "30",
+          "attributes": {
+            "friendly_name": "Flight Day snooze window",
+            "min": 0,
+            "max": 120,
+            "step": 5,
+            "mode": "box",
+            "unit_of_measurement": "min"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "number.flightday_ready_lead",
+          "state": "45",
+          "attributes": {
+            "friendly_name": "Flight Day ready lead",
+            "min": 0,
+            "max": 120,
+            "step": 5,
+            "mode": "box",
+            "unit_of_measurement": "min"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "number.flightday_sleep_volume",
+          "state": "20",
+          "attributes": {
+            "friendly_name": "Flight Day sleep volume",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "mode": "box"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "number.flightday_alarm_max_volume",
+          "state": "30",
+          "attributes": {
+            "friendly_name": "Flight Day alarm max volume",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "mode": "box"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "number.flightday_day_volume",
+          "state": "30",
+          "attributes": {
+            "friendly_name": "Flight Day day volume",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "mode": "box"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "number.flightday_sleep_timer",
+          "state": "0",
+          "attributes": {
+            "friendly_name": "Flight Day sleep timer",
+            "min": 0,
+            "max": 240,
+            "step": 5,
+            "mode": "box",
+            "unit_of_measurement": "min"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "number.flightday_temp_night",
+          "state": "70",
+          "attributes": {
+            "friendly_name": "Flight Day temp night",
+            "min": 50,
+            "max": 90,
+            "step": 1,
+            "mode": "box",
+            "unit_of_measurement": "°F"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "number.flightday_temp_wake",
+          "state": "72",
+          "attributes": {
+            "friendly_name": "Flight Day temp wake",
+            "min": 50,
+            "max": 90,
+            "step": 1,
+            "mode": "box",
+            "unit_of_measurement": "°F"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "number.flightday_temp_day",
+          "state": "73",
+          "attributes": {
+            "friendly_name": "Flight Day temp day",
+            "min": 50,
+            "max": 90,
+            "step": 1,
+            "mode": "box",
+            "unit_of_measurement": "°F"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "select.flightday_sleep_sound",
+          "state": "Thunderstorm",
+          "attributes": {
+            "friendly_name": "Flight Day sleep sound",
+            "options": [
+              "Thunderstorm",
+              "Rain",
+              "Off"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "select.flightday_time_format",
+          "state": "12h",
+          "attributes": {
+            "friendly_name": "Flight Day time format",
+            "options": [
+              "12h",
+              "24h",
+              "both"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "select.flightday_briefing_hours",
+          "state": "2",
+          "attributes": {
+            "friendly_name": "Flight Day briefing hours",
+            "options": [
+              "1",
+              "2",
+              "3",
+              "noon"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "binary_sensor.flightday_sleep_mode",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Flight Day sleep mode"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.flightday_sleep_scope",
+          "state": "house",
+          "attributes": {
+            "friendly_name": "Flight Day sleep scope",
+            "device_class": "enum",
+            "options": [
+              "house",
+              "bedroom"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.flightday_launch_state",
+          "state": "idle",
+          "attributes": {
+            "friendly_name": "Flight Day launch state",
+            "device_class": "enum",
+            "options": [
+              "idle",
+              "countdown",
+              "ringing",
+              "snoozed",
+              "up",
+              "scrubbed"
+            ],
+            "launch": "@derived"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.flightday_next_liftoff",
+          "state": "@derived",
+          "attributes": {
+            "friendly_name": "Flight Day next liftoff",
+            "device_class": "timestamp",
+            "day": "@derived",
+            "crew": "@derived",
+            "armed": true,
+            "override": false,
+            "quiet_ready": true
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.flightday_last_morning",
+          "state": "up",
+          "attributes": {
+            "friendly_name": "Flight Day last morning",
+            "id": "@local:day-1 06:45",
+            "crew": [
+              "sam",
+              "riley"
+            ],
+            "liftoff": "@day-1 06:45",
+            "up": "@day-1 06:53",
+            "snoozes": 1,
+            "by": "scr_demotab",
+            "deadline": "@day-1 07:15"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "binary_sensor.flightday_problem",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Flight Day problem",
+            "device_class": "problem",
+            "issues": []
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "switch.flightday_comfort_schedule",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Flight Day comfort schedule"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "time.flightday_day_starts",
+          "state": "09:00:00",
+          "attributes": {
+            "friendly_name": "Flight Day day starts"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.flightday_comfort_status",
+          "state": "day",
+          "attributes": {
+            "friendly_name": "Flight Day comfort status",
+            "device_class": "enum",
+            "options": [
+              "off",
+              "night",
+              "wake",
+              "day",
+              "skipped_off",
+              "skipped_mode",
+              "skipped_unavailable",
+              "held"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.flightday_screen_scr_demowall_state",
+          "state": "day",
+          "attributes": {
+            "friendly_name": "Flight Day Kitchen panel state",
+            "device_class": "enum",
+            "options": [
+              "day",
+              "night",
+              "alarm",
+              "ambient",
+              "offline"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "select.flightday_screen_scr_demowall_night",
+          "state": "dim",
+          "attributes": {
+            "friendly_name": "Flight Day Kitchen panel night",
+            "options": [
+              "dark",
+              "dim",
+              "stay_on"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "switch.flightday_screen_scr_demowall_alarm",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Flight Day Kitchen panel alarm"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "button.flightday_screen_scr_demowall_identify",
+          "state": "unknown",
+          "attributes": {
+            "friendly_name": "Flight Day Kitchen panel identify"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.flightday_screen_scr_demotv_state",
+          "state": "day",
+          "attributes": {
+            "friendly_name": "Flight Day Living room TV state",
+            "device_class": "enum",
+            "options": [
+              "day",
+              "night",
+              "alarm",
+              "ambient",
+              "offline"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "select.flightday_screen_scr_demotv_night",
+          "state": "dark",
+          "attributes": {
+            "friendly_name": "Flight Day Living room TV night",
+            "options": [
+              "dark",
+              "dim",
+              "stay_on"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "switch.flightday_screen_scr_demotv_alarm",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Flight Day Living room TV alarm"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "button.flightday_screen_scr_demotv_identify",
+          "state": "unknown",
+          "attributes": {
+            "friendly_name": "Flight Day Living room TV identify"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.flightday_screen_scr_demotab_state",
+          "state": "day",
+          "attributes": {
+            "friendly_name": "Flight Day Bedroom iPad state",
+            "device_class": "enum",
+            "options": [
+              "day",
+              "night",
+              "alarm",
+              "ambient",
+              "offline"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "select.flightday_screen_scr_demotab_night",
+          "state": "dark",
+          "attributes": {
+            "friendly_name": "Flight Day Bedroom iPad night",
+            "options": [
+              "dark",
+              "dim",
+              "stay_on"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "switch.flightday_screen_scr_demotab_alarm",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Flight Day Bedroom iPad alarm"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "button.flightday_screen_scr_demotab_identify",
+          "state": "unknown",
+          "attributes": {
+            "friendly_name": "Flight Day Bedroom iPad identify"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.flightday_screen_scr_demomac_state",
+          "state": "day",
+          "attributes": {
+            "friendly_name": "Flight Day Office Mac state",
+            "device_class": "enum",
+            "options": [
+              "day",
+              "night",
+              "alarm",
+              "ambient",
+              "offline"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "select.flightday_screen_scr_demomac_night",
+          "state": "dim",
+          "attributes": {
+            "friendly_name": "Flight Day Office Mac night",
+            "options": [
+              "dark",
+              "dim",
+              "stay_on"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "switch.flightday_screen_scr_demomac_alarm",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Flight Day Office Mac alarm"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "button.flightday_screen_scr_demomac_identify",
+          "state": "unknown",
+          "attributes": {
+            "friendly_name": "Flight Day Office Mac identify"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.flightday_screen_scr_demophone_state",
+          "state": "day",
+          "attributes": {
+            "friendly_name": "Flight Day Sam's phone state",
+            "device_class": "enum",
+            "options": [
+              "day",
+              "night",
+              "alarm",
+              "ambient",
+              "offline"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "select.flightday_screen_scr_demophone_night",
+          "state": "dark",
+          "attributes": {
+            "friendly_name": "Flight Day Sam's phone night",
+            "options": [
+              "dark",
+              "dim",
+              "stay_on"
+            ]
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "switch.flightday_screen_scr_demophone_alarm",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Flight Day Sam's phone alarm"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "button.flightday_screen_scr_demophone_identify",
+          "state": "unknown",
+          "attributes": {
+            "friendly_name": "Flight Day Sam's phone identify"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2h"
+        },
+        {
+          "entity_id": "sensor.comfort_status",
+          "state": "auto",
+          "attributes": {
+            "friendly_name": "Comfort",
+            "status_line": "Comfort · Day schedule"
+          },
+          "last_changed": "@now-2h",
+          "last_updated": "@now-2m"
+        }
+      ],
+      "areas": [
+        {
+          "area_id": "bedroom",
+          "name": "Bedroom",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "living_room",
+          "name": "Living room",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "kitchen",
+          "name": "Kitchen",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "office",
+          "name": "Office",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "hallway",
+          "name": "Hallway",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "porch",
+          "name": "Porch",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        }
+      ],
+      "expected": {
+        "rooms": [
+          {
+            "name": "Bedroom",
+            "lights": [
+              "Ceiling",
+              "Lamp"
+            ],
+            "lit": false,
+            "strength": 0,
+            "readings": 1
+          },
+          {
+            "name": "Hallway",
+            "lights": [
+              "Light"
+            ],
+            "lit": false,
+            "strength": 0,
+            "readings": 1
+          },
+          {
+            "name": "Kitchen",
+            "lights": [
+              "Light",
+              "Coffee maker"
+            ],
+            "lit": true,
+            "strength": 75,
+            "readings": 0
+          },
+          {
+            "name": "Living room",
+            "lights": [
+              "Lamp",
+              "Ceiling"
+            ],
+            "lit": true,
+            "strength": 75,
+            "readings": 1
+          },
+          {
+            "name": "Office",
+            "lights": [
+              "Desk light"
+            ],
+            "lit": true,
+            "strength": 100,
+            "readings": 1
+          },
+          {
+            "name": "Porch",
+            "lights": [
+              "String lights"
+            ],
+            "lit": true,
+            "strength": 100,
+            "readings": 0
+          }
+        ],
+        "rail": [
+          "camera.driveway",
+          "camera.front_door"
+        ],
+        "scenes": [
+          "scene.dinner",
+          "scene.morning",
+          "scene.movie_night"
+        ]
+      }
+    },
+    {
+      "name": "bare-minimum.json",
+      "model": {
+        "config": {
+          "rooms": [
+            {
+              "area": "bedroom",
+              "kind": "bedroom"
+            },
+            {
+              "area": "kitchen",
+              "kind": "kitchen"
+            },
+            {
+              "area": "living_room",
+              "kind": "living"
+            }
+          ],
+          "roles": {
+            "vacuum": null,
+            "cameras": [],
+            "thermostat": null,
+            "security": null,
+            "indoor_temperature": []
+          }
+        },
+        "rooms": {},
+        "lists": {
+          "lights": [],
+          "speakers": [],
+          "tvs": []
+        },
+        "entity_info": {
+          "weather.forecast_home": {
+            "name": "Forecast Home",
+            "area_id": null
+          },
+          "calendar.personal": {
+            "name": "Personal",
+            "area_id": null
+          },
+          "todo.shopping_list": {
+            "name": "Shopping list",
+            "area_id": null
+          },
+          "person.robin": {
+            "name": "Robin",
+            "area_id": null
+          }
+        }
+      },
+      "states": [
+        {
+          "entity_id": "weather.forecast_home",
+          "state": "cloudy",
+          "attributes": {
+            "friendly_name": "Forecast Home",
+            "supported_features": 3,
+            "temperature": 4,
+            "temperature_unit": "°C"
+          }
+        },
+        {
+          "entity_id": "calendar.personal",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Personal"
+          }
+        },
+        {
+          "entity_id": "todo.shopping_list",
+          "state": "0",
+          "attributes": {
+            "friendly_name": "Shopping list",
+            "supported_features": 15
+          }
+        },
+        {
+          "entity_id": "person.robin",
+          "state": "home",
+          "attributes": {
+            "friendly_name": "Robin",
+            "user_id": "user_robin",
+            "device_trackers": []
+          }
+        }
+      ],
+      "areas": [
+        {
+          "area_id": "living_room",
+          "name": "Living Room",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "kitchen",
+          "name": "Kitchen",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "bedroom",
+          "name": "Bedroom",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        }
+      ],
+      "expected": {
+        "rooms": [
+          {
+            "name": "Bedroom",
+            "lights": [],
+            "lit": false,
+            "strength": 0,
+            "readings": 0
+          },
+          {
+            "name": "Kitchen",
+            "lights": [],
+            "lit": false,
+            "strength": 0,
+            "readings": 0
+          },
+          {
+            "name": "Living Room",
+            "lights": [],
+            "lit": false,
+            "strength": 0,
+            "readings": 0
+          }
+        ],
+        "rail": [],
+        "scenes": []
+      }
+    },
+    {
+      "name": "family-house.json",
+      "model": {
+        "config": {
+          "rooms": [
+            {
+              "area": "family_bathroom",
+              "kind": "bathroom"
+            },
+            {
+              "area": "garden",
+              "kind": "outdoor"
+            },
+            {
+              "area": "guest_room",
+              "kind": "guest"
+            },
+            {
+              "area": "hallway",
+              "kind": "hallway"
+            },
+            {
+              "area": "kids_room",
+              "kind": "kids"
+            },
+            {
+              "area": "kitchen",
+              "kind": "kitchen"
+            },
+            {
+              "area": "living_room",
+              "kind": "living"
+            },
+            {
+              "area": "primary_bedroom",
+              "kind": "bedroom"
+            },
+            {
+              "area": "upstairs_landing",
+              "kind": "hallway"
+            }
+          ],
+          "roles": {
+            "vacuum": "vacuum.downstairs_roomba",
+            "cameras": [
+              {
+                "entity": "camera.front_doorbell",
+                "slot": "front",
+                "last_event": null,
+                "battery": true
+              },
+              {
+                "entity": "camera.garden",
+                "slot": "yard",
+                "last_event": null,
+                "battery": true
+              }
+            ],
+            "thermostat": "climate.downstairs",
+            "security": "alarm_control_panel.home_alarm",
+            "indoor_temperature": [
+              {
+                "temperature": "sensor.kids_room_temperature",
+                "humidity": null,
+                "area": "kids_room",
+                "weight": 1
+              },
+              {
+                "temperature": "sensor.primary_bedroom_temperature",
+                "humidity": null,
+                "area": "primary_bedroom",
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "rooms": {},
+        "lists": {
+          "lights": [
+            "light.primary_bedroom_ceiling",
+            "light.primary_bedroom_bedside",
+            "light.kids_nightlight",
+            "light.living_room",
+            "light.kitchen",
+            "switch.garden_string_lights",
+            "switch.fridge_plug"
+          ],
+          "speakers": [
+            "media_player.bedroom_nest",
+            "media_player.kitchen_nest",
+            "media_player.home_group",
+            "media_player.living_room_google_tv"
+          ],
+          "tvs": [
+            "media_player.living_room_tv"
+          ]
+        },
+        "entity_info": {
+          "media_player.bedroom_nest": {
+            "name": "Bedroom Nest",
+            "area_id": "primary_bedroom"
+          },
+          "media_player.kitchen_nest": {
+            "name": "Kitchen Nest",
+            "area_id": "kitchen"
+          },
+          "media_player.home_group": {
+            "name": "Home group",
+            "area_id": null
+          },
+          "media_player.living_room_tv": {
+            "name": "Living room TV",
+            "area_id": "living_room"
+          },
+          "media_player.living_room_google_tv": {
+            "name": "Living room Google TV",
+            "area_id": "living_room"
+          },
+          "light.primary_bedroom_ceiling": {
+            "name": "Primary bedroom ceiling",
+            "area_id": "primary_bedroom"
+          },
+          "light.primary_bedroom_bedside": {
+            "name": "Primary bedroom bedside",
+            "area_id": "primary_bedroom"
+          },
+          "light.kids_nightlight": {
+            "name": "Kids nightlight",
+            "area_id": "kids_room"
+          },
+          "light.living_room": {
+            "name": "Living room",
+            "area_id": "living_room"
+          },
+          "light.kitchen": {
+            "name": "Kitchen",
+            "area_id": "kitchen"
+          },
+          "switch.garden_string_lights": {
+            "name": "Garden string lights",
+            "area_id": "garden"
+          },
+          "switch.fridge_plug": {
+            "name": "Fridge plug",
+            "area_id": "kitchen"
+          },
+          "climate.upstairs": {
+            "name": "Upstairs",
+            "area_id": "upstairs_landing"
+          },
+          "sensor.upstairs_current_temperature": {
+            "name": "Upstairs Current temperature",
+            "area_id": "upstairs_landing"
+          },
+          "climate.downstairs": {
+            "name": "Downstairs",
+            "area_id": "hallway"
+          },
+          "sensor.downstairs_current_temperature": {
+            "name": "Downstairs Current temperature",
+            "area_id": "hallway"
+          },
+          "sensor.primary_bedroom_temperature": {
+            "name": "Primary bedroom sensor Temperature",
+            "area_id": "primary_bedroom"
+          },
+          "sensor.kids_room_temperature": {
+            "name": "Kids room sensor Temperature",
+            "area_id": "kids_room"
+          },
+          "weather.forecast_home": {
+            "name": "Forecast Home",
+            "area_id": null
+          },
+          "sensor.garden_module_temperature": {
+            "name": "Garden module Temperature",
+            "area_id": "garden"
+          },
+          "sensor.nas_cpu_temperature": {
+            "name": "NAS CPU temperature",
+            "area_id": null
+          },
+          "calendar.family_shared": {
+            "name": "Family",
+            "area_id": null
+          },
+          "calendar.jordan": {
+            "name": "Jordan",
+            "area_id": null
+          },
+          "calendar.taylor": {
+            "name": "Taylor",
+            "area_id": null
+          },
+          "calendar.school_term_dates": {
+            "name": "School term dates",
+            "area_id": null
+          },
+          "calendar.holidays_in_united_kingdom": {
+            "name": "Holidays in United Kingdom",
+            "area_id": null
+          },
+          "todo.homework": {
+            "name": "Homework",
+            "area_id": null
+          },
+          "todo.shopping_list": {
+            "name": "Shopping list",
+            "area_id": null
+          },
+          "person.jordan": {
+            "name": "Jordan",
+            "area_id": null
+          },
+          "person.taylor": {
+            "name": "Taylor",
+            "area_id": null
+          },
+          "person.sam": {
+            "name": "Sam",
+            "area_id": null
+          },
+          "device_tracker.jordans_pixel": {
+            "name": "Jordan's Pixel",
+            "area_id": null
+          },
+          "camera.front_doorbell": {
+            "name": "Front doorbell",
+            "area_id": "hallway"
+          },
+          "sensor.front_doorbell_battery": {
+            "name": "Front doorbell Battery",
+            "area_id": "hallway"
+          },
+          "event.front_doorbell_ding": {
+            "name": "Front doorbell Ding",
+            "area_id": "hallway"
+          },
+          "camera.garden": {
+            "name": "Garden camera",
+            "area_id": "garden"
+          },
+          "alarm_control_panel.home_alarm": {
+            "name": "Home alarm",
+            "area_id": "hallway"
+          },
+          "vacuum.downstairs_roomba": {
+            "name": "Downstairs Roomba",
+            "area_id": "living_room"
+          },
+          "vacuum.upstairs_roomba": {
+            "name": "Upstairs Roomba",
+            "area_id": "upstairs_landing"
+          },
+          "ai_task.google_ai_task": {
+            "name": "Google AI Task",
+            "area_id": null
+          }
+        }
+      },
+      "states": [
+        {
+          "entity_id": "media_player.bedroom_nest",
+          "state": "idle",
+          "attributes": {
+            "friendly_name": "Bedroom Nest",
+            "supported_features": 410125,
+            "volume_level": 0.25
+          }
+        },
+        {
+          "entity_id": "media_player.kitchen_nest",
+          "state": "idle",
+          "attributes": {
+            "friendly_name": "Kitchen Nest",
+            "supported_features": 410125,
+            "volume_level": 0.3
+          }
+        },
+        {
+          "entity_id": "media_player.home_group",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Home group",
+            "supported_features": 16909
+          }
+        },
+        {
+          "entity_id": "media_player.living_room_tv",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Living room TV",
+            "device_class": "tv",
+            "supported_features": 17293
+          }
+        },
+        {
+          "entity_id": "media_player.living_room_google_tv",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Living room Google TV",
+            "supported_features": 17293
+          }
+        },
+        {
+          "entity_id": "light.primary_bedroom_ceiling",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Primary bedroom ceiling",
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "min_color_temp_kelvin": 2200,
+            "max_color_temp_kelvin": 6500
+          }
+        },
+        {
+          "entity_id": "light.primary_bedroom_bedside",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Primary bedroom bedside",
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "min_color_temp_kelvin": 2200,
+            "max_color_temp_kelvin": 6500
+          }
+        },
+        {
+          "entity_id": "light.kids_nightlight",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Kids nightlight",
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "min_color_temp_kelvin": 2200,
+            "max_color_temp_kelvin": 6500
+          }
+        },
+        {
+          "entity_id": "light.living_room",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Living room",
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "min_color_temp_kelvin": 2200,
+            "max_color_temp_kelvin": 6500
+          }
+        },
+        {
+          "entity_id": "light.kitchen",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Kitchen",
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "min_color_temp_kelvin": 2200,
+            "max_color_temp_kelvin": 6500
+          }
+        },
+        {
+          "entity_id": "switch.garden_string_lights",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Garden string lights"
+          }
+        },
+        {
+          "entity_id": "switch.fridge_plug",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Fridge plug"
+          }
+        },
+        {
+          "entity_id": "climate.upstairs",
+          "state": "heat",
+          "attributes": {
+            "friendly_name": "Upstairs",
+            "hvac_modes": [
+              "off",
+              "heat",
+              "cool",
+              "heat_cool"
+            ],
+            "supported_features": 387,
+            "current_temperature": 20.5,
+            "temperature": 21
+          }
+        },
+        {
+          "entity_id": "sensor.upstairs_current_temperature",
+          "state": "20.5",
+          "attributes": {
+            "friendly_name": "Upstairs Current temperature",
+            "device_class": "temperature",
+            "unit_of_measurement": "°C"
+          }
+        },
+        {
+          "entity_id": "climate.downstairs",
+          "state": "heat",
+          "attributes": {
+            "friendly_name": "Downstairs",
+            "hvac_modes": [
+              "off",
+              "heat",
+              "cool",
+              "heat_cool"
+            ],
+            "supported_features": 387,
+            "current_temperature": 20.5,
+            "temperature": 21
+          }
+        },
+        {
+          "entity_id": "sensor.downstairs_current_temperature",
+          "state": "20.5",
+          "attributes": {
+            "friendly_name": "Downstairs Current temperature",
+            "device_class": "temperature",
+            "unit_of_measurement": "°C"
+          }
+        },
+        {
+          "entity_id": "sensor.primary_bedroom_temperature",
+          "state": "19.5",
+          "attributes": {
+            "friendly_name": "Primary bedroom sensor Temperature",
+            "device_class": "temperature",
+            "unit_of_measurement": "°C"
+          }
+        },
+        {
+          "entity_id": "sensor.kids_room_temperature",
+          "state": "20.0",
+          "attributes": {
+            "friendly_name": "Kids room sensor Temperature",
+            "device_class": "temperature",
+            "unit_of_measurement": "°C"
+          }
+        },
+        {
+          "entity_id": "weather.forecast_home",
+          "state": "rainy",
+          "attributes": {
+            "friendly_name": "Forecast Home",
+            "supported_features": 3,
+            "temperature": 9,
+            "temperature_unit": "°C"
+          }
+        },
+        {
+          "entity_id": "sensor.garden_module_temperature",
+          "state": "8.4",
+          "attributes": {
+            "friendly_name": "Garden module Temperature",
+            "device_class": "temperature",
+            "unit_of_measurement": "°C"
+          }
+        },
+        {
+          "entity_id": "sensor.nas_cpu_temperature",
+          "state": "41",
+          "attributes": {
+            "friendly_name": "NAS CPU temperature",
+            "device_class": "temperature",
+            "unit_of_measurement": "°C"
+          }
+        },
+        {
+          "entity_id": "calendar.family_shared",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Family"
+          }
+        },
+        {
+          "entity_id": "calendar.jordan",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Jordan"
+          }
+        },
+        {
+          "entity_id": "calendar.taylor",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Taylor"
+          }
+        },
+        {
+          "entity_id": "calendar.school_term_dates",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "School term dates"
+          }
+        },
+        {
+          "entity_id": "calendar.holidays_in_united_kingdom",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Holidays in United Kingdom"
+          }
+        },
+        {
+          "entity_id": "todo.homework",
+          "state": "3",
+          "attributes": {
+            "friendly_name": "Homework",
+            "supported_features": 95
+          }
+        },
+        {
+          "entity_id": "todo.shopping_list",
+          "state": "5",
+          "attributes": {
+            "friendly_name": "Shopping list",
+            "supported_features": 15
+          }
+        },
+        {
+          "entity_id": "person.jordan",
+          "state": "home",
+          "attributes": {
+            "friendly_name": "Jordan",
+            "user_id": "user_jordan",
+            "device_trackers": [
+              "device_tracker.jordans_pixel"
+            ]
+          }
+        },
+        {
+          "entity_id": "person.taylor",
+          "state": "home",
+          "attributes": {
+            "friendly_name": "Taylor",
+            "user_id": "user_taylor",
+            "device_trackers": []
+          }
+        },
+        {
+          "entity_id": "person.sam",
+          "state": "home",
+          "attributes": {
+            "friendly_name": "Sam",
+            "device_trackers": []
+          }
+        },
+        {
+          "entity_id": "device_tracker.jordans_pixel",
+          "state": "home",
+          "attributes": {
+            "friendly_name": "Jordan's Pixel",
+            "source_type": "gps"
+          }
+        },
+        {
+          "entity_id": "camera.front_doorbell",
+          "state": "idle",
+          "attributes": {
+            "friendly_name": "Front doorbell",
+            "supported_features": 2
+          }
+        },
+        {
+          "entity_id": "sensor.front_doorbell_battery",
+          "state": "87",
+          "attributes": {
+            "friendly_name": "Front doorbell Battery",
+            "device_class": "battery",
+            "unit_of_measurement": "%"
+          }
+        },
+        {
+          "entity_id": "event.front_doorbell_ding",
+          "state": "unknown",
+          "attributes": {
+            "friendly_name": "Front doorbell Ding",
+            "device_class": "doorbell",
+            "event_types": [
+              "ding"
+            ]
+          }
+        },
+        {
+          "entity_id": "camera.garden",
+          "state": "idle",
+          "attributes": {
+            "friendly_name": "Garden camera",
+            "supported_features": 2
+          }
+        },
+        {
+          "entity_id": "alarm_control_panel.home_alarm",
+          "state": "disarmed",
+          "attributes": {
+            "friendly_name": "Home alarm",
+            "supported_features": 3
+          }
+        },
+        {
+          "entity_id": "vacuum.downstairs_roomba",
+          "state": "docked",
+          "attributes": {
+            "friendly_name": "Downstairs Roomba",
+            "supported_features": 14204
+          }
+        },
+        {
+          "entity_id": "vacuum.upstairs_roomba",
+          "state": "docked",
+          "attributes": {
+            "friendly_name": "Upstairs Roomba",
+            "supported_features": 14204
+          }
+        },
+        {
+          "entity_id": "ai_task.google_ai_task",
+          "state": "unknown",
+          "attributes": {
+            "friendly_name": "Google AI Task",
+            "supported_features": 1
+          }
+        }
+      ],
+      "areas": [
+        {
+          "area_id": "primary_bedroom",
+          "name": "Primary bedroom",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "kids_room",
+          "name": "Kids room",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "guest_room",
+          "name": "Guest room",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "living_room",
+          "name": "Living room",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "kitchen",
+          "name": "Kitchen",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "upstairs_landing",
+          "name": "Upstairs landing",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "hallway",
+          "name": "Hallway",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "garden",
+          "name": "Garden",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "family_bathroom",
+          "name": "Family bathroom",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        }
+      ],
+      "expected": {
+        "rooms": [
+          {
+            "name": "Family bathroom",
+            "lights": [],
+            "lit": false,
+            "strength": 0,
+            "readings": 0
+          },
+          {
+            "name": "Garden",
+            "lights": [
+              "String lights"
+            ],
+            "lit": false,
+            "strength": 0,
+            "readings": 0
+          },
+          {
+            "name": "Guest room",
+            "lights": [],
+            "lit": false,
+            "strength": 0,
+            "readings": 0
+          },
+          {
+            "name": "Hallway",
+            "lights": [],
+            "lit": false,
+            "strength": 0,
+            "readings": 1
+          },
+          {
+            "name": "Kids room",
+            "lights": [
+              "Kids nightlight"
+            ],
+            "lit": false,
+            "strength": 0,
+            "readings": 1
+          },
+          {
+            "name": "Kitchen",
+            "lights": [
+              "Fridge plug",
+              "Light"
+            ],
+            "lit": true,
+            "strength": 100,
+            "readings": 0
+          },
+          {
+            "name": "Living room",
+            "lights": [
+              "Light"
+            ],
+            "lit": false,
+            "strength": 0,
+            "readings": 0
+          },
+          {
+            "name": "Primary bedroom",
+            "lights": [
+              "Ceiling",
+              "Bedside"
+            ],
+            "lit": false,
+            "strength": 0,
+            "readings": 1
+          },
+          {
+            "name": "Upstairs landing",
+            "lights": [],
+            "lit": false,
+            "strength": 0,
+            "readings": 0
+          },
+          {
+            "name": "Whole house",
+            "lights": [],
+            "lit": false,
+            "strength": 0,
+            "readings": 0
+          }
+        ],
+        "rail": [
+          "camera.front_doorbell",
+          "camera.garden"
+        ],
+        "scenes": []
+      }
+    },
+    {
+      "name": "power-user-house.json",
+      "model": {
+        "config": {
+          "rooms": [
+            {
+              "area": "bathroom",
+              "kind": "bathroom"
+            },
+            {
+              "area": "bedroom",
+              "kind": "bedroom"
+            },
+            {
+              "area": "kitchen",
+              "kind": "kitchen"
+            },
+            {
+              "area": "living_room",
+              "kind": "living"
+            },
+            {
+              "area": "office",
+              "kind": "office"
+            },
+            {
+              "area": "patio",
+              "kind": "outdoor"
+            }
+          ],
+          "roles": {
+            "vacuum": "vacuum.roborock_qrevo",
+            "cameras": [
+              {
+                "entity": "camera.arlo_doorbell",
+                "slot": "front",
+                "last_event": null,
+                "battery": true
+              },
+              {
+                "entity": "camera.driveway",
+                "slot": "drive",
+                "last_event": "image.driveway_event_image",
+                "battery": true
+              },
+              {
+                "entity": "camera.front_door",
+                "slot": "front",
+                "last_event": "image.front_door_event_image",
+                "battery": true
+              },
+              {
+                "entity": "camera.living_room",
+                "slot": "indoor",
+                "last_event": "image.living_room_event_image",
+                "battery": true
+              }
+            ],
+            "thermostat": "climate.main_thermostat",
+            "security": null,
+            "indoor_temperature": [
+              {
+                "temperature": "sensor.kitchen_air_temperature",
+                "humidity": "sensor.kitchen_air_humidity",
+                "area": "kitchen",
+                "weight": 1
+              },
+              {
+                "temperature": "sensor.office_air_temperature",
+                "humidity": "sensor.office_air_humidity",
+                "area": "office",
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "rooms": {},
+        "lists": {
+          "lights": [
+            "light.island_pendant_1",
+            "light.island_pendant_2",
+            "light.table_pendant",
+            "switch.bedside_lamp",
+            "switch.sofa_lamp",
+            "switch.desk_lamp",
+            "switch.string_lights_patio",
+            "switch.spare_smart_plug",
+            "switch.network_rack",
+            "light.old_porch",
+            "switch.flightday_alarm_enabled",
+            "switch.flightday_screen_scr_tvbed_alarm"
+          ],
+          "speakers": [
+            "media_player.sonos_bedroom",
+            "media_player.apple_tv_bedroom",
+            "media_player.apple_tv_living_room",
+            "media_player.speaker_kitchen",
+            "media_player.speaker_office"
+          ],
+          "tvs": [
+            "media_player.sony_bedroom",
+            "media_player.sony_living_room"
+          ]
+        },
+        "entity_info": {
+          "media_player.sonos_bedroom": {
+            "name": "Bedroom Sonos",
+            "area_id": "bedroom"
+          },
+          "media_player.sony_bedroom": {
+            "name": "Bedroom TV",
+            "area_id": "bedroom"
+          },
+          "media_player.sony_living_room": {
+            "name": "Living Room TV",
+            "area_id": "living_room"
+          },
+          "remote.bedroom_google_tv": {
+            "name": "Bedroom TV",
+            "area_id": "bedroom"
+          },
+          "remote.living_room_google_tv": {
+            "name": "Living Room TV",
+            "area_id": "living_room"
+          },
+          "media_player.apple_tv_bedroom": {
+            "name": "Bedroom Apple TV",
+            "area_id": "bedroom"
+          },
+          "media_player.apple_tv_living_room": {
+            "name": "Living Room Apple TV",
+            "area_id": "living_room"
+          },
+          "media_player.speaker_kitchen": {
+            "name": "Kitchen speaker",
+            "area_id": "kitchen"
+          },
+          "media_player.speaker_office": {
+            "name": "Office speaker",
+            "area_id": "office"
+          },
+          "sensor.office_air_temperature": {
+            "name": "Office air temperature",
+            "area_id": "office"
+          },
+          "sensor.office_air_humidity": {
+            "name": "Office air humidity",
+            "area_id": "office"
+          },
+          "sensor.kitchen_air_temperature": {
+            "name": "Kitchen air temperature",
+            "area_id": "kitchen"
+          },
+          "sensor.kitchen_air_humidity": {
+            "name": "Kitchen air humidity",
+            "area_id": "kitchen"
+          },
+          "sensor.patio_air_temperature": {
+            "name": "Patio air temperature",
+            "area_id": "patio"
+          },
+          "sensor.patio_air_humidity": {
+            "name": "Patio air humidity",
+            "area_id": "patio"
+          },
+          "climate.main_thermostat": {
+            "name": "Thermostat",
+            "area_id": "living_room"
+          },
+          "sensor.main_thermostat_current_temperature": {
+            "name": "Thermostat Current temperature",
+            "area_id": "living_room"
+          },
+          "vacuum.roborock_qrevo": {
+            "name": "Roborock Qrevo",
+            "area_id": "living_room"
+          },
+          "image.roborock_qrevo_map_0": {
+            "name": "Roborock Qrevo Map 0",
+            "area_id": "living_room"
+          },
+          "select.roborock_qrevo_selected_map": {
+            "name": "Roborock Qrevo Selected map",
+            "area_id": "living_room"
+          },
+          "sensor.roborock_qrevo_battery": {
+            "name": "Roborock Qrevo Battery",
+            "area_id": "living_room"
+          },
+          "weather.home_town": {
+            "name": "Home Town",
+            "area_id": null
+          },
+          "sensor.home_town_realfeel_temperature": {
+            "name": "Home Town RealFeel temperature",
+            "area_id": null
+          },
+          "weather.apple_weather_home": {
+            "name": "Apple Weather Home",
+            "area_id": null
+          },
+          "light.island_pendant_1": {
+            "name": "Kitchen island 1",
+            "area_id": "kitchen"
+          },
+          "light.island_pendant_2": {
+            "name": "Kitchen island 2",
+            "area_id": "kitchen"
+          },
+          "light.table_pendant": {
+            "name": "Kitchen table",
+            "area_id": "kitchen"
+          },
+          "switch.bedside_lamp": {
+            "name": "Bedroom lamp",
+            "area_id": "bedroom"
+          },
+          "switch.sofa_lamp": {
+            "name": "Living Room lamp",
+            "area_id": "living_room"
+          },
+          "switch.desk_lamp": {
+            "name": "Office lamp",
+            "area_id": "office"
+          },
+          "switch.string_lights_patio": {
+            "name": "Patio string lights",
+            "area_id": "patio"
+          },
+          "switch.spare_smart_plug": {
+            "name": "Spare smart plug",
+            "area_id": "office"
+          },
+          "switch.network_rack": {
+            "name": "Network rack",
+            "area_id": "office"
+          },
+          "light.old_porch": {
+            "name": "light.old_porch",
+            "area_id": null
+          },
+          "camera.front_door": {
+            "name": "Front door",
+            "area_id": null
+          },
+          "image.front_door_event_image": {
+            "name": "Front door Event image",
+            "area_id": null
+          },
+          "camera.driveway": {
+            "name": "Driveway",
+            "area_id": null
+          },
+          "image.driveway_event_image": {
+            "name": "Driveway Event image",
+            "area_id": null
+          },
+          "camera.living_room": {
+            "name": "Living Room",
+            "area_id": "living_room"
+          },
+          "image.living_room_event_image": {
+            "name": "Living Room Event image",
+            "area_id": "living_room"
+          },
+          "camera.arlo_doorbell": {
+            "name": "Arlo doorbell",
+            "area_id": null
+          },
+          "binary_sensor.arlo_doorbell_ding": {
+            "name": "Arlo doorbell ding",
+            "area_id": null
+          },
+          "calendar.avery": {
+            "name": "Avery",
+            "area_id": null
+          },
+          "calendar.household": {
+            "name": "Household",
+            "area_id": null
+          },
+          "calendar.coursework": {
+            "name": "Coursework",
+            "area_id": null
+          },
+          "switch.flightday_alarm_enabled": {
+            "name": "Flight Day Alarm enabled",
+            "area_id": null
+          },
+          "switch.flightday_screen_scr_tvbed_alarm": {
+            "name": "Flight Day Bedroom TV alarm",
+            "area_id": "bedroom"
+          },
+          "sensor.flightday_launch_state": {
+            "name": "Flight Day Launch state",
+            "area_id": null
+          },
+          "person.avery": {
+            "name": "Avery",
+            "area_id": null
+          },
+          "person.jamie": {
+            "name": "Jamie",
+            "area_id": null
+          }
+        }
+      },
+      "states": [
+        {
+          "entity_id": "media_player.sonos_bedroom",
+          "state": "idle",
+          "attributes": {
+            "friendly_name": "Bedroom Sonos",
+            "supported_features": 410125,
+            "volume_level": 0.22
+          }
+        },
+        {
+          "entity_id": "media_player.sony_bedroom",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Bedroom TV",
+            "device_class": "tv",
+            "supported_features": 17293
+          }
+        },
+        {
+          "entity_id": "media_player.sony_living_room",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Living Room TV",
+            "device_class": "tv",
+            "supported_features": 17293
+          }
+        },
+        {
+          "entity_id": "remote.bedroom_google_tv",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Bedroom TV"
+          }
+        },
+        {
+          "entity_id": "remote.living_room_google_tv",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Living Room TV"
+          }
+        },
+        {
+          "entity_id": "media_player.apple_tv_bedroom",
+          "state": "standby",
+          "attributes": {
+            "friendly_name": "Bedroom Apple TV",
+            "supported_features": 17293
+          }
+        },
+        {
+          "entity_id": "media_player.apple_tv_living_room",
+          "state": "standby",
+          "attributes": {
+            "friendly_name": "Living Room Apple TV",
+            "supported_features": 17293
+          }
+        },
+        {
+          "entity_id": "media_player.speaker_kitchen",
+          "state": "idle",
+          "attributes": {
+            "friendly_name": "Kitchen speaker",
+            "supported_features": 410125
+          }
+        },
+        {
+          "entity_id": "media_player.speaker_office",
+          "state": "idle",
+          "attributes": {
+            "friendly_name": "Office speaker",
+            "supported_features": 410125
+          }
+        },
+        {
+          "entity_id": "sensor.office_air_temperature",
+          "state": "73",
+          "attributes": {
+            "friendly_name": "Office air temperature",
+            "device_class": "temperature",
+            "unit_of_measurement": "°F"
+          }
+        },
+        {
+          "entity_id": "sensor.office_air_humidity",
+          "state": "55",
+          "attributes": {
+            "friendly_name": "Office air humidity",
+            "device_class": "humidity",
+            "unit_of_measurement": "%"
+          }
+        },
+        {
+          "entity_id": "sensor.kitchen_air_temperature",
+          "state": "73",
+          "attributes": {
+            "friendly_name": "Kitchen air temperature",
+            "device_class": "temperature",
+            "unit_of_measurement": "°F"
+          }
+        },
+        {
+          "entity_id": "sensor.kitchen_air_humidity",
+          "state": "55",
+          "attributes": {
+            "friendly_name": "Kitchen air humidity",
+            "device_class": "humidity",
+            "unit_of_measurement": "%"
+          }
+        },
+        {
+          "entity_id": "sensor.patio_air_temperature",
+          "state": "73",
+          "attributes": {
+            "friendly_name": "Patio air temperature",
+            "device_class": "temperature",
+            "unit_of_measurement": "°F"
+          }
+        },
+        {
+          "entity_id": "sensor.patio_air_humidity",
+          "state": "55",
+          "attributes": {
+            "friendly_name": "Patio air humidity",
+            "device_class": "humidity",
+            "unit_of_measurement": "%"
+          }
+        },
+        {
+          "entity_id": "climate.main_thermostat",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Thermostat",
+            "hvac_modes": [
+              "off",
+              "heat",
+              "cool"
+            ],
+            "supported_features": 385,
+            "current_temperature": 74,
+            "temperature": null
+          }
+        },
+        {
+          "entity_id": "sensor.main_thermostat_current_temperature",
+          "state": "74",
+          "attributes": {
+            "friendly_name": "Thermostat Current temperature",
+            "device_class": "temperature",
+            "unit_of_measurement": "°F"
+          }
+        },
+        {
+          "entity_id": "vacuum.roborock_qrevo",
+          "state": "docked",
+          "attributes": {
+            "friendly_name": "Roborock Qrevo",
+            "supported_features": 14204
+          }
+        },
+        {
+          "entity_id": "image.roborock_qrevo_map_0",
+          "state": "2026-11-14T08:00:00+00:00",
+          "attributes": {
+            "friendly_name": "Roborock Qrevo Map 0"
+          }
+        },
+        {
+          "entity_id": "select.roborock_qrevo_selected_map",
+          "state": "Map 0",
+          "attributes": {
+            "friendly_name": "Roborock Qrevo Selected map",
+            "options": [
+              "Map 0"
+            ]
+          }
+        },
+        {
+          "entity_id": "sensor.roborock_qrevo_battery",
+          "state": "100",
+          "attributes": {
+            "friendly_name": "Roborock Qrevo Battery",
+            "device_class": "battery",
+            "unit_of_measurement": "%"
+          }
+        },
+        {
+          "entity_id": "weather.home_town",
+          "state": "sunny",
+          "attributes": {
+            "friendly_name": "Home Town",
+            "supported_features": 3,
+            "temperature": 78,
+            "temperature_unit": "°F"
+          }
+        },
+        {
+          "entity_id": "sensor.home_town_realfeel_temperature",
+          "state": "80",
+          "attributes": {
+            "friendly_name": "Home Town RealFeel temperature",
+            "device_class": "temperature",
+            "unit_of_measurement": "°F"
+          }
+        },
+        {
+          "entity_id": "weather.apple_weather_home",
+          "state": "sunny",
+          "attributes": {
+            "friendly_name": "Apple Weather Home",
+            "supported_features": 3,
+            "temperature": 78,
+            "temperature_unit": "°F"
+          }
+        },
+        {
+          "entity_id": "light.island_pendant_1",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Kitchen island 1",
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "min_color_temp_kelvin": 2700,
+            "max_color_temp_kelvin": 6500
+          }
+        },
+        {
+          "entity_id": "light.island_pendant_2",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Kitchen island 2",
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "min_color_temp_kelvin": 2700,
+            "max_color_temp_kelvin": 6500
+          }
+        },
+        {
+          "entity_id": "light.table_pendant",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Kitchen table",
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "min_color_temp_kelvin": 2700,
+            "max_color_temp_kelvin": 6500
+          }
+        },
+        {
+          "entity_id": "switch.bedside_lamp",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Bedroom lamp"
+          }
+        },
+        {
+          "entity_id": "switch.sofa_lamp",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Living Room lamp"
+          }
+        },
+        {
+          "entity_id": "switch.desk_lamp",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Office lamp"
+          }
+        },
+        {
+          "entity_id": "switch.string_lights_patio",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Patio string lights"
+          }
+        },
+        {
+          "entity_id": "switch.spare_smart_plug",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Spare smart plug"
+          }
+        },
+        {
+          "entity_id": "switch.network_rack",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Network rack"
+          }
+        },
+        {
+          "entity_id": "camera.front_door",
+          "state": "idle",
+          "attributes": {
+            "friendly_name": "Front door",
+            "supported_features": 2
+          }
+        },
+        {
+          "entity_id": "image.front_door_event_image",
+          "state": "2026-11-14T07:10:00+00:00",
+          "attributes": {
+            "friendly_name": "Front door Event image"
+          }
+        },
+        {
+          "entity_id": "camera.driveway",
+          "state": "idle",
+          "attributes": {
+            "friendly_name": "Driveway",
+            "supported_features": 2
+          }
+        },
+        {
+          "entity_id": "image.driveway_event_image",
+          "state": "2026-11-14T07:10:00+00:00",
+          "attributes": {
+            "friendly_name": "Driveway Event image"
+          }
+        },
+        {
+          "entity_id": "camera.living_room",
+          "state": "idle",
+          "attributes": {
+            "friendly_name": "Living Room",
+            "supported_features": 2
+          }
+        },
+        {
+          "entity_id": "image.living_room_event_image",
+          "state": "2026-11-14T07:10:00+00:00",
+          "attributes": {
+            "friendly_name": "Living Room Event image"
+          }
+        },
+        {
+          "entity_id": "camera.arlo_doorbell",
+          "state": "idle",
+          "attributes": {
+            "friendly_name": "Arlo doorbell",
+            "supported_features": 2
+          }
+        },
+        {
+          "entity_id": "binary_sensor.arlo_doorbell_ding",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Arlo doorbell ding"
+          }
+        },
+        {
+          "entity_id": "calendar.avery",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Avery"
+          }
+        },
+        {
+          "entity_id": "calendar.household",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Household"
+          }
+        },
+        {
+          "entity_id": "calendar.coursework",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Coursework"
+          }
+        },
+        {
+          "entity_id": "switch.flightday_alarm_enabled",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Flight Day Alarm enabled"
+          }
+        },
+        {
+          "entity_id": "switch.flightday_screen_scr_tvbed_alarm",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Flight Day Bedroom TV alarm"
+          }
+        },
+        {
+          "entity_id": "sensor.flightday_launch_state",
+          "state": "idle",
+          "attributes": {
+            "friendly_name": "Flight Day Launch state",
+            "device_class": "enum"
+          }
+        },
+        {
+          "entity_id": "person.avery",
+          "state": "home",
+          "attributes": {
+            "friendly_name": "Avery",
+            "user_id": "user_avery",
+            "device_trackers": []
+          }
+        },
+        {
+          "entity_id": "person.jamie",
+          "state": "home",
+          "attributes": {
+            "friendly_name": "Jamie",
+            "user_id": "user_jamie",
+            "device_trackers": []
+          }
+        }
+      ],
+      "areas": [
+        {
+          "area_id": "bedroom",
+          "name": "Bedroom",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "living_room",
+          "name": "Living Room",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "kitchen",
+          "name": "Kitchen",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "office",
+          "name": "Office",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "bathroom",
+          "name": "Bathroom",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "patio",
+          "name": "Patio",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        }
+      ],
+      "expected": {
+        "rooms": [
+          {
+            "name": "Bathroom",
+            "lights": [],
+            "lit": false,
+            "strength": 0,
+            "readings": 0
+          },
+          {
+            "name": "Bedroom",
+            "lights": [
+              "Flight Day TV alarm",
+              "Lamp"
+            ],
+            "lit": true,
+            "strength": 100,
+            "readings": 0
+          },
+          {
+            "name": "Kitchen",
+            "lights": [
+              "Island 1",
+              "Island 2",
+              "Table"
+            ],
+            "lit": false,
+            "strength": 0,
+            "readings": 1
+          },
+          {
+            "name": "Living Room",
+            "lights": [
+              "Lamp"
+            ],
+            "lit": false,
+            "strength": 0,
+            "readings": 1
+          },
+          {
+            "name": "Office",
+            "lights": [
+              "Network rack",
+              "Lamp",
+              "Spare smart plug"
+            ],
+            "lit": true,
+            "strength": 100,
+            "readings": 1
+          },
+          {
+            "name": "Patio",
+            "lights": [
+              "String lights"
+            ],
+            "lit": false,
+            "strength": 0,
+            "readings": 0
+          },
+          {
+            "name": "Whole house",
+            "lights": [
+              "Flight Day Alarm enabled",
+              "Light.old_porch"
+            ],
+            "lit": true,
+            "strength": 100,
+            "readings": 0
+          }
+        ],
+        "rail": [
+          "camera.arlo_doorbell",
+          "camera.driveway",
+          "camera.front_door",
+          "camera.living_room"
+        ],
+        "scenes": []
+      }
+    },
+    {
+      "name": "studio-flat.json",
+      "model": {
+        "config": {
+          "rooms": [
+            {
+              "area": "bathroom",
+              "kind": "bathroom"
+            },
+            {
+              "area": "studio",
+              "kind": "other"
+            }
+          ],
+          "roles": {
+            "vacuum": null,
+            "cameras": [],
+            "thermostat": null,
+            "security": null,
+            "indoor_temperature": [
+              {
+                "temperature": "sensor.studio_temperature",
+                "humidity": "sensor.studio_humidity",
+                "area": "studio",
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "rooms": {},
+        "lists": {
+          "lights": [
+            "light.studio_ceiling",
+            "light.bed_lamp",
+            "switch.kettle"
+          ],
+          "speakers": [
+            "media_player.spotify_alex"
+          ],
+          "tvs": [
+            "media_player.studio_tv"
+          ]
+        },
+        "entity_info": {
+          "media_player.studio_tv": {
+            "name": "Studio TV",
+            "area_id": "studio"
+          },
+          "media_player.spotify_alex": {
+            "name": "Spotify Alex",
+            "area_id": null
+          },
+          "light.studio_ceiling": {
+            "name": "Studio ceiling",
+            "area_id": "studio"
+          },
+          "light.bed_lamp": {
+            "name": "Bed lamp",
+            "area_id": "studio"
+          },
+          "switch.kettle": {
+            "name": "Kettle",
+            "area_id": "studio"
+          },
+          "climate.studio_radiator": {
+            "name": "Studio radiator",
+            "area_id": "studio"
+          },
+          "sensor.studio_radiator_battery": {
+            "name": "Studio radiator Battery",
+            "area_id": "studio"
+          },
+          "sensor.studio_temperature": {
+            "name": "Studio sensor Temperature",
+            "area_id": "studio"
+          },
+          "sensor.studio_humidity": {
+            "name": "Studio sensor Humidity",
+            "area_id": "studio"
+          },
+          "weather.forecast_home": {
+            "name": "Forecast Home",
+            "area_id": null
+          },
+          "calendar.personal": {
+            "name": "Personal",
+            "area_id": null
+          },
+          "todo.shopping_list": {
+            "name": "Shopping list",
+            "area_id": null
+          },
+          "person.alex": {
+            "name": "Alex",
+            "area_id": null
+          }
+        }
+      },
+      "states": [
+        {
+          "entity_id": "media_player.studio_tv",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Studio TV",
+            "device_class": "tv",
+            "supported_features": 17293
+          }
+        },
+        {
+          "entity_id": "media_player.spotify_alex",
+          "state": "idle",
+          "attributes": {
+            "friendly_name": "Spotify Alex",
+            "supported_features": 16901
+          }
+        },
+        {
+          "entity_id": "light.studio_ceiling",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Studio ceiling",
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "min_color_temp_kelvin": 2200,
+            "max_color_temp_kelvin": 6500
+          }
+        },
+        {
+          "entity_id": "light.bed_lamp",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Bed lamp",
+            "supported_color_modes": [
+              "color_temp"
+            ],
+            "min_color_temp_kelvin": 2200,
+            "max_color_temp_kelvin": 4000
+          }
+        },
+        {
+          "entity_id": "switch.kettle",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Kettle"
+          }
+        },
+        {
+          "entity_id": "climate.studio_radiator",
+          "state": "heat",
+          "attributes": {
+            "friendly_name": "Studio radiator",
+            "hvac_modes": [
+              "off",
+              "heat"
+            ],
+            "supported_features": 385,
+            "current_temperature": 20.5,
+            "temperature": 21
+          }
+        },
+        {
+          "entity_id": "sensor.studio_radiator_battery",
+          "state": "80",
+          "attributes": {
+            "friendly_name": "Studio radiator Battery",
+            "device_class": "battery",
+            "unit_of_measurement": "%"
+          }
+        },
+        {
+          "entity_id": "sensor.studio_temperature",
+          "state": "21.2",
+          "attributes": {
+            "friendly_name": "Studio sensor Temperature",
+            "device_class": "temperature",
+            "unit_of_measurement": "°C"
+          }
+        },
+        {
+          "entity_id": "sensor.studio_humidity",
+          "state": "48",
+          "attributes": {
+            "friendly_name": "Studio sensor Humidity",
+            "device_class": "humidity",
+            "unit_of_measurement": "%"
+          }
+        },
+        {
+          "entity_id": "weather.forecast_home",
+          "state": "cloudy",
+          "attributes": {
+            "friendly_name": "Forecast Home",
+            "supported_features": 3,
+            "temperature": 6,
+            "temperature_unit": "°C"
+          }
+        },
+        {
+          "entity_id": "calendar.personal",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Personal"
+          }
+        },
+        {
+          "entity_id": "todo.shopping_list",
+          "state": "2",
+          "attributes": {
+            "friendly_name": "Shopping list",
+            "supported_features": 15
+          }
+        },
+        {
+          "entity_id": "person.alex",
+          "state": "home",
+          "attributes": {
+            "friendly_name": "Alex",
+            "user_id": "user_alex",
+            "device_trackers": []
+          }
+        }
+      ],
+      "areas": [
+        {
+          "area_id": "studio",
+          "name": "Studio",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        },
+        {
+          "area_id": "bathroom",
+          "name": "Bathroom",
+          "floor_id": null,
+          "aliases": [],
+          "icon": null
+        }
+      ],
+      "expected": {
+        "rooms": [
+          {
+            "name": "Bathroom",
+            "lights": [],
+            "lit": false,
+            "strength": 0,
+            "readings": 0
+          },
+          {
+            "name": "Studio",
+            "lights": [
+              "Ceiling",
+              "Bed lamp",
+              "Kettle"
+            ],
+            "lit": false,
+            "strength": 0,
+            "readings": 1
+          },
+          {
+            "name": "Whole house",
+            "lights": [],
+            "lit": false,
+            "strength": 0,
+            "readings": 0
+          }
+        ],
+        "rail": [],
+        "scenes": []
+      }
+    }
+  ]
+}

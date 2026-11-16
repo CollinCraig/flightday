@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "state_changed",
+    "message": "Request unavailable.",
+    "path": "/requestId"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "expired",
+    "message": "The request expired.",
+    "path": ""
+  }
+}

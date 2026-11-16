@@ -91,9 +91,10 @@ struct TVRoot: View {
     private let idle: TimeInterval = 5 * 60
 
     var body: some View {
-        let theme = Theme.named(model.themeID)
+        let houseQuiet = router.workspace == .house && model.houseBoardQuiet
+        let theme = houseQuiet ? Theme.houseQuiet : Theme.named(model.themeID)
         ZStack {
-            BackdropView(model.backgrounds.current, fullBleed: router.ambient)
+            if houseQuiet { Color.black.ignoresSafeArea() } else { BackdropView(model.backgrounds.current, fullBleed: router.ambient) }
             Group {
             if router.ambient {
                 AmbientView(onWake: wake)
@@ -102,8 +103,8 @@ struct TVRoot: View {
                     TVTopBar()
                     Group {
                         if let live = model.space.selection.live { LiveBanner(live) }
-                        else { Color.clear }
-                    }.frame(height: 62 * u, alignment: .top).clipped()
+                        else if router.workspace != .house { Color.clear.frame(height: 62 * u) }
+                    }
                     TVArea(onGoodnight: { router.sheet = .goodnight }).id(router.workspace).transition(.opacity)
                 }
                 .padding(.horizontal, 20).padding(.vertical, 6)   // on top of the system's overscan-safe area
@@ -125,7 +126,7 @@ struct TVRoot: View {
         }
         .onChange(of: night) { _, value in model.comfortScreenNight = !value.isAwake }
         .omarchy(theme, scale: u)
-        .overlay(alignment: .topTrailing) { DemoHouseChip(night: !night.isAwake || router.workspace == .night).padding() }
+        .safeAreaInset(edge: .bottom) { DemoHouseChip(night: !night.isAwake || router.workspace == .night || houseQuiet) }
         .environment(router)
         .animation(.easeOut(duration: 0.2), value: router.workspace)
         .animation(.easeInOut(duration: 0.6), value: night)
@@ -272,7 +273,7 @@ struct TVArea: View {
         switch router.workspace {
         case .home: TelevisionHomeView()
         case .space: MissionControlView(wide: true)
-        case .house: HouseArea(wide: true).frame(maxHeight: .infinity, alignment: .top)
+        case .house: HouseArea(wide: true).environment(\.uiScale, 1.25).frame(maxHeight: .infinity, alignment: .top)
         case .night: NightArea(wide: true).frame(maxHeight: .infinity, alignment: .top)
         case .status: StatusArea(wide: true).frame(maxHeight: .infinity, alignment: .top)
         }

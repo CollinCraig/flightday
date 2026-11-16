@@ -1,6 +1,6 @@
 import Foundation
 
-/// House check (AI-ROADMAP APL-R1), not the Roborock ticket with the same id.
+/// House check: findings reported by Home Assistant (not the robot vacuum feature).
 /// The final docs/house-check.md HA attribute adapter and all wire payloads live here. HA owns findings and validity.
 public struct HouseCheck: Sendable {
     public static let sensorID = "sensor.house_check"

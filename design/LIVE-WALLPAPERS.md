@@ -11,7 +11,7 @@ rule and COORDINATION's load policy.*
 Ambient gets a **Live wallpaper** background behind the fixed clock. It's built in this order:
 1. **our own generative scenes:** Sky now, Starfield, Earth now and Weather now. They're licence-free, work offline and are
    cheap;
-2. **curated public-domain video loops**, pre-encoded on StarkPC and served from our own host;
+2. **curated public-domain video loops**, pre-encoded and served from our own host;
 3. today's muted **Live stream**, which stays its own mode.
 
 Every background carries an honesty credit ("Real footage …" or "Generated …"). Scenes and loops pause or step down on low
@@ -135,7 +135,9 @@ In-app use with credit is fine.
 
 It goes in `media/packs/<pack>/PROVENANCE.md` in the public repo, and in the pack manifest.
 
-### 3.2 Encoding (StarkPC only, via the job wrapper; never on the MacBook)
+### 3.2 Encoding
+
+
 
 - **Loops** (the lead's decision, 14 Nov): **24–30 s** each, seamless, with a 1 s crossfade at the loop point. When a
   budget is tight, lower the bitrate rather than shorten the loop. No audio track. SDR, 8-bit, BT.709. Frame rate
@@ -316,26 +318,11 @@ pause crossfades to the poster over 900 ms. A resume waits for the condition to 
 A credit is never hidden while the background is visible. On dim night screens it's dimmed with the scene. Generated scenes
 never show weather, rain or the ISS without real data behind them (no fake data).
 
-## 12. Tickets (binding; each ships with a CHANGELOG entry to the house TestFlight track and the house APK)
+## 12. Build order
 
-| ID | Ticket | Owner · machine | Needs | Done when |
-|---|---|---|---|---|
-| **R2.21** | The fixed Ambient clock (bug B) | Apps (in progress) · OMA / MBP | — | The PARITY R2.21 capture test passes on every platform |
-| **FE-W16** | **Scenes, web/Android:**<br>• the Background setting, prefs and migration (§1)<br>• the four scenes (§2) and the Automatic choice<br>• the panel and Sony tiers and the frame-time guard (§5)<br>• night (§6), burn-in (§7), pause rules through the native thermal bridge (§8)<br>• credits (§11) and demo defaults (§10) | Sol builder · OMA (gate) | R2.21 | §13 tests 1–4, 6, 7 pass on panel and TV viewports |
-| **FE-A15** | **Scenes, Apple:** iPad, iPhone, Mac, Apple TV. The same scope as FE-W16, plus Low Power Mode, battery, thermal and occlusion (§8), and static widget and Top Shelf posters (§9) | Sol builder · MBP (one heavy job) | R2.21 | §13 tests 1–4, 6, 7 pass on simulators. Battery test on a real iPad when available |
-| **FE-L5** | **Curate and encode packs:** Earth from orbit and Launches (§3.1–3.2), PROVENANCE per clip, variants, posters, manifests | Website & launch · **StarkPC** (job wrapper, VALORANT check) | — | Every clip within budget; PROVENANCE complete; privacy-guard clean |
-| **FE-S12** | **Hosting:** R2 bucket, `media.flightday.app`, headers and CORS, an upload and manifest publish script, the `/privacy` line | Website & launch · MBP (light) | FE-L5 | Manifests resolve; SHA-256 values verify; CORS denies other origins |
-| **FE-W17** | **Video loops, web/Android:** codec choice, download, cache and update (§3.4–3.5), playback at the panel and Sony tiers, hub mirror client | Sol builder · OMA (gate) | FE-W16, FE-S12 | §13 tests 2, 3, 5, 6, 8 pass |
-| **FE-A16** | **Video loops, Apple:** `AVPlayerLooper`, codec choice, background `URLSession` downloads, cache and update, the 4K option on Apple TV | Sol builder · MBP | FE-A15, FE-S12 | §13 tests 2, 3, 5, 6, 8 pass |
-| **FE-B8** | Hub media mirror (optional): `/media/packs/…` cache-through with SHA-256 verify | Home brain · OMA | FE-S12 | Clients prefer the hub when it's configured; works offline after the first fetch |
+The generative scenes ship first, then the video loops; each part ships on its own. §13 has the acceptance tests.
 
-**Order:**
-1. R2.21.
-2. FE-W16 and FE-A15 in parallel, with FE-L5 and FE-S12 in parallel alongside them.
-3. FE-W17 and FE-A16.
-4. FE-B8 whenever it's ready.
 
-Each part ships on its own.
 
 ## 13. Acceptance tests (per platform)
 

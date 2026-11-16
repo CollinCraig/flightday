@@ -1254,6 +1254,7 @@
   async function changeClimate(action, payload) {
     if (A.climatePending) return;
     if (!OW.data.status.connected) return toast('Home Assistant is offline');
+    if(action==='climate.step'&&OW.data.state.climate?.mode==='off')return toast('Choose Heat or Cool to see its setpoint');
     A.climatePending = true; OW.views.update('climate'); if(A.settings)renderSettings();if(A.scheduleOpen)renderSchedule();
     try {
       const result = OW.data.call(action,payload);
@@ -1589,6 +1590,7 @@
       OW.focus.setKb(true);
       const cur = OW.focus.current();
       if (!cur) return OW.focus.enter(true);
+      if(cur.closest('.hb-sheet')&&(cur.tagName==='SUMMARY'||cur.hasAttribute('data-int-act'))){cur.click();return;}
       if (cur.dataset.hold) {
         held = false;
         holdTimer = setTimeout(() => { held = true; act(cur.dataset.hold, null, cur); }, +cur.dataset.holdMs || 700);
@@ -1697,6 +1699,7 @@
     if (minute !== lastMinute) {
       const first = lastMinute === -1;
       lastMinute = minute;
+      OW.houseBoard?.syncSheet();
       if(A.ws==='house'&&!A.ambient&&!A.night&&!document.hidden){const house=document.querySelector('.g-house.on');if(house)OW.houseBoard.update(house);}
       if(alarmActive()){renderAlarmBar();if(A.brief)renderBriefing();}
       if (!first) {
@@ -1738,7 +1741,7 @@
           dp.style.left = OW.clamp(((now - d0) / (18 * 3600000)) * 100, 0, 100).toFixed(2) + '%';
         }
       }
-      if(A.ws==='house'&&!A.night&&!document.hidden && (OW.mode!=='panel'||Math.floor(now/30000)!==A.houseProgressTick)){
+      if(A.ws==='house'&&!A.night&&!document.hidden && (Math.floor(now/30000)!==A.houseProgressTick)){
         A.houseProgressTick=Math.floor(now/30000);const np=OW.data.state.nowPlaying;
         if(np)for(const p of document.querySelectorAll('.g-house [data-progress="np"],.hb-sheet [data-progress="np"]'))p.style.transform='scaleX('+OW.clamp(OW.data.position(np)/(np.durationSec||1),0,1).toFixed(4)+')';
       }

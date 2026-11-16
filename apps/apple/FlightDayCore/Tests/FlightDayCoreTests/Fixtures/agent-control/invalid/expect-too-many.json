@@ -1,0 +1,24 @@
+{
+  "schema": "flightday.action-request/v1",
+  "id": "00000000-0000-4000-8000-000000000011",
+  "nonce": "sample_nonce_0000000001",
+  "issuedAt": "2030-01-01T12:00:00Z",
+  "expiresAt": "2030-01-01T12:05:00Z",
+  "action": "house.ping",
+  "params": {},
+  "reason": "Requested change",
+  "synthetic": false,
+  "expect": {
+    "values": {
+      "lights.sample_lamp.value0": true,
+      "lights.sample_lamp.value1": true,
+      "lights.sample_lamp.value2": true,
+      "lights.sample_lamp.value3": true,
+      "lights.sample_lamp.value4": true,
+      "lights.sample_lamp.value5": true,
+      "lights.sample_lamp.value6": true,
+      "lights.sample_lamp.value7": true,
+      "lights.sample_lamp.value8": true
+    }
+  }
+}

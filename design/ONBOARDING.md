@@ -452,9 +452,10 @@ exists, it replaces that frame. Each frame:
 The claim rests on this test, so nothing about onboarding time is published before it passes (D18).
 
 - **Setup:**
-  - staging HA on the Mac mini, with HACS installed and the integration **not yet** installed;
-  - a fresh iPhone simulator on the MacBook, run as the only heavy job;
-  - a fresh Google TV emulator on Omarchy or StarkPC;
+  - a staging HA, with HACS installed and the integration **not yet** installed;
+  - a fresh iPhone simulator;
+  - a fresh Google TV emulator;
+
   - a tester who hasn't seen the app, given only the site's `/install` page.
 - **Runs:**
   1. iPhone first screen, timed from first launch to S8.

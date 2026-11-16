@@ -2,10 +2,11 @@
 
 *Design lead, 14 November 2026. This contract is binding for FE-H3, FE-H4, FE-W1 and FE-A1.*
 
-- **Schema:** ``contracts/roles.v1.schema.json`` (JSON Schema 2020-12).
+- **Schema:** `contracts/roles.v1.schema.json` (JSON Schema 2020-12).
 - **Conformance fixtures:** [`../fixtures/synthetic-homes/`](../fixtures/synthetic-homes/) (FE-D5).
 - **API:** [Home Assistant API](HA-API-V3.md).
 - **Compatibility:** §9 lists changes to earlier role definitions.
+
 
 ## 1. What it is
 

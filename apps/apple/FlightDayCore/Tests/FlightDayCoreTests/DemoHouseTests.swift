@@ -3,6 +3,21 @@ import Testing
 @testable import FlightDayCore
 
 @Suite struct DemoHouseTests {
+    @Test(arguments: ["ios", "ipados", "macos", "tvos", "watchos"])
+    func observationAgesUseTheDisplayClock(_ platform: String) throws {
+        let f = try DemoHouse.resolved(selection: .init(scenario: .clear, now: monday), platform: platform)
+        for row in f.value["states"].array {
+            let entity = try #require(HAEntity(json: row))
+            let at = try #require(entity.lastUpdated)
+            #expect(at <= f.clock)
+            #expect((300...3600).contains(f.clock.timeIntervalSince(at)))
+        }
+    }
+    @Test func interactiveDemoUsesCurrentTime() throws {
+        let actual = Date.now
+        let f = try DemoFixture.load(selection: .init(scenario: .clear), platform: "ios")
+        #expect(abs(f.clock.timeIntervalSince(actual)) < 30)
+    }
     let monday = DemoTimeResolver.parse("2026-11-16T08:12")!
     @Test(arguments: ["ios", "ipados", "macos", "tvos", "watchos"])
     func alarmClockScenarioNeedsNoDeviceRolesAndTargetsThisScreen(_ platform: String) throws {

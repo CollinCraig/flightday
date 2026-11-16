@@ -4,13 +4,14 @@
 
 - **What it covers:** everything the Flight Day integration (`custom_components/flightday`) exposes to clients, automations
   and the person.
-- **Supersedes:** wake v2 (`WAKE-AND-SNOOZE.md` §8 and `docs/launch-alarm.md`) for every house except the legacy house while it runs
+- **Supersedes:** wake v2 (the YAML-package launch alarm) for every house except an existing v2 installation while it runs
   on `legacy_v2`.
 - **The house config** referred to throughout is `ROLES.md` (FE-D1).
-- **Inputs:** this contract builds in the FE-H8a spike (`spikes/FE-H8a-screen-tokens.md`, HA 2026.11.1).
+- **Inputs:** this contract builds in the FE-H8a screen-token spike against HA 2026.11.1. Its findings are in §1.
+
 
 **Behaviour comes from v2.** Every v2 behaviour carries over unless §11 says it changed. Where this file says
-"as v2", the reference is WAKE-AND-SNOOZE.md §3–§8.
+"as v2", it means the v2 YAML package's behaviour.
 
 ---
 
@@ -418,8 +419,7 @@ So the integration applies the merge, then re-normalises:
 `flightday/action`:
 - **Request:** `{action, data}`.
 - **Actions:** `goodnight`, `snooze`, `up`, `scrub`, `advance`, `back_to_bed`, `wake_now`, `set_override`,
-  `test_alarm`, `set`, **`wake_delay`**, **`wake_cancel`** (§9.11), **`wake_set`** (the launch alarm; AI-ROADMAP
-  §3.6 is normative).
+  `test_alarm`, `set`, **`wake_delay`**, **`wake_cancel`** (§9.11), **`wake_set`** (the launch alarm, below).
 - **Data and results** are the same as §3.
 - **`by`:** for screens, the integration sets it to the caller's screen id. For people, it's their registered screen id, or
   `user:<id>`.
@@ -440,16 +440,49 @@ So the integration applies the merge, then re-normalises:
 |---|---|---|---|
 | `wake_delay` | Exactly one of `minutes` (integer 5–240; added to the **effective wake**, not to now) or `at` (`HH:MM` local on the relevant wake date, which never rolls over, or ISO with `T` and an explicit offset). Optional `force` (bool; bypasses **only** the up-by check) and `dry_run` (bool) | People, admins, and **screens with `alarm: true`** (bedroom screens included; that's the main use). Other screens get `unauthorized` | `{ok: true, wake_at, previous, state_before, ran: [...], warnings: [...]}` or `{ok: false, code, message}` |
 | `wake_cancel` | `{scope: "today"}` (the only value in 3.0), optional `dry_run` | Same | `{ok: true, cancelled: <alarm_id or date>, state_before, next_wake, ran, warnings}` or `{ok: false, code, message}` |
-| `wake_set` | `{date: "YYYY-MM-DD" (today or tomorrow), time: "HH:MM", dry_run}`. Sets that date's one-time wake **earlier** for a confirmed launch alarm; the only earlier path. Checks, codes and copy are in AI-ROADMAP §3.6 | Same | `{ok: true, date, alarm_at, replaces}` or `{ok: false, code, reason, message}`, where `reason` is a deprecated alias of `code` (always equal, one release only; clients read `code`). A dry run returns the same shapes and writes nothing |
+| `wake_set` | `{date: "YYYY-MM-DD" (today or tomorrow), time: "HH:MM", dry_run}`. Sets that date's one-time wake **earlier** for a confirmed launch alarm; the only earlier path. Checks and codes are below | Same | `{ok: true, date, alarm_at, replaces}` or `{ok: false, code, reason, message}`, where `reason` is a deprecated alias of `code` (always equal, one release only; clients read `code`). A dry run returns the same shapes and writes nothing |
 
 - **Identity and limits.** `by` is always the caller's screen id, or `user:<id>`. At most **1 call per 10 s per screen**.
   Each successful call writes one logbook line naming the screen, in the shared time format: "Flight Day: wake delayed to
   10:45 AM (Bedroom TV)" or "Flight Day: today's wake cancelled (Bedroom TV)".
-- **Serialised per house.** A second delay or cancel while one is running gets `busy`. Clients serialise their own calls.
+- **Serialised per house.** A second delay, cancel or set while one is running gets `busy`. Clients serialise their own calls.
 - **`dry_run`** validates and returns the predicted `wake_at` (or `next_wake`), `ran: []` and the predicted `warnings`. It
   writes nothing, emits nothing and logs nothing, and it still honours `busy`.
 - **Error codes** are the same as the house-script contract: `invalid_args`, `no_wake`, `too_soon`, `too_far`,
   `after_up_by` and `busy` (§10). Clients branch on `code`, never on `message`.
+
+**`wake_set`** (the launch alarm: one dated wake, set **earlier**, after a person confirms it; normative here). The
+launch-viewing card decides when to offer it. This action is the only write.
+- **Data:** `date` (`YYYY-MM-DD`, today or tomorrow in house local time), `time` (`HH:MM`), `dry_run` (bool).
+- **Effective wake** for `date` = the `wake_override` if it is set for that date, else that weekday's `wake_<day>`.
+- **Result:**
+  - success: `{ok: true, date, alarm_at, replaces}`. `alarm_at` is local ISO with offset. `replaces` is the same-date
+    override it overwrites, as `HH:MM`, or null;
+  - refusal: `{ok: false, code, reason, message}`. **`reason` is a deprecated alias of `code`**, always equal to it, kept
+    for one release only. Clients read `code`;
+  - a dry run returns exactly these shapes. It reports the same `ok` and `code` the real call would, and writes,
+    emits and logs nothing.
+- **Checks**, in order. The first failure wins. A time exactly at an edge passes:
+
+| `code` | Refused when |
+|---|---|
+| `invalid_args` | `date` or `time` is malformed, or a field is unknown |
+| `bad_date` | `date` is not today or tomorrow (house local) |
+| `alarm_off` | `alarm_enabled` is off |
+| `day_off` | that weekday's `alarm_<day>` is off |
+| `already_ran` | that date's alarm has already run |
+| `too_early` | `time` is before 03:00 |
+| `too_soon` | `time` is less than 15 min from now |
+| `not_before_wake` | `time` is later than that date's effective wake − 15 min. `wake_set` only ever moves a wake **earlier**; moving it later stays `wake_delay` |
+| `override_other_date` | a one-time override is set for another date whose alarm hasn't run. The override holds one date, and a launch alarm never drops someone's other one-time wake |
+| `busy` | another wake action is running (serialised per house, as above) |
+
+- **Success** writes that date's one-time override once. It then logs one logbook line in the shared time format:
+  "Flight Day: launch alarm set for 5:55 AM Tue (Kitchen panel)".
+- **Callers and limits** are the same as `wake_delay`. `capabilities.wake` (§5.1) lists `launch_set` only for callers
+  allowed to use it.
+- **Existing installations** with `legacy_v2` on dispatch it to the configured launch-wake script, which implements this
+  same contract and response (§11).
 
 `flightday/control` (screens only, §1.4):
 - **Request:** `{domain, service, target: {entity_id}, data}`.
@@ -932,6 +965,7 @@ The current mode is still read with `getPowerSavingMode` when the host is known.
 Flight Day "off" and never otherwise. An existing installation can retain its configured picture commands this way,
 with no PSK copied into Flight Day.
 
+
 **Calls.** `POST http://{host}/sony/system`, header `X-Auth-PSK`, body
 `{"method":"setPowerSavingMode","id":52,"params":[{"mode":…}],"version":"1.0"}`. Modes are `off` (normal), `low`, `high`
 and `pictureOff`. Timeout 3 s. Read the mode with `getPowerSavingMode`, and check `getPowerStatus` first: a TV in standby
@@ -1086,7 +1120,7 @@ Websocket errors use these as `code`. Service validation errors use them as `tra
 | `launch_active` | Picture-off refused during this TV's active visible launch |
 | `tv_off`, `tv_in_use` | TV test guard (§9.10) |
 | `invalid_args`, `no_wake`, `too_soon`, `too_far`, `after_up_by`, `busy` | `wake_delay` / `wake_cancel` (§5.4, §9.11). Returned inside `{ok: false, code, message}`, matching the house-script contract |
-| `bad_date`, `alarm_off`, `day_off`, `already_ran`, `too_early`, `not_before_wake`, `override_other_date` (plus `invalid_args`, `too_soon`, `busy`) | `wake_set` (§5.4; AI-ROADMAP §3.6 is normative). Same `{ok: false, code, message}` shape, plus `reason`, a deprecated alias of `code`, for one release |
+| `bad_date`, `alarm_off`, `day_off`, `already_ran`, `too_early`, `not_before_wake`, `override_other_date` (plus `invalid_args`, `too_soon`, `busy`) | `wake_set` (§5.4). Same `{ok: false, code, message}` shape, plus `reason`, a deprecated alias of `code`, for one release |
 | `too_many_screens`, `repair_needed` | Screen limit, and screens from the pre-release shared-user design (§1.2) |
 | `not_ready` | Called before the config entry loaded. Retryable after the `ready` event |
 
@@ -1205,19 +1239,24 @@ until final:**
 - TVs do this **in the background, install-only, never at night, and never while in use**.
 - Apple devices signed in as a person keep their person sign-in.
 
-**Crew.** The importer maps to existing Home Assistant people and never creates people. An unknown or untracked state never means "away". Shared devices and wake schedules remain shared. Per-person data is limited to phone presence and future preferences ([ROLES §3.1](ROLES.md)).
+
+**Crew.** The importer maps to existing Home Assistant people and never creates people. An unknown or untracked state
+never means "away". Shared devices and wake schedules remain shared. Per-person data is limited to phone presence and
+future preferences ([ROLES §3.1](ROLES.md)).
+
 
 **Wake delay, cancel and launch set on existing installations.**
-- With `legacy_v2` on, `wake_delay`, `wake_cancel` and `wake_set` dispatch your configured wake-delay, wake-cancel and launch-wake scripts with
-  `return_response`.
+- With `legacy_v2` on, `wake_delay`, `wake_cancel` and `wake_set` dispatch your configured wake-delay, wake-cancel and
+  launch-wake scripts with `return_response`.
   - They pass the caller's `legacy_id`, or the screen name, as `by`.
   - The script's `service_response` comes back unchanged as the action result, and the codes map 1:1.
 - `launch.next_wake` is read from your configured next-wake sensor.
 - **Screens never call these scripts themselves.** M-C quarantines script calls from screen users.
 
+
 **Switch-over gate:**
 - **Every house screen reports `contract: 3`** in its heartbeat. Until then the engine stays off (dry run).
-- It runs only in a window the owner approves .
+- It runs only in a window the owner approves.
 
 **Afterwards:**
 - The mirror stays on for one release after the switch-over.
@@ -1251,7 +1290,7 @@ until final:**
 
 ## 13. Open items
 
-- **FE-H8** must validate the internal token-minting APIs on each pinned HA version. The Mac mini staging rechecks are still
+- **FE-H8** must validate the internal token-minting APIs on each pinned HA version. The staging rechecks are still
   owed: self-minting, refusal of custom events, read-only service behaviour.
 - **FE-H8 second-agent security review.** Scope: pairing (§7), the `control` proxy (§1.4) and the projections (§6.1).
 - **Speaker-mode liftoff alignment (§9.1)** needs one measurement on a real speaker before we describe its accuracy publicly.

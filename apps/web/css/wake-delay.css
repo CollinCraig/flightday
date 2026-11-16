@@ -1,0 +1,5 @@
+.wake-delay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#000;color:#b37848;animation:none;transition:none}.wake-delay-card{width:min(90vw,880px);padding:24px}.wake-delay h2{font-size:28px}.wake-delay p{font-size:22px;min-height:2em}.wake-delay-actions{display:flex;flex-wrap:wrap;gap:16px}.wake-delay .btn{min-width:130px;min-height:64px;font-size:22px;background:#000;color:#b37848;border:2px solid #3a1811;animation:none;transition:none}.wake-delay .btn:focus{outline:3px solid #b37848;outline-offset:4px}.wake-delay-home{min-height:48px}.wake-delay *{animation:none!important;transition:none!important}
+
+.wake-delay.night,.wake-delay.night .btn{color:#c2502e;background:#000}.wake-delay.night .btn:focus{outline-color:#c2502e}
+
+.wake-delay.night p{color:#9a4428}@media(prefers-contrast:more){.wake-delay.night,.wake-delay.night .btn{color:#e06a3c;border-color:#5a2619}.wake-delay.night p{color:#c2502e}.wake-delay.night .btn:focus{outline-color:#9a4428}}

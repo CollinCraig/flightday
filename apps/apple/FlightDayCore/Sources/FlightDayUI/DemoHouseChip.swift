@@ -12,13 +12,13 @@ public struct DemoHouseChip: View {
                 if compact {
                     Text("Demo").font(.caption).fixedSize(horizontal: true, vertical: false)
                         .padding(.horizontal, 6).padding(.vertical, 2)
-                        .foregroundStyle(night ? Color(red: 0.48, green: 0.12, blue: 0.10) : .primary)
-                        .background(.ultraThinMaterial, in: Capsule())
+                        .foregroundStyle(night ? Color(hex: "e06a3c") : .primary)
+                        .background { if night { Capsule().fill(Color.black) } else { Capsule().fill(.ultraThinMaterial) } }
                 } else {
                     Text(night ? "Demo house" : "Demo house · sample data")
                         .font(.caption).padding(.horizontal, 10).padding(.vertical, 5)
-                        .foregroundStyle(night ? Color(red: 0.48, green: 0.12, blue: 0.10) : .primary)
-                        .background(.ultraThinMaterial, in: Capsule())
+                        .foregroundStyle(night ? Color(hex: "e06a3c") : .primary)
+                        .background { if night { Capsule().fill(Color.black) } else { Capsule().fill(.ultraThinMaterial) } }
                 }
             }
             .buttonStyle(.plain)

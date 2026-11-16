@@ -56,7 +56,7 @@ test('All native/Web product copy is Flight Day, while Linux and wallpaper attri
  const strings=read(res+'values/strings.xml');for(const key of ['app_name','dream_name'])assert.match(strings,new RegExp('<string name="'+key+'">Flight Day(?:[^<]*)</string>'));assert(!strings.includes('Omarchy Wall'));assert.match(read('web/index.html'),/<title>Flight Day<\/title>/);assert.match(read('web/js/app.js'),/Settings — Flight Day/);
  const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(p,e.name)):[path.join(p,e.name)]);
  for(const f of walk('web').filter(f=>/\.(js|css|json|html)$/.test(f)&&f!=='web/house.local.json'))assert(!read(f).includes('Omarchy Wall'),f);
- // FOR-EVERYONE removed the legacy hardcoded demo machine row; retain real Linux/source attribution guards.
+ // The public demo removed the legacy hardcoded demo machine row; retain real Linux/source attribution guards.
  assert(!read('web/js/bgsets.js').includes('Omarchy wallpaper'));if(fs.existsSync('web/house-wallpapers.local.js'))assert(read('web/house-wallpapers.local.js').includes('Omarchy wallpaper'));assert(read('web/js/app.js').includes('a daily brief written on Omarchy'));
 });
 test('Adaptive icons use the approved 66% foreground and same-grid mono layer',()=>{

@@ -1,0 +1,7 @@
+{
+  "grantId": "sample_family",
+  "product": "flightday",
+  "scopes": [
+    "flightday:state:read"
+  ]
+}

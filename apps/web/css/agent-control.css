@@ -1,0 +1,26 @@
+/* Silent agent surfaces inherit Flight Day typography and warm palette. */
+.ag-home:empty,[data-ag-settings]:empty,[data-ag-briefing]:empty{display:none}
+.ag-home{min-height:0;overflow:auto;scrollbar-width:thin}
+.tile-agentControl .tb{overflow:auto}
+.tile-agentControl .ag-home{flex:none;min-height:max-content;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:1rem}
+.ag-home .ag-confirm .btn{display:inline-flex;vertical-align:middle}
+.ag-home>p{margin:.4rem 0;line-height:1.4}
+.ag-home>p .btn{display:inline-flex;min-height:44px;white-space:normal}
+.ag-card{border:1px solid currentColor;border-radius:.7rem;padding:.8rem;margin:.4rem 0;background:var(--panel,rgba(12,14,18,.94));overflow-wrap:anywhere}
+.ag-card h3,.ag-card h4{margin:0 0 .45rem;font-size:1.15em}
+.ag-card p,.ag-settings p{margin:.4rem 0;line-height:1.4}
+.ag-card .btn,.ag-settings>.btn,.ag-warning .btn{margin:.2rem;min-height:44px}
+.ag-fingerprint{font-family:ui-monospace,SFMono-Regular,monospace;font-size:clamp(20px,2.5vw,40px);line-height:1.5;overflow-wrap:anywhere;user-select:all}
+.ag-card input{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.3rem;padding:.5rem;max-width:100%}
+.ag-reason{opacity:.7}.ag-danger{color:#ff9292!important;border-color:currentColor!important}.ag-warning{color:#edc58c}
+.ag-dim{color:#98675b;opacity:.55;background:transparent}.ag-dim .ag-card{background:transparent;border-color:currentColor}.ag-dim *{animation:none!important;transition:none!important;box-shadow:none!important}
+@media(max-width:700px){.ag-home{max-height:none}.ag-fingerprint{font-size:22px}}
+
+/* Agents is a selected integration detail; Back restores the normal settings grid. */
+.mcols:has(.ag-settings){grid-template-columns:minmax(0,1fr)}
+.mcols:has(.ag-settings) .mcol:not(:has(.ag-settings)),.mcol:has(.ag-settings)>.sgroup:not(:has(.ag-settings)),.sgroup:has(.ag-settings)>h3,.sgroup:has(.ag-settings) [data-integrations-root]{display:none}
+.ag-settings .btn{display:inline-flex;white-space:normal}
+.ag-settings .ag-card{max-width:100%;padding:1rem}
+
+.ag-dim .btn{background:transparent;border-color:currentColor;color:inherit}
+.tile-agentControl:has(.ag-dim)>.th{color:#98675b;opacity:.55}

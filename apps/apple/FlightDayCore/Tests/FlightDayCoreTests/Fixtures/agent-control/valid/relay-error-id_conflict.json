@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "id_conflict",
+    "message": "Request refused."
+  }
+}

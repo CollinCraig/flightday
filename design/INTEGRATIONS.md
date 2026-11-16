@@ -112,7 +112,7 @@ Build your own · flightday.app/integrations
 ## 4. Build your own: the public extension API
 
 Four small surfaces are part of contract v3.0. The machine-readable service schemas are in
-``contracts/integrations.v1.schema.json``; FE-H17 generates `services.yaml` from them. They need no Flight Day code changes and work from automations, scripts, or a
+`contracts/integrations.v1.schema.json`; FE-H17 generates `services.yaml` from them. They need no Flight Day code changes and work from automations, scripts, or a
 custom HA integration.
 
 ### 4.1 Role hints: HA labels
@@ -150,7 +150,7 @@ data:
 - **Night lines** appear only in Night → Tonight. They never wake a screen and never make a sound.
 - **Text:** stripped of control characters and trimmed to 80. Flight Day doesn't rewrite it, so follow §5.
 - **Icons** (lines and checks): a fixed vocabulary of 48 semantic names in
-  ``contracts/icons.v1.json``: recycle, trash, calendar, door, leak, thermometer, package, pet,
+  `contracts/icons.v1.json`: recycle, trash, calendar, door, leak, thermometer, package, pet,
   plant, warning and so on. Each client draws them in its own set (the web line set, or SF Symbols on Apple). The rules:
   - **Malformed** (not matching `^(mdi:)?[a-z0-9-]{1,32}$`): `invalid`.
   - **`mdi:` prefix:** stripped, so `mdi:recycle` works.

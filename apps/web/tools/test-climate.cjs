@@ -12,12 +12,12 @@ async function test(name,fn){const s=screen();s.w.eval(source('js/climate.js'));
   const c=s.O.climate.read(fixture(),true,'°F');assert.equal(c.target,null);assert.equal(c.current,72);assert.equal(c.action,'idle');assert.deepEqual(Array.from(c.modes),['off','heat','cool']);assert(c.comfort.enabled&&c.comfort.ready);assert.equal(c.comfort.dayTime,'11:00');assert.equal(c.night.temperatureF,70);
  });
  await test('Temperature fallback converts source units; display conversion preserves native writes',s=>{
-  const states=fixture(),a=states[s.O.climate.entity].attributes;a.current_temperature=null;a.temperature_unit='°C';a.temperature=21;a.min_temp=5;a.max_temp=35;a.target_temp_step=.5;
+  const states=fixture(),a=states[s.O.climate.entity].attributes;states[s.O.climate.entity].state='heat';a.current_temperature=null;a.temperature_unit='°C';a.temperature=21;a.min_temp=5;a.max_temp=35;a.target_temp_step=.5;
   const c=s.O.climate.read(states,true,'°C');assert(Math.abs(c.current-22)<.01);assert.equal(s.O.climate.command('climate.step',{delta:1},c).service_data.temperature,21.5);assert.equal(s.O.climate.fmt(s.O.climate.convert(70,'°F','°C'),'°C'),'21.1°C');
  });
  await test('Setpoint respects reported bounds and step, and rejects missing/offline values',s=>{
   const C=s.O.climate,c=C.read(fixture(),true);assert.throws(()=>C.command('climate.step',{delta:1},c));
-  c.target=94;c.step=1;assert.equal(C.command('climate.step',{delta:1},c).service_data.temperature,95);c.target=95;assert.throws(()=>C.command('climate.step',{delta:1},c));c.available=false;assert.throws(()=>C.command('climate.mode',{mode:'cool'},c));
+  c.target=94;c.step=1;assert.throws(()=>C.command('climate.step',{delta:1},c));c.mode='heat';assert.equal(C.command('climate.step',{delta:1},c).service_data.temperature,95);c.target=95;assert.throws(()=>C.command('climate.step',{delta:1},c));c.available=false;assert.throws(()=>C.command('climate.mode',{mode:'cool'},c));
  });
  await test('Comfort switch and Night/Wake/Day edits write only exact shared helpers within their actual bounds',s=>{
   const C=s.O.climate,c=C.read(fixture(),true);
@@ -51,7 +51,8 @@ async function test(name,fn){const s=screen();s.w.eval(source('js/climate.js'));
   const rows=s.O.views.climateRoutines('test');assert.match(rows,/Night temperature/);assert.match(rows,/Wake temperature/);assert.match(rows,/Day temperature/);assert.match(rows,/Comfort schedule/);assert.match(rows,/Changes to the active period apply now/);assert(!rows.includes(' · Cool · '));assert.equal((rows.match(/70°F/g)||[]).length,2);
  });
  await test('Comfort migration preserves all other wake steps and removes superseded forced-Cool blocks',()=>{
-  const original=JSON.parse(fs.readFileSync(path.join(__dirname,'../ha/wake-v2/scripts.json'))),migrated=JSON.parse(fs.readFileSync(path.join(__dirname,'../ha/comfort/migrated-scripts.json')));
+  // The migration's input is the frozen climate-stage snapshot, not today's evolving wake scripts.
+  const original=JSON.parse(fs.readFileSync(path.join(__dirname,'../ha/climate/scripts.json'))),migrated=JSON.parse(fs.readFileSync(path.join(__dirname,'../ha/comfort/migrated-scripts.json')));
   for(const id of ['goodnight','launch_alarm']){const expected=structuredClone(original[id]);expected.sequence=expected.sequence.filter(step=>!['Optional night temperature','Optional wake temperature'].includes(step.alias));const actual=structuredClone(migrated[id]);
    // FD-H renamed the live/source display description after this historical migration snapshot.
    // Normalize only the product words; every action, field and other description character still compares.

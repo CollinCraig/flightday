@@ -62,6 +62,12 @@ public struct Theme: Identifiable, Hashable, Sendable {
         cyn: Color(hex: "5fd7c9"), mag: Color(hex: "e0a8ff"), onAcc: Color(hex: "0a0700"),
         surface: .console, mono: true, radius: 4, backdropID: Backdrop.dawn.id)
 
+    public static let houseQuiet = Theme(
+        id: "house-quiet", name: "Quiet", bg: .black, bg2: .black, bg3: .black, bg4: .black, sel: .black,
+        line: Color(hex: "3a1811"), dim: Color(hex: "9a4428"), mut: Color(hex: "e06a3c"), fg: Color(hex: "e06a3c"), fg2: Color(hex: "e06a3c"),
+        acc: Color(hex: "e06a3c"), red: Color(hex: "e06a3c"), yel: Color(hex: "e06a3c"), org: Color(hex: "e06a3c"), grn: Color(hex: "e06a3c"), cyn: Color(hex: "e06a3c"), mag: Color(hex: "e06a3c"), onAcc: .black,
+        surface: .console, mono: false, radius: 10, backdropID: Backdrop.liftoff.id)
+
     public static let all: [Theme] = [.tokyoNight, .starship, .liquidGlass, .console]
     public static func named(_ id: String) -> Theme { all.first { $0.id == id } ?? .tokyoNight }
     public var next: Theme { Theme.all[((Theme.all.firstIndex(of: self) ?? 0) + 1) % Theme.all.count] }

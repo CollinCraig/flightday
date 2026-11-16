@@ -1,0 +1,12 @@
+{
+  "stored": 0,
+  "duplicate": 0,
+  "rejected": [
+    {
+      "requestId": "00000000-0000-4000-8000-000000000011",
+      "seq": 0,
+      "code": "seq_stale",
+      "content": "synthetic echoed content"
+    }
+  ]
+}

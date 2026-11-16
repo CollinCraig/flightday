@@ -26,7 +26,7 @@
       return {domain:'climate',service:'set_hvac_mode',target:{entity_id:c.id},service_data:{hvac_mode:p.mode}};
     }
     if(action==='climate.step') {
-      if(!c.available||c.target==null||c.min==null||c.max==null||![-1,1].includes(p.delta))throw Error('Choose Heat or Cool to see its setpoint');
+      if(c.mode==='off'||!c.available||c.target==null||c.min==null||c.max==null||![-1,1].includes(p.delta))throw Error('Choose Heat or Cool to see its setpoint');
       const value=+(O.clamp(c.target+p.delta*c.step,c.min,c.max)).toFixed(2);
       if(value===c.target)throw Error('Setpoint is at its limit');
       return {domain:'climate',service:'set_temperature',target:{entity_id:c.id},service_data:{temperature:value}};

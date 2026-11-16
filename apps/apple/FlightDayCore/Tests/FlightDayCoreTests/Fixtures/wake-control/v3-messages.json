@@ -1,0 +1,172 @@
+{
+  "launch": {
+    "state": "countdown",
+    "alarm_id": "2026-11-15T11:30",
+    "seq": 1,
+    "screens": [
+      "scr_sample"
+    ],
+    "launch_at": "2026-11-15T11:30:00-05:00",
+    "count_at": "2026-11-15T11:20:00-05:00",
+    "next_wake": {
+      "at": "2026-11-15T11:30:00-05:00",
+      "date": "2026-11-15",
+      "source": "weekly",
+      "armed": true,
+      "skipped_today": false,
+      "delay": {
+        "earliest": "2026-11-15T11:11:00-05:00",
+        "latest": "2026-11-15T23:00:00-05:00",
+        "up_by": "2026-11-15T12:00:00-05:00"
+      }
+    }
+  },
+  "delayed_launch": {
+    "state": "idle",
+    "alarm_id": "2026-11-15T11:30",
+    "seq": 9,
+    "screens": [
+      "scr_sample"
+    ],
+    "launch_at": "2026-11-15T11:30:00-05:00",
+    "count_at": "2026-11-15T11:20:00-05:00",
+    "next_wake": {
+      "at": "2026-11-15T12:00:00-05:00",
+      "date": "2026-11-15",
+      "source": "delayed",
+      "armed": true,
+      "skipped_today": false,
+      "delay": {
+        "earliest": "2026-11-15T11:11:00-05:00",
+        "latest": "2026-11-15T23:00:00-05:00",
+        "up_by": "2026-11-15T12:00:00-05:00"
+      }
+    }
+  },
+  "cancelled_launch": {
+    "state": "scrubbed",
+    "alarm_id": "2026-11-15T11:30",
+    "seq": 10,
+    "screens": [
+      "scr_sample"
+    ],
+    "launch_at": "2026-11-15T11:30:00-05:00",
+    "count_at": "2026-11-15T11:20:00-05:00",
+    "next_wake": {
+      "at": "2026-11-16T06:45:00-05:00",
+      "date": "2026-11-16",
+      "source": "weekly",
+      "armed": true,
+      "skipped_today": false,
+      "delay": {
+        "earliest": "2026-11-15T11:11:00-05:00",
+        "latest": "2026-11-15T23:00:00-05:00",
+        "up_by": "2026-11-15T12:00:00-05:00"
+      }
+    }
+  },
+  "delay_request": {
+    "type": "flightday/action",
+    "action": "wake_delay",
+    "data": {
+      "minutes": 30,
+      "force": false,
+      "dry_run": true
+    }
+  },
+  "cancel_request": {
+    "type": "flightday/action",
+    "action": "wake_cancel",
+    "data": {
+      "scope": "today",
+      "dry_run": true
+    }
+  },
+  "delay_response": {
+    "ok": true,
+    "wake_at": "2026-11-15T12:00:00-05:00",
+    "previous": "2026-11-15T11:30:00-05:00",
+    "state_before": "countdown",
+    "ran": [
+      "bedroom_sleep"
+    ],
+    "warnings": [
+      "comfort_not_applied"
+    ]
+  },
+  "cancel_response": {
+    "ok": true,
+    "cancelled": "2026-11-15T11:30",
+    "state_before": "countdown",
+    "next_wake": {
+      "at": "2026-11-16T06:45:00-05:00",
+      "date": "2026-11-16",
+      "source": "weekly",
+      "armed": true,
+      "skipped_today": false,
+      "delay": {
+        "earliest": "2026-11-15T11:11:00-05:00",
+        "latest": "2026-11-15T23:00:00-05:00",
+        "up_by": "2026-11-15T12:00:00-05:00"
+      }
+    },
+    "ran": [
+      "scrub",
+      "bedroom_sleep"
+    ],
+    "warnings": []
+  },
+  "wake_delayed": {
+    "v": 3,
+    "action": "wake_delayed",
+    "alarm_id": "2026-11-15T11:30",
+    "seq": 9,
+    "test": false,
+    "by": "scr_sample",
+    "wake_at": "2026-11-15T12:00:00-05:00",
+    "previous": "2026-11-15T11:30:00-05:00",
+    "state_before": "countdown"
+  },
+  "wake_cancelled": {
+    "v": 3,
+    "action": "wake_cancelled",
+    "alarm_id": "2026-11-15T11:30",
+    "seq": 10,
+    "test": false,
+    "by": "scr_sample",
+    "date": "2026-11-15",
+    "state_before": "countdown",
+    "next_wake": {
+      "at": "2026-11-16T06:45:00-05:00",
+      "date": "2026-11-16",
+      "source": "weekly",
+      "armed": true,
+      "skipped_today": false,
+      "delay": {
+        "earliest": "2026-11-15T11:11:00-05:00",
+        "latest": "2026-11-15T23:00:00-05:00",
+        "up_by": "2026-11-15T12:00:00-05:00"
+      }
+    }
+  },
+  "errors": {
+    "unauthorized": {
+      "id": 7,
+      "type": "result",
+      "success": false,
+      "error": {
+        "code": "unauthorized",
+        "message": "Server message is not client copy"
+      }
+    },
+    "rate_limited": {
+      "id": 7,
+      "type": "result",
+      "success": false,
+      "error": {
+        "code": "rate_limited",
+        "message": "Server message is not client copy"
+      }
+    }
+  }
+}

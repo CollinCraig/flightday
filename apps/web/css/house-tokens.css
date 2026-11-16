@@ -1,0 +1,48 @@
+/* HC-W2, HOUSE-COOLER §6. Deliberately not loaded until HC-W4:
+ * defining c-sub in today's cascade would change existing tertiary text.
+ * Glass/Console tertiary colours are derived from their existing muted roles.
+ * Day surface contrast is tested; glass over arbitrary wallpaper needs device QA. */
+:root, [data-theme="tokyo-night"] {
+  --lit-rgb: 255 207 138;
+  --on-lit: #1d1405;
+  --c-sub: #7d88b0;
+}
+[data-theme="starship"] {
+  --lit-rgb: 255 216 168;
+  --on-lit: #1f1407;
+  --c-sub: #8e8e93;
+}
+[data-theme="liquid-glass"] {
+  --lit-rgb: 255 204 128;
+  --on-lit: #1a1204;
+  --c-sub: #a0a5b5;
+}
+[data-theme="console"] {
+  --lit-rgb: 240 247 212;
+  --on-lit: #0a0700;
+  --c-sub: #8a9a68;
+}
+
+/* Board palette is insulated from the later global :root refresh. */
+[data-theme="starship"] .g-house{
+  --bg-rgb: 28 28 30;  --bg2-rgb: 44 44 46;  --bg3-rgb: 22 22 24;  --bg4-rgb: 14 14 16;  --sel-rgb: 58 58 60;
+  --c-line: #48484a; --c-dim: #6e6e73; --c-mut: #98989d; --c-fg: #e5e5ea; --c-fg2: #f5f5f7;
+  --c-acc: #ff9f0a; --c-red: #ff5f4a; --c-yel: #ffc27a; --c-org: #ff6a3d; --c-grn: #9ad27a; --c-cyn: #a6dcef; --c-mag: #ff8fa3;
+  --on-acc: #161618;
+}
+
+/* Board palette is insulated from the later global :root refresh. */
+[data-theme="liquid-glass"] .g-house{
+  --bg-rgb: 28 30 44;  --bg2-rgb: 255 255 255;  --bg3-rgb: 18 20 32;  --bg4-rgb: 8 9 16;  --sel-rgb: 255 255 255;
+  --c-line: rgb(255 255 255 / .22); --c-dim: rgb(235 240 255 / .42); --c-mut: rgb(235 240 255 / .66); --c-fg: rgb(244 246 255 / .9); --c-fg2: #ffffff;
+  --c-acc: #5ac8fa; --c-red: #ff6b6b; --c-yel: #ffd60a; --c-org: #ff9f0a; --c-grn: #32d74b; --c-cyn: #64d2ff; --c-mag: #bf5af2;
+  --on-acc: #06121c;
+}
+
+/* Board palette is insulated from the later global :root refresh. */
+[data-theme="console"] .g-house{
+  --bg-rgb: 8 10 8;  --bg2-rgb: 18 22 16;  --bg3-rgb: 5 6 5;  --bg4-rgb: 2 3 2;  --sel-rgb: 44 52 36;
+  --c-line: #3c4a2c; --c-dim: #5c6b45; --c-mut: #8a9a68; --c-fg: #c9d6a3; --c-fg2: #f0f7d4;
+  --c-acc: #ffb000; --c-red: #ff5f3d; --c-yel: #ffd75e; --c-org: #ffb000; --c-grn: #7ee04b; --c-cyn: #5fd7c9; --c-mag: #e0a8ff;
+  --on-acc: #0a0700;
+}

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "fingerprint_mismatch",
+    "message": "The request does not match.",
+    "path": ""
+  }
+}

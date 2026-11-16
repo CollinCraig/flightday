@@ -1,6 +1,13 @@
 import SwiftUI
 import FlightDayCore
 
+public extension AppModel {
+    var houseBoardQuiet: Bool {
+        comfortScreenNight || GoodnightPolicy.night(sleeping: home.sleepMode, personal: false,
+            bedroom: RolesStore.current.isBedroomScreen(screen.wakeScreenID), now: DisplayClock.now)
+    }
+}
+
 public struct HouseAppliances: View {
     @Environment(AppModel.self) private var model
     @Environment(\.theme) private var theme
@@ -201,17 +208,26 @@ public struct HouseRoomBoard: View {
     @Environment(\.theme) private var t
     @Environment(\.uiScale) private var u
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.colorSchemeContrast) private var contrast
     @State private var boardWidth: CGFloat = 0
     @State private var selected: String?
     @FocusState private var focusedRoom: String?
     public init(wide: Bool) { self.wide = wide }
     private var projection: HouseRooms { HouseRooms(model: model.home.flightDayModel, states: model.home.entities) }
-    private var quiet: Bool { model.home.sleepMode || model.comfortScreenNight }
+    private var quiet: Bool { model.houseBoardQuiet }
+    private var ink: Color { quiet ? Color(hex: "e06a3c") : t.fg2 }
+    private var television: Bool {
+        #if os(tvOS)
+        true
+        #else
+        false
+        #endif
+    }
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12 * u) {
                 vitals
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12 * u), count: wide && !typeSize.isAccessibilitySize ? (boardWidth > 900 ? 3 : 2) : 1), spacing: 12 * u) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12 * u, alignment: .top), count: wide && !typeSize.isAccessibilitySize ? (boardWidth > 900 ? 3 : 2) : 1), spacing: 12 * u) {
                     ForEach(projection.rooms) { room in
                         if wide {
                             Button { selected = room.id } label: { roomCard(room) }
@@ -226,15 +242,22 @@ public struct HouseRoomBoard: View {
                     }
                 }
                 HStack {
-                    detailButton(quiet ? "Climate" : "Cabin climate", "climate")
+                    if quiet { Text("Climate · " + climateSummary(model.home.entities[role: RolesStore.current.roles.thermostat])).ofont(.body).foregroundStyle(ink) }
+                    else { detailButton("Cabin climate", "climate") }
                     detailButton("Cameras", "cameras")
                     detailButton("All controls", "controls")
+                    #if os(tvOS)
+                    if !model.home.scenes.isEmpty { detailButton("Scenes", "scenes") }
+                    if model.home.nowPlaying != nil && !quiet { detailButton("Now playing", "controls") }
+                    #endif
                 }
+                #if !os(tvOS)
                 if !model.home.scenes.isEmpty { detailButton("Scenes", "scenes") }
-                if model.home.nowPlaying != nil { NowPlayingTile() }
+                if model.home.nowPlaying != nil && !quiet { detailButton("Now playing", "controls") }
+                #endif
                 if projection.rooms.isEmpty { LightsTile(limit: Int.max); MediaGroups() }
-            }.padding(.bottom, 20)
-        }.accessibilityIdentifier("house-room-board")
+            }.padding(.bottom, 20).foregroundStyle(ink)
+        }.background(quiet ? Color.black : Color.clear).accessibilityIdentifier("house-room-board")
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { boardWidth = $0 }
         .sheet(isPresented: Binding(get: { selected != nil }, set: { if !$0 { selected = nil } })) {
             ScrollView {
@@ -273,14 +296,18 @@ public struct HouseRoomBoard: View {
         Button(title) { selected = id }.ofont(.body).buttonStyle(OButtonStyle(padded: true))
             .accessibilityIdentifier("house-detail-" + id)
     }
-    private func vital(_ title: String, _ value: String, _ caption: String, _ destination: String) -> some View {
-        Button { selected = destination } label: {
-            VStack(alignment: .leading, spacing: 5) {
-                Text(title).ofont(.secondary, .semibold)
-                Text(value).ofont(.title, .bold, mono: true)
-                Text(caption).ofont(.secondary).fixedSize(horizontal: false, vertical: true)
-            }.frame(maxWidth: .infinity, alignment: .leading).padding(12)
-        }.buttonStyle(OButtonStyle()).accessibilityIdentifier("house-vital-" + destination)
+    @ViewBuilder private func vital(_ title: String, _ value: String, _ caption: String, _ destination: String) -> some View {
+        let content = VStack(alignment: .leading, spacing: 5) {
+            Text(title).ofont(.secondary, .semibold)
+            Text(value).ofont(.title, .bold, mono: title != "Security")
+            Text(caption).ofont(.secondary).lineLimit(3).frame(maxWidth: .infinity, alignment: .leading)
+        }.frame(maxWidth: .infinity, minHeight: wide ? 135 : 125, alignment: .topLeading).padding(12).foregroundStyle(ink).background(quiet ? Color.black : t.bg)
+        if quiet && destination == "climate" {
+            content.accessibilityIdentifier("house-vital-" + destination)
+        } else {
+            Button { selected = destination } label: { content }
+                .buttonStyle(OButtonStyle()).accessibilityIdentifier("house-vital-" + destination)
+        }
     }
     private func climateSummary(_ entity: HAEntity?) -> String {
         guard let entity, !entity.isUnavailable else { return "Thermostat unavailable" }
@@ -289,7 +316,7 @@ public struct HouseRoomBoard: View {
     }
     private var vitals: some View {
         let roles = model.home.flightDayModel["config"]["roles"]
-        return LazyVGrid(columns: [GridItem(.adaptive(minimum: wide ? 190 * u : 140 * u))], alignment: .leading, spacing: 10) {
+        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), alignment: .top), count: wide && !typeSize.isAccessibilitySize ? 4 : 2), alignment: .leading, spacing: 10) {
             if let id = roles["thermostat"].string {
                 let entity = model.home.entities[id]
                 vital("Inside", entity?.isUnavailable == false ? entity?["current_temperature"].double.map { "\(Int($0.rounded()))°" } ?? "—" : "—", climateSummary(entity), "climate")
@@ -310,22 +337,39 @@ public struct HouseRoomBoard: View {
             ForEach(Array(room.readings.enumerated()), id: \.offset) { _, reading in
                 if let id = reading.temperature, let e = model.home.entities[id], !e.isUnavailable,
                    let value = reading.atThermostat ? e["current_temperature"].double : Double(e.state) {
-                    Text("\(Int(value.rounded()))°" + (reading.humidity.flatMap { model.home.entities[$0] }.flatMap { Double($0.state) }.map { " · \(Int($0))%" } ?? "") + (reading.atThermostat ? " · at thermostat" : "")).ofont(.body, .bold, mono: true)
+                    Text("\(Int(value.rounded()))°" + (reading.humidity.flatMap { model.home.entities[$0] }.flatMap { Double($0.state) }.map { " · \(Int($0))%" } ?? "") + (reading.atThermostat ? " · at thermostat" : "")).ofont(.body, .bold)
                     if let at = e.lastUpdated { Text("as of " + Fmt.time(at)).ofont(.secondary) }
                 }
             }
-            Text("\(room.lights.filter(\.on).count) of \(room.lights.count) lights on").ofont(.secondary)
-            if wide { ForEach(room.cardLights) { d in Text(d.shortName + " · " + (d.on ? d.kind == "switch" ? "On" : "\(Int(d.level.rounded()))%" : "Off")).ofont(.secondary).lineLimit(2) } }
-            ForEach(room.cardDevices) { d in Text(d.shortName + " · " + (d.state ?? "Unavailable")).ofont(.secondary).lineLimit(2) }
-            if room.overflow > 0 { Text("+ \(room.overflow) more ›").ofont(.secondary) }
-        }.foregroundStyle(t.fg2).frame(maxWidth: .infinity, alignment: .leading).padding(14 * u)
-            .background(quiet ? Color.clear : room.lit ? t.lit.opacity(0.05 + 0.13 * Double(room.strength) / 100) : t.bg2.opacity(t.tileAlpha), in: RoundedRectangle(cornerRadius: t.radius))
+            Text(room.lights.contains(where: \.on) ? "\(room.lights.filter(\.on).count) of \(room.lights.count) \(room.lights.count == 1 ? "light" : "lights") on" : "Off").ofont(.secondary)
+            if wide { ForEach(room.cardLights.prefix(television ? 2 : 3)) { d in
+                HStack { Text(d.shortName); Spacer(); Text(d.on ? d.kind == "switch" || quiet ? "On" : "\(Int(d.level.rounded()))%" : "Off").bold() }
+                    .ofont(.secondary).padding(6).foregroundStyle(d.on && !quiet ? t.onLit : ink)
+                    .background(d.on && !quiet ? t.lit : Color.clear, in: RoundedRectangle(cornerRadius: 6))
+            } }
+            ForEach(room.cardDevices.prefix(television ? 0 : 2)) { d in Text(d.shortName + " · " + (d.state ?? "Unavailable")).ofont(.secondary).lineLimit(2) }
+            let more = room.overflow + (television ? room.cardDevices.count + max(0, room.cardLights.count - 2) : 0)
+            if more > 0 { Text("+ \(more) more ›").ofont(.secondary) }
+        }.foregroundStyle(ink).frame(maxWidth: .infinity, minHeight: wide ? (television ? 240 : 210) : 0, alignment: .topLeading).padding(television ? 10 : 14 * u)
+            .background {
+                RoundedRectangle(cornerRadius: t.radius).fill(quiet ? Color.black : t.bg)
+                if room.lit && !quiet {
+                    RoundedRectangle(cornerRadius: t.radius).fill(LinearGradient(stops: [.init(color: t.lit.opacity(0.05 + 0.13 * Double(room.strength) / 100), location: 0), .init(color: .clear, location: 0.58)], startPoint: .top, endPoint: .bottom))
+                }
+            }
             .overlay(alignment: .top) { if room.lit && !quiet { Rectangle().fill(t.lit).frame(height: 4) } }
             .accessibilityElement(children: .combine)
     }
     @ViewBuilder private func light(_ device: HouseRooms.Device) -> some View {
         if let entity = model.home.entities[device.id] {
-            if model.home.canControl(device.id) { LightRow(entity).frame(minHeight: 44) }
+            if model.home.canControl(device.id) {
+                if quiet {
+                    Button(device.shortName + " · " + (device.on ? "On" : "Off")) { Task { await model.home.toggle(entity) } }
+                        .ofont(.body).buttonStyle(OButtonStyle(padded: true)).frame(minHeight: 44)
+                        .accessibilityLabel(entity.name + ", " + (device.on ? "On" : "Off"))
+                        .accessibilityHint(device.on ? "Turn off" : "Turn on")
+                } else { LightRow(entity).frame(minHeight: 44) }
+            }
             else { Text(device.shortName + " · " + (device.on ? "On" : "Off")).ofont(.body) }
         }
     }
@@ -341,5 +385,21 @@ public struct HouseRoomBoard: View {
                 }
             }
         }
+    }
+}
+
+public struct HouseWatchVitals: View {
+    @Environment(AppModel.self) private var model
+    public init() {}
+    public var body: some View {
+        let roles = model.home.flightDayModel["config"]["roles"]
+        VStack(alignment: .leading, spacing: 4) {
+            if let id = roles["thermostat"].string, let e = model.home.entities[id] {
+                Text("Inside · " + (e.isUnavailable ? "Unavailable" : e["current_temperature"].double.map { "\(Int($0.rounded()))°" } ?? "Unavailable"))
+            }
+            if !model.home.lights.isEmpty { Text("Lights · \(model.home.lightsOn) of \(model.home.lights.count) on") }
+            if let id = roles["security"].string, let e = model.home.entities[id] { Text("Security · " + e.state.replacingOccurrences(of: "_", with: " ").capitalized) }
+            if !model.home.flightDayModel["checks"].isNull { Text("House check · \(model.home.checks.count)") }
+        }.ofont(.secondary).accessibilityIdentifier("house-watch-vitals")
     }
 }

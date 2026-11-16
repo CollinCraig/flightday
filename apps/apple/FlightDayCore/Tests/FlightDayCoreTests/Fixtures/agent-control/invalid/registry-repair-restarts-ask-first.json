@@ -1,0 +1,15 @@
+{
+  "id": "sample_agent",
+  "name": "Sample agent",
+  "kind": "relay",
+  "clientId": "sample_client",
+  "grantFamilies": [
+    "sample_family_renewed"
+  ],
+  "enabled": true,
+  "askFirst": true,
+  "askFirstUntil": "2030-02-02T12:00:00Z",
+  "pausedUntil": null,
+  "createdAt": "2030-01-01T12:00:00Z",
+  "pairedAt": "2030-01-31T12:00:00Z"
+}

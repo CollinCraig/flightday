@@ -1,0 +1,38 @@
+{
+  "contract": "HA-W1 cancel; recorded from the Home brain draft, not a live call",
+  "preview": {
+    "request": {
+      "by": "Apple TV",
+      "scope": "today",
+      "dry_run": true
+    },
+    "response": {
+      "ok": true,
+      "cancelled_wake": "2026-11-15T11:30:00-05:00",
+      "ran": [],
+      "warnings": []
+    }
+  },
+  "confirm": {
+    "request": {
+      "by": "Apple TV",
+      "scope": "today",
+      "dry_run": false
+    },
+    "response": {
+      "ok": true,
+      "cancelled_wake": "2026-11-15T11:30:00-05:00",
+      "ran": [
+        "scrub",
+        "back_to_bed"
+      ],
+      "warnings": [
+        "comfort_not_restored"
+      ]
+    }
+  },
+  "error": {
+    "ok": false,
+    "code": "no_wake"
+  }
+}

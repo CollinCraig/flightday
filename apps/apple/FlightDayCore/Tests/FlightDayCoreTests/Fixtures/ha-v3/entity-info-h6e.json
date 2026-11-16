@@ -1,0 +1,1673 @@
+{
+  "provenance": "Authored Apple replay cases from HA-API-V3 section 6 and flightday-ha bd29625 client notes/tests; not live HA recordings. Canonical examples remain unchanged.",
+  "core_entities": [
+    "alarm_control_panel.demo",
+    "calendar.agenda",
+    "calendar.wake",
+    "sensor.feels_like",
+    "todo.demo",
+    "weather.demo"
+  ],
+  "module_cases": [
+    {
+      "module": "comfort_schedule",
+      "gated_entities": [
+        "climate.demo",
+        "sensor.thermostat",
+        "sensor.indoor"
+      ],
+      "steps": [
+        {
+          "enabled": false,
+          "revision": 42,
+          "kind": "model",
+          "roles": {
+            "weather": [
+              "weather.demo",
+              "open_meteo"
+            ],
+            "weather_feels_like": "sensor.feels_like",
+            "agenda_calendars": [
+              "calendar.agenda"
+            ],
+            "wake_rule_calendars": [
+              "calendar.wake"
+            ],
+            "due": [
+              "todo.demo"
+            ],
+            "security": "alarm_control_panel.demo"
+          },
+          "entity_info": {
+            "weather.demo": {
+              "name": "Demo weather",
+              "domain": "weather",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.feels_like": {
+              "name": "Feels like",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.agenda": {
+              "name": "Agenda",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.wake": {
+              "name": "Wake calendar",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "todo.demo": {
+              "name": "Due",
+              "domain": "todo",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "alarm_control_panel.demo": {
+              "name": "Security",
+              "domain": "alarm_control_panel",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            }
+          },
+          "integrations": [
+            {
+              "id": "comfort_schedule",
+              "name": "Comfort schedule",
+              "kind": "builtin",
+              "provider": "flightday",
+              "enabled": false,
+              "status": "off",
+              "summary": "Sample integration"
+            }
+          ]
+        },
+        {
+          "enabled": true,
+          "revision": 43,
+          "kind": "model",
+          "roles": {
+            "weather": [
+              "weather.demo",
+              "open_meteo"
+            ],
+            "weather_feels_like": "sensor.feels_like",
+            "agenda_calendars": [
+              "calendar.agenda"
+            ],
+            "wake_rule_calendars": [
+              "calendar.wake"
+            ],
+            "due": [
+              "todo.demo"
+            ],
+            "security": "alarm_control_panel.demo",
+            "thermostat": "climate.demo",
+            "thermostat_sensor": "sensor.thermostat",
+            "indoor_temperature": [
+              {
+                "temperature": "sensor.indoor",
+                "humidity": null,
+                "area": "demo_room",
+                "weight": 1
+              }
+            ]
+          },
+          "entity_info": {
+            "weather.demo": {
+              "name": "Demo weather",
+              "domain": "weather",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.feels_like": {
+              "name": "Feels like",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.agenda": {
+              "name": "Agenda",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.wake": {
+              "name": "Wake calendar",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "todo.demo": {
+              "name": "Due",
+              "domain": "todo",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "alarm_control_panel.demo": {
+              "name": "Security",
+              "domain": "alarm_control_panel",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "climate.demo": {
+              "name": "Demo",
+              "domain": "climate",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.thermostat": {
+              "name": "Thermostat",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.indoor": {
+              "name": "Indoor",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            }
+          },
+          "integrations": [
+            {
+              "id": "comfort_schedule",
+              "name": "Comfort schedule",
+              "kind": "builtin",
+              "provider": "flightday",
+              "enabled": true,
+              "status": "on",
+              "summary": "Sample integration"
+            }
+          ]
+        },
+        {
+          "enabled": false,
+          "revision": 44,
+          "kind": "model",
+          "roles": {
+            "weather": [
+              "weather.demo",
+              "open_meteo"
+            ],
+            "weather_feels_like": "sensor.feels_like",
+            "agenda_calendars": [
+              "calendar.agenda"
+            ],
+            "wake_rule_calendars": [
+              "calendar.wake"
+            ],
+            "due": [
+              "todo.demo"
+            ],
+            "security": "alarm_control_panel.demo"
+          },
+          "entity_info": {
+            "weather.demo": {
+              "name": "Demo weather",
+              "domain": "weather",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.feels_like": {
+              "name": "Feels like",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.agenda": {
+              "name": "Agenda",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.wake": {
+              "name": "Wake calendar",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "todo.demo": {
+              "name": "Due",
+              "domain": "todo",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "alarm_control_panel.demo": {
+              "name": "Security",
+              "domain": "alarm_control_panel",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            }
+          },
+          "integrations": [
+            {
+              "id": "comfort_schedule",
+              "name": "Comfort schedule",
+              "kind": "builtin",
+              "provider": "flightday",
+              "enabled": false,
+              "status": "off",
+              "summary": "Sample integration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "smart_comfort",
+      "gated_entities": [
+        "climate.demo",
+        "sensor.thermostat",
+        "sensor.indoor"
+      ],
+      "steps": [
+        {
+          "enabled": false,
+          "revision": 42,
+          "kind": "model",
+          "roles": {
+            "weather": [
+              "weather.demo",
+              "open_meteo"
+            ],
+            "weather_feels_like": "sensor.feels_like",
+            "agenda_calendars": [
+              "calendar.agenda"
+            ],
+            "wake_rule_calendars": [
+              "calendar.wake"
+            ],
+            "due": [
+              "todo.demo"
+            ],
+            "security": "alarm_control_panel.demo"
+          },
+          "entity_info": {
+            "weather.demo": {
+              "name": "Demo weather",
+              "domain": "weather",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.feels_like": {
+              "name": "Feels like",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.agenda": {
+              "name": "Agenda",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.wake": {
+              "name": "Wake calendar",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "todo.demo": {
+              "name": "Due",
+              "domain": "todo",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "alarm_control_panel.demo": {
+              "name": "Security",
+              "domain": "alarm_control_panel",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            }
+          },
+          "integrations": [
+            {
+              "id": "smart_comfort",
+              "name": "Smart comfort",
+              "kind": "builtin",
+              "provider": "flightday",
+              "enabled": false,
+              "status": "off",
+              "summary": "Sample integration"
+            }
+          ]
+        },
+        {
+          "enabled": true,
+          "revision": 43,
+          "kind": "model",
+          "roles": {
+            "weather": [
+              "weather.demo",
+              "open_meteo"
+            ],
+            "weather_feels_like": "sensor.feels_like",
+            "agenda_calendars": [
+              "calendar.agenda"
+            ],
+            "wake_rule_calendars": [
+              "calendar.wake"
+            ],
+            "due": [
+              "todo.demo"
+            ],
+            "security": "alarm_control_panel.demo",
+            "thermostat": "climate.demo",
+            "thermostat_sensor": "sensor.thermostat",
+            "indoor_temperature": [
+              {
+                "temperature": "sensor.indoor",
+                "humidity": null,
+                "area": "demo_room",
+                "weight": 1
+              }
+            ]
+          },
+          "entity_info": {
+            "weather.demo": {
+              "name": "Demo weather",
+              "domain": "weather",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.feels_like": {
+              "name": "Feels like",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.agenda": {
+              "name": "Agenda",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.wake": {
+              "name": "Wake calendar",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "todo.demo": {
+              "name": "Due",
+              "domain": "todo",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "alarm_control_panel.demo": {
+              "name": "Security",
+              "domain": "alarm_control_panel",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "climate.demo": {
+              "name": "Demo",
+              "domain": "climate",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.thermostat": {
+              "name": "Thermostat",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.indoor": {
+              "name": "Indoor",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            }
+          },
+          "integrations": [
+            {
+              "id": "smart_comfort",
+              "name": "Smart comfort",
+              "kind": "builtin",
+              "provider": "flightday",
+              "enabled": true,
+              "status": "on",
+              "summary": "Sample integration"
+            }
+          ]
+        },
+        {
+          "enabled": false,
+          "revision": 44,
+          "kind": "model",
+          "roles": {
+            "weather": [
+              "weather.demo",
+              "open_meteo"
+            ],
+            "weather_feels_like": "sensor.feels_like",
+            "agenda_calendars": [
+              "calendar.agenda"
+            ],
+            "wake_rule_calendars": [
+              "calendar.wake"
+            ],
+            "due": [
+              "todo.demo"
+            ],
+            "security": "alarm_control_panel.demo"
+          },
+          "entity_info": {
+            "weather.demo": {
+              "name": "Demo weather",
+              "domain": "weather",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.feels_like": {
+              "name": "Feels like",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.agenda": {
+              "name": "Agenda",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.wake": {
+              "name": "Wake calendar",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "todo.demo": {
+              "name": "Due",
+              "domain": "todo",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "alarm_control_panel.demo": {
+              "name": "Security",
+              "domain": "alarm_control_panel",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            }
+          },
+          "integrations": [
+            {
+              "id": "smart_comfort",
+              "name": "Smart comfort",
+              "kind": "builtin",
+              "provider": "flightday",
+              "enabled": false,
+              "status": "off",
+              "summary": "Sample integration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "room_sensors",
+      "gated_entities": [
+        "climate.demo",
+        "sensor.thermostat",
+        "sensor.indoor"
+      ],
+      "steps": [
+        {
+          "enabled": false,
+          "revision": 42,
+          "kind": "model",
+          "roles": {
+            "weather": [
+              "weather.demo",
+              "open_meteo"
+            ],
+            "weather_feels_like": "sensor.feels_like",
+            "agenda_calendars": [
+              "calendar.agenda"
+            ],
+            "wake_rule_calendars": [
+              "calendar.wake"
+            ],
+            "due": [
+              "todo.demo"
+            ],
+            "security": "alarm_control_panel.demo"
+          },
+          "entity_info": {
+            "weather.demo": {
+              "name": "Demo weather",
+              "domain": "weather",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.feels_like": {
+              "name": "Feels like",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.agenda": {
+              "name": "Agenda",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.wake": {
+              "name": "Wake calendar",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "todo.demo": {
+              "name": "Due",
+              "domain": "todo",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "alarm_control_panel.demo": {
+              "name": "Security",
+              "domain": "alarm_control_panel",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            }
+          },
+          "integrations": [
+            {
+              "id": "room_sensors",
+              "name": "Room sensors",
+              "kind": "builtin",
+              "provider": "flightday",
+              "enabled": false,
+              "status": "off",
+              "summary": "Sample integration"
+            }
+          ]
+        },
+        {
+          "enabled": true,
+          "revision": 43,
+          "kind": "model",
+          "roles": {
+            "weather": [
+              "weather.demo",
+              "open_meteo"
+            ],
+            "weather_feels_like": "sensor.feels_like",
+            "agenda_calendars": [
+              "calendar.agenda"
+            ],
+            "wake_rule_calendars": [
+              "calendar.wake"
+            ],
+            "due": [
+              "todo.demo"
+            ],
+            "security": "alarm_control_panel.demo",
+            "thermostat": "climate.demo",
+            "thermostat_sensor": "sensor.thermostat",
+            "indoor_temperature": [
+              {
+                "temperature": "sensor.indoor",
+                "humidity": null,
+                "area": "demo_room",
+                "weight": 1
+              }
+            ]
+          },
+          "entity_info": {
+            "weather.demo": {
+              "name": "Demo weather",
+              "domain": "weather",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.feels_like": {
+              "name": "Feels like",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.agenda": {
+              "name": "Agenda",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.wake": {
+              "name": "Wake calendar",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "todo.demo": {
+              "name": "Due",
+              "domain": "todo",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "alarm_control_panel.demo": {
+              "name": "Security",
+              "domain": "alarm_control_panel",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "climate.demo": {
+              "name": "Demo",
+              "domain": "climate",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.thermostat": {
+              "name": "Thermostat",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.indoor": {
+              "name": "Indoor",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            }
+          },
+          "integrations": [
+            {
+              "id": "room_sensors",
+              "name": "Room sensors",
+              "kind": "builtin",
+              "provider": "flightday",
+              "enabled": true,
+              "status": "on",
+              "summary": "Sample integration"
+            }
+          ]
+        },
+        {
+          "enabled": false,
+          "revision": 44,
+          "kind": "model",
+          "roles": {
+            "weather": [
+              "weather.demo",
+              "open_meteo"
+            ],
+            "weather_feels_like": "sensor.feels_like",
+            "agenda_calendars": [
+              "calendar.agenda"
+            ],
+            "wake_rule_calendars": [
+              "calendar.wake"
+            ],
+            "due": [
+              "todo.demo"
+            ],
+            "security": "alarm_control_panel.demo"
+          },
+          "entity_info": {
+            "weather.demo": {
+              "name": "Demo weather",
+              "domain": "weather",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.feels_like": {
+              "name": "Feels like",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.agenda": {
+              "name": "Agenda",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.wake": {
+              "name": "Wake calendar",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "todo.demo": {
+              "name": "Due",
+              "domain": "todo",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "alarm_control_panel.demo": {
+              "name": "Security",
+              "domain": "alarm_control_panel",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            }
+          },
+          "integrations": [
+            {
+              "id": "room_sensors",
+              "name": "Room sensors",
+              "kind": "builtin",
+              "provider": "flightday",
+              "enabled": false,
+              "status": "off",
+              "summary": "Sample integration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "cameras",
+      "gated_entities": [
+        "camera.demo",
+        "binary_sensor.doorbell"
+      ],
+      "steps": [
+        {
+          "enabled": false,
+          "revision": 42,
+          "kind": "model",
+          "roles": {
+            "weather": [
+              "weather.demo",
+              "open_meteo"
+            ],
+            "weather_feels_like": "sensor.feels_like",
+            "agenda_calendars": [
+              "calendar.agenda"
+            ],
+            "wake_rule_calendars": [
+              "calendar.wake"
+            ],
+            "due": [
+              "todo.demo"
+            ],
+            "security": "alarm_control_panel.demo"
+          },
+          "entity_info": {
+            "weather.demo": {
+              "name": "Demo weather",
+              "domain": "weather",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.feels_like": {
+              "name": "Feels like",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.agenda": {
+              "name": "Agenda",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.wake": {
+              "name": "Wake calendar",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "todo.demo": {
+              "name": "Due",
+              "domain": "todo",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "alarm_control_panel.demo": {
+              "name": "Security",
+              "domain": "alarm_control_panel",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            }
+          },
+          "integrations": [
+            {
+              "id": "cameras",
+              "name": "Cameras",
+              "kind": "builtin",
+              "provider": "flightday",
+              "enabled": false,
+              "status": "off",
+              "summary": "Sample integration"
+            }
+          ]
+        },
+        {
+          "enabled": true,
+          "revision": 43,
+          "kind": "model",
+          "roles": {
+            "weather": [
+              "weather.demo",
+              "open_meteo"
+            ],
+            "weather_feels_like": "sensor.feels_like",
+            "agenda_calendars": [
+              "calendar.agenda"
+            ],
+            "wake_rule_calendars": [
+              "calendar.wake"
+            ],
+            "due": [
+              "todo.demo"
+            ],
+            "security": "alarm_control_panel.demo",
+            "cameras": [
+              {
+                "entity": "camera.demo",
+                "slot": "other",
+                "last_event": null,
+                "battery": false
+              }
+            ],
+            "doorbell": "binary_sensor.doorbell"
+          },
+          "entity_info": {
+            "weather.demo": {
+              "name": "Demo weather",
+              "domain": "weather",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.feels_like": {
+              "name": "Feels like",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.agenda": {
+              "name": "Agenda",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.wake": {
+              "name": "Wake calendar",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "todo.demo": {
+              "name": "Due",
+              "domain": "todo",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "alarm_control_panel.demo": {
+              "name": "Security",
+              "domain": "alarm_control_panel",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "camera.demo": {
+              "name": "Demo",
+              "domain": "camera",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "binary_sensor.doorbell": {
+              "name": "Doorbell",
+              "domain": "binary_sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            }
+          },
+          "integrations": [
+            {
+              "id": "cameras",
+              "name": "Cameras",
+              "kind": "builtin",
+              "provider": "flightday",
+              "enabled": true,
+              "status": "on",
+              "summary": "Sample integration"
+            }
+          ]
+        },
+        {
+          "enabled": false,
+          "revision": 44,
+          "kind": "model",
+          "roles": {
+            "weather": [
+              "weather.demo",
+              "open_meteo"
+            ],
+            "weather_feels_like": "sensor.feels_like",
+            "agenda_calendars": [
+              "calendar.agenda"
+            ],
+            "wake_rule_calendars": [
+              "calendar.wake"
+            ],
+            "due": [
+              "todo.demo"
+            ],
+            "security": "alarm_control_panel.demo"
+          },
+          "entity_info": {
+            "weather.demo": {
+              "name": "Demo weather",
+              "domain": "weather",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.feels_like": {
+              "name": "Feels like",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.agenda": {
+              "name": "Agenda",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.wake": {
+              "name": "Wake calendar",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "todo.demo": {
+              "name": "Due",
+              "domain": "todo",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "alarm_control_panel.demo": {
+              "name": "Security",
+              "domain": "alarm_control_panel",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            }
+          },
+          "integrations": [
+            {
+              "id": "cameras",
+              "name": "Cameras",
+              "kind": "builtin",
+              "provider": "flightday",
+              "enabled": false,
+              "status": "off",
+              "summary": "Sample integration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "vacuum",
+      "gated_entities": [
+        "vacuum.demo",
+        "image.demo"
+      ],
+      "steps": [
+        {
+          "enabled": false,
+          "revision": 42,
+          "kind": "model",
+          "roles": {
+            "weather": [
+              "weather.demo",
+              "open_meteo"
+            ],
+            "weather_feels_like": "sensor.feels_like",
+            "agenda_calendars": [
+              "calendar.agenda"
+            ],
+            "wake_rule_calendars": [
+              "calendar.wake"
+            ],
+            "due": [
+              "todo.demo"
+            ],
+            "security": "alarm_control_panel.demo"
+          },
+          "entity_info": {
+            "weather.demo": {
+              "name": "Demo weather",
+              "domain": "weather",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.feels_like": {
+              "name": "Feels like",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.agenda": {
+              "name": "Agenda",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.wake": {
+              "name": "Wake calendar",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "todo.demo": {
+              "name": "Due",
+              "domain": "todo",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "alarm_control_panel.demo": {
+              "name": "Security",
+              "domain": "alarm_control_panel",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            }
+          },
+          "integrations": [
+            {
+              "id": "vacuum",
+              "name": "Vacuum",
+              "kind": "builtin",
+              "provider": "flightday",
+              "enabled": false,
+              "status": "off",
+              "summary": "Sample integration"
+            }
+          ]
+        },
+        {
+          "enabled": true,
+          "revision": 43,
+          "kind": "model",
+          "roles": {
+            "weather": [
+              "weather.demo",
+              "open_meteo"
+            ],
+            "weather_feels_like": "sensor.feels_like",
+            "agenda_calendars": [
+              "calendar.agenda"
+            ],
+            "wake_rule_calendars": [
+              "calendar.wake"
+            ],
+            "due": [
+              "todo.demo"
+            ],
+            "security": "alarm_control_panel.demo",
+            "vacuum": "vacuum.demo",
+            "vacuum_map": "image.demo"
+          },
+          "entity_info": {
+            "weather.demo": {
+              "name": "Demo weather",
+              "domain": "weather",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.feels_like": {
+              "name": "Feels like",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.agenda": {
+              "name": "Agenda",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.wake": {
+              "name": "Wake calendar",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "todo.demo": {
+              "name": "Due",
+              "domain": "todo",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "alarm_control_panel.demo": {
+              "name": "Security",
+              "domain": "alarm_control_panel",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "vacuum.demo": {
+              "name": "Demo",
+              "domain": "vacuum",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "image.demo": {
+              "name": "Demo",
+              "domain": "image",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            }
+          },
+          "integrations": [
+            {
+              "id": "vacuum",
+              "name": "Vacuum",
+              "kind": "builtin",
+              "provider": "flightday",
+              "enabled": true,
+              "status": "on",
+              "summary": "Sample integration"
+            }
+          ]
+        },
+        {
+          "enabled": false,
+          "revision": 44,
+          "kind": "model",
+          "roles": {
+            "weather": [
+              "weather.demo",
+              "open_meteo"
+            ],
+            "weather_feels_like": "sensor.feels_like",
+            "agenda_calendars": [
+              "calendar.agenda"
+            ],
+            "wake_rule_calendars": [
+              "calendar.wake"
+            ],
+            "due": [
+              "todo.demo"
+            ],
+            "security": "alarm_control_panel.demo"
+          },
+          "entity_info": {
+            "weather.demo": {
+              "name": "Demo weather",
+              "domain": "weather",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "sensor.feels_like": {
+              "name": "Feels like",
+              "domain": "sensor",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.agenda": {
+              "name": "Agenda",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "calendar.wake": {
+              "name": "Wake calendar",
+              "domain": "calendar",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "todo.demo": {
+              "name": "Due",
+              "domain": "todo",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            },
+            "alarm_control_panel.demo": {
+              "name": "Security",
+              "domain": "alarm_control_panel",
+              "area_id": null,
+              "platform": null,
+              "controllable": false,
+              "reason": "display_only"
+            }
+          },
+          "integrations": [
+            {
+              "id": "vacuum",
+              "name": "Vacuum",
+              "kind": "builtin",
+              "provider": "flightday",
+              "enabled": false,
+              "status": "off",
+              "summary": "Sample integration"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "denial_cases": [
+    {
+      "hint": {
+        "name": "Denied sample control",
+        "domain": "scene",
+        "area_id": "demo_room",
+        "platform": null,
+        "controllable": false,
+        "reason": "scene_opaque",
+        "scene": {
+          "opaque": true
+        }
+      },
+      "entity_id": "scene.demo_evening",
+      "request": {
+        "type": "flightday/control",
+        "domain": "scene",
+        "service": "turn_on",
+        "target": {
+          "entity_id": "scene.demo_evening"
+        },
+        "data": {}
+      },
+      "response": {
+        "id": 1,
+        "type": "result",
+        "success": false,
+        "error": {
+          "code": "policy_denied",
+          "reason": "scene_opaque"
+        }
+      }
+    },
+    {
+      "hint": {
+        "name": "Denied sample control",
+        "domain": "scene",
+        "area_id": "demo_room",
+        "platform": null,
+        "controllable": false,
+        "reason": "out_of_scope",
+        "scene": {
+          "opaque": false
+        }
+      },
+      "entity_id": "scene.demo_evening",
+      "request": {
+        "type": "flightday/control",
+        "domain": "scene",
+        "service": "turn_on",
+        "target": {
+          "entity_id": "scene.demo_evening"
+        },
+        "data": {}
+      },
+      "response": {
+        "id": 1,
+        "type": "result",
+        "success": false,
+        "error": {
+          "code": "policy_denied",
+          "reason": "out_of_scope"
+        }
+      }
+    },
+    {
+      "hint": {
+        "name": "Denied sample control",
+        "domain": "scene",
+        "area_id": "demo_room",
+        "platform": null,
+        "controllable": false,
+        "reason": "hidden",
+        "scene": {
+          "opaque": false
+        }
+      },
+      "entity_id": "scene.demo_evening",
+      "request": {
+        "type": "flightday/control",
+        "domain": "scene",
+        "service": "turn_on",
+        "target": {
+          "entity_id": "scene.demo_evening"
+        },
+        "data": {}
+      },
+      "response": {
+        "id": 1,
+        "type": "result",
+        "success": false,
+        "error": {
+          "code": "policy_denied",
+          "reason": "hidden"
+        }
+      }
+    },
+    {
+      "hint": {
+        "name": "Denied sample control",
+        "domain": "scene",
+        "area_id": "demo_room",
+        "platform": null,
+        "controllable": false,
+        "reason": "domain",
+        "scene": {
+          "opaque": false
+        }
+      },
+      "entity_id": "scene.demo_evening",
+      "request": {
+        "type": "flightday/control",
+        "domain": "scene",
+        "service": "turn_on",
+        "target": {
+          "entity_id": "scene.demo_evening"
+        },
+        "data": {}
+      },
+      "response": {
+        "id": 1,
+        "type": "result",
+        "success": false,
+        "error": {
+          "code": "policy_denied",
+          "reason": "domain"
+        }
+      }
+    },
+    {
+      "hint": {
+        "name": "Denied sample control",
+        "domain": "light",
+        "area_id": "demo_room",
+        "platform": null,
+        "controllable": false,
+        "reason": "group_member_out_of_scope"
+      },
+      "entity_id": "light.demo_group",
+      "request": {
+        "type": "flightday/control",
+        "domain": "light",
+        "service": "turn_on",
+        "target": {
+          "entity_id": "light.demo_group"
+        },
+        "data": {}
+      },
+      "response": {
+        "id": 1,
+        "type": "result",
+        "success": false,
+        "error": {
+          "code": "policy_denied",
+          "reason": "group_member_out_of_scope"
+        }
+      }
+    },
+    {
+      "hint": {
+        "name": "Denied sample control",
+        "domain": "climate",
+        "area_id": "demo_room",
+        "platform": null,
+        "controllable": false,
+        "reason": "rate_limited"
+      },
+      "entity_id": "climate.demo",
+      "request": {
+        "type": "flightday/control",
+        "domain": "climate",
+        "service": "set_temperature",
+        "target": {
+          "entity_id": "climate.demo"
+        },
+        "data": {}
+      },
+      "response": {
+        "id": 1,
+        "type": "result",
+        "success": false,
+        "error": {
+          "code": "policy_denied",
+          "reason": "rate_limited"
+        }
+      }
+    }
+  ],
+  "hint_only_case": {
+    "entity_id": "weather.demo",
+    "hint": {
+      "name": "Demo weather",
+      "domain": "weather",
+      "area_id": null,
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    }
+  },
+  "bedroom_entities": {
+    "media_player.sleep": {
+      "name": "Sleep speaker",
+      "domain": "media_player",
+      "area_id": null,
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    },
+    "media_player.alarm": {
+      "name": "Alarm speaker",
+      "domain": "media_player",
+      "area_id": null,
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    }
+  },
+  "action_only_entities": [
+    "light.wake",
+    "light.ring",
+    "light.goodnight"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "flightday.action-request/v1",
+  "id": "00000000-0000-4000-8000-000000000015",
+  "nonce": "sample_nonce_0000000001",
+  "issuedAt": "2030-01-01T12:00:00Z",
+  "expiresAt": "2030-01-01T12:05:00Z",
+  "action": "undo",
+  "params": {},
+  "reason": "Requested change",
+  "synthetic": false,
+  "undoOf": "00000000-0000-4000-8000-000000000001"
+}

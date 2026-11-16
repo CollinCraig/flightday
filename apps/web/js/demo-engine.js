@@ -23,7 +23,7 @@
       this.rawStates=Object.fromEntries(raw.ha.states.map(s=>[s.entity_id,s]));this.entities=raw.model.entities;this.roles=raw.model.config.roles;
       const weather=id=>typeof raw.scenarios[id].weather==='string'?weather(raw.scenarios[id].weather):raw.scenarios[id].weather;
       this.weather=this.walk(weather(this.scenario));this.states=Object.fromEntries(this.walk(raw.ha.states).map(s=>[s.entity_id,s]));
-      this.commands=this.walk(raw.commands||{});this.calendars=this.walk(raw.calendars);this.todo=this.walk(raw.todo);this.admin=this.walk(raw.model);this.configureCore();this.hub=this.walk(raw.hub);this.replayExtensions();this.configureCore();this.applyScenario();this.decorateImages();this.timeline=this.walk(this.sc.timeline||[]);
+      this.commands=this.walk(raw.commands||{});this.calendars=this.walk(raw.calendars);this.todo=this.walk(raw.todo);this.admin=this.walk(raw.model);this.configureCore();this.hub=this.walk(raw.hub);this.replayExtensions();this.configureCore();this.applyScenario();this.refreshRoomReadings(false);this.decorateImages();this.timeline=this.walk(this.sc.timeline||[]);
     }
     now(){return this.base+this.elapsed;}
     schedule(t=this.now(),next=false){for(let off=next?0:-1;off<(next?8:1);off++){
@@ -73,6 +73,11 @@
       if(this.states['weather.home'])this.states['weather.home']={...this.states['weather.home'],state:this.weather.current.condition,attributes:{...this.states['weather.home'].attributes,...this.weather.current,temperature_unit:'°F'},last_updated:this.clock.iso(this.now())};
       this.setSetting('sleep_mode',this.sc.sleep_mode?'on':'off',false);this.syncLaunch(false);
     }
+    // Demo sensors keep reporting even when their value (or thermostat Off) stays unchanged.
+    refreshRoomReadings(publish=true){for(const [id,s]of Object.entries(this.states))if(id.startsWith('climate.')||['temperature','humidity'].includes(s.attributes?.device_class)){
+      const age=this.now()-Date.parse(s.last_updated);if(Number.isFinite(age)&&age>=0&&age<180000)continue;
+      const next={...s,last_updated:this.clock.iso(this.now()-120000)};this.states[id]=next;if(publish)this.emit('state_changed',{entity_id:id,old_state:s,new_state:next});
+    }}
     decorateImages(){const pictures={'camera.front_door':'front-door.svg','image.front_door_last_event':'front-door.svg','camera.driveway':'driveway.svg','image.driveway_last_event':'driveway.svg','image.robot_map':'robot-map.svg'};for(const [id,name]of Object.entries(pictures))if(this.states[id])this.states[id].attributes.entity_picture=new URL('stills/'+name,this.assetBase).href;}
     replayExtensions(){
       const calls=this.walk(this.raw.extensions?.calls||[]);
@@ -189,7 +194,7 @@
       else if(action==='advance'&&this.launch.state==='countdown'){const at=data.now?this.now()+10000:Math.max(this.now()+60000,Date.parse(this.launch.launch_at)-(data.minutes||1)*60000);this.launch.launch_at=this.clock.iso(Math.min(at,Date.parse(this.launch.launch_at)));}
       else throw Error('Unknown demo action');this.syncLaunch();this.event(action,action==='snooze'?{until:this.launch.count_at}:{});return result();
     }
-    advance(ms){if(ms<=0)return;this.elapsed+=ms;
+    advance(ms){if(ms<=0)return;this.elapsed+=ms;this.refreshRoomReadings();
       for(const r of this.ramps){const p=Math.min(1,(this.now()-r.start)/r.duration);this.set(r.id,'on',{brightness:Math.round(r.from+(r.to-r.from)*p)});}this.ramps=this.ramps.filter(r=>this.now()<r.start+r.duration);
       const ready=this.transitions.filter(t=>t.at<=this.now());this.transitions=this.transitions.filter(t=>t.at>this.now());for(const t of ready)t.run();
       const climate=this.states[this.roles.thermostat];if(climate&&['heat','cool'].includes(climate.state)){const a=climate.attributes,delta=a.temperature-a.current_temperature;this.set(climate.entity_id,climate.state,{current_temperature:Number((a.current_temperature+Math.sign(delta)*Math.min(Math.abs(delta),this.raw.simulation.thermostat_drift_f_per_min*ms/60000)).toFixed(3))});}

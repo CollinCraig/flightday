@@ -7,7 +7,7 @@ const checkDomains=new Set(['light','switch','scene','media_player','vacuum']);
 let expiryTimer=null;
 let selected=null,editingRole=null,suggestions=null,pending=false,notice='',removeConfirm=null,identityClient=null,identityEpoch=null,identityUser=null,identityAsked=false;
 const client=()=>O.data?.client,model=()=>client()?.model||{},enabled=id=>model().config?.modules?.[id]!==false;
-const quiet=()=>!!(O.app?.night||O.app?.shutdown||O.app?.ws==='night'||O.data?.state?.launch?.sleeping||O.isDream);
+const quiet=()=>!!(O.houseBoard?.quiet?.()||O.app?.night||O.app?.shutdown||O.app?.ws==='night'||O.data?.state?.launch?.sleeping||O.isDream);
 const admin=()=>!!(client()?.ready&&!client().readOnly&&O.data.status.connected&&client().info?.principal==='admin');
 const provider=i=>['user','automation','script'].includes(i.provider)?'By you':i.kind==='builtin'?'Flight Day':String(i.provider||'Not reported').replace(/^integration:/,'');
 const label=k=>roleNames[k]||String(k).replaceAll('_',' ');

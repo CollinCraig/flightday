@@ -1,0 +1,21 @@
+{
+  "schema": "flightday.action-result/v1",
+  "requestId": "00000000-0000-4000-8000-000000000011",
+  "seq": 0,
+  "status": "done",
+  "code": "ok",
+  "tier": "low",
+  "message": "Requested action completed.",
+  "decidedAt": "2030-01-01T12:00:00Z",
+  "confirm": null,
+  "changes": [],
+  "undo": {
+    "available": false,
+    "until": null
+  },
+  "confirmedBy": null,
+  "budget": {
+    "hourLeft": 29,
+    "dayLeft": 99
+  }
+}

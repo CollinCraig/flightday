@@ -1,0 +1,26 @@
+{
+  "schema": "flightday.action-result/v1",
+  "requestId": "00000000-0000-4000-8000-000000000015",
+  "seq": 1,
+  "status": "pending_confirm",
+  "code": "ok",
+  "tier": "medium",
+  "message": "Requested action completed.",
+  "decidedAt": "2030-01-01T12:00:00Z",
+  "confirm": {
+    "expiresAt": "2030-01-01T12:10:00Z",
+    "surfaces": [
+      "tv"
+    ]
+  },
+  "changes": [],
+  "undo": {
+    "available": false,
+    "until": null
+  },
+  "confirmedBy": null,
+  "budget": {
+    "hourLeft": 29,
+    "dayLeft": 99
+  }
+}

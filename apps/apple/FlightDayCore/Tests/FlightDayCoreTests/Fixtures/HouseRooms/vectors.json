@@ -1,0 +1,15 @@
+{
+ "version":1,
+ "description":"HC-A1 parity vectors. States use HA brightness 0..255; strength is percent rounded to nearest quarter, on minimum 25. Whole house appears last only when unassigned non-camera controls exist. Scenes and unassigned cameras do not create rooms.",
+ "vectors":[
+  {"name":"ordered rooms, stripping, lit ordering, unassigned camera and plug",
+   "model":{"config":{"rooms":[{"area":"bedroom","kind":"bedroom","name":"Bedroom"},{"area":"porch","kind":"outdoor","name":"Porch"}],"roles":{"cameras":[{"entity":"camera.drive"}]}},"lists":{"lights":["light.bedroom","light.lamp","switch.plug"],"scenes":["scene.dinner"]},"entity_info":{"light.bedroom":{"name":"Bedroom","area_id":"bedroom"},"light.lamp":{"name":"Bedroom lamp","area_id":"bedroom"},"switch.plug":{"name":"Coffee maker","area_id":null},"camera.drive":{"name":"Driveway","area_id":null}}},
+   "states":[{"entity_id":"light.bedroom","state":"off"},{"entity_id":"light.lamp","state":"on","attributes":{"brightness":180}},{"entity_id":"switch.plug","state":"on"}],
+   "expected":{"rooms":[{"name":"Bedroom","lights":["Lamp","Light"],"lit":true,"strength":75,"readings":0},{"name":"Porch","lights":[],"lit":false,"strength":0,"readings":0},{"name":"Whole house","lights":["Coffee maker"],"lit":true,"strength":100,"readings":0}],"rail":["camera.drive"],"scenes":["scene.dinner"]}},
+  {"name":"empty house","model":{"config":{"rooms":[],"roles":{}}},"states":[],"expected":{"rooms":[],"rail":[],"scenes":[]}},
+  {"name":"thermostat and configured sensor only, unknown area retained",
+   "model":{"config":{"rooms":[{"area":"hall","name":"Hall"},{"area":"office","name":"Office"}],"roles":{"thermostat":"climate.hall","indoor_temperature":[{"area":"office","temperature":"sensor.temp","humidity":null}]}},"lists":{"lights":["light.unknown"]},"entity_info":{"climate.hall":{"name":"Hall climate","area_id":"hall"},"light.unknown":{"name":"Lamp","area_id":"missing"}}},"states":[],
+   "expected":{"rooms":[{"name":"Hall","lights":[],"lit":false,"strength":0,"readings":1},{"name":"Office","lights":[],"lit":false,"strength":0,"readings":1},{"name":"Whole house","lights":["Lamp"],"lit":false,"strength":0,"readings":0}],"rail":[],"scenes":[]}}
+ ],
+ "names":[["Living room ceiling","Living room","Light","Ceiling"],["Porch string lights","Porch","Plug","String lights"],["Kitchen","Kitchen","Speaker","Speaker"],["Kitchenette lamp","Kitchen","Light","Kitchenette lamp"],["Office - Desk","Office","Light","Desk"],["TV Bedroom","Bedroom","TV","TV"],["A+B lamp","A+B","Light","Lamp"]]
+}

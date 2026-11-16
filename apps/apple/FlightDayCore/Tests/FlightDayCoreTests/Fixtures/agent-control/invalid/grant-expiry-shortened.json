@@ -1,0 +1,8 @@
+{
+  "grantId": "sample_family",
+  "product": "flightday",
+  "scopes": [
+    "flightday:state:read"
+  ],
+  "grantExpiresAt": "2030-01-30T12:00:00Z"
+}

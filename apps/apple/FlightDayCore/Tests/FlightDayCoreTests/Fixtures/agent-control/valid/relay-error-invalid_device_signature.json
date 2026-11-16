@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "invalid_device_signature",
+    "message": "Device authentication failed."
+  }
+}

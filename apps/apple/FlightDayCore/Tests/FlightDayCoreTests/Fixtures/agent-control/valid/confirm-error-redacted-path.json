@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "not_found",
+    "message": "Request unavailable.",
+    "path": "/params/<index>/<redacted>"
+  }
+}

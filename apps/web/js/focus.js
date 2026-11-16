@@ -16,6 +16,8 @@
     return el.getClientRects().length > 0;
   }
 
+  function findFid(root,fid){return window.CSS?.escape?root.querySelector('[data-fid="'+CSS.escape(fid)+'"]'):Array.from(root.querySelectorAll('[data-fid]')).find(el=>el.dataset.fid===fid);}
+
   F.scopeRoots = function () {
     const shutdown=document.getElementById('shutdown');
     if(OW.app?.shutdownComfort&&shutdown&&!shutdown.hidden)return [shutdown];
@@ -82,8 +84,9 @@
     let target = null;
     if (root.classList.contains('view')) {
       const fid = F.last[root.dataset.ws];
-      if (fid) target = root.querySelector('[data-fid="' + fid + '"]');
+      if (fid) target = findFid(root,fid);
     }
+    if(root.classList.contains('g-house')&&target?.matches('[data-act=scene],[data-act="light.all"],[data-act="house.fix"],[data-act^="climate."],[data-act^="comfort."]'))target=null;
     if (!target || !visible(target)) target = Array.from(root.querySelectorAll('[data-focus-first]')).find(visible) || Array.from(root.querySelectorAll('[data-focus]')).find(visible);
     F.focus(target);
   };
@@ -138,7 +141,7 @@
     const fid = a && container.contains(a) && a.dataset ? a.dataset.fid : null;
     renderFn();
     if (fid) {
-      const again = container.querySelector('[data-fid="' + fid + '"]');
+      const again = findFid(container,fid);
       if (again && visible(again)) F.focus(again);
       else { const next=Array.from(container.querySelectorAll('[data-focus]')).find(visible); if(next)F.focus(next);else F.enter(true); }
     }

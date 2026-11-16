@@ -1,0 +1,93 @@
+{
+  "success": {
+    "ok": true,
+    "wake_at": "2026-11-15T10:45:00-05:00",
+    "previous": "2026-11-15T10:30:00-05:00",
+    "state_before": "armed",
+    "ran": [],
+    "warnings": []
+  },
+  "running_warning": {
+    "ok": true,
+    "wake_at": "2026-11-15T10:45:00-05:00",
+    "previous": "2026-11-15T10:30:00-05:00",
+    "state_before": "ringing",
+    "ran": [
+      "stop_ramp",
+      "back_to_bed"
+    ],
+    "warnings": [
+      "comfort_not_restored"
+    ]
+  },
+  "errors": {
+    "invalid_args": {
+      "ok": false,
+      "code": "invalid_args",
+      "message": "Draft server message"
+    },
+    "no_wake": {
+      "ok": false,
+      "code": "no_wake",
+      "message": "Draft server message"
+    },
+    "too_soon": {
+      "ok": false,
+      "code": "too_soon",
+      "message": "Draft server message"
+    },
+    "too_far": {
+      "ok": false,
+      "code": "too_far",
+      "message": "Draft server message"
+    },
+    "after_up_by": {
+      "ok": false,
+      "code": "after_up_by",
+      "message": "Draft server message"
+    },
+    "busy": {
+      "ok": false,
+      "code": "busy",
+      "message": "Draft server message"
+    }
+  },
+  "logbook": [
+    {
+      "when": "2026-11-15T10:00:00-05:00",
+      "entity_id": "input_select.launch_state",
+      "state": "started",
+      "message": "started (iPhone)"
+    },
+    {
+      "when": "2026-11-15T10:00:00-05:00",
+      "entity_id": "input_select.launch_state",
+      "state": "ringing",
+      "message": "ringing (iPhone)"
+    },
+    {
+      "when": "2026-11-15T10:00:00-05:00",
+      "entity_id": "input_select.launch_state",
+      "state": "snoozed",
+      "message": "snoozed (iPhone)"
+    },
+    {
+      "when": "2026-11-15T10:00:00-05:00",
+      "entity_id": "input_select.launch_state",
+      "state": "delayed",
+      "message": "delayed (iPhone)"
+    },
+    {
+      "when": "2026-11-15T10:00:00-05:00",
+      "entity_id": "input_select.launch_state",
+      "state": "scrubbed",
+      "message": "scrubbed (iPhone)"
+    },
+    {
+      "when": "2026-11-15T10:00:00-05:00",
+      "entity_id": "input_select.launch_state",
+      "state": "up",
+      "message": "up (iPhone)"
+    }
+  ]
+}

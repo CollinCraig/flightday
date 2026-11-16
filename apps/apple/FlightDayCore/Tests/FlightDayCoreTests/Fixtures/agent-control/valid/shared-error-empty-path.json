@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "invalid",
+    "message": "Request refused.",
+    "path": ""
+  }
+}

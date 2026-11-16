@@ -1,0 +1,21 @@
+{
+  "wake.delay": "Delay wake",
+  "wake.cancel_today": "Cancel today's wake",
+  "wake.delayed": "Wake delayed to {time}",
+  "wake.cancelled": "Today's wake cancelled",
+  "wake.delay_preview": "Delay to {time}?",
+  "wake.error.invalid_args": "Choose a valid later wake time.",
+  "wake.error.no_wake": "No wake set.",
+  "wake.error.too_soon": "Too soon, pick a later time.",
+  "wake.error.too_far": "Choose a time within 12 hours.",
+  "wake.error.after_up_by": "That's after your must-be-up time.",
+  "wake.error.busy": "The wake is busy. Try again shortly.",
+  "wake.error.rate_limited": "Please wait a moment before trying again.",
+  "wake.error.unauthorized": "",
+  "wake.error.update_required": "Update Flight Day to change the wake.",
+  "wake.cancel_preview": "Cancel today's {time} wake?",
+  "wake.next": "Next wake \u00b7 {day} {time}",
+  "wake.off": "Next wake \u00b7 Off",
+  "wake.unavailable": "Next wake \u00b7 Unavailable",
+  "wake.changed": " \u00b7 changed for this day only"
+}

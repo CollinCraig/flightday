@@ -1,0 +1,2876 @@
+{
+ "fixture": "go-no-go",
+ "version": 1,
+ "spec": "design/GO-NO-GO.md",
+ "timezone": "America/New_York",
+ "inputs_note": "disconnected_s = seconds since Home Assistant connection loss (0 = connected). Freshness: weather ≤ 90 min, forecast ≤ 6 h, alerts ≤ 30 min (only when alerts.source), calendar ≤ 30 min (only when calendar.required). checks are model.checks; ignored when house_check_on is false. wake = original wake (alarm_id, local).",
+ "cases": [
+  {
+   "id": "go_dry_all_day",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": []
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "wake_rule_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ],
+     "agenda_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ]
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "go",
+    "text": "Go. Dry all day · first event 9:30 AM"
+   }
+  },
+  {
+   "id": "go_dry_until",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 60,
+       "precip_mm": 0.4
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": []
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "wake_rule_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ],
+     "agenda_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ]
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "go",
+    "text": "Go. Dry until 6:00 PM · first event 9:30 AM"
+   }
+  },
+  {
+   "id": "go_rain_from",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 70,
+       "precip_mm": 2.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": []
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "wake_rule_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ],
+     "agenda_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ]
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "go",
+    "text": "Go. Rain from 8:00 AM, light · first event 9:30 AM"
+   }
+  },
+  {
+   "id": "go_rain_now_moderate",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 90,
+       "precip_mm": 8.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": []
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "wake_rule_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ],
+     "agenda_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ]
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "go",
+    "text": "Go. Rain now, moderate · first event 9:30 AM"
+   }
+  },
+  {
+   "id": "go_24h",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "24h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 60,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": []
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "wake_rule_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ],
+     "agenda_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ]
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "go",
+    "text": "Go. Dry until 18:00 · first event 09:30"
+   }
+  },
+  {
+   "id": "go_nothing_on_calendar",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": []
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "wake_rule_events": [],
+     "agenda_events": []
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "go",
+    "text": "Go. Dry all day · nothing on the calendar"
+   }
+  },
+  {
+   "id": "go_no_alert_source",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": false,
+     "as_of": null,
+     "items": []
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "wake_rule_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ],
+     "agenda_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ]
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "go",
+    "text": "Go. Dry all day · first event 9:30 AM"
+   }
+  },
+  {
+   "id": "go_moderate_alert_not_blocker",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": [
+      {
+       "event": "Coastal Flood Advisory",
+       "severity": "moderate",
+       "starts": "2026-11-16T06:30:00-05:00",
+       "ends": "2026-11-16T09:00:00-05:00"
+      }
+     ]
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "wake_rule_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ],
+     "agenda_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ]
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "go",
+    "text": "Go. Dry all day · first event 9:30 AM"
+   }
+  },
+  {
+   "id": "go_attention_check_not_blocker",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": []
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "wake_rule_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ],
+     "agenda_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ]
+    },
+    "checks": [
+     {
+      "status": "attention",
+      "morning": true,
+      "title": "Robot vacuum filter"
+     }
+    ]
+   },
+   "expect": {
+    "verdict": "go",
+    "text": "Go. Dry all day · first event 9:30 AM"
+   }
+  },
+  {
+   "id": "go_house_check_off_ignores_checks",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": false,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": []
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "wake_rule_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ],
+     "agenda_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ]
+    },
+    "checks": [
+     {
+      "status": "problem",
+      "morning": true,
+      "title": "Back door open"
+     }
+    ]
+   },
+   "expect": {
+    "verdict": "go",
+    "text": "Go. Dry all day · first event 9:30 AM"
+   }
+  },
+  {
+   "id": "nogo_ha_offline",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 300,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": []
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "wake_rule_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ],
+     "agenda_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ]
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "no_go",
+    "text": "No-Go: Home Assistant offline · retrying"
+   }
+  },
+  {
+   "id": "nogo_severe_alert",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": [
+      {
+       "event": "Severe Thunderstorm Warning",
+       "severity": "severe",
+       "starts": "2026-11-16T06:30:00-05:00",
+       "ends": "2026-11-16T09:00:00-05:00"
+      }
+     ]
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "wake_rule_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ],
+     "agenda_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ]
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "no_go",
+    "text": "No-Go: severe thunderstorm warning until 9:00 AM"
+   }
+  },
+  {
+   "id": "nogo_alert_outside_3h_window",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": [
+      {
+       "event": "Severe Thunderstorm Warning",
+       "severity": "severe",
+       "starts": "2026-11-16T13:00:00-05:00",
+       "ends": "2026-11-16T15:00:00-05:00"
+      }
+     ]
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "wake_rule_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ],
+     "agenda_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ]
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "go",
+    "text": "Go. Dry all day · first event 9:30 AM"
+   }
+  },
+  {
+   "id": "nogo_morning_check",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": []
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "wake_rule_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ],
+     "agenda_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ]
+    },
+    "checks": [
+     {
+      "status": "problem",
+      "morning": true,
+      "title": "Back door open"
+     }
+    ]
+   },
+   "expect": {
+    "verdict": "no_go",
+    "text": "No-Go: Back door open"
+   }
+  },
+  {
+   "id": "nogo_overslept",
+   "input": {
+    "now": "2026-11-16T06:50:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": []
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:45:00-05:00",
+     "wake_rule_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T06:30:00-05:00",
+       "end": "2026-11-16T07:00:00-05:00"
+      }
+     ],
+     "agenda_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T06:30:00-05:00",
+       "end": "2026-11-16T07:00:00-05:00"
+      }
+     ]
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "no_go",
+    "text": "No-Go: Team sync started 6:30 AM"
+   }
+  },
+  {
+   "id": "nogo_multiple",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 300,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": [
+      {
+       "event": "Severe Thunderstorm Warning",
+       "severity": "severe",
+       "starts": "2026-11-16T06:30:00-05:00",
+       "ends": "2026-11-16T09:00:00-05:00"
+      }
+     ]
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "wake_rule_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ],
+     "agenda_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ]
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "no_go",
+    "text": "No-Go: Home Assistant offline · retrying · +1 more"
+   }
+  },
+  {
+   "id": "nogo_with_incomplete",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": [
+      {
+       "event": "Severe Thunderstorm Warning",
+       "severity": "severe",
+       "starts": "2026-11-16T06:30:00-05:00",
+       "ends": "2026-11-16T09:00:00-05:00"
+      }
+     ]
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T05:30:00-05:00",
+     "wake_rule_events": [],
+     "agenda_events": []
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "no_go",
+    "text": "No-Go: severe thunderstorm warning until 9:00 AM · checks incomplete"
+   }
+  },
+  {
+   "id": "incomplete_weather_stale",
+   "input": {
+    "now": "2026-11-16T07:45:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:10:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T07:40:00-05:00",
+     "items": []
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T07:40:00-05:00",
+     "wake_rule_events": [],
+     "agenda_events": []
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "incomplete",
+    "text": "Checks incomplete · weather as of 6:10 AM"
+   }
+  },
+  {
+   "id": "incomplete_no_weather",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": null,
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": []
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "wake_rule_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ],
+     "agenda_events": [
+      {
+       "summary": "Team sync",
+       "start": "2026-11-16T09:30:00-05:00",
+       "end": "2026-11-16T10:00:00-05:00"
+      }
+     ]
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "incomplete",
+    "text": "Checks incomplete · no weather"
+   }
+  },
+  {
+   "id": "incomplete_calendar_stale",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": []
+    },
+    "calendar": {
+     "required": true,
+     "as_of": "2026-11-16T06:10:00-05:00",
+     "wake_rule_events": [],
+     "agenda_events": []
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "incomplete",
+    "text": "Checks incomplete · calendar as of 6:10 AM"
+   }
+  },
+  {
+   "id": "calendar_not_required",
+   "input": {
+    "now": "2026-11-16T06:55:00-05:00",
+    "time_format": "12h",
+    "wake": "2026-11-16T06:45",
+    "house_check_on": true,
+    "disconnected_s": 0,
+    "weather": {
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "condition": "sunny"
+    },
+    "forecast": {
+     "as_of": "2026-11-16T06:00:00-05:00",
+     "hourly": [
+      {
+       "t": "2026-11-16T06:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T07:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T08:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T09:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T10:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T11:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T12:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T13:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T14:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T15:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T16:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T17:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T18:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T19:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T20:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T21:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T22:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      },
+      {
+       "t": "2026-11-16T23:00:00-05:00",
+       "precip_prob": 10,
+       "precip_mm": 0.0
+      }
+     ]
+    },
+    "alerts": {
+     "source": true,
+     "as_of": "2026-11-16T06:50:00-05:00",
+     "items": []
+    },
+    "calendar": {
+     "required": false,
+     "as_of": null,
+     "wake_rule_events": [],
+     "agenda_events": []
+    },
+    "checks": []
+   },
+   "expect": {
+    "verdict": "go",
+    "text": "Go. Dry all day · nothing on the calendar"
+   }
+  }
+ ]
+}

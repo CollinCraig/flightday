@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "confirm_expired",
+    "message": "Request unavailable.",
+    "path": "/requestId"
+  }
+}

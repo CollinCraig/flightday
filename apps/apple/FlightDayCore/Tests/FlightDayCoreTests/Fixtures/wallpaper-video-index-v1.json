@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "packs": [
+    {
+      "pack": "earth",
+      "version": "1",
+      "manifest": "https://media.flightday.app/packs/v1/earth/1/manifest.json",
+      "sha256": "fc363708a5c5667104b92c856c11b96d18ba7c5da67e89da1941c50ce8850a89"
+    },
+    {
+      "pack": "launches",
+      "version": "1",
+      "manifest": "https://media.flightday.app/packs/v1/launches/1/manifest.json",
+      "sha256": "ef1b2756547dac0d74c89c506b45931d5ff982dcb837f2f71c28cec02088bb60"
+    }
+  ]
+}

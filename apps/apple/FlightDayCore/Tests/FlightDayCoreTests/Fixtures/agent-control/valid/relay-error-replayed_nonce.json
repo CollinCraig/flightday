@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "replayed_nonce",
+    "message": "Device authentication failed."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "fingerprint_mismatch",
+    "message": "Rejected synthetic submitted value.",
+    "path": ""
+  }
+}

@@ -4,7 +4,7 @@
 the same data.*
 
 - **Fixture (canonical):** [`../fixtures/demo-house/`](../fixtures/demo-house/). The fixture root and how each consumer copies
-  it are in the [canonical fixture directory](../fixtures/demo-house/).
+  it are in [`../fixtures/README.md`](../fixtures/README.md).
 - **Contracts it follows:** roles v1 ([ROLES.md](ROLES.md)), HA API v3 ([HA-API-V3.md](HA-API-V3.md)), integrations
   ([INTEGRATIONS.md](INTEGRATIONS.md)).
 - **Checks:** `fixtures/_tools/check-demo-house.mjs` resolves every time token, checks every entity reference, and
@@ -105,7 +105,7 @@ A token that doesn't parse is a fixture bug. The check tool fails on it, and cli
 | File | Contents | Served as |
 |---|---|---|
 | `manifest.json` | Version; the label texts; default scenario; the `this_screen` map; the file list | — |
-| `ha.json` | An HA snapshot in websocket shapes (the canonical fixture directory), including the 80 Flight Day integration entities and the per-screen devices. Also `scenes`: what each scene sets | `get_config`, the three registry lists, `get_states`, `get_services` |
+| `ha.json` | An HA snapshot in websocket shapes ([fixtures/README](../fixtures/README.md)), including the 80 Flight Day integration entities and the per-screen devices. Also `scenes`: what each scene sets | `get_config`, the three registry lists, `get_states`, `get_services` |
 | `model.json` | `flightday/model` (admin projection): the roles v1 config plus the derived fields, `integrations`, `lines`, `checks` | `flightday/model` and the `flightday/subscribe` snapshot. Project per §2.1 |
 | `calendars.json` | Events per calendar. Timed events and all-day events (`all_day: true`); optional `location` and `travel_min` | `calendar.get_events` responses |
 | `todo.json` | Items per list, with `status` and `due` | `todo.get_items` |
@@ -225,9 +225,9 @@ The demo is opt-in and always labelled. That's the no-fake-data rule at work.
 
 | Platform | Recipe |
 |---|---|
-| Web / Android (Playwright on Omarchy, in Docker) | `index.html?mode=panel&demo=1&scenario=alarm&now=2026-11-16T06:41&space=snapshot&theme=tokyo-night` |
+| Web / Android (Playwright in Docker) | `index.html?mode=panel&demo=1&scenario=alarm&now=2026-11-16T06:41&space=snapshot&theme=tokyo-night` |
 | Android device hook | `am start … --es q 'demo=1&scenario=alarm&now=2026-11-16T06:41&space=snapshot'` (the existing hook mechanism) |
-| Apple (CaptureTests on the MacBook, one heavy job at a time) | Launch arguments `-FDDemo YES -FDScenario alarm -FDNow 2026-11-16T06:41 -FDSpace snapshot` |
+| Apple (CaptureTests on a Mac) | Launch arguments `-FDDemo YES -FDScenario alarm -FDNow 2026-11-16T06:41 -FDSpace snapshot` |
 
 - **Pick a Monday or Tuesday date** (for example 2026-11-16) for weekday-alarm scenes, and a **Wednesday** for the
   quiet-launch scene.

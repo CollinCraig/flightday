@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "device_not_configured",
+    "message": "Device authentication failed."
+  }
+}
