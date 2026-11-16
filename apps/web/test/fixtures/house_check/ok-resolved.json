@@ -1,0 +1,84 @@
+{
+  "entity_id": "sensor.house_check",
+  "state": "ok",
+  "attributes": {
+    "bullets": [
+      {
+        "finding_ids": [
+          "maintenance:sensor.demo_robot_sensor_time_left"
+        ],
+        "entity_ids": [
+          "sensor.demo_robot_sensor_time_left"
+        ],
+        "category": "maintenance",
+        "text": "Demo robot: clean the sensor; maintenance is 16 hours overdue.",
+        "link": "house.vacuum",
+        "still_true": true
+      },
+      {
+        "finding_ids": [
+          "stale:binary_sensor.homepod_sensors_ok"
+        ],
+        "entity_ids": [
+          "binary_sensor.homepod_sensors_ok"
+        ],
+        "category": "stale",
+        "text": "Room sensors are still waiting for the Apple Home automation.",
+        "link": "settings.room_sensors",
+        "still_true": false
+      },
+      {
+        "finding_ids": [
+          "backup:sensor.backup_last_successful_automatic_backup"
+        ],
+        "entity_ids": [
+          "sensor.backup_last_successful_automatic_backup"
+        ],
+        "category": "backup",
+        "text": "Automatic backups need a successful backup.",
+        "link": "settings.house_check",
+        "still_true": true
+      }
+    ],
+    "summary": "3 things need you today.",
+    "findings": [
+      {
+        "fid": "maintenance:sensor.demo_robot_sensor_time_left",
+        "category": "maintenance",
+        "entity_ids": [
+          "sensor.demo_robot_sensor_time_left"
+        ],
+        "label": "Demo robot",
+        "part": "sensor",
+        "overdue_h": 16,
+        "severity": 2
+      },
+      {
+        "fid": "stale:binary_sensor.homepod_sensors_ok",
+        "category": "stale",
+        "entity_ids": [
+          "binary_sensor.homepod_sensors_ok"
+        ],
+        "label": "Room sensors",
+        "since_min": 90,
+        "notice": "waiting for the Apple Home automation",
+        "severity": 2
+      },
+      {
+        "fid": "backup:sensor.backup_last_successful_automatic_backup",
+        "category": "backup",
+        "entity_ids": [
+          "sensor.backup_last_successful_automatic_backup"
+        ],
+        "label": "Automatic backups",
+        "last_at": null,
+        "severity": 1
+      }
+    ],
+    "checked_at": "2026-11-14T04:20:00-05:00",
+    "model": "codex",
+    "reason": "",
+    "errors_checked": false,
+    "dismissed": []
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "spec": "HA-API-V3 §1.4 and §9.10; recorded synthetic own-TV messages",
+  "tv": {"media_player": "media_player.night_display", "remote": null, "streamer": null, "area": "bedroom", "extras": ["bravia_picture_off"]},
+  "status": {"picture_off": {"configured": true, "owned": true}},
+  "shown": {"type": "flightday/control", "domain": "flightday", "service": "tv_picture", "data": {"on": true}},
+  "hidden": {"type": "flightday/control", "domain": "flightday", "service": "tv_picture", "data": {"on": false}},
+  "not_configured": "Add the TV's pre-shared key in Home Assistant · Flight Day options"
+}

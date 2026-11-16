@@ -1,0 +1,111 @@
+{
+  "room_screen": {
+    "lists": {
+      "lights": [
+        "light.demo_lamp"
+      ],
+      "scenes": [
+        "scene.demo_evening"
+      ],
+      "speakers": [],
+      "tvs": []
+    },
+    "entity_info": {
+      "light.demo_lamp": {
+        "name": "Demo lamp",
+        "domain": "light",
+        "area_id": "demo_room",
+        "platform": "demo",
+        "controllable": true,
+        "reason": null
+      },
+      "scene.demo_evening": {
+        "name": "Demo evening",
+        "domain": "scene",
+        "area_id": "demo_room",
+        "platform": "homeassistant",
+        "controllable": false,
+        "reason": "scene_opaque",
+        "scene": {
+          "opaque": true
+        }
+      },
+      "weather.demo": {
+        "name": "Demo weather",
+        "domain": "weather",
+        "area_id": null,
+        "platform": "demo",
+        "controllable": false,
+        "reason": "display_only"
+      }
+    }
+  },
+  "control_none_screen": {
+    "lists": {
+      "lights": [],
+      "scenes": [],
+      "speakers": [],
+      "tvs": []
+    },
+    "entity_info": {
+      "weather.demo": {
+        "name": "Demo weather",
+        "domain": "weather",
+        "area_id": null,
+        "platform": "demo",
+        "controllable": false,
+        "reason": "display_only"
+      }
+    }
+  },
+  "person": {
+    "lists": {
+      "lights": [
+        "light.demo_lamp",
+        "light.other_demo"
+      ],
+      "scenes": [
+        "scene.demo_evening"
+      ],
+      "speakers": [],
+      "tvs": []
+    },
+    "entity_info": {
+      "light.demo_lamp": {
+        "name": "Demo lamp",
+        "domain": "light",
+        "area_id": "demo_room",
+        "platform": "demo",
+        "controllable": true,
+        "reason": null
+      },
+      "scene.demo_evening": {
+        "name": "Demo evening",
+        "domain": "scene",
+        "area_id": "demo_room",
+        "platform": "homeassistant",
+        "controllable": true,
+        "reason": null,
+        "scene": {
+          "opaque": true
+        }
+      },
+      "weather.demo": {
+        "name": "Demo weather",
+        "domain": "weather",
+        "area_id": null,
+        "platform": "demo",
+        "controllable": true,
+        "reason": null
+      },
+      "light.other_demo": {
+        "name": "Other demo lamp",
+        "domain": "light",
+        "area_id": "other_room",
+        "platform": "demo",
+        "controllable": true,
+        "reason": null
+      }
+    }
+  }
+}

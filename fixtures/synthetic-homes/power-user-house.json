@@ -1,0 +1,1715 @@
+{
+ "fixture": "synthetic-home",
+ "id": "power-user-house",
+ "version": 1,
+ "description": "Two people, a heavily integrated US house shaped like the legacy house without its names or ids. Imperial, 12h. Tests: Sonos beating a bedroom Apple TV and Bravia; a bedroom lamp switch as the only wake light; template room sensors with no device paired with humidity by id; the patio sensor excluded as outdoor; the thermostat's own sensor used as the fallback only; WeatherKit and AccuWeather tie broken by platform order with RealFeel from the second; a coursework calendar as due (so the wake rule is on); Roborock with its map image; eufy cameras with event images and an Arlo doorbell (low confidence, ask); Bravia plus separate androidtv_remote devices per room with Apple TV streamers; hidden and disabled entities ignored; Flight Day's own entities (platform flightday, names containing 'Flight') never suggested.",
+ "ha": {
+  "config": {
+   "location_name": "Home",
+   "latitude": 35.0,
+   "longitude": -80.0,
+   "elevation": 200,
+   "unit_system": "us_customary",
+   "time_zone": "America/New_York",
+   "country": "US",
+   "language": "en",
+   "version": "2026.11.1"
+  },
+  "areas": [
+   {
+    "area_id": "bedroom",
+    "name": "Bedroom",
+    "floor_id": null,
+    "aliases": [],
+    "icon": null
+   },
+   {
+    "area_id": "living_room",
+    "name": "Living Room",
+    "floor_id": null,
+    "aliases": [],
+    "icon": null
+   },
+   {
+    "area_id": "kitchen",
+    "name": "Kitchen",
+    "floor_id": null,
+    "aliases": [],
+    "icon": null
+   },
+   {
+    "area_id": "office",
+    "name": "Office",
+    "floor_id": null,
+    "aliases": [],
+    "icon": null
+   },
+   {
+    "area_id": "bathroom",
+    "name": "Bathroom",
+    "floor_id": null,
+    "aliases": [],
+    "icon": null
+   },
+   {
+    "area_id": "patio",
+    "name": "Patio",
+    "floor_id": null,
+    "aliases": [],
+    "icon": null
+   }
+  ],
+  "devices": [
+   {
+    "id": "dev_sonos",
+    "name": "Bedroom Sonos",
+    "name_by_user": null,
+    "manufacturer": "Sonos",
+    "model": "Beam",
+    "area_id": "bedroom"
+   },
+   {
+    "id": "dev_bed_tv",
+    "name": "Bedroom TV",
+    "name_by_user": null,
+    "manufacturer": "Sony",
+    "model": "KD-55X85K",
+    "area_id": "bedroom"
+   },
+   {
+    "id": "dev_liv_tv",
+    "name": "Living Room TV",
+    "name_by_user": null,
+    "manufacturer": "Sony",
+    "model": "KD-65X85K",
+    "area_id": "living_room"
+   },
+   {
+    "id": "dev_bed_atvr",
+    "name": "Bedroom TV remote",
+    "name_by_user": null,
+    "manufacturer": "Google",
+    "model": "Android TV Remote",
+    "area_id": "bedroom"
+   },
+   {
+    "id": "dev_liv_atvr",
+    "name": "Living Room TV remote",
+    "name_by_user": null,
+    "manufacturer": "Google",
+    "model": "Android TV Remote",
+    "area_id": "living_room"
+   },
+   {
+    "id": "dev_bed_appletv",
+    "name": "Bedroom Apple TV",
+    "name_by_user": null,
+    "manufacturer": "Apple",
+    "model": "Apple TV 4K",
+    "area_id": "bedroom"
+   },
+   {
+    "id": "dev_liv_appletv",
+    "name": "Living Room Apple TV",
+    "name_by_user": null,
+    "manufacturer": "Apple",
+    "model": "Apple TV 4K",
+    "area_id": "living_room"
+   },
+   {
+    "id": "dev_kitchen_homepod",
+    "name": "Kitchen speaker",
+    "name_by_user": null,
+    "manufacturer": "Apple",
+    "model": "HomePod mini",
+    "area_id": "kitchen"
+   },
+   {
+    "id": "dev_office_homepod",
+    "name": "Office speaker",
+    "name_by_user": null,
+    "manufacturer": "Apple",
+    "model": "HomePod mini",
+    "area_id": "office"
+   },
+   {
+    "id": "dev_tstat",
+    "name": "Main thermostat",
+    "name_by_user": null,
+    "manufacturer": "Generic",
+    "model": "Smart thermostat",
+    "area_id": "living_room"
+   },
+   {
+    "id": "dev_roborock",
+    "name": "Roborock Qrevo",
+    "name_by_user": null,
+    "manufacturer": "Roborock",
+    "model": "Qrevo",
+    "area_id": "living_room"
+   },
+   {
+    "id": "dev_accu",
+    "name": "Home Town",
+    "name_by_user": null,
+    "manufacturer": "AccuWeather",
+    "model": "Forecast",
+    "area_id": null
+   },
+   {
+    "id": "dev_weatherkit",
+    "name": "Apple Weather",
+    "name_by_user": null,
+    "manufacturer": "Apple",
+    "model": "WeatherKit",
+    "area_id": null
+   },
+   {
+    "id": "dev_island1",
+    "name": "Kitchen island 1",
+    "name_by_user": null,
+    "manufacturer": "Govee",
+    "model": "H6008",
+    "area_id": "kitchen"
+   },
+   {
+    "id": "dev_island2",
+    "name": "Kitchen island 2",
+    "name_by_user": null,
+    "manufacturer": "Govee",
+    "model": "H6008",
+    "area_id": "kitchen"
+   },
+   {
+    "id": "dev_table",
+    "name": "Kitchen table",
+    "name_by_user": null,
+    "manufacturer": "Govee",
+    "model": "H6008",
+    "area_id": "kitchen"
+   },
+   {
+    "id": "dev_bed_lamp",
+    "name": "Bedroom lamp",
+    "name_by_user": null,
+    "manufacturer": "TP-Link",
+    "model": "HS103",
+    "area_id": "bedroom"
+   },
+   {
+    "id": "dev_liv_lamp",
+    "name": "Living Room lamp",
+    "name_by_user": null,
+    "manufacturer": "TP-Link",
+    "model": "HS103",
+    "area_id": "living_room"
+   },
+   {
+    "id": "dev_office_lamp",
+    "name": "Office lamp",
+    "name_by_user": null,
+    "manufacturer": "TP-Link",
+    "model": "HS103",
+    "area_id": "office"
+   },
+   {
+    "id": "dev_patio_string",
+    "name": "Patio string lights",
+    "name_by_user": null,
+    "manufacturer": "TP-Link",
+    "model": "HS103",
+    "area_id": "patio"
+   },
+   {
+    "id": "dev_spare_plug",
+    "name": "Spare smart plug",
+    "name_by_user": null,
+    "manufacturer": "TP-Link",
+    "model": "HS103",
+    "area_id": "office"
+   },
+   {
+    "id": "dev_rack",
+    "name": "Network rack",
+    "name_by_user": null,
+    "manufacturer": "TP-Link",
+    "model": "HS103",
+    "area_id": "office"
+   },
+   {
+    "id": "dev_front_cam",
+    "name": "Front door",
+    "name_by_user": null,
+    "manufacturer": "eufy",
+    "model": "Video Doorbell Dual",
+    "area_id": null
+   },
+   {
+    "id": "dev_drive_cam",
+    "name": "Driveway",
+    "name_by_user": null,
+    "manufacturer": "eufy",
+    "model": "SoloCam S340",
+    "area_id": null
+   },
+   {
+    "id": "dev_living_cam",
+    "name": "Living Room",
+    "name_by_user": null,
+    "manufacturer": "eufy",
+    "model": "Indoor Cam S350",
+    "area_id": "living_room"
+   },
+   {
+    "id": "dev_arlo_doorbell",
+    "name": "Arlo doorbell",
+    "name_by_user": null,
+    "manufacturer": "Arlo",
+    "model": "Essential Video Doorbell",
+    "area_id": null
+   },
+   {
+    "id": "dev_flightday",
+    "name": "Flight Day",
+    "name_by_user": null,
+    "manufacturer": "Flight Day",
+    "model": "Flight Day",
+    "area_id": null
+   },
+   {
+    "id": "dev_fd_screen",
+    "name": "Flight Day · Bedroom TV",
+    "name_by_user": null,
+    "manufacturer": "Flight Day",
+    "model": "Screen",
+    "area_id": "bedroom"
+   }
+  ],
+  "entities": [
+   {
+    "entity_id": "media_player.sonos_bedroom",
+    "platform": "sonos",
+    "device_id": "dev_sonos",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "media_player.sony_bedroom",
+    "platform": "braviatv",
+    "device_id": "dev_bed_tv",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "media_player.sony_living_room",
+    "platform": "braviatv",
+    "device_id": "dev_liv_tv",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "remote.bedroom_google_tv",
+    "platform": "androidtv_remote",
+    "device_id": "dev_bed_atvr",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "remote.living_room_google_tv",
+    "platform": "androidtv_remote",
+    "device_id": "dev_liv_atvr",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "media_player.apple_tv_bedroom",
+    "platform": "apple_tv",
+    "device_id": "dev_bed_appletv",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "media_player.apple_tv_living_room",
+    "platform": "apple_tv",
+    "device_id": "dev_liv_appletv",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "media_player.speaker_kitchen",
+    "platform": "apple_tv",
+    "device_id": "dev_kitchen_homepod",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "media_player.speaker_office",
+    "platform": "apple_tv",
+    "device_id": "dev_office_homepod",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "sensor.office_air_temperature",
+    "platform": "template",
+    "device_id": null,
+    "area_id": "office",
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "sensor.office_air_humidity",
+    "platform": "template",
+    "device_id": null,
+    "area_id": "office",
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "sensor.kitchen_air_temperature",
+    "platform": "template",
+    "device_id": null,
+    "area_id": "kitchen",
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "sensor.kitchen_air_humidity",
+    "platform": "template",
+    "device_id": null,
+    "area_id": "kitchen",
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "sensor.patio_air_temperature",
+    "platform": "template",
+    "device_id": null,
+    "area_id": "patio",
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "sensor.patio_air_humidity",
+    "platform": "template",
+    "device_id": null,
+    "area_id": "patio",
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "climate.main_thermostat",
+    "platform": "homekit_controller",
+    "device_id": "dev_tstat",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "sensor.main_thermostat_current_temperature",
+    "platform": "homekit_controller",
+    "device_id": "dev_tstat",
+    "area_id": null,
+    "name": null,
+    "original_name": "Current temperature",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "vacuum.roborock_qrevo",
+    "platform": "roborock",
+    "device_id": "dev_roborock",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "image.roborock_qrevo_map_0",
+    "platform": "roborock",
+    "device_id": "dev_roborock",
+    "area_id": null,
+    "name": null,
+    "original_name": "Map 0",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "select.roborock_qrevo_selected_map",
+    "platform": "roborock",
+    "device_id": "dev_roborock",
+    "area_id": null,
+    "name": null,
+    "original_name": "Selected map",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "sensor.roborock_qrevo_battery",
+    "platform": "roborock",
+    "device_id": "dev_roborock",
+    "area_id": null,
+    "name": null,
+    "original_name": "Battery",
+    "entity_category": "diagnostic",
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "weather.home_town",
+    "platform": "accuweather",
+    "device_id": "dev_accu",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "sensor.home_town_realfeel_temperature",
+    "platform": "accuweather",
+    "device_id": "dev_accu",
+    "area_id": null,
+    "name": null,
+    "original_name": "RealFeel temperature",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "weather.apple_weather_home",
+    "platform": "weatherkit",
+    "device_id": "dev_weatherkit",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "light.island_pendant_1",
+    "platform": "govee_light_local",
+    "device_id": "dev_island1",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "light.island_pendant_2",
+    "platform": "govee_light_local",
+    "device_id": "dev_island2",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "light.table_pendant",
+    "platform": "govee_light_local",
+    "device_id": "dev_table",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "switch.bedside_lamp",
+    "platform": "tplink",
+    "device_id": "dev_bed_lamp",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "switch.sofa_lamp",
+    "platform": "tplink",
+    "device_id": "dev_liv_lamp",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "switch.desk_lamp",
+    "platform": "tplink",
+    "device_id": "dev_office_lamp",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "switch.string_lights_patio",
+    "platform": "tplink",
+    "device_id": "dev_patio_string",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "switch.spare_smart_plug",
+    "platform": "tplink",
+    "device_id": "dev_spare_plug",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "switch.network_rack",
+    "platform": "tplink",
+    "device_id": "dev_rack",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": "user"
+   },
+   {
+    "entity_id": "light.old_porch",
+    "platform": "hue",
+    "device_id": null,
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": "user",
+    "hidden_by": null
+   },
+   {
+    "entity_id": "camera.front_door",
+    "platform": "eufy_security",
+    "device_id": "dev_front_cam",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "image.front_door_event_image",
+    "platform": "eufy_security",
+    "device_id": "dev_front_cam",
+    "area_id": null,
+    "name": null,
+    "original_name": "Event image",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "camera.driveway",
+    "platform": "eufy_security",
+    "device_id": "dev_drive_cam",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "image.driveway_event_image",
+    "platform": "eufy_security",
+    "device_id": "dev_drive_cam",
+    "area_id": null,
+    "name": null,
+    "original_name": "Event image",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "camera.living_room",
+    "platform": "eufy_security",
+    "device_id": "dev_living_cam",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "image.living_room_event_image",
+    "platform": "eufy_security",
+    "device_id": "dev_living_cam",
+    "area_id": null,
+    "name": null,
+    "original_name": "Event image",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "camera.arlo_doorbell",
+    "platform": "aarlo",
+    "device_id": "dev_arlo_doorbell",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "binary_sensor.arlo_doorbell_ding",
+    "platform": "aarlo",
+    "device_id": "dev_arlo_doorbell",
+    "area_id": null,
+    "name": null,
+    "original_name": "Ding",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "calendar.avery",
+    "platform": "google",
+    "device_id": null,
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "calendar.household",
+    "platform": "google",
+    "device_id": null,
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "calendar.coursework",
+    "platform": "remote_calendar",
+    "device_id": null,
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "switch.flightday_alarm_enabled",
+    "platform": "flightday",
+    "device_id": "dev_flightday",
+    "area_id": null,
+    "name": null,
+    "original_name": "Alarm enabled",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "switch.flightday_screen_scr_tvbed_alarm",
+    "platform": "flightday",
+    "device_id": "dev_fd_screen",
+    "area_id": null,
+    "name": null,
+    "original_name": "Alarm",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "sensor.flightday_launch_state",
+    "platform": "flightday",
+    "device_id": "dev_flightday",
+    "area_id": null,
+    "name": null,
+    "original_name": "Launch state",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "person.avery",
+    "platform": "person",
+    "device_id": null,
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "person.jamie",
+    "platform": "person",
+    "device_id": null,
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   }
+  ],
+  "states": [
+   {
+    "entity_id": "media_player.sonos_bedroom",
+    "state": "idle",
+    "attributes": {
+     "friendly_name": "Bedroom Sonos",
+     "supported_features": 410125,
+     "volume_level": 0.22
+    }
+   },
+   {
+    "entity_id": "media_player.sony_bedroom",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Bedroom TV",
+     "device_class": "tv",
+     "supported_features": 17293
+    }
+   },
+   {
+    "entity_id": "media_player.sony_living_room",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Living Room TV",
+     "device_class": "tv",
+     "supported_features": 17293
+    }
+   },
+   {
+    "entity_id": "remote.bedroom_google_tv",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Bedroom TV"
+    }
+   },
+   {
+    "entity_id": "remote.living_room_google_tv",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Living Room TV"
+    }
+   },
+   {
+    "entity_id": "media_player.apple_tv_bedroom",
+    "state": "standby",
+    "attributes": {
+     "friendly_name": "Bedroom Apple TV",
+     "supported_features": 17293
+    }
+   },
+   {
+    "entity_id": "media_player.apple_tv_living_room",
+    "state": "standby",
+    "attributes": {
+     "friendly_name": "Living Room Apple TV",
+     "supported_features": 17293
+    }
+   },
+   {
+    "entity_id": "media_player.speaker_kitchen",
+    "state": "idle",
+    "attributes": {
+     "friendly_name": "Kitchen speaker",
+     "supported_features": 410125
+    }
+   },
+   {
+    "entity_id": "media_player.speaker_office",
+    "state": "idle",
+    "attributes": {
+     "friendly_name": "Office speaker",
+     "supported_features": 410125
+    }
+   },
+   {
+    "entity_id": "sensor.office_air_temperature",
+    "state": "73",
+    "attributes": {
+     "friendly_name": "Office air temperature",
+     "device_class": "temperature",
+     "unit_of_measurement": "°F"
+    }
+   },
+   {
+    "entity_id": "sensor.office_air_humidity",
+    "state": "55",
+    "attributes": {
+     "friendly_name": "Office air humidity",
+     "device_class": "humidity",
+     "unit_of_measurement": "%"
+    }
+   },
+   {
+    "entity_id": "sensor.kitchen_air_temperature",
+    "state": "73",
+    "attributes": {
+     "friendly_name": "Kitchen air temperature",
+     "device_class": "temperature",
+     "unit_of_measurement": "°F"
+    }
+   },
+   {
+    "entity_id": "sensor.kitchen_air_humidity",
+    "state": "55",
+    "attributes": {
+     "friendly_name": "Kitchen air humidity",
+     "device_class": "humidity",
+     "unit_of_measurement": "%"
+    }
+   },
+   {
+    "entity_id": "sensor.patio_air_temperature",
+    "state": "73",
+    "attributes": {
+     "friendly_name": "Patio air temperature",
+     "device_class": "temperature",
+     "unit_of_measurement": "°F"
+    }
+   },
+   {
+    "entity_id": "sensor.patio_air_humidity",
+    "state": "55",
+    "attributes": {
+     "friendly_name": "Patio air humidity",
+     "device_class": "humidity",
+     "unit_of_measurement": "%"
+    }
+   },
+   {
+    "entity_id": "climate.main_thermostat",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Thermostat",
+     "hvac_modes": [
+      "off",
+      "heat",
+      "cool"
+     ],
+     "supported_features": 385,
+     "current_temperature": 74,
+     "temperature": null
+    }
+   },
+   {
+    "entity_id": "sensor.main_thermostat_current_temperature",
+    "state": "74",
+    "attributes": {
+     "friendly_name": "Thermostat Current temperature",
+     "device_class": "temperature",
+     "unit_of_measurement": "°F"
+    }
+   },
+   {
+    "entity_id": "vacuum.roborock_qrevo",
+    "state": "docked",
+    "attributes": {
+     "friendly_name": "Roborock Qrevo",
+     "supported_features": 14204
+    }
+   },
+   {
+    "entity_id": "image.roborock_qrevo_map_0",
+    "state": "2026-11-14T08:00:00+00:00",
+    "attributes": {
+     "friendly_name": "Roborock Qrevo Map 0"
+    }
+   },
+   {
+    "entity_id": "select.roborock_qrevo_selected_map",
+    "state": "Map 0",
+    "attributes": {
+     "friendly_name": "Roborock Qrevo Selected map",
+     "options": [
+      "Map 0"
+     ]
+    }
+   },
+   {
+    "entity_id": "sensor.roborock_qrevo_battery",
+    "state": "100",
+    "attributes": {
+     "friendly_name": "Roborock Qrevo Battery",
+     "device_class": "battery",
+     "unit_of_measurement": "%"
+    }
+   },
+   {
+    "entity_id": "weather.home_town",
+    "state": "sunny",
+    "attributes": {
+     "friendly_name": "Home Town",
+     "supported_features": 3,
+     "temperature": 78,
+     "temperature_unit": "°F"
+    }
+   },
+   {
+    "entity_id": "sensor.home_town_realfeel_temperature",
+    "state": "80",
+    "attributes": {
+     "friendly_name": "Home Town RealFeel temperature",
+     "device_class": "temperature",
+     "unit_of_measurement": "°F"
+    }
+   },
+   {
+    "entity_id": "weather.apple_weather_home",
+    "state": "sunny",
+    "attributes": {
+     "friendly_name": "Apple Weather Home",
+     "supported_features": 3,
+     "temperature": 78,
+     "temperature_unit": "°F"
+    }
+   },
+   {
+    "entity_id": "light.island_pendant_1",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Kitchen island 1",
+     "supported_color_modes": [
+      "color_temp"
+     ],
+     "min_color_temp_kelvin": 2700,
+     "max_color_temp_kelvin": 6500
+    }
+   },
+   {
+    "entity_id": "light.island_pendant_2",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Kitchen island 2",
+     "supported_color_modes": [
+      "color_temp"
+     ],
+     "min_color_temp_kelvin": 2700,
+     "max_color_temp_kelvin": 6500
+    }
+   },
+   {
+    "entity_id": "light.table_pendant",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Kitchen table",
+     "supported_color_modes": [
+      "color_temp"
+     ],
+     "min_color_temp_kelvin": 2700,
+     "max_color_temp_kelvin": 6500
+    }
+   },
+   {
+    "entity_id": "switch.bedside_lamp",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Bedroom lamp"
+    }
+   },
+   {
+    "entity_id": "switch.sofa_lamp",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Living Room lamp"
+    }
+   },
+   {
+    "entity_id": "switch.desk_lamp",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Office lamp"
+    }
+   },
+   {
+    "entity_id": "switch.string_lights_patio",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Patio string lights"
+    }
+   },
+   {
+    "entity_id": "switch.spare_smart_plug",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Spare smart plug"
+    }
+   },
+   {
+    "entity_id": "switch.network_rack",
+    "state": "on",
+    "attributes": {
+     "friendly_name": "Network rack"
+    }
+   },
+   {
+    "entity_id": "camera.front_door",
+    "state": "idle",
+    "attributes": {
+     "friendly_name": "Front door",
+     "supported_features": 2
+    }
+   },
+   {
+    "entity_id": "image.front_door_event_image",
+    "state": "2026-11-14T07:10:00+00:00",
+    "attributes": {
+     "friendly_name": "Front door Event image"
+    }
+   },
+   {
+    "entity_id": "camera.driveway",
+    "state": "idle",
+    "attributes": {
+     "friendly_name": "Driveway",
+     "supported_features": 2
+    }
+   },
+   {
+    "entity_id": "image.driveway_event_image",
+    "state": "2026-11-14T07:10:00+00:00",
+    "attributes": {
+     "friendly_name": "Driveway Event image"
+    }
+   },
+   {
+    "entity_id": "camera.living_room",
+    "state": "idle",
+    "attributes": {
+     "friendly_name": "Living Room",
+     "supported_features": 2
+    }
+   },
+   {
+    "entity_id": "image.living_room_event_image",
+    "state": "2026-11-14T07:10:00+00:00",
+    "attributes": {
+     "friendly_name": "Living Room Event image"
+    }
+   },
+   {
+    "entity_id": "camera.arlo_doorbell",
+    "state": "idle",
+    "attributes": {
+     "friendly_name": "Arlo doorbell",
+     "supported_features": 2
+    }
+   },
+   {
+    "entity_id": "binary_sensor.arlo_doorbell_ding",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Arlo doorbell ding"
+    }
+   },
+   {
+    "entity_id": "calendar.avery",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Avery"
+    }
+   },
+   {
+    "entity_id": "calendar.household",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Household"
+    }
+   },
+   {
+    "entity_id": "calendar.coursework",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Coursework"
+    }
+   },
+   {
+    "entity_id": "switch.flightday_alarm_enabled",
+    "state": "on",
+    "attributes": {
+     "friendly_name": "Flight Day Alarm enabled"
+    }
+   },
+   {
+    "entity_id": "switch.flightday_screen_scr_tvbed_alarm",
+    "state": "on",
+    "attributes": {
+     "friendly_name": "Flight Day Bedroom TV alarm"
+    }
+   },
+   {
+    "entity_id": "sensor.flightday_launch_state",
+    "state": "idle",
+    "attributes": {
+     "friendly_name": "Flight Day Launch state",
+     "device_class": "enum"
+    }
+   },
+   {
+    "entity_id": "person.avery",
+    "state": "home",
+    "attributes": {
+     "friendly_name": "Avery",
+     "user_id": "user_avery",
+     "device_trackers": []
+    }
+   },
+   {
+    "entity_id": "person.jamie",
+    "state": "home",
+    "attributes": {
+     "friendly_name": "Jamie",
+     "user_id": "user_jamie",
+     "device_trackers": []
+    }
+   }
+  ],
+  "services": {
+   "notify": []
+  }
+ },
+ "expected": {
+  "home": {
+   "name": "Home",
+   "zone": "zone.home"
+  },
+  "rooms": [
+   {
+    "area": "bathroom",
+    "kind": "bathroom"
+   },
+   {
+    "area": "bedroom",
+    "kind": "bedroom"
+   },
+   {
+    "area": "kitchen",
+    "kind": "kitchen"
+   },
+   {
+    "area": "living_room",
+    "kind": "living"
+   },
+   {
+    "area": "office",
+    "kind": "office"
+   },
+   {
+    "area": "patio",
+    "kind": "outdoor"
+   }
+  ],
+  "people": {
+   "ask": true,
+   "list": [
+    {
+     "id": "avery",
+     "person": "person.avery",
+     "wakes": true,
+     "notify": null
+    },
+    {
+     "id": "jamie",
+     "person": "person.jamie",
+     "wakes": true,
+     "notify": null
+    }
+   ]
+  },
+  "roles": {
+   "bedroom": {
+    "pick": "bedroom",
+    "confidence": "high",
+    "ask": false
+   },
+   "sleep_speaker": {
+    "pick": "media_player.sonos_bedroom",
+    "confidence": "high",
+    "ask": false
+   },
+   "alarm_speaker": {
+    "pick": null,
+    "confidence": "high",
+    "ask": false
+   },
+   "sleep_sound_on": {
+    "pick": "speaker",
+    "confidence": "high",
+    "ask": false
+   },
+   "wake_lights": {
+    "pick": [
+     "switch.bedside_lamp"
+    ],
+    "confidence": "high",
+    "ask": false
+   },
+   "ring_lights": {
+    "pick": [],
+    "confidence": "high",
+    "ask": false
+   },
+   "goodnight_off": {
+    "pick": {
+     "lights": "all",
+     "switches": [
+      "switch.bedside_lamp",
+      "switch.desk_lamp",
+      "switch.sofa_lamp",
+      "switch.string_lights_patio"
+     ],
+     "media": "all",
+     "except": []
+    },
+    "confidence": "high",
+    "ask": false
+   },
+   "thermostat": {
+    "pick": "climate.main_thermostat",
+    "confidence": "high",
+    "ask": false
+   },
+   "thermostat_sensor": {
+    "pick": "sensor.main_thermostat_current_temperature",
+    "confidence": "high",
+    "ask": false
+   },
+   "indoor_temperature": {
+    "pick": [
+     {
+      "temperature": "sensor.kitchen_air_temperature",
+      "humidity": "sensor.kitchen_air_humidity",
+      "area": "kitchen",
+      "weight": 1
+     },
+     {
+      "temperature": "sensor.office_air_temperature",
+      "humidity": "sensor.office_air_humidity",
+      "area": "office",
+      "weight": 1
+     }
+    ],
+    "confidence": "low",
+    "ask": true
+   },
+   "weather": {
+    "pick": [
+     "weather.apple_weather_home",
+     "weather.home_town",
+     "open_meteo"
+    ],
+    "confidence": "high",
+    "ask": false
+   },
+   "weather_feels_like": {
+    "pick": "sensor.home_town_realfeel_temperature",
+    "confidence": "high",
+    "ask": false
+   },
+   "agenda_calendars": {
+    "pick": [
+     "calendar.avery",
+     "calendar.household"
+    ],
+    "confidence": "high",
+    "ask": false
+   },
+   "wake_rule_calendars": {
+    "pick": [
+     "calendar.avery",
+     "calendar.household"
+    ],
+    "confidence": "high",
+    "ask": false
+   },
+   "wake_rule_due": {
+    "pick": true,
+    "confidence": "high",
+    "ask": false
+   },
+   "due": {
+    "pick": [
+     "calendar.coursework"
+    ],
+    "confidence": "low",
+    "ask": true
+   },
+   "vacuum": {
+    "pick": "vacuum.roborock_qrevo",
+    "confidence": "high",
+    "ask": false
+   },
+   "vacuum_map": {
+    "pick": "image.roborock_qrevo_map_0",
+    "confidence": "high",
+    "ask": false
+   },
+   "cameras": {
+    "pick": [
+     {
+      "entity": "camera.arlo_doorbell",
+      "slot": "front",
+      "last_event": null,
+      "battery": true
+     },
+     {
+      "entity": "camera.driveway",
+      "slot": "drive",
+      "last_event": "image.driveway_event_image",
+      "battery": true
+     },
+     {
+      "entity": "camera.front_door",
+      "slot": "front",
+      "last_event": "image.front_door_event_image",
+      "battery": true
+     },
+     {
+      "entity": "camera.living_room",
+      "slot": "indoor",
+      "last_event": "image.living_room_event_image",
+      "battery": true
+     }
+    ],
+    "confidence": "low",
+    "ask": true
+   },
+   "doorbell": {
+    "pick": "binary_sensor.arlo_doorbell_ding",
+    "confidence": "low",
+    "ask": true
+   },
+   "security": {
+    "pick": null,
+    "confidence": "none",
+    "ask": false
+   },
+   "tvs": {
+    "pick": [
+     {
+      "media_player": "media_player.sony_bedroom",
+      "remote": "remote.bedroom_google_tv",
+      "streamer": "media_player.apple_tv_bedroom",
+      "area": "bedroom",
+      "extras": [
+       "bravia_picture_off",
+       "bring_to_front"
+      ]
+     },
+     {
+      "media_player": "media_player.sony_living_room",
+      "remote": "remote.living_room_google_tv",
+      "streamer": "media_player.apple_tv_living_room",
+      "area": "living_room",
+      "extras": [
+       "bravia_picture_off",
+       "bring_to_front"
+      ]
+     }
+    ],
+    "confidence": "high",
+    "ask": false
+   },
+   "ai": {
+    "pick": null,
+    "confidence": "none",
+    "ask": false
+   },
+   "hidden": {
+    "pick": [],
+    "confidence": "high",
+    "ask": false
+   }
+  },
+  "modules": {
+   "launch_alarm": true,
+   "goodnight": true,
+   "comfort_schedule": false,
+   "smart_comfort": false,
+   "space": true,
+   "cameras": true,
+   "vacuum": true,
+   "countdowns": true,
+   "builder_desk": false,
+   "ai_brief": false,
+   "flight_plan": false,
+   "weather": true,
+   "room_sensors": true,
+   "house_check": false,
+   "morrowdock": false
+  },
+  "defaults": {
+   "time_format": "12h",
+   "units": "imperial"
+  }
+ },
+ "accepted_config": {
+  "version": 1,
+  "home": {
+   "name": "Home",
+   "zone": "zone.home"
+  },
+  "people": [
+   {
+    "id": "avery",
+    "person": "person.avery",
+    "notify": null,
+    "wakes": true,
+    "legacy_key": null,
+    "private_sources": [],
+    "builder_desk": false
+   },
+   {
+    "id": "jamie",
+    "person": "person.jamie",
+    "notify": null,
+    "wakes": true,
+    "legacy_key": null,
+    "private_sources": [],
+    "builder_desk": false
+   }
+  ],
+  "rooms": [
+   {
+    "area": "bathroom",
+    "kind": "bathroom"
+   },
+   {
+    "area": "bedroom",
+    "kind": "bedroom"
+   },
+   {
+    "area": "kitchen",
+    "kind": "kitchen"
+   },
+   {
+    "area": "living_room",
+    "kind": "living"
+   },
+   {
+    "area": "office",
+    "kind": "office"
+   },
+   {
+    "area": "patio",
+    "kind": "outdoor"
+   }
+  ],
+  "roles": {
+   "bedroom": "bedroom",
+   "sleep_speaker": "media_player.sonos_bedroom",
+   "alarm_speaker": null,
+   "sleep_sound_on": "speaker",
+   "wake_lights": [
+    "switch.bedside_lamp"
+   ],
+   "ring_lights": [],
+   "goodnight_off": {
+    "lights": "all",
+    "switches": [
+     "switch.bedside_lamp",
+     "switch.desk_lamp",
+     "switch.sofa_lamp",
+     "switch.string_lights_patio"
+    ],
+    "media": "all",
+    "except": []
+   },
+   "thermostat": "climate.main_thermostat",
+   "thermostat_sensor": "sensor.main_thermostat_current_temperature",
+   "indoor_temperature": [
+    {
+     "temperature": "sensor.kitchen_air_temperature",
+     "humidity": "sensor.kitchen_air_humidity",
+     "area": "kitchen",
+     "weight": 1
+    },
+    {
+     "temperature": "sensor.office_air_temperature",
+     "humidity": "sensor.office_air_humidity",
+     "area": "office",
+     "weight": 1
+    }
+   ],
+   "weather": [
+    "weather.apple_weather_home",
+    "weather.home_town",
+    "open_meteo"
+   ],
+   "weather_feels_like": "sensor.home_town_realfeel_temperature",
+   "agenda_calendars": [
+    "calendar.avery",
+    "calendar.household"
+   ],
+   "wake_rule_calendars": [
+    "calendar.avery",
+    "calendar.household"
+   ],
+   "wake_rule_due": true,
+   "due": [
+    "calendar.coursework"
+   ],
+   "vacuum": "vacuum.roborock_qrevo",
+   "vacuum_map": "image.roborock_qrevo_map_0",
+   "cameras": [
+    {
+     "entity": "camera.arlo_doorbell",
+     "slot": "front",
+     "last_event": null,
+     "battery": true
+    },
+    {
+     "entity": "camera.driveway",
+     "slot": "drive",
+     "last_event": "image.driveway_event_image",
+     "battery": true
+    },
+    {
+     "entity": "camera.front_door",
+     "slot": "front",
+     "last_event": "image.front_door_event_image",
+     "battery": true
+    },
+    {
+     "entity": "camera.living_room",
+     "slot": "indoor",
+     "last_event": "image.living_room_event_image",
+     "battery": true
+    }
+   ],
+   "doorbell": "binary_sensor.arlo_doorbell_ding",
+   "security": null,
+   "tvs": [
+    {
+     "media_player": "media_player.sony_bedroom",
+     "remote": "remote.bedroom_google_tv",
+     "streamer": "media_player.apple_tv_bedroom",
+     "area": "bedroom",
+     "extras": [
+      "bravia_picture_off",
+      "bring_to_front"
+     ]
+    },
+    {
+     "media_player": "media_player.sony_living_room",
+     "remote": "remote.living_room_google_tv",
+     "streamer": "media_player.apple_tv_living_room",
+     "area": "living_room",
+     "extras": [
+      "bravia_picture_off",
+      "bring_to_front"
+     ]
+    }
+   ],
+   "ai": null,
+   "hidden": []
+  },
+  "screens": [],
+  "modules": {
+   "launch_alarm": true,
+   "goodnight": true,
+   "comfort_schedule": false,
+   "smart_comfort": false,
+   "space": true,
+   "cameras": true,
+   "vacuum": true,
+   "countdowns": true,
+   "builder_desk": false,
+   "ai_brief": false,
+   "flight_plan": false,
+   "weather": true,
+   "room_sensors": true,
+   "house_check": false,
+   "morrowdock": false
+  },
+  "countdowns": []
+ }
+}

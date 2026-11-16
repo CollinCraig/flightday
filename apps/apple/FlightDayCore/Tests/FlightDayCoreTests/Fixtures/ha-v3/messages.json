@@ -1,0 +1,454 @@
+[
+  {
+    "id": 7,
+    "type": "result",
+    "success": true,
+    "result": null
+  },
+  {
+    "id": 7,
+    "type": "event",
+    "event": {
+      "kind": "snapshot",
+      "model": {
+        "contract": 3,
+        "contract_minor": 0,
+        "revision": 42,
+        "config": {
+          "version": 1,
+          "home": {
+            "name": "Demo house",
+            "zone": "zone.home"
+          },
+          "people": [
+            {
+              "id": "sam",
+              "person": "person.sam",
+              "wakes": true,
+              "private_sources": [],
+              "builder_desk": false,
+              "notify": null,
+              "legacy_key": null
+            },
+            {
+              "id": "riley",
+              "person": "person.riley",
+              "wakes": true,
+              "private_sources": [],
+              "builder_desk": false,
+              "notify": null,
+              "legacy_key": null
+            }
+          ],
+          "rooms": [
+            {
+              "area": "bedroom",
+              "kind": "bedroom"
+            },
+            {
+              "area": "living_room",
+              "kind": "living"
+            },
+            {
+              "area": "kitchen",
+              "kind": "kitchen"
+            },
+            {
+              "area": "office",
+              "kind": "office"
+            },
+            {
+              "area": "porch",
+              "kind": "outdoor"
+            }
+          ],
+          "roles": {
+            "bedroom": "bedroom",
+            "sleep_speaker": "media_player.bedroom_speaker",
+            "alarm_speaker": null,
+            "sleep_sound_on": "off",
+            "wake_lights": [
+              "light.bedroom"
+            ],
+            "ring_lights": [
+              "light.kitchen"
+            ],
+            "goodnight_off": {
+              "lights": "all",
+              "switches": [],
+              "media": "all",
+              "except": []
+            },
+            "thermostat": "climate.hallway",
+            "thermostat_sensor": null,
+            "indoor_temperature": [],
+            "weather": [
+              "weather.home",
+              "open_meteo"
+            ],
+            "weather_feels_like": null,
+            "agenda_calendars": [
+              "calendar.family"
+            ],
+            "wake_rule_calendars": [
+              "calendar.family"
+            ],
+            "wake_rule_due": false,
+            "due": [
+              "todo.chores"
+            ],
+            "vacuum": "vacuum.robot",
+            "vacuum_map": null,
+            "cameras": [],
+            "doorbell": null,
+            "security": null,
+            "tvs": [],
+            "ai": null,
+            "hidden": []
+          },
+          "screens": [
+            {
+              "id": "scr_sample",
+              "name": "Sample TV",
+              "kind": "tv",
+              "platform": "tvos",
+              "area": "living_room",
+              "night": "dim",
+              "alarm": true,
+              "control": "room",
+              "wakes_person": null,
+              "legacy_id": null,
+              "tv": "media_player.living_room_tv"
+            }
+          ],
+          "modules": {
+            "launch_alarm": true,
+            "goodnight": true,
+            "comfort_schedule": true,
+            "smart_comfort": false,
+            "space": true,
+            "cameras": false,
+            "vacuum": true,
+            "countdowns": true,
+            "builder_desk": false,
+            "ai_brief": false,
+            "flight_plan": false,
+            "weather": true,
+            "room_sensors": true,
+            "house_check": false,
+            "morrowdock": false
+          },
+          "countdowns": [
+            {
+              "id": "cd_yellowstone",
+              "title": "Trip to Yellowstone",
+              "date": "2026-12-20",
+              "show": [
+                "home"
+              ]
+            }
+          ]
+        },
+        "home": {
+          "name": "Demo house",
+          "latitude": 28.52,
+          "longitude": -80.68,
+          "time_zone": "America/New_York",
+          "country": "US",
+          "units": "imperial",
+          "language": "en"
+        },
+        "people": {
+          "sam": {
+            "name": "Sam",
+            "phone_ready": true
+          },
+          "riley": {
+            "name": "Riley",
+            "phone_ready": false
+          }
+        },
+        "rooms": {
+          "living_room": {
+            "name": "Living room",
+            "kind": "living"
+          }
+        },
+        "screens": {
+          "scr_sample": {
+            "online": true,
+            "app_version": "2.0",
+            "state": "day",
+            "contract": 3
+          }
+        },
+        "entities": {
+          "time_format": "select.renamed_clock",
+          "sleep_mode": "binary_sensor.renamed_night",
+          "wake_mon": "time.renamed_monday",
+          "alarm_enabled": "switch.renamed_alarm",
+          "sleep_sound": "select.renamed_sound",
+          "wake_override": "datetime.renamed_override"
+        },
+        "lists": {
+          "lights": [
+            "light.kitchen"
+          ],
+          "scenes": [],
+          "speakers": [
+            "media_player.bedroom_speaker"
+          ],
+          "tvs": [
+            "media_player.living_room_tv"
+          ]
+        },
+        "hub": null,
+        "launch": {
+          "state": "idle",
+          "alarm_id": null,
+          "seq": 0
+        },
+        "issues": [],
+        "capabilities": {
+          "pairing": true,
+          "legacy_v2": false
+        }
+      },
+      "launch": {
+        "state": "snoozed",
+        "alarm_id": "2026-11-16T07:00",
+        "seq": 9,
+        "test": false,
+        "launch_at": "2026-11-16T07:12:00-05:00",
+        "count_at": "2026-11-16T07:11:00-05:00",
+        "deadline": "2026-11-16T07:30:00-05:00",
+        "deadline_reason": {
+          "kind": "event",
+          "title": "Team sync",
+          "at": "2026-11-16T08:15:00-05:00",
+          "lead_min": 45
+        },
+        "crew": [
+          "sam",
+          "riley"
+        ],
+        "quiet": false,
+        "bedroom": "full",
+        "snoozes": 1,
+        "can_snooze": true,
+        "screens": [
+          "scr_sample"
+        ],
+        "up_at": null,
+        "sleep_scope": "house",
+        "back_to_bed": false,
+        "audio_screens": []
+      }
+    }
+  },
+  {
+    "id": 7,
+    "type": "event",
+    "event": {
+      "kind": "event",
+      "event": {
+        "state": "snoozed",
+        "alarm_id": "2026-11-16T07:00",
+        "seq": 9,
+        "test": false,
+        "launch_at": "2026-11-16T07:12:00-05:00",
+        "count_at": "2026-11-16T07:11:00-05:00",
+        "deadline": "2026-11-16T07:30:00-05:00",
+        "deadline_reason": {
+          "kind": "event",
+          "title": "Team sync",
+          "at": "2026-11-16T08:15:00-05:00",
+          "lead_min": 45
+        },
+        "crew": [
+          "sam",
+          "riley"
+        ],
+        "quiet": false,
+        "bedroom": "full",
+        "snoozes": 1,
+        "can_snooze": true,
+        "screens": [
+          "scr_sample"
+        ],
+        "up_at": null,
+        "sleep_scope": "house",
+        "back_to_bed": false,
+        "v": 3,
+        "action": "snooze",
+        "until": "2026-11-16T07:11:00-05:00",
+        "by": "scr_sample",
+        "audio_screens": []
+      }
+    }
+  },
+  {
+    "id": 7,
+    "type": "event",
+    "event": {
+      "kind": "event",
+      "event": {
+        "state": "snoozed",
+        "alarm_id": "2026-11-16T07:00",
+        "seq": 9,
+        "test": false,
+        "launch_at": "2026-11-16T07:12:00-05:00",
+        "count_at": "2026-11-16T07:11:00-05:00",
+        "deadline": "2026-11-16T07:30:00-05:00",
+        "deadline_reason": {
+          "kind": "event",
+          "title": "Team sync",
+          "at": "2026-11-16T08:15:00-05:00",
+          "lead_min": 45
+        },
+        "crew": [
+          "sam",
+          "riley"
+        ],
+        "quiet": false,
+        "bedroom": "full",
+        "snoozes": 1,
+        "can_snooze": true,
+        "screens": [
+          "scr_sample"
+        ],
+        "up_at": null,
+        "sleep_scope": "house",
+        "back_to_bed": false,
+        "v": 3,
+        "action": "snooze",
+        "until": "2026-11-16T07:11:00-05:00",
+        "by": "scr_sample",
+        "audio_screens": []
+      }
+    }
+  },
+  {
+    "id": 7,
+    "type": "event",
+    "event": {
+      "kind": "event",
+      "event": {
+        "state": "snoozed",
+        "alarm_id": "2026-11-16T07:00",
+        "seq": 8,
+        "test": false,
+        "launch_at": "2026-11-16T07:12:00-05:00",
+        "count_at": "2026-11-16T07:11:00-05:00",
+        "deadline": "2026-11-16T07:30:00-05:00",
+        "deadline_reason": {
+          "kind": "event",
+          "title": "Team sync",
+          "at": "2026-11-16T08:15:00-05:00",
+          "lead_min": 45
+        },
+        "crew": [
+          "sam",
+          "riley"
+        ],
+        "quiet": false,
+        "bedroom": "full",
+        "snoozes": 1,
+        "can_snooze": true,
+        "screens": [
+          "scr_sample"
+        ],
+        "up_at": null,
+        "sleep_scope": "house",
+        "back_to_bed": false,
+        "v": 3,
+        "action": "snooze",
+        "until": "2026-11-16T07:11:00-05:00",
+        "by": "scr_sample",
+        "audio_screens": []
+      }
+    }
+  },
+  {
+    "id": 7,
+    "type": "event",
+    "event": {
+      "kind": "event",
+      "event": {
+        "state": "snoozed",
+        "alarm_id": "2026-11-16T07:00",
+        "seq": 10,
+        "test": false,
+        "launch_at": "2026-11-16T07:12:00-05:00",
+        "count_at": "2026-11-16T07:11:00-05:00",
+        "deadline": "2026-11-16T07:30:00-05:00",
+        "deadline_reason": {
+          "kind": "event",
+          "title": "Team sync",
+          "at": "2026-11-16T08:15:00-05:00",
+          "lead_min": 45
+        },
+        "crew": [
+          "sam",
+          "riley"
+        ],
+        "quiet": false,
+        "bedroom": "full",
+        "snoozes": 1,
+        "can_snooze": true,
+        "screens": [
+          "scr_sample"
+        ],
+        "up_at": null,
+        "sleep_scope": "house",
+        "back_to_bed": false,
+        "v": 3,
+        "action": "future_action",
+        "until": "2026-11-16T07:11:00-05:00",
+        "by": "scr_sample",
+        "audio_screens": []
+      }
+    }
+  },
+  {
+    "id": 7,
+    "type": "event",
+    "event": {
+      "kind": "event",
+      "event": {
+        "state": "snoozed",
+        "alarm_id": "2026-11-16T07:00",
+        "seq": 11,
+        "test": false,
+        "launch_at": "2026-11-16T07:12:00-05:00",
+        "count_at": "2026-11-16T07:11:00-05:00",
+        "deadline": "2026-11-16T07:30:00-05:00",
+        "deadline_reason": {
+          "kind": "event",
+          "title": "Team sync",
+          "at": "2026-11-16T08:15:00-05:00",
+          "lead_min": 45
+        },
+        "crew": [
+          "sam",
+          "riley"
+        ],
+        "quiet": false,
+        "bedroom": "full",
+        "snoozes": 1,
+        "can_snooze": true,
+        "screens": [
+          "scr_sample"
+        ],
+        "up_at": "2026-11-16T07:13:00-05:00",
+        "sleep_scope": "house",
+        "back_to_bed": false,
+        "v": 3,
+        "action": "up",
+        "until": "2026-11-16T07:11:00-05:00",
+        "by": "scr_sample",
+        "audio_screens": []
+      }
+    }
+  }
+]

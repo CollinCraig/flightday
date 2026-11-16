@@ -1,0 +1,13 @@
+[t3]
+# Opt in to detailed agent/PR metadata and titles. Default output is counts only.
+include_titles = false
+include_details = false
+
+[limits]
+# Experimental read-only OAuth usage requests; disabled by default.
+claude = false
+codex = false
+# Assign the SAME non-secret alias on machines sharing an account.
+# Otherwise observations remain host-scoped to avoid merging different accounts.
+# claude_account = "personal-claude"
+# codex_account = "personal-codex"

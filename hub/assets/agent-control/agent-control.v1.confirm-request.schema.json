@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flightday.app/contracts/agent-control.v1.confirm-request.schema.json",
+  "title": "Flight Day agent control v1: confirm-request",
+  "description": "\u00a76 LAN prefs authentication only; requestId is the UUID path parameter. No relay confirm route. by is claimed screen identity near term.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "decision": {
+      "enum": [
+        "allow",
+        "deny"
+      ]
+    },
+    "by": {
+      "type": "string",
+      "pattern": "^(scr_[a-z0-9]{4,12}|[a-z][a-z0-9-]{1,23})$"
+    }
+  },
+  "required": [
+    "decision",
+    "by"
+  ]
+}

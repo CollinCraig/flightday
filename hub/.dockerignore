@@ -1,0 +1,12 @@
+target
+.local
+data
+.env
+*.secret
+SPEC.md
+.git
+deploy/secrets
+wallhub.toml
+
+deploy/house
+backups

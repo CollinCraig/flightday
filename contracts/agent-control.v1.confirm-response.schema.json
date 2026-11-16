@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flightday.app/contracts/agent-control.v1.confirm-response.schema.json",
+  "title": "Flight Day agent control v1: confirm-response",
+  "description": "\u00a76 direct success {result}, or \u00a74.4 error bodies: 404 not_found, 409 state_changed, 410 confirm_expired; 401 unauthorized and 429 rate_limited apply to every LAN route.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "result": {
+          "$ref": "agent-control.v1.action-result.schema.json"
+        }
+      },
+      "required": [
+        "result"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "not_found",
+                "state_changed",
+                "confirm_expired",
+                "unauthorized",
+                "rate_limited"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 140,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+              "description": "Server-written plain text; never echoes submitted keys, values or other unchecked input."
+            },
+            "path": {
+              "$ref": "agent-control.v1.relay.schema.json#/$defs/errorPath"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "required": [
+        "error"
+      ]
+    }
+  ]
+}

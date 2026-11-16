@@ -1,0 +1,210 @@
+{
+  "home": {
+    "name": "Test house",
+    "zone": "zone.home"
+  },
+  "rooms": [
+    {
+      "area": "bedroom",
+      "kind": "bedroom"
+    },
+    {
+      "area": "living_room",
+      "kind": "living"
+    }
+  ],
+  "people": [],
+  "modules": {
+    "launch_alarm": true,
+    "goodnight": true,
+    "space": true,
+    "countdowns": true,
+    "weather": true,
+    "cameras": false,
+    "vacuum": false,
+    "room_sensors": false,
+    "comfort_schedule": false,
+    "smart_comfort": false,
+    "house_check": false,
+    "ai_brief": false,
+    "flight_plan": false,
+    "builder_desk": false,
+    "morrowdock": false
+  },
+  "roles": {
+    "thermostat": {
+      "pick": "climate.hallway",
+      "confidence": "low",
+      "ask": true,
+      "candidates": [
+        {
+          "value": "climate.hallway",
+          "score": 70,
+          "reasons": [
+            {
+              "code": "heats_and_cools",
+              "params": {}
+            }
+          ],
+          "summary": "heats and cools"
+        },
+        {
+          "value": "climate.living",
+          "score": 70,
+          "reasons": [
+            {
+              "code": "heats_and_cools",
+              "params": {}
+            }
+          ],
+          "summary": "heats and cools"
+        }
+      ]
+    },
+    "weather": {
+      "pick": [
+        "open_meteo"
+      ],
+      "confidence": "high",
+      "ask": false,
+      "candidates": []
+    },
+    "bedroom": {
+      "pick": null,
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "sleep_speaker": {
+      "pick": null,
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "alarm_speaker": {
+      "pick": null,
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "sleep_sound_on": {
+      "pick": "off",
+      "confidence": "high",
+      "ask": false,
+      "candidates": []
+    },
+    "wake_lights": {
+      "pick": [],
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "ring_lights": {
+      "pick": [],
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "goodnight_off": {
+      "pick": {
+        "lights": "none",
+        "switches": [],
+        "media": "none",
+        "except": []
+      },
+      "confidence": "high",
+      "ask": false,
+      "candidates": []
+    },
+    "thermostat_sensor": {
+      "pick": null,
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "indoor_temperature": {
+      "pick": [],
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "weather_feels_like": {
+      "pick": null,
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "agenda_calendars": {
+      "pick": [],
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "wake_rule_calendars": {
+      "pick": [],
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "wake_rule_due": {
+      "pick": false,
+      "confidence": "high",
+      "ask": false,
+      "candidates": []
+    },
+    "due": {
+      "pick": [],
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "vacuum": {
+      "pick": null,
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "vacuum_map": {
+      "pick": null,
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "cameras": {
+      "pick": [],
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "doorbell": {
+      "pick": null,
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "security": {
+      "pick": null,
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "tvs": {
+      "pick": [],
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "ai": {
+      "pick": null,
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    },
+    "hidden": {
+      "pick": [],
+      "confidence": "none",
+      "ask": false,
+      "candidates": []
+    }
+  }
+}

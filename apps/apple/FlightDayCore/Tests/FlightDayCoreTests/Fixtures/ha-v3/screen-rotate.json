@@ -1,0 +1,17 @@
+{
+  "request": {
+    "type": "flightday/screen/rotate",
+    "rotate_id": "11111111-2222-4333-8444-555555555555"
+  },
+  "success": {
+    "access_token": "sample-3",
+    "rotate_id": "11111111-2222-4333-8444-555555555555"
+  },
+  "failure": {
+    "code": "rotation_failed"
+  },
+  "malformed": {
+    "access_token": null,
+    "rotate_id": "11111111-2222-4333-8444-555555555555"
+  }
+}

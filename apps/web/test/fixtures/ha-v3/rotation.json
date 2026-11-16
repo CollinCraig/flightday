@@ -1,0 +1,12 @@
+{
+  "spec": "HA-API-V3 §1.2 and §5.2; fictional wire examples, never live credentials",
+  "request": {"type": "flightday/screen/rotate", "rotate_id": "fd000000-0000-4000-8000-000000000001"},
+  "results": [
+    {"access_token": "synthetic-rotation-1", "rotate_id": "fd000000-0000-4000-8000-000000000001"},
+    {"access_token": "synthetic-rotation-2", "rotate_id": "fd000000-0000-4000-8000-000000000001"}
+  ],
+  "auth_required": {"type": "auth_required", "ha_version": "2026.11.0"},
+  "auth_ok": {"type": "auth_ok", "ha_version": "2026.11.0"},
+  "auth_invalid": {"type": "auth_invalid", "message": "Invalid access token"},
+  "unused_pending_ttl_ms": 86400000
+}

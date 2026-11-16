@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flightday.app/contracts/integrations.v1.schema.json",
+  "title": "Flight Day extension API v1 (service data)",
+  "description": "Service-call data for the public extension API (INTEGRATIONS.md §4, HA-API-V3 contract 3.0). FE-H17 generates services.yaml from this file. provider is never part of service data: the integration derives it (INTEGRATIONS §4.7).",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^(x_)?[a-z0-9_]{1,40}$",
+      "description": "Integration id; x_ is added when missing."
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^x_[a-z0-9_]{1,40}$|^(house_check|vacuum|weather|cameras|room_sensors|comfort_schedule|smart_comfort|launch_alarm|goodnight)$",
+      "description": "A registered x_ integration, or a built-in integration id (built-ins post through the same path)."
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,40}$"
+    },
+    "person": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z][a-z0-9_]{0,31}$"
+    },
+    "datetime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration": {
+      "type": "string",
+      "pattern": "^\\d{1,3}:[0-5]\\d:[0-5]\\d$",
+      "description": "HH:MM:SS, as HA durations."
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "domain",
+        "service",
+        "target"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "domain": {
+          "enum": [
+            "light",
+            "switch",
+            "scene",
+            "media_player",
+            "vacuum"
+          ],
+          "description": "Subset of the HA-API-V3 §1.4 allow-list: no climate, locks, covers, alarm panels or scripts."
+        },
+        "service": {
+          "type": "string",
+          "pattern": "^[a-z_]{1,40}$"
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "entity_id"
+          ],
+          "properties": {
+            "entity_id": {
+              "type": "string",
+              "pattern": "^[a-z_]+\\.[a-z0-9_]+$"
+            }
+          }
+        },
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "register_integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "provides": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "lines",
+              "checks",
+              "role_hints"
+            ]
+          }
+        },
+        "docs_url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "stale_after": {
+          "$ref": "#/$defs/duration"
+        }
+      }
+    },
+    "unregister_integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "post_line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "key",
+        "text",
+        "show",
+        "until"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "key": {
+          "$ref": "#/$defs/key"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "show": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "briefing",
+              "home",
+              "night"
+            ]
+          }
+        },
+        "priority": {
+          "enum": [
+            "normal",
+            "high"
+          ]
+        },
+        "until": {
+          "$ref": "#/$defs/datetime",
+          "description": "At most 48 h ahead (validated by the integration)."
+        },
+        "icon": {
+          "type": "string",
+          "pattern": "^(mdi:)?[a-z0-9-]{1,32}$",
+          "description": "A name from contracts/icons.v1.json; an optional mdi: prefix is stripped. Unknown names are dropped with warning icon_unknown; a malformed value is invalid."
+        },
+        "person": {
+          "$ref": "#/$defs/person"
+        }
+      }
+    },
+    "clear_line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "key"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "key": {
+          "$ref": "#/$defs/key"
+        }
+      }
+    },
+    "report_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "key",
+        "status",
+        "title"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "key": {
+          "$ref": "#/$defs/key"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "attention",
+            "problem"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "since": {
+          "$ref": "#/$defs/datetime"
+        },
+        "morning": {
+          "type": "boolean",
+          "description": "Only meaningful with status problem: a Go/No-Go blocker (GO-NO-GO §3 B3)."
+        },
+        "action": {
+          "$ref": "#/$defs/action"
+        },
+        "person": {
+          "$ref": "#/$defs/person"
+        },
+        "icon": {
+          "type": "string",
+          "pattern": "^(mdi:)?[a-z0-9-]{1,32}$",
+          "description": "A name from contracts/icons.v1.json; an optional mdi: prefix is stripped. Unknown names are dropped with warning icon_unknown; a malformed value is invalid."
+        }
+      }
+    },
+    "clear_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "key"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "key": {
+          "$ref": "#/$defs/key"
+        }
+      }
+    }
+  }
+}

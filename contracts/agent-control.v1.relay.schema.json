@@ -1,0 +1,806 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flightday.app/contracts/agent-control.v1.relay.schema.json",
+  "title": "Flight Day agent control v1: relay",
+  "description": "\u00a74.4 and \u00a79 OAuth-only route bodies, named #/$defs definitions. Resources returned directly; no long-poll.",
+  "$defs": {
+    "queued": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "status": {
+          "const": "queued"
+        },
+        "duplicate": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "duplicate"
+      ]
+    },
+    "results": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "agent-control.v1.action-result.schema.json"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "results"
+      ]
+    },
+    "publishResults": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "agent-control.v1.action-result.schema.json"
+          },
+          "minItems": 0,
+          "maxItems": 50
+        }
+      },
+      "required": [
+        "results"
+      ]
+    },
+    "ack": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+          },
+          "minItems": 1,
+          "maxItems": 50
+        }
+      },
+      "required": [
+        "ids"
+      ]
+    },
+    "revoke": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "grantId": {
+              "type": "string",
+              "maxLength": 120,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            }
+          },
+          "required": [
+            "grantId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "product",
+            "all"
+          ],
+          "properties": {
+            "product": {
+              "const": "flightday"
+            },
+            "all": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "whoami": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "grantId": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "product": {
+          "const": "flightday"
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "flightday:actions:request",
+              "flightday:results:read",
+              "flightday:state:read"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "grantExpiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$",
+          "description": "Relay-set RFC 3339 UTC expiry, consent +30 days. Absolute grant deadline; refresh rotation never extends it. No idle expiry."
+        }
+      },
+      "required": [
+        "grantId",
+        "product",
+        "scopes",
+        "grantExpiresAt"
+      ]
+    },
+    "stored": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stored": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rejected": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "requestId": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+              },
+              "seq": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "code": {
+                "enum": [
+                  "id_conflict",
+                  "seq_stale",
+                  "not_found"
+                ]
+              }
+            },
+            "required": [
+              "requestId",
+              "seq",
+              "code"
+            ]
+          }
+        }
+      },
+      "required": [
+        "stored",
+        "duplicate",
+        "rejected"
+      ]
+    },
+    "stateStored": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stored": {
+          "const": true
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "stored",
+        "expiresAt"
+      ]
+    },
+    "pullPage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "agent-control.v1.envelope.schema.json"
+          },
+          "minItems": 0,
+          "maxItems": 50
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "unauthorized",
+                "scope_denied",
+                "stale",
+                "not_found",
+                "id_conflict",
+                "nonce_reused",
+                "too_large",
+                "invalid",
+                "reserved_field",
+                "secret_like",
+                "expired",
+                "clock_skew",
+                "rate_limited",
+                "product_disabled",
+                "replayed_nonce",
+                "invalid_device_signature",
+                "device_not_configured",
+                "reconsent_required",
+                "fingerprint_mismatch",
+                "ambiguous"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 140,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+              "description": "Server-written plain text; never echoes submitted keys, values or other unchecked input."
+            },
+            "path": {
+              "$ref": "#/$defs/errorPath"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "required": [
+        "error"
+      ]
+    },
+    "errorPath": {
+      "type": "string",
+      "pattern": "^(?:(?:schema|id|nonce|issuedAt|expiresAt|action|params|expect|stateAsOf|values|reason|undoOf|synthetic|target|on|brightness_pct|transition_s|rooms|key|text|show|until|time|period|delta|unit|mode|day|requestId|seq|status|code|message|tier|decidedAt|confirm|changes|undo|confirmedBy|budget|sig|kid|results|ids|product|all|grantId|body|agent|clientId|grantFamily|grantExpiresAt|receivedAt|sha256|verification|decision|pendingId|by|fingerprint|fingerprintHash|createdAt|name|binding|askFirstUntil|pairedAt|scopes|grantFamilies|enabled|askFirst|pausedUntil)|(?:/(?:schema|id|nonce|issuedAt|expiresAt|action|params|expect|stateAsOf|values|reason|undoOf|synthetic|target|on|brightness_pct|transition_s|rooms|key|text|show|until|time|period|delta|unit|mode|day|requestId|seq|status|code|message|tier|decidedAt|confirm|changes|undo|confirmedBy|budget|sig|kid|results|ids|product|all|grantId|body|agent|clientId|grantFamily|grantExpiresAt|receivedAt|sha256|verification|decision|pendingId|by|fingerprint|fingerprintHash|createdAt|name|binding|askFirstUntil|pairedAt|scopes|grantFamilies|enabled|askFirst|pausedUntil|<key>|<index>|<redacted>))*)$",
+      "description": "Empty string for a whole-request error, fixed protocol field name, or redacted JSON pointer with <key>, <index>, <redacted>. Never unchecked input."
+    },
+    "resultWriteError": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "unauthorized",
+                "invalid_device_signature",
+                "device_not_configured",
+                "replayed_nonce",
+                "too_large",
+                "invalid",
+                "product_disabled"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 140,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+              "description": "Server-written plain text; never echoes submitted keys, values or other unchecked input."
+            },
+            "path": {
+              "$ref": "#/$defs/errorPath"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "description": "\u00a75.6 whole-batch failures, zero stores: 401 device auth; 413 >50 items or over size limit; 422 malformed JSON/envelope; 503 product_disabled with Retry-After. Otherwise 200 stored/duplicate/rejected, including all-rejected batches."
+    },
+    "pendingEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "scopes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+          }
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[a-z]+(?:-[a-z]+)*(?:\u00b7[a-z]+(?:-[a-z]+)*){3}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+        }
+      },
+      "required": [
+        "id",
+        "clientId",
+        "scopes",
+        "fingerprint",
+        "createdAt",
+        "expiresAt"
+      ]
+    },
+    "pending": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pending": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pendingEntry"
+          }
+        }
+      },
+      "required": [
+        "pending"
+      ],
+      "description": "Draft.6: exact relay #694 README Device approval API body, as supplied by the coordinator."
+    },
+    "approve": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pendingId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "fingerprint": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z]+(?:-[a-z]+)*(?:\u00b7[a-z]+(?:-[a-z]+)*){3}$"
+            },
+            {
+              "type": "string",
+              "pattern": "^[a-z]+(?:-[a-z]+)*(?: [a-z]+(?:-[a-z]+)*){3}$"
+            },
+            {
+              "type": "string",
+              "pattern": "^[a-z]+(?:-[a-z]+){3,}$"
+            }
+          ]
+        }
+      },
+      "required": [
+        "clientId",
+        "fingerprint"
+      ],
+      "description": "Draft.6: exact relay #694 README Device approval API body, as supplied by the coordinator."
+    },
+    "deny": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pendingId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        }
+      },
+      "required": [
+        "pendingId"
+      ],
+      "description": "Draft.6: exact relay #694 README Device approval API body, as supplied by the coordinator."
+    },
+    "approved": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "approved": {
+          "const": true
+        },
+        "pendingId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        }
+      },
+      "required": [
+        "approved",
+        "pendingId"
+      ],
+      "description": "Draft.6: exact relay #694 README Device approval API body, as supplied by the coordinator."
+    },
+    "denied": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "denied": {
+          "const": true
+        },
+        "pendingId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        }
+      },
+      "required": [
+        "denied",
+        "pendingId"
+      ],
+      "description": "Draft.6: exact relay #694 README Device approval API body, as supplied by the coordinator."
+    },
+    "registryEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,15}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "kind": {
+          "enum": [
+            "relay"
+          ]
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "grantFamilies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+          }
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "askFirst": {
+          "type": "boolean"
+        },
+        "askFirstUntil": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pausedUntil": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "pairedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "clientId",
+        "grantFamilies",
+        "enabled",
+        "askFirst",
+        "askFirstUntil",
+        "pausedUntil",
+        "createdAt",
+        "pairedAt"
+      ]
+    },
+    "hubPairWindowRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "type": "string",
+          "pattern": "^(scr_[a-z0-9]{4,12}|[a-z][a-z0-9-]{1,23})$"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,15}$"
+        }
+      },
+      "required": [
+        "by"
+      ],
+      "description": "\u00a77.8 local hub prefs-authenticated pairing body. Distinct from the relay Device approval API."
+    },
+    "hubPairWindowResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "expiresAt"
+      ],
+      "description": "\u00a77.8 local hub prefs-authenticated pairing body. Distinct from the relay Device approval API."
+    },
+    "hubPairDecisionRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "enum": [
+            "approve",
+            "deny"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "by": {
+          "type": "string",
+          "pattern": "^(scr_[a-z0-9]{4,12}|[a-z][a-z0-9-]{1,23})$"
+        }
+      },
+      "required": [
+        "decision",
+        "name",
+        "by"
+      ],
+      "description": "\u00a77.8 local hub prefs-authenticated pairing body. Distinct from the relay Device approval API."
+    },
+    "hubPairDecisionResponse": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "approved"
+            },
+            "binding": {
+              "enum": [
+                "complete",
+                "waiting"
+              ]
+            },
+            "agent": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,15}$"
+            }
+          },
+          "required": [
+            "status",
+            "binding",
+            "agent"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "denied"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "description": "\u00a77.8 local hub pairing response, distinct from the relay receipt."
+        },
+        {
+          "$ref": "#/$defs/error"
+        }
+      ],
+      "description": "\u00a77.8 local hub prefs-authenticated pairing body. Distinct from the relay Device approval API."
+    },
+    "pairingError": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "error": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "const": "expired"
+                },
+                "message": {
+                  "const": "The request expired."
+                },
+                "path": {
+                  "const": ""
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "path"
+              ]
+            }
+          },
+          "required": [
+            "error"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "error": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "const": "fingerprint_mismatch"
+                },
+                "message": {
+                  "const": "The request does not match."
+                },
+                "path": {
+                  "const": ""
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "path"
+              ]
+            }
+          },
+          "required": [
+            "error"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "error": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "const": "ambiguous"
+                },
+                "message": {
+                  "const": "Specify pendingId to select one request."
+                },
+                "path": {
+                  "const": ""
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "path"
+              ]
+            }
+          },
+          "required": [
+            "error"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "error": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "const": "rate_limited"
+                },
+                "message": {
+                  "const": "Try again after the retry interval."
+                },
+                "path": {
+                  "const": ""
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "path"
+              ]
+            }
+          },
+          "required": [
+            "error"
+          ]
+        }
+      ],
+      "description": "Exact relay #694 Device approval API errors: 410 expired; 409 fingerprint_mismatch (also already approved) or ambiguous; 429 rate_limited with Retry-After: 3600. path is the empty string."
+    }
+  }
+}

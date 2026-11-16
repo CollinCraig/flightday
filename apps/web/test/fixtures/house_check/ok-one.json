@@ -1,0 +1,39 @@
+{
+  "entity_id": "sensor.house_check",
+  "state": "ok",
+  "attributes": {
+    "bullets": [
+      {
+        "finding_ids": [
+          "maintenance:sensor.demo_robot_sensor_time_left"
+        ],
+        "entity_ids": [
+          "sensor.demo_robot_sensor_time_left"
+        ],
+        "category": "maintenance",
+        "text": "Demo robot: clean the sensor; maintenance is 16 hours overdue.",
+        "link": "house.vacuum",
+        "still_true": true
+      }
+    ],
+    "summary": "1 thing needs you today.",
+    "findings": [
+      {
+        "fid": "maintenance:sensor.demo_robot_sensor_time_left",
+        "category": "maintenance",
+        "entity_ids": [
+          "sensor.demo_robot_sensor_time_left"
+        ],
+        "label": "Demo robot",
+        "part": "sensor",
+        "overdue_h": 16,
+        "severity": 2
+      }
+    ],
+    "checked_at": "2026-11-14T04:20:00-05:00",
+    "model": "codex",
+    "reason": "",
+    "errors_checked": false,
+    "dismissed": []
+  }
+}

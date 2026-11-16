@@ -1,0 +1,13 @@
+{
+  "schema": "flightday.first-party-assets/v1",
+  "assets": [
+    {
+      "asset": "flightday-sting.caf",
+      "sha256": "1de43493e47c29112dc11d544f831cbe2ad673a9fe5cc114d35179c8eff92259",
+      "bytes": 384068,
+      "origin": "first-party synthesis (Flight Day A2+ sting)",
+      "licence": "Apache-2.0 (project licence)",
+      "contains_third_party": false
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+// Optional signing values may be local; public endpoints are reset AFTER that include.
+#include? "Local.xcconfig"
+FLIGHTDAY_BUILD_TRACK = public
+FLIGHTDAY_DEFAULT_HA_URL =
+FLIGHTDAY_DEFAULT_HUB_URL =
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited)

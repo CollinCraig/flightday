@@ -1,0 +1,3063 @@
+{
+  "description": "Hand-authored from HA-API-V3 \u00a7\u00a71/4/5/6. Short day keys, renamed helper entities; synthetic data only.",
+  "info": {
+    "contract": 3,
+    "contract_minor": 0,
+    "version": "1.0.0",
+    "min_client": {
+      "web": "2.0.0",
+      "android": "2.0.0",
+      "apple": "2.0"
+    },
+    "legacy_v2": false,
+    "principal": "screen",
+    "screen_id": "scr_p4n1",
+    "pairing": true
+  },
+  "model": {
+    "contract": 3,
+    "contract_minor": 0,
+    "revision": 42,
+    "config": {
+      "version": 1,
+      "home": {
+        "name": "Synthetic home",
+        "zone": "zone.home"
+      },
+      "people": [
+        {
+          "id": "sam",
+          "person": "person.sam",
+          "notify": null,
+          "wakes": true,
+          "legacy_key": null,
+          "private_sources": [
+            "calendar.sam"
+          ],
+          "builder_desk": true
+        },
+        {
+          "id": "riley",
+          "person": "person.riley",
+          "notify": null,
+          "wakes": true,
+          "legacy_key": null,
+          "private_sources": [],
+          "builder_desk": false
+        }
+      ],
+      "rooms": [
+        {
+          "area": "bedroom",
+          "kind": "bedroom"
+        },
+        {
+          "area": "living",
+          "kind": "living"
+        }
+      ],
+      "roles": {
+        "bedroom": "bedroom",
+        "sleep_speaker": "media_player.bedroom_speaker",
+        "alarm_speaker": null,
+        "sleep_sound_on": "screen:scr_b3d1",
+        "wake_lights": [
+          "light.demo_bed_lamp"
+        ],
+        "ring_lights": [],
+        "goodnight_off": {
+          "lights": "all",
+          "switches": [],
+          "media": "all",
+          "except": []
+        },
+        "thermostat": "climate.hallway",
+        "thermostat_sensor": null,
+        "indoor_temperature": [],
+        "weather": [
+          "open_meteo"
+        ],
+        "weather_feels_like": null,
+        "agenda_calendars": [],
+        "wake_rule_calendars": [],
+        "wake_rule_due": false,
+        "due": [],
+        "vacuum": "vacuum.robot",
+        "vacuum_map": null,
+        "cameras": [],
+        "doorbell": null,
+        "security": null,
+        "tvs": [],
+        "ai": null,
+        "hidden": [
+          "light.hidden"
+        ]
+      },
+      "screens": [
+        {
+          "id": "scr_p4n1",
+          "name": "Panel",
+          "kind": "panel",
+          "platform": "android",
+          "area": "living",
+          "night": "dim",
+          "alarm": true,
+          "control": "house",
+          "wakes_person": null,
+          "legacy_id": null,
+          "tv": null
+        },
+        {
+          "id": "scr_b3d1",
+          "name": "Bedroom screen",
+          "kind": "tv",
+          "platform": "android_tv",
+          "area": "bedroom",
+          "night": "dark",
+          "alarm": true,
+          "control": "room",
+          "wakes_person": null,
+          "legacy_id": null,
+          "tv": null
+        }
+      ],
+      "modules": {
+        "launch_alarm": true,
+        "goodnight": true,
+        "comfort_schedule": true,
+        "smart_comfort": false,
+        "space": true,
+        "cameras": false,
+        "vacuum": true,
+        "countdowns": true,
+        "builder_desk": true,
+        "ai_brief": false,
+        "flight_plan": false,
+        "weather": true,
+        "room_sensors": false,
+        "house_check": true,
+        "morrowdock": false,
+        "x_bin_day": true
+      },
+      "countdowns": []
+    },
+    "home": {
+      "name": "Synthetic home",
+      "latitude": 0,
+      "longitude": 0,
+      "time_zone": "America/New_York",
+      "country": "US",
+      "units": "imperial"
+    },
+    "people": {
+      "sam": {
+        "name": "Sam",
+        "phone_ready": true
+      },
+      "riley": {
+        "name": "Riley",
+        "phone_ready": false
+      }
+    },
+    "rooms": {
+      "bedroom": {
+        "name": "Bedroom",
+        "kind": "bedroom"
+      },
+      "living": {
+        "name": "Living",
+        "kind": "living"
+      }
+    },
+    "screens": {
+      "scr_p4n1": {
+        "online": true
+      },
+      "scr_b3d1": {
+        "online": true
+      }
+    },
+    "entities": {
+      "wake_mon": "time.renamed_wake_mon",
+      "alarm_mon": "switch.renamed_alarm_mon",
+      "bedtime_mon": "time.renamed_bedtime_mon",
+      "up_by_mon": "time.renamed_up_by_mon",
+      "crew_mon": "select.renamed_crew_mon",
+      "wake_tue": "time.renamed_wake_tue",
+      "alarm_tue": "switch.renamed_alarm_tue",
+      "bedtime_tue": "time.renamed_bedtime_tue",
+      "up_by_tue": "time.renamed_up_by_tue",
+      "crew_tue": "select.renamed_crew_tue",
+      "wake_wed": "time.renamed_wake_wed",
+      "alarm_wed": "switch.renamed_alarm_wed",
+      "bedtime_wed": "time.renamed_bedtime_wed",
+      "up_by_wed": "time.renamed_up_by_wed",
+      "crew_wed": "select.renamed_crew_wed",
+      "wake_thu": "time.renamed_wake_thu",
+      "alarm_thu": "switch.renamed_alarm_thu",
+      "bedtime_thu": "time.renamed_bedtime_thu",
+      "up_by_thu": "time.renamed_up_by_thu",
+      "crew_thu": "select.renamed_crew_thu",
+      "wake_fri": "time.renamed_wake_fri",
+      "alarm_fri": "switch.renamed_alarm_fri",
+      "bedtime_fri": "time.renamed_bedtime_fri",
+      "up_by_fri": "time.renamed_up_by_fri",
+      "crew_fri": "select.renamed_crew_fri",
+      "wake_sat": "time.renamed_wake_sat",
+      "alarm_sat": "switch.renamed_alarm_sat",
+      "bedtime_sat": "time.renamed_bedtime_sat",
+      "up_by_sat": "time.renamed_up_by_sat",
+      "crew_sat": "select.renamed_crew_sat",
+      "wake_sun": "time.renamed_wake_sun",
+      "alarm_sun": "switch.renamed_alarm_sun",
+      "bedtime_sun": "time.renamed_bedtime_sun",
+      "up_by_sun": "time.renamed_up_by_sun",
+      "crew_sun": "select.renamed_crew_sun",
+      "snooze_minutes": "number.renamed_snooze_minutes",
+      "snooze_window": "number.renamed_snooze_window",
+      "ready_lead": "number.renamed_ready_lead",
+      "sleep_volume": "number.renamed_sleep_volume",
+      "alarm_max_volume": "number.renamed_alarm_max_volume",
+      "sleep_timer": "number.renamed_sleep_timer",
+      "temp_night": "number.renamed_temp_night",
+      "temp_wake": "number.renamed_temp_wake",
+      "temp_day": "number.renamed_temp_day",
+      "alarm_enabled": "switch.renamed_alarm_enabled",
+      "sleep_sound": "select.renamed_sleep_sound",
+      "wake_override": "datetime.renamed_wake_override",
+      "time_format": "select.renamed_time_format",
+      "briefing_hours": "select.renamed_briefing_hours",
+      "sleep_mode": "binary_sensor.renamed_sleep_mode",
+      "sleep_scope": "sensor.renamed_sleep_scope",
+      "comfort_schedule": "switch.renamed_comfort_schedule",
+      "day_starts": "time.renamed_day_starts",
+      "comfort_status": "sensor.renamed_comfort_status",
+      "launch_state": "sensor.renamed_launch_state"
+    },
+    "lists": {
+      "lights": [
+        "light.demo_bed_lamp"
+      ],
+      "speakers": [
+        "media_player.bedroom_speaker"
+      ],
+      "scenes": [],
+      "tvs": []
+    },
+    "hub": null,
+    "launch": {
+      "state": "idle",
+      "alarm_id": null,
+      "seq": 0,
+      "test": false,
+      "launch_at": null,
+      "count_at": null,
+      "deadline": null,
+      "deadline_reason": null,
+      "crew": [
+        "sam",
+        "riley"
+      ],
+      "quiet": false,
+      "bedroom": "full",
+      "snoozes": 0,
+      "can_snooze": true,
+      "screens": [
+        "scr_p4n1",
+        "scr_b3d1"
+      ],
+      "up_at": null,
+      "sleep_scope": "house",
+      "back_to_bed": false
+    },
+    "capabilities": {
+      "pairing": true,
+      "legacy_v2": false
+    },
+    "issues": [],
+    "integrations": [
+      {
+        "id": "x_bin_day",
+        "name": "Bin day",
+        "kind": "external",
+        "provider": "automation",
+        "enabled": true,
+        "status": "on",
+        "summary": "Collection tomorrow",
+        "reason": null,
+        "uses": []
+      }
+    ],
+    "lines": [
+      {
+        "source": "x_bin_day",
+        "key": "bins",
+        "text": "Recycling goes out tonight",
+        "show": [
+          "briefing",
+          "night"
+        ],
+        "priority": "normal",
+        "until": "2026-11-16T09:00:00-05:00",
+        "person": null
+      }
+    ],
+    "checks": [
+      {
+        "source": "house_check",
+        "key": "lamp",
+        "status": "attention",
+        "title": "Bedroom lamp is on",
+        "morning": false
+      }
+    ],
+    "entity_info": {
+      "light.demo_bed_lamp": {
+        "name": "Bedroom lamp",
+        "domain": "light",
+        "area_id": "bedroom",
+        "platform": "test",
+        "controllable": true,
+        "reason": null
+      },
+      "media_player.bedroom_speaker": {
+        "name": "Bedroom speaker",
+        "domain": "media_player",
+        "area_id": "bedroom",
+        "platform": "sonos",
+        "controllable": true,
+        "reason": null
+      },
+      "climate.hallway": {
+        "name": "climate.hallway",
+        "domain": "climate",
+        "area_id": "living",
+        "platform": "test",
+        "controllable": true,
+        "reason": null
+      },
+      "vacuum.robot": {
+        "name": "vacuum.robot",
+        "domain": "vacuum",
+        "area_id": "living",
+        "platform": "test",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_wake_mon": {
+        "name": "time.renamed_wake_mon",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "switch.renamed_alarm_mon": {
+        "name": "switch.renamed_alarm_mon",
+        "domain": "switch",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_bedtime_mon": {
+        "name": "time.renamed_bedtime_mon",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_up_by_mon": {
+        "name": "time.renamed_up_by_mon",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "select.renamed_crew_mon": {
+        "name": "select.renamed_crew_mon",
+        "domain": "select",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_wake_tue": {
+        "name": "time.renamed_wake_tue",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "switch.renamed_alarm_tue": {
+        "name": "switch.renamed_alarm_tue",
+        "domain": "switch",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_bedtime_tue": {
+        "name": "time.renamed_bedtime_tue",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_up_by_tue": {
+        "name": "time.renamed_up_by_tue",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "select.renamed_crew_tue": {
+        "name": "select.renamed_crew_tue",
+        "domain": "select",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_wake_wed": {
+        "name": "time.renamed_wake_wed",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "switch.renamed_alarm_wed": {
+        "name": "switch.renamed_alarm_wed",
+        "domain": "switch",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_bedtime_wed": {
+        "name": "time.renamed_bedtime_wed",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_up_by_wed": {
+        "name": "time.renamed_up_by_wed",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "select.renamed_crew_wed": {
+        "name": "select.renamed_crew_wed",
+        "domain": "select",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_wake_thu": {
+        "name": "time.renamed_wake_thu",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "switch.renamed_alarm_thu": {
+        "name": "switch.renamed_alarm_thu",
+        "domain": "switch",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_bedtime_thu": {
+        "name": "time.renamed_bedtime_thu",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_up_by_thu": {
+        "name": "time.renamed_up_by_thu",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "select.renamed_crew_thu": {
+        "name": "select.renamed_crew_thu",
+        "domain": "select",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_wake_fri": {
+        "name": "time.renamed_wake_fri",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "switch.renamed_alarm_fri": {
+        "name": "switch.renamed_alarm_fri",
+        "domain": "switch",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_bedtime_fri": {
+        "name": "time.renamed_bedtime_fri",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_up_by_fri": {
+        "name": "time.renamed_up_by_fri",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "select.renamed_crew_fri": {
+        "name": "select.renamed_crew_fri",
+        "domain": "select",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_wake_sat": {
+        "name": "time.renamed_wake_sat",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "switch.renamed_alarm_sat": {
+        "name": "switch.renamed_alarm_sat",
+        "domain": "switch",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_bedtime_sat": {
+        "name": "time.renamed_bedtime_sat",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_up_by_sat": {
+        "name": "time.renamed_up_by_sat",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "select.renamed_crew_sat": {
+        "name": "select.renamed_crew_sat",
+        "domain": "select",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_wake_sun": {
+        "name": "time.renamed_wake_sun",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "switch.renamed_alarm_sun": {
+        "name": "switch.renamed_alarm_sun",
+        "domain": "switch",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_bedtime_sun": {
+        "name": "time.renamed_bedtime_sun",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_up_by_sun": {
+        "name": "time.renamed_up_by_sun",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "select.renamed_crew_sun": {
+        "name": "select.renamed_crew_sun",
+        "domain": "select",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "number.renamed_snooze_minutes": {
+        "name": "number.renamed_snooze_minutes",
+        "domain": "number",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "number.renamed_snooze_window": {
+        "name": "number.renamed_snooze_window",
+        "domain": "number",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "number.renamed_ready_lead": {
+        "name": "number.renamed_ready_lead",
+        "domain": "number",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "number.renamed_sleep_volume": {
+        "name": "number.renamed_sleep_volume",
+        "domain": "number",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "number.renamed_alarm_max_volume": {
+        "name": "number.renamed_alarm_max_volume",
+        "domain": "number",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "number.renamed_sleep_timer": {
+        "name": "number.renamed_sleep_timer",
+        "domain": "number",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "number.renamed_temp_night": {
+        "name": "number.renamed_temp_night",
+        "domain": "number",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "number.renamed_temp_wake": {
+        "name": "number.renamed_temp_wake",
+        "domain": "number",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "number.renamed_temp_day": {
+        "name": "number.renamed_temp_day",
+        "domain": "number",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "switch.renamed_alarm_enabled": {
+        "name": "switch.renamed_alarm_enabled",
+        "domain": "switch",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "select.renamed_sleep_sound": {
+        "name": "select.renamed_sleep_sound",
+        "domain": "select",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "datetime.renamed_wake_override": {
+        "name": "datetime.renamed_wake_override",
+        "domain": "datetime",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "select.renamed_time_format": {
+        "name": "select.renamed_time_format",
+        "domain": "select",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "select.renamed_briefing_hours": {
+        "name": "select.renamed_briefing_hours",
+        "domain": "select",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "binary_sensor.renamed_sleep_mode": {
+        "name": "binary_sensor.renamed_sleep_mode",
+        "domain": "binary_sensor",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "sensor.renamed_sleep_scope": {
+        "name": "sensor.renamed_sleep_scope",
+        "domain": "sensor",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "switch.renamed_comfort_schedule": {
+        "name": "switch.renamed_comfort_schedule",
+        "domain": "switch",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "time.renamed_day_starts": {
+        "name": "time.renamed_day_starts",
+        "domain": "time",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "sensor.renamed_comfort_status": {
+        "name": "sensor.renamed_comfort_status",
+        "domain": "sensor",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      },
+      "sensor.renamed_launch_state": {
+        "name": "sensor.renamed_launch_state",
+        "domain": "sensor",
+        "area_id": "living",
+        "platform": "flightday",
+        "controllable": true,
+        "reason": null
+      }
+    }
+  },
+  "states": [
+    {
+      "entity_id": "light.demo_bed_lamp",
+      "state": "on",
+      "attributes": {
+        "friendly_name": "Bedroom lamp",
+        "brightness": 128,
+        "supported_color_modes": [
+          "color_temp"
+        ],
+        "min_color_temp_kelvin": 2200
+      }
+    },
+    {
+      "entity_id": "media_player.bedroom_speaker",
+      "state": "idle",
+      "attributes": {
+        "friendly_name": "Bedroom speaker",
+        "supported_features": 516,
+        "volume_level": 0.26,
+        "is_volume_muted": false
+      }
+    },
+    {
+      "entity_id": "climate.hallway",
+      "state": "off",
+      "attributes": {
+        "current_temperature": 72,
+        "temperature": null,
+        "temperature_unit": "\u00b0F",
+        "hvac_modes": [
+          "off",
+          "heat",
+          "cool"
+        ],
+        "min_temp": 45,
+        "max_temp": 95
+      }
+    },
+    {
+      "entity_id": "vacuum.robot",
+      "state": "docked",
+      "attributes": {
+        "supported_features": 8724
+      }
+    },
+    {
+      "entity_id": "time.renamed_wake_mon",
+      "state": "09:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "switch.renamed_alarm_mon",
+      "state": "on",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_bedtime_mon",
+      "state": "23:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_up_by_mon",
+      "state": "00:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "select.renamed_crew_mon",
+      "state": "everyone",
+      "attributes": {
+        "options": [
+          "everyone",
+          "sam",
+          "riley"
+        ]
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_wake_tue",
+      "state": "09:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "switch.renamed_alarm_tue",
+      "state": "on",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_bedtime_tue",
+      "state": "23:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_up_by_tue",
+      "state": "00:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "select.renamed_crew_tue",
+      "state": "everyone",
+      "attributes": {
+        "options": [
+          "everyone",
+          "sam",
+          "riley"
+        ]
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_wake_wed",
+      "state": "09:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "switch.renamed_alarm_wed",
+      "state": "on",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_bedtime_wed",
+      "state": "23:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_up_by_wed",
+      "state": "00:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "select.renamed_crew_wed",
+      "state": "everyone",
+      "attributes": {
+        "options": [
+          "everyone",
+          "sam",
+          "riley"
+        ]
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_wake_thu",
+      "state": "09:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "switch.renamed_alarm_thu",
+      "state": "on",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_bedtime_thu",
+      "state": "23:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_up_by_thu",
+      "state": "00:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "select.renamed_crew_thu",
+      "state": "everyone",
+      "attributes": {
+        "options": [
+          "everyone",
+          "sam",
+          "riley"
+        ]
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_wake_fri",
+      "state": "09:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "switch.renamed_alarm_fri",
+      "state": "on",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_bedtime_fri",
+      "state": "23:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_up_by_fri",
+      "state": "00:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "select.renamed_crew_fri",
+      "state": "everyone",
+      "attributes": {
+        "options": [
+          "everyone",
+          "sam",
+          "riley"
+        ]
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_wake_sat",
+      "state": "09:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "switch.renamed_alarm_sat",
+      "state": "on",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_bedtime_sat",
+      "state": "23:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_up_by_sat",
+      "state": "00:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "select.renamed_crew_sat",
+      "state": "everyone",
+      "attributes": {
+        "options": [
+          "everyone",
+          "sam",
+          "riley"
+        ]
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_wake_sun",
+      "state": "09:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "switch.renamed_alarm_sun",
+      "state": "on",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_bedtime_sun",
+      "state": "23:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_up_by_sun",
+      "state": "00:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "select.renamed_crew_sun",
+      "state": "everyone",
+      "attributes": {
+        "options": [
+          "everyone",
+          "sam",
+          "riley"
+        ]
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "number.renamed_snooze_minutes",
+      "state": "10",
+      "attributes": {
+        "min": 3,
+        "max": 20,
+        "step": 1
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "number.renamed_snooze_window",
+      "state": "30",
+      "attributes": {
+        "min": 0,
+        "max": 120,
+        "step": 5
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "number.renamed_ready_lead",
+      "state": "45",
+      "attributes": {
+        "min": 0,
+        "max": 120,
+        "step": 5
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "number.renamed_sleep_volume",
+      "state": "26",
+      "attributes": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "number.renamed_alarm_max_volume",
+      "state": "22",
+      "attributes": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "number.renamed_sleep_timer",
+      "state": "0",
+      "attributes": {
+        "min": 0,
+        "max": 240,
+        "step": 5
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "number.renamed_temp_night",
+      "state": "69",
+      "attributes": {
+        "min": 50,
+        "max": 90,
+        "step": 1,
+        "unit_of_measurement": "\u00b0F"
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "number.renamed_temp_wake",
+      "state": "74",
+      "attributes": {
+        "min": 50,
+        "max": 90,
+        "step": 1,
+        "unit_of_measurement": "\u00b0F"
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "number.renamed_temp_day",
+      "state": "73",
+      "attributes": {
+        "min": 50,
+        "max": 90,
+        "step": 1,
+        "unit_of_measurement": "\u00b0F"
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "switch.renamed_alarm_enabled",
+      "state": "on",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "select.renamed_sleep_sound",
+      "state": "Thunderstorm",
+      "attributes": {
+        "options": [
+          "Thunderstorm",
+          "Rain",
+          "Off"
+        ]
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "datetime.renamed_wake_override",
+      "state": "unknown",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "select.renamed_time_format",
+      "state": "12h",
+      "attributes": {
+        "options": [
+          "12h",
+          "24h",
+          "both"
+        ]
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "select.renamed_briefing_hours",
+      "state": "2",
+      "attributes": {
+        "options": [
+          "1",
+          "2",
+          "3",
+          "noon"
+        ]
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "binary_sensor.renamed_sleep_mode",
+      "state": "off",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "sensor.renamed_sleep_scope",
+      "state": "house",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "switch.renamed_comfort_schedule",
+      "state": "on",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "time.renamed_day_starts",
+      "state": "11:00:00",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "sensor.renamed_comfort_status",
+      "state": "off",
+      "attributes": {},
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    },
+    {
+      "entity_id": "sensor.renamed_launch_state",
+      "state": "idle",
+      "attributes": {
+        "state": "idle",
+        "alarm_id": null,
+        "seq": 0,
+        "test": false,
+        "launch_at": null,
+        "count_at": null,
+        "deadline": null,
+        "deadline_reason": null,
+        "crew": [
+          "sam",
+          "riley"
+        ],
+        "quiet": false,
+        "bedroom": "full",
+        "snoozes": 0,
+        "can_snooze": true,
+        "screens": [
+          "scr_p4n1",
+          "scr_b3d1"
+        ],
+        "up_at": null,
+        "sleep_scope": "house",
+        "back_to_bed": false
+      },
+      "last_updated": "2026-11-15T08:50:00-05:00"
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "light.demo_bed_lamp",
+      "platform": "test",
+      "area_id": "bedroom",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "media_player.bedroom_speaker",
+      "platform": "sonos",
+      "area_id": "bedroom",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "climate.hallway",
+      "platform": "test",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "vacuum.robot",
+      "platform": "test",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_wake_mon",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "switch.renamed_alarm_mon",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_bedtime_mon",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_up_by_mon",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "select.renamed_crew_mon",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_wake_tue",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "switch.renamed_alarm_tue",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_bedtime_tue",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_up_by_tue",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "select.renamed_crew_tue",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_wake_wed",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "switch.renamed_alarm_wed",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_bedtime_wed",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_up_by_wed",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "select.renamed_crew_wed",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_wake_thu",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "switch.renamed_alarm_thu",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_bedtime_thu",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_up_by_thu",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "select.renamed_crew_thu",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_wake_fri",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "switch.renamed_alarm_fri",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_bedtime_fri",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_up_by_fri",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "select.renamed_crew_fri",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_wake_sat",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "switch.renamed_alarm_sat",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_bedtime_sat",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_up_by_sat",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "select.renamed_crew_sat",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_wake_sun",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "switch.renamed_alarm_sun",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_bedtime_sun",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_up_by_sun",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "select.renamed_crew_sun",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "number.renamed_snooze_minutes",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "number.renamed_snooze_window",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "number.renamed_ready_lead",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "number.renamed_sleep_volume",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "number.renamed_alarm_max_volume",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "number.renamed_sleep_timer",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "number.renamed_temp_night",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "number.renamed_temp_wake",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "number.renamed_temp_day",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "switch.renamed_alarm_enabled",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "select.renamed_sleep_sound",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "datetime.renamed_wake_override",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "select.renamed_time_format",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "select.renamed_briefing_hours",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "binary_sensor.renamed_sleep_mode",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "sensor.renamed_sleep_scope",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "switch.renamed_comfort_schedule",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "time.renamed_day_starts",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "sensor.renamed_comfort_status",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    },
+    {
+      "entity_id": "sensor.renamed_launch_state",
+      "platform": "flightday",
+      "area_id": "living",
+      "device_id": null,
+      "hidden_by": null,
+      "disabled_by": null,
+      "entity_category": null
+    }
+  ],
+  "devices": [],
+  "areas": [
+    {
+      "area_id": "bedroom",
+      "name": "Bedroom"
+    },
+    {
+      "area_id": "living",
+      "name": "Living"
+    }
+  ],
+  "prefs": {
+    "homeTiles": [
+      "now",
+      "house"
+    ],
+    "nightBehavior": "off"
+  },
+  "messages": [
+    {
+      "type": "event",
+      "id": 7,
+      "event": {
+        "kind": "snapshot",
+        "model": {
+          "contract": 3,
+          "contract_minor": 0,
+          "revision": 42,
+          "config": {
+            "version": 1,
+            "home": {
+              "name": "Synthetic home",
+              "zone": "zone.home"
+            },
+            "people": [
+              {
+                "id": "sam",
+                "person": "person.sam",
+                "notify": null,
+                "wakes": true,
+                "legacy_key": null,
+                "private_sources": [
+                  "calendar.sam"
+                ],
+                "builder_desk": true
+              },
+              {
+                "id": "riley",
+                "person": "person.riley",
+                "notify": null,
+                "wakes": true,
+                "legacy_key": null,
+                "private_sources": [],
+                "builder_desk": false
+              }
+            ],
+            "rooms": [
+              {
+                "area": "bedroom",
+                "kind": "bedroom"
+              },
+              {
+                "area": "living",
+                "kind": "living"
+              }
+            ],
+            "roles": {
+              "bedroom": "bedroom",
+              "sleep_speaker": "media_player.bedroom_speaker",
+              "alarm_speaker": null,
+              "sleep_sound_on": "screen:scr_b3d1",
+              "wake_lights": [
+                "light.demo_bed_lamp"
+              ],
+              "ring_lights": [],
+              "goodnight_off": {
+                "lights": "all",
+                "switches": [],
+                "media": "all",
+                "except": []
+              },
+              "thermostat": "climate.hallway",
+              "thermostat_sensor": null,
+              "indoor_temperature": [],
+              "weather": [
+                "open_meteo"
+              ],
+              "weather_feels_like": null,
+              "agenda_calendars": [],
+              "wake_rule_calendars": [],
+              "wake_rule_due": false,
+              "due": [],
+              "vacuum": "vacuum.robot",
+              "vacuum_map": null,
+              "cameras": [],
+              "doorbell": null,
+              "security": null,
+              "tvs": [],
+              "ai": null,
+              "hidden": [
+                "light.hidden"
+              ]
+            },
+            "screens": [
+              {
+                "id": "scr_p4n1",
+                "name": "Panel",
+                "kind": "panel",
+                "platform": "android",
+                "area": "living",
+                "night": "dim",
+                "alarm": true,
+                "control": "house",
+                "wakes_person": null,
+                "legacy_id": null,
+                "tv": null
+              },
+              {
+                "id": "scr_b3d1",
+                "name": "Bedroom screen",
+                "kind": "tv",
+                "platform": "android_tv",
+                "area": "bedroom",
+                "night": "dark",
+                "alarm": true,
+                "control": "room",
+                "wakes_person": null,
+                "legacy_id": null,
+                "tv": null
+              }
+            ],
+            "modules": {
+              "launch_alarm": true,
+              "goodnight": true,
+              "comfort_schedule": true,
+              "smart_comfort": false,
+              "space": true,
+              "cameras": false,
+              "vacuum": true,
+              "countdowns": true,
+              "builder_desk": true,
+              "ai_brief": false,
+              "flight_plan": false,
+              "weather": true,
+              "room_sensors": false,
+              "house_check": true,
+              "morrowdock": false,
+              "x_bin_day": true
+            },
+            "countdowns": []
+          },
+          "home": {
+            "name": "Synthetic home",
+            "latitude": 0,
+            "longitude": 0,
+            "time_zone": "America/New_York",
+            "country": "US",
+            "units": "imperial"
+          },
+          "people": {
+            "sam": {
+              "name": "Sam",
+              "phone_ready": true
+            },
+            "riley": {
+              "name": "Riley",
+              "phone_ready": false
+            }
+          },
+          "rooms": {
+            "bedroom": {
+              "name": "Bedroom",
+              "kind": "bedroom"
+            },
+            "living": {
+              "name": "Living",
+              "kind": "living"
+            }
+          },
+          "screens": {
+            "scr_p4n1": {
+              "online": true
+            },
+            "scr_b3d1": {
+              "online": true
+            }
+          },
+          "entities": {
+            "wake_mon": "time.renamed_wake_mon",
+            "alarm_mon": "switch.renamed_alarm_mon",
+            "bedtime_mon": "time.renamed_bedtime_mon",
+            "up_by_mon": "time.renamed_up_by_mon",
+            "crew_mon": "select.renamed_crew_mon",
+            "wake_tue": "time.renamed_wake_tue",
+            "alarm_tue": "switch.renamed_alarm_tue",
+            "bedtime_tue": "time.renamed_bedtime_tue",
+            "up_by_tue": "time.renamed_up_by_tue",
+            "crew_tue": "select.renamed_crew_tue",
+            "wake_wed": "time.renamed_wake_wed",
+            "alarm_wed": "switch.renamed_alarm_wed",
+            "bedtime_wed": "time.renamed_bedtime_wed",
+            "up_by_wed": "time.renamed_up_by_wed",
+            "crew_wed": "select.renamed_crew_wed",
+            "wake_thu": "time.renamed_wake_thu",
+            "alarm_thu": "switch.renamed_alarm_thu",
+            "bedtime_thu": "time.renamed_bedtime_thu",
+            "up_by_thu": "time.renamed_up_by_thu",
+            "crew_thu": "select.renamed_crew_thu",
+            "wake_fri": "time.renamed_wake_fri",
+            "alarm_fri": "switch.renamed_alarm_fri",
+            "bedtime_fri": "time.renamed_bedtime_fri",
+            "up_by_fri": "time.renamed_up_by_fri",
+            "crew_fri": "select.renamed_crew_fri",
+            "wake_sat": "time.renamed_wake_sat",
+            "alarm_sat": "switch.renamed_alarm_sat",
+            "bedtime_sat": "time.renamed_bedtime_sat",
+            "up_by_sat": "time.renamed_up_by_sat",
+            "crew_sat": "select.renamed_crew_sat",
+            "wake_sun": "time.renamed_wake_sun",
+            "alarm_sun": "switch.renamed_alarm_sun",
+            "bedtime_sun": "time.renamed_bedtime_sun",
+            "up_by_sun": "time.renamed_up_by_sun",
+            "crew_sun": "select.renamed_crew_sun",
+            "snooze_minutes": "number.renamed_snooze_minutes",
+            "snooze_window": "number.renamed_snooze_window",
+            "ready_lead": "number.renamed_ready_lead",
+            "sleep_volume": "number.renamed_sleep_volume",
+            "alarm_max_volume": "number.renamed_alarm_max_volume",
+            "sleep_timer": "number.renamed_sleep_timer",
+            "temp_night": "number.renamed_temp_night",
+            "temp_wake": "number.renamed_temp_wake",
+            "temp_day": "number.renamed_temp_day",
+            "alarm_enabled": "switch.renamed_alarm_enabled",
+            "sleep_sound": "select.renamed_sleep_sound",
+            "wake_override": "datetime.renamed_wake_override",
+            "time_format": "select.renamed_time_format",
+            "briefing_hours": "select.renamed_briefing_hours",
+            "sleep_mode": "binary_sensor.renamed_sleep_mode",
+            "sleep_scope": "sensor.renamed_sleep_scope",
+            "comfort_schedule": "switch.renamed_comfort_schedule",
+            "day_starts": "time.renamed_day_starts",
+            "comfort_status": "sensor.renamed_comfort_status",
+            "launch_state": "sensor.renamed_launch_state"
+          },
+          "lists": {
+            "lights": [
+              "light.demo_bed_lamp"
+            ],
+            "speakers": [
+              "media_player.bedroom_speaker"
+            ],
+            "scenes": [],
+            "tvs": []
+          },
+          "hub": null,
+          "launch": {
+            "state": "idle",
+            "alarm_id": null,
+            "seq": 0,
+            "test": false,
+            "launch_at": null,
+            "count_at": null,
+            "deadline": null,
+            "deadline_reason": null,
+            "crew": [
+              "sam",
+              "riley"
+            ],
+            "quiet": false,
+            "bedroom": "full",
+            "snoozes": 0,
+            "can_snooze": true,
+            "screens": [
+              "scr_p4n1",
+              "scr_b3d1"
+            ],
+            "up_at": null,
+            "sleep_scope": "house",
+            "back_to_bed": false
+          },
+          "capabilities": {
+            "pairing": true,
+            "legacy_v2": false
+          },
+          "issues": [],
+          "integrations": [
+            {
+              "id": "x_bin_day",
+              "name": "Bin day",
+              "kind": "external",
+              "provider": "automation",
+              "enabled": true,
+              "status": "on",
+              "summary": "Collection tomorrow",
+              "reason": null,
+              "uses": []
+            }
+          ],
+          "lines": [
+            {
+              "source": "x_bin_day",
+              "key": "bins",
+              "text": "Recycling goes out tonight",
+              "show": [
+                "briefing",
+                "night"
+              ],
+              "priority": "normal",
+              "until": "2026-11-16T09:00:00-05:00",
+              "person": null
+            }
+          ],
+          "checks": [
+            {
+              "source": "house_check",
+              "key": "lamp",
+              "status": "attention",
+              "title": "Bedroom lamp is on",
+              "morning": false
+            }
+          ]
+        },
+        "launch": {
+          "state": "idle",
+          "alarm_id": null,
+          "seq": 0,
+          "test": false,
+          "launch_at": null,
+          "count_at": null,
+          "deadline": null,
+          "deadline_reason": null,
+          "crew": [
+            "sam",
+            "riley"
+          ],
+          "quiet": false,
+          "bedroom": "full",
+          "snoozes": 0,
+          "can_snooze": true,
+          "screens": [
+            "scr_p4n1",
+            "scr_b3d1"
+          ],
+          "up_at": null,
+          "sleep_scope": "house",
+          "back_to_bed": false
+        }
+      }
+    },
+    {
+      "type": "event",
+      "id": 7,
+      "event": {
+        "kind": "event",
+        "event": {
+          "v": 3,
+          "action": "launch_sequence",
+          "alarm_id": "2026-11-15T09:00",
+          "seq": 1,
+          "test": false,
+          "by": "ha",
+          "launch_at": "2026-11-15T09:00:00-05:00",
+          "kind": "first",
+          "duration_s": 600,
+          "scene_from": 0,
+          "crew": [
+            "sam",
+            "riley"
+          ],
+          "quiet": false,
+          "bedroom": "full",
+          "deadline": "2026-11-15T09:30:00-05:00",
+          "deadline_reason": {
+            "kind": "window",
+            "minutes": 30
+          },
+          "snoozes": 0,
+          "can_snooze": true,
+          "screens": [
+            "scr_p4n1",
+            "scr_b3d1"
+          ],
+          "advanced": false,
+          "audio_screens": [
+            "scr_b3d1"
+          ]
+        }
+      }
+    },
+    {
+      "type": "event",
+      "id": 7,
+      "event": {
+        "kind": "event",
+        "event": {
+          "v": 3,
+          "action": "snooze",
+          "alarm_id": "2026-11-15T09:00",
+          "seq": 2,
+          "test": false,
+          "by": "ha",
+          "launch_at": "2026-11-15T09:11:00-05:00",
+          "kind": "first",
+          "duration_s": 600,
+          "scene_from": 0,
+          "crew": [
+            "sam",
+            "riley"
+          ],
+          "quiet": false,
+          "bedroom": "full",
+          "deadline": "2026-11-15T09:30:00-05:00",
+          "deadline_reason": {
+            "kind": "window",
+            "minutes": 30
+          },
+          "snoozes": 0,
+          "can_snooze": true,
+          "screens": [
+            "scr_p4n1",
+            "scr_b3d1"
+          ],
+          "advanced": false,
+          "until": "2026-11-15T09:10:00-05:00"
+        }
+      }
+    },
+    {
+      "type": "event",
+      "id": 7,
+      "event": {
+        "kind": "launch",
+        "launch": {
+          "state": "snoozed",
+          "alarm_id": "2026-11-15T09:00",
+          "seq": 2,
+          "test": false,
+          "launch_at": "2026-11-15T09:11:00-05:00",
+          "count_at": "2026-11-15T09:10:00-05:00",
+          "deadline": "2026-11-15T09:30:00-05:00",
+          "deadline_reason": {
+            "kind": "window",
+            "minutes": 30
+          },
+          "crew": [
+            "sam",
+            "riley"
+          ],
+          "quiet": false,
+          "bedroom": "full",
+          "snoozes": 0,
+          "can_snooze": true,
+          "screens": [
+            "scr_p4n1",
+            "scr_b3d1"
+          ],
+          "up_at": null,
+          "sleep_scope": "house",
+          "back_to_bed": false,
+          "v": 3,
+          "action": "launch_sequence",
+          "by": "ha",
+          "kind": "first",
+          "duration_s": 600,
+          "scene_from": 0,
+          "advanced": false,
+          "audio_screens": [
+            "scr_b3d1"
+          ]
+        }
+      }
+    },
+    {
+      "type": "event",
+      "id": 7,
+      "event": {
+        "kind": "model",
+        "revision": 43,
+        "model": {
+          "contract": 3,
+          "contract_minor": 0,
+          "revision": 43,
+          "config": {
+            "version": 1,
+            "home": {
+              "name": "Synthetic home",
+              "zone": "zone.home"
+            },
+            "people": [
+              {
+                "id": "sam",
+                "person": "person.sam",
+                "notify": null,
+                "wakes": true,
+                "legacy_key": null,
+                "private_sources": [
+                  "calendar.sam"
+                ],
+                "builder_desk": true
+              },
+              {
+                "id": "riley",
+                "person": "person.riley",
+                "notify": null,
+                "wakes": true,
+                "legacy_key": null,
+                "private_sources": [],
+                "builder_desk": false
+              }
+            ],
+            "rooms": [
+              {
+                "area": "bedroom",
+                "kind": "bedroom"
+              },
+              {
+                "area": "living",
+                "kind": "living"
+              }
+            ],
+            "roles": {
+              "bedroom": "bedroom",
+              "sleep_speaker": "media_player.bedroom_speaker",
+              "alarm_speaker": null,
+              "sleep_sound_on": "screen:scr_b3d1",
+              "wake_lights": [
+                "light.demo_bed_lamp"
+              ],
+              "ring_lights": [],
+              "goodnight_off": {
+                "lights": "all",
+                "switches": [],
+                "media": "all",
+                "except": []
+              },
+              "thermostat": "climate.hallway",
+              "thermostat_sensor": null,
+              "indoor_temperature": [],
+              "weather": [
+                "open_meteo"
+              ],
+              "weather_feels_like": null,
+              "agenda_calendars": [],
+              "wake_rule_calendars": [],
+              "wake_rule_due": false,
+              "due": [],
+              "vacuum": "vacuum.robot",
+              "vacuum_map": null,
+              "cameras": [],
+              "doorbell": null,
+              "security": null,
+              "tvs": [],
+              "ai": null,
+              "hidden": [
+                "light.hidden"
+              ]
+            },
+            "screens": [
+              {
+                "id": "scr_p4n1",
+                "name": "Panel",
+                "kind": "panel",
+                "platform": "android",
+                "area": "living",
+                "night": "dim",
+                "alarm": true,
+                "control": "house",
+                "wakes_person": null,
+                "legacy_id": null,
+                "tv": null
+              },
+              {
+                "id": "scr_b3d1",
+                "name": "Bedroom screen",
+                "kind": "tv",
+                "platform": "android_tv",
+                "area": "bedroom",
+                "night": "dark",
+                "alarm": true,
+                "control": "room",
+                "wakes_person": null,
+                "legacy_id": null,
+                "tv": null
+              }
+            ],
+            "modules": {
+              "launch_alarm": true,
+              "goodnight": true,
+              "comfort_schedule": true,
+              "smart_comfort": false,
+              "space": true,
+              "cameras": false,
+              "vacuum": true,
+              "countdowns": true,
+              "builder_desk": true,
+              "ai_brief": false,
+              "flight_plan": false,
+              "weather": true,
+              "room_sensors": false,
+              "house_check": true,
+              "morrowdock": false,
+              "x_bin_day": true
+            },
+            "countdowns": []
+          },
+          "home": {
+            "name": "Synthetic home",
+            "latitude": 0,
+            "longitude": 0,
+            "time_zone": "America/New_York",
+            "country": "US",
+            "units": "imperial"
+          },
+          "people": {
+            "sam": {
+              "name": "Sam",
+              "phone_ready": true
+            },
+            "riley": {
+              "name": "Riley",
+              "phone_ready": false
+            }
+          },
+          "rooms": {
+            "bedroom": {
+              "name": "Bedroom",
+              "kind": "bedroom"
+            },
+            "living": {
+              "name": "Living",
+              "kind": "living"
+            }
+          },
+          "screens": {
+            "scr_p4n1": {
+              "online": true
+            },
+            "scr_b3d1": {
+              "online": true
+            }
+          },
+          "entities": {
+            "wake_mon": "time.renamed_wake_mon",
+            "alarm_mon": "switch.renamed_alarm_mon",
+            "bedtime_mon": "time.renamed_bedtime_mon",
+            "up_by_mon": "time.renamed_up_by_mon",
+            "crew_mon": "select.renamed_crew_mon",
+            "wake_tue": "time.renamed_wake_tue",
+            "alarm_tue": "switch.renamed_alarm_tue",
+            "bedtime_tue": "time.renamed_bedtime_tue",
+            "up_by_tue": "time.renamed_up_by_tue",
+            "crew_tue": "select.renamed_crew_tue",
+            "wake_wed": "time.renamed_wake_wed",
+            "alarm_wed": "switch.renamed_alarm_wed",
+            "bedtime_wed": "time.renamed_bedtime_wed",
+            "up_by_wed": "time.renamed_up_by_wed",
+            "crew_wed": "select.renamed_crew_wed",
+            "wake_thu": "time.renamed_wake_thu",
+            "alarm_thu": "switch.renamed_alarm_thu",
+            "bedtime_thu": "time.renamed_bedtime_thu",
+            "up_by_thu": "time.renamed_up_by_thu",
+            "crew_thu": "select.renamed_crew_thu",
+            "wake_fri": "time.renamed_wake_fri",
+            "alarm_fri": "switch.renamed_alarm_fri",
+            "bedtime_fri": "time.renamed_bedtime_fri",
+            "up_by_fri": "time.renamed_up_by_fri",
+            "crew_fri": "select.renamed_crew_fri",
+            "wake_sat": "time.renamed_wake_sat",
+            "alarm_sat": "switch.renamed_alarm_sat",
+            "bedtime_sat": "time.renamed_bedtime_sat",
+            "up_by_sat": "time.renamed_up_by_sat",
+            "crew_sat": "select.renamed_crew_sat",
+            "wake_sun": "time.renamed_wake_sun",
+            "alarm_sun": "switch.renamed_alarm_sun",
+            "bedtime_sun": "time.renamed_bedtime_sun",
+            "up_by_sun": "time.renamed_up_by_sun",
+            "crew_sun": "select.renamed_crew_sun",
+            "snooze_minutes": "number.renamed_snooze_minutes",
+            "snooze_window": "number.renamed_snooze_window",
+            "ready_lead": "number.renamed_ready_lead",
+            "sleep_volume": "number.renamed_sleep_volume",
+            "alarm_max_volume": "number.renamed_alarm_max_volume",
+            "sleep_timer": "number.renamed_sleep_timer",
+            "temp_night": "number.renamed_temp_night",
+            "temp_wake": "number.renamed_temp_wake",
+            "temp_day": "number.renamed_temp_day",
+            "alarm_enabled": "switch.renamed_alarm_enabled",
+            "sleep_sound": "select.renamed_sleep_sound",
+            "wake_override": "datetime.renamed_wake_override",
+            "time_format": "select.renamed_time_format",
+            "briefing_hours": "select.renamed_briefing_hours",
+            "sleep_mode": "binary_sensor.renamed_sleep_mode",
+            "sleep_scope": "sensor.renamed_sleep_scope",
+            "comfort_schedule": "switch.renamed_comfort_schedule",
+            "day_starts": "time.renamed_day_starts",
+            "comfort_status": "sensor.renamed_comfort_status",
+            "launch_state": "sensor.renamed_launch_state"
+          },
+          "lists": {
+            "lights": [
+              "light.demo_bed_lamp"
+            ],
+            "speakers": [
+              "media_player.bedroom_speaker"
+            ],
+            "scenes": [],
+            "tvs": []
+          },
+          "hub": null,
+          "launch": {
+            "state": "idle",
+            "alarm_id": null,
+            "seq": 0,
+            "test": false,
+            "launch_at": null,
+            "count_at": null,
+            "deadline": null,
+            "deadline_reason": null,
+            "crew": [
+              "sam",
+              "riley"
+            ],
+            "quiet": false,
+            "bedroom": "full",
+            "snoozes": 0,
+            "can_snooze": true,
+            "screens": [
+              "scr_p4n1",
+              "scr_b3d1"
+            ],
+            "up_at": null,
+            "sleep_scope": "house",
+            "back_to_bed": false
+          },
+          "capabilities": {
+            "pairing": true,
+            "legacy_v2": false
+          },
+          "issues": [],
+          "integrations": [
+            {
+              "id": "x_bin_day",
+              "name": "Bin day",
+              "kind": "external",
+              "provider": "automation",
+              "enabled": true,
+              "status": "on",
+              "summary": "Collection tomorrow",
+              "reason": null,
+              "uses": []
+            }
+          ],
+          "lines": [],
+          "checks": [
+            {
+              "source": "house_check",
+              "key": "lamp",
+              "status": "attention",
+              "title": "Bedroom lamp is on",
+              "morning": false
+            }
+          ],
+          "entity_info": {
+            "light.demo_bed_lamp": {
+              "name": "Bedroom lamp",
+              "domain": "light",
+              "area_id": "bedroom",
+              "platform": "test",
+              "controllable": true,
+              "reason": null
+            },
+            "media_player.bedroom_speaker": {
+              "name": "Bedroom speaker",
+              "domain": "media_player",
+              "area_id": "bedroom",
+              "platform": "sonos",
+              "controllable": true,
+              "reason": null
+            },
+            "climate.hallway": {
+              "name": "climate.hallway",
+              "domain": "climate",
+              "area_id": "living",
+              "platform": "test",
+              "controllable": true,
+              "reason": null
+            },
+            "vacuum.robot": {
+              "name": "vacuum.robot",
+              "domain": "vacuum",
+              "area_id": "living",
+              "platform": "test",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_wake_mon": {
+              "name": "time.renamed_wake_mon",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "switch.renamed_alarm_mon": {
+              "name": "switch.renamed_alarm_mon",
+              "domain": "switch",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_bedtime_mon": {
+              "name": "time.renamed_bedtime_mon",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_up_by_mon": {
+              "name": "time.renamed_up_by_mon",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "select.renamed_crew_mon": {
+              "name": "select.renamed_crew_mon",
+              "domain": "select",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_wake_tue": {
+              "name": "time.renamed_wake_tue",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "switch.renamed_alarm_tue": {
+              "name": "switch.renamed_alarm_tue",
+              "domain": "switch",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_bedtime_tue": {
+              "name": "time.renamed_bedtime_tue",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_up_by_tue": {
+              "name": "time.renamed_up_by_tue",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "select.renamed_crew_tue": {
+              "name": "select.renamed_crew_tue",
+              "domain": "select",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_wake_wed": {
+              "name": "time.renamed_wake_wed",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "switch.renamed_alarm_wed": {
+              "name": "switch.renamed_alarm_wed",
+              "domain": "switch",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_bedtime_wed": {
+              "name": "time.renamed_bedtime_wed",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_up_by_wed": {
+              "name": "time.renamed_up_by_wed",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "select.renamed_crew_wed": {
+              "name": "select.renamed_crew_wed",
+              "domain": "select",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_wake_thu": {
+              "name": "time.renamed_wake_thu",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "switch.renamed_alarm_thu": {
+              "name": "switch.renamed_alarm_thu",
+              "domain": "switch",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_bedtime_thu": {
+              "name": "time.renamed_bedtime_thu",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_up_by_thu": {
+              "name": "time.renamed_up_by_thu",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "select.renamed_crew_thu": {
+              "name": "select.renamed_crew_thu",
+              "domain": "select",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_wake_fri": {
+              "name": "time.renamed_wake_fri",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "switch.renamed_alarm_fri": {
+              "name": "switch.renamed_alarm_fri",
+              "domain": "switch",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_bedtime_fri": {
+              "name": "time.renamed_bedtime_fri",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_up_by_fri": {
+              "name": "time.renamed_up_by_fri",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "select.renamed_crew_fri": {
+              "name": "select.renamed_crew_fri",
+              "domain": "select",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_wake_sat": {
+              "name": "time.renamed_wake_sat",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "switch.renamed_alarm_sat": {
+              "name": "switch.renamed_alarm_sat",
+              "domain": "switch",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_bedtime_sat": {
+              "name": "time.renamed_bedtime_sat",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_up_by_sat": {
+              "name": "time.renamed_up_by_sat",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "select.renamed_crew_sat": {
+              "name": "select.renamed_crew_sat",
+              "domain": "select",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_wake_sun": {
+              "name": "time.renamed_wake_sun",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "switch.renamed_alarm_sun": {
+              "name": "switch.renamed_alarm_sun",
+              "domain": "switch",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_bedtime_sun": {
+              "name": "time.renamed_bedtime_sun",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_up_by_sun": {
+              "name": "time.renamed_up_by_sun",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "select.renamed_crew_sun": {
+              "name": "select.renamed_crew_sun",
+              "domain": "select",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "number.renamed_snooze_minutes": {
+              "name": "number.renamed_snooze_minutes",
+              "domain": "number",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "number.renamed_snooze_window": {
+              "name": "number.renamed_snooze_window",
+              "domain": "number",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "number.renamed_ready_lead": {
+              "name": "number.renamed_ready_lead",
+              "domain": "number",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "number.renamed_sleep_volume": {
+              "name": "number.renamed_sleep_volume",
+              "domain": "number",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "number.renamed_alarm_max_volume": {
+              "name": "number.renamed_alarm_max_volume",
+              "domain": "number",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "number.renamed_sleep_timer": {
+              "name": "number.renamed_sleep_timer",
+              "domain": "number",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "number.renamed_temp_night": {
+              "name": "number.renamed_temp_night",
+              "domain": "number",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "number.renamed_temp_wake": {
+              "name": "number.renamed_temp_wake",
+              "domain": "number",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "number.renamed_temp_day": {
+              "name": "number.renamed_temp_day",
+              "domain": "number",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "switch.renamed_alarm_enabled": {
+              "name": "switch.renamed_alarm_enabled",
+              "domain": "switch",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "select.renamed_sleep_sound": {
+              "name": "select.renamed_sleep_sound",
+              "domain": "select",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "datetime.renamed_wake_override": {
+              "name": "datetime.renamed_wake_override",
+              "domain": "datetime",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "select.renamed_time_format": {
+              "name": "select.renamed_time_format",
+              "domain": "select",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "select.renamed_briefing_hours": {
+              "name": "select.renamed_briefing_hours",
+              "domain": "select",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "binary_sensor.renamed_sleep_mode": {
+              "name": "binary_sensor.renamed_sleep_mode",
+              "domain": "binary_sensor",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "sensor.renamed_sleep_scope": {
+              "name": "sensor.renamed_sleep_scope",
+              "domain": "sensor",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "switch.renamed_comfort_schedule": {
+              "name": "switch.renamed_comfort_schedule",
+              "domain": "switch",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "time.renamed_day_starts": {
+              "name": "time.renamed_day_starts",
+              "domain": "time",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "sensor.renamed_comfort_status": {
+              "name": "sensor.renamed_comfort_status",
+              "domain": "sensor",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            },
+            "sensor.renamed_launch_state": {
+              "name": "sensor.renamed_launch_state",
+              "domain": "sensor",
+              "area_id": "living",
+              "platform": "flightday",
+              "controllable": true,
+              "reason": null
+            }
+          }
+        }
+      }
+    }
+  ]
+}

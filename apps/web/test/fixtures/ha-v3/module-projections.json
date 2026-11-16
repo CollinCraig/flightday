@@ -1,0 +1,366 @@
+{
+  "source": "Synthetic FE-H6e bd29625 display-map contract; core and optional role delivery, not control authorization.",
+  "roles": {
+    "weather": [
+      "weather.module_core"
+    ],
+    "weather_feels_like": "sensor.module_feels",
+    "agenda_calendars": [
+      "calendar.module_agenda"
+    ],
+    "wake_rule_calendars": [
+      "calendar.module_wake"
+    ],
+    "due": [
+      "calendar.module_due"
+    ],
+    "security": "alarm_control_panel.module_security",
+    "thermostat": "climate.module_display",
+    "thermostat_sensor": "sensor.module_thermostat",
+    "indoor_temperature": [
+      {
+        "temperature": "sensor.module_indoor",
+        "humidity": "sensor.module_humidity",
+        "area": "remote_room",
+        "weight": 1
+      }
+    ],
+    "cameras": [
+      {
+        "entity": "camera.module_front",
+        "slot": "front",
+        "last_event": null,
+        "battery": false
+      }
+    ],
+    "doorbell": "event.module_doorbell",
+    "vacuum": "vacuum.module_display",
+    "vacuum_map": "image.module_map",
+    "sleep_speaker": "media_player.module_sleep",
+    "alarm_speaker": "media_player.module_alarm",
+    "wake_lights": [
+      "light.module_action"
+    ],
+    "ring_lights": [
+      "light.module_action"
+    ],
+    "goodnight_off": {
+      "lights": [
+        "light.module_action"
+      ],
+      "switches": [],
+      "media": [],
+      "except": []
+    }
+  },
+  "groups": {
+    "core": [
+      "weather.module_core",
+      "sensor.module_feels",
+      "calendar.module_agenda",
+      "calendar.module_wake",
+      "calendar.module_due",
+      "alarm_control_panel.module_security"
+    ],
+    "comfort": [
+      "climate.module_display",
+      "sensor.module_thermostat",
+      "sensor.module_indoor",
+      "sensor.module_humidity"
+    ],
+    "cameras": [
+      "camera.module_front",
+      "event.module_doorbell"
+    ],
+    "vacuum": [
+      "vacuum.module_display",
+      "image.module_map"
+    ],
+    "bedroom": [
+      "media_player.module_sleep",
+      "media_player.module_alarm"
+    ]
+  },
+  "states": [
+    {
+      "entity_id": "weather.module_core",
+      "state": "sunny",
+      "attributes": {
+        "friendly_name": "Module module_core"
+      },
+      "last_updated": "2026-11-15T08:49:00-05:00"
+    },
+    {
+      "entity_id": "sensor.module_feels",
+      "state": "71",
+      "attributes": {
+        "friendly_name": "Module module_feels",
+        "unit_of_measurement": "\u00b0F"
+      },
+      "last_updated": "2026-11-15T08:49:00-05:00"
+    },
+    {
+      "entity_id": "calendar.module_agenda",
+      "state": "off",
+      "attributes": {
+        "friendly_name": "Module module_agenda"
+      },
+      "last_updated": "2026-11-15T08:49:00-05:00"
+    },
+    {
+      "entity_id": "calendar.module_wake",
+      "state": "off",
+      "attributes": {
+        "friendly_name": "Module module_wake"
+      },
+      "last_updated": "2026-11-15T08:49:00-05:00"
+    },
+    {
+      "entity_id": "calendar.module_due",
+      "state": "off",
+      "attributes": {
+        "friendly_name": "Module module_due"
+      },
+      "last_updated": "2026-11-15T08:49:00-05:00"
+    },
+    {
+      "entity_id": "alarm_control_panel.module_security",
+      "state": "disarmed",
+      "attributes": {
+        "friendly_name": "Module module_security"
+      },
+      "last_updated": "2026-11-15T08:49:00-05:00"
+    },
+    {
+      "entity_id": "climate.module_display",
+      "state": "heat",
+      "attributes": {
+        "friendly_name": "Module module_display",
+        "current_temperature": 71,
+        "temperature": 72,
+        "temperature_unit": "\u00b0F",
+        "hvac_modes": [
+          "off",
+          "heat",
+          "cool"
+        ]
+      },
+      "last_updated": "2026-11-15T08:49:00-05:00"
+    },
+    {
+      "entity_id": "sensor.module_thermostat",
+      "state": "71",
+      "attributes": {
+        "friendly_name": "Module module_thermostat",
+        "unit_of_measurement": "\u00b0F"
+      },
+      "last_updated": "2026-11-15T08:49:00-05:00"
+    },
+    {
+      "entity_id": "sensor.module_indoor",
+      "state": "71",
+      "attributes": {
+        "friendly_name": "Module module_indoor",
+        "unit_of_measurement": "\u00b0F"
+      },
+      "last_updated": "2026-11-15T08:49:00-05:00"
+    },
+    {
+      "entity_id": "sensor.module_humidity",
+      "state": "71",
+      "attributes": {
+        "friendly_name": "Module module_humidity",
+        "unit_of_measurement": "%"
+      },
+      "last_updated": "2026-11-15T08:49:00-05:00"
+    },
+    {
+      "entity_id": "camera.module_front",
+      "state": "off",
+      "attributes": {
+        "friendly_name": "Module module_front"
+      },
+      "last_updated": "2026-11-15T08:49:00-05:00"
+    },
+    {
+      "entity_id": "event.module_doorbell",
+      "state": "2026-11-15T08:00:00-05:00",
+      "attributes": {
+        "friendly_name": "Module module_doorbell"
+      },
+      "last_updated": "2026-11-15T08:49:00-05:00"
+    },
+    {
+      "entity_id": "vacuum.module_display",
+      "state": "docked",
+      "attributes": {
+        "friendly_name": "Module module_display"
+      },
+      "last_updated": "2026-11-15T08:49:00-05:00"
+    },
+    {
+      "entity_id": "image.module_map",
+      "state": "off",
+      "attributes": {
+        "friendly_name": "Module module_map"
+      },
+      "last_updated": "2026-11-15T08:49:00-05:00"
+    },
+    {
+      "entity_id": "media_player.module_sleep",
+      "state": "idle",
+      "attributes": {
+        "friendly_name": "Module module_sleep",
+        "volume_level": 0.2
+      },
+      "last_updated": "2026-11-15T08:49:00-05:00"
+    },
+    {
+      "entity_id": "media_player.module_alarm",
+      "state": "idle",
+      "attributes": {
+        "friendly_name": "Module module_alarm",
+        "volume_level": 0.2
+      },
+      "last_updated": "2026-11-15T08:49:00-05:00"
+    },
+    {
+      "entity_id": "light.module_action",
+      "state": "off",
+      "attributes": {
+        "friendly_name": "Module module_action"
+      },
+      "last_updated": "2026-11-15T08:49:00-05:00"
+    }
+  ],
+  "entity_info": {
+    "weather.module_core": {
+      "name": "Module module_core",
+      "domain": "weather",
+      "area_id": "remote_room",
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    },
+    "sensor.module_feels": {
+      "name": "Module module_feels",
+      "domain": "sensor",
+      "area_id": "remote_room",
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    },
+    "calendar.module_agenda": {
+      "name": "Module module_agenda",
+      "domain": "calendar",
+      "area_id": "remote_room",
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    },
+    "calendar.module_wake": {
+      "name": "Module module_wake",
+      "domain": "calendar",
+      "area_id": "remote_room",
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    },
+    "calendar.module_due": {
+      "name": "Module module_due",
+      "domain": "calendar",
+      "area_id": "remote_room",
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    },
+    "alarm_control_panel.module_security": {
+      "name": "Module module_security",
+      "domain": "alarm_control_panel",
+      "area_id": "remote_room",
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    },
+    "climate.module_display": {
+      "name": "Module module_display",
+      "domain": "climate",
+      "area_id": "remote_room",
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    },
+    "sensor.module_thermostat": {
+      "name": "Module module_thermostat",
+      "domain": "sensor",
+      "area_id": "remote_room",
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    },
+    "sensor.module_indoor": {
+      "name": "Module module_indoor",
+      "domain": "sensor",
+      "area_id": "remote_room",
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    },
+    "sensor.module_humidity": {
+      "name": "Module module_humidity",
+      "domain": "sensor",
+      "area_id": "remote_room",
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    },
+    "camera.module_front": {
+      "name": "Module module_front",
+      "domain": "camera",
+      "area_id": "remote_room",
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    },
+    "event.module_doorbell": {
+      "name": "Module module_doorbell",
+      "domain": "event",
+      "area_id": "remote_room",
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    },
+    "vacuum.module_display": {
+      "name": "Module module_display",
+      "domain": "vacuum",
+      "area_id": "remote_room",
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    },
+    "image.module_map": {
+      "name": "Module module_map",
+      "domain": "image",
+      "area_id": "remote_room",
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    },
+    "media_player.module_sleep": {
+      "name": "Module module_sleep",
+      "domain": "media_player",
+      "area_id": "remote_room",
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    },
+    "media_player.module_alarm": {
+      "name": "Module module_alarm",
+      "domain": "media_player",
+      "area_id": "remote_room",
+      "platform": null,
+      "controllable": false,
+      "reason": "display_only"
+    }
+  }
+}

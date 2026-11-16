@@ -1,0 +1,19 @@
+{
+  "localization": {
+    "locale": "en-US",
+    "description": "Flight Day brings your alarm clock and day into one place, with a morning briefing and space updates. No Flight Day account is required. Use it on its own as an alarm clock, or optionally connect Home Assistant for your home's lights, climate and other supported devices. Try the demo house to explore a clearly labelled fictional home before connecting your own. Available controls depend on your device and connected integrations.",
+    "feedbackEmail": "hello@flightday.app",
+    "marketingUrl": "https://flightday.app",
+    "privacyPolicyUrl": "https://flightday.app/privacy/"
+  },
+  "review": {
+    "contactEmail": "hello@flightday.app",
+    "demoAccountRequired": false,
+    "notes": "No login is required to review Flight Day. You do not need Home Assistant. On the first screen (S1 Welcome), select Try the demo house. The persistent Demo house · sample data chip identifies the fictional home. Open Settings → Preview the launch alarm for the 60-second preview. Explore Goodnight, lights, the thermostat, the robot vacuum and illustrated cameras; demo controls simulate changes and do not control a real home. Space uses public feeds and can require internet access. To leave the demo, select the chip or Settings → Leave demo. For the standalone alarm clock, start at S1 → Get started → Continue without Home Assistant → Wake times → Done. No account or Home Assistant login is required for that path. Connecting your own Home Assistant is optional and uses your own server's sign-in. On iPhone/iPad, optional Apple Health access reads Sleep Analysis only; it never writes Health data, and sharing a summary with your home requires a separate opt-in. Flight Day does not collect data for the developer; optional integrations and public feeds make their own network requests, as described in the privacy policy."
+  },
+  "whatToTest": {
+    "ios": "On iPhone and iPad, try first-run setup → Try the demo house and confirm the sample-data label stays visible. Leave demo, then choose Get started → Continue without Home Assistant; set wake times, preview the alarm and check notifications with permission allowed and denied. Check layout, VoiceOver, larger text, Reduce Motion and quiet night screens. With your own Home Assistant, check connection/reconnection and supported controls. Check widgets and the embedded Watch app/complications, including demo labels. Optional Health sleep access should only read data. Report the device, OS, steps and expected result; omit tokens and private household data.",
+    "tvos": "On Apple TV, use Try the demo house from Welcome. Check the persistent sample-data label, remote focus and navigation, the alarm preview, quiet night screens and Top Shelf demo labels. Leave demo and try Continue without Home Assistant. If you have Home Assistant, check screen pairing and reconnection. Report the device, OS, steps and expected result; omit tokens and private household data.",
+    "macos": "On Mac, try the demo house from Welcome and check the persistent sample-data label. Leave demo and use Get started → Continue without Home Assistant; set wake times and preview the alarm. Check window resizing, keyboard navigation, VoiceOver, Reduce Motion, widgets and quiet night screens. With your own Home Assistant, check sign-in and reconnection. Report the device, OS, steps and expected result; omit tokens and private household data."
+  }
+}

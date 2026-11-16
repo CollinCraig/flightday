@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "home": {
+    "name": "Demo house",
+    "zone": "zone.home"
+  },
+  "people": [],
+  "rooms": [],
+  "roles": {
+    "bedroom": null,
+    "sleep_speaker": "media_player.bedroom_speaker",
+    "alarm_speaker": null,
+    "sleep_sound_on": "speaker",
+    "wake_lights": [],
+    "ring_lights": [],
+    "goodnight_off": {
+      "lights": "all",
+      "switches": [],
+      "media": "all",
+      "except": []
+    },
+    "thermostat": "climate.hallway",
+    "thermostat_sensor": null,
+    "indoor_temperature": [],
+    "weather": [
+      "weather.home",
+      "open_meteo"
+    ],
+    "weather_feels_like": null,
+    "agenda_calendars": [
+      "calendar.family"
+    ],
+    "wake_rule_calendars": [],
+    "wake_rule_due": false,
+    "due": [],
+    "vacuum": "vacuum.robot",
+    "vacuum_map": null,
+    "cameras": [],
+    "doorbell": null,
+    "security": null,
+    "tvs": [],
+    "ai": null,
+    "hidden": []
+  },
+  "screens": [],
+  "modules": {
+    "launch_alarm": true,
+    "goodnight": true,
+    "comfort_schedule": true,
+    "smart_comfort": true,
+    "space": true,
+    "cameras": false,
+    "vacuum": true,
+    "countdowns": true,
+    "builder_desk": true,
+    "ai_brief": true,
+    "flight_plan": false,
+    "weather": true,
+    "room_sensors": true,
+    "house_check": false,
+    "morrowdock": false
+  },
+  "countdowns": []
+}

@@ -1,0 +1,412 @@
+{
+  "fixture": "synthetic-home",
+  "id": "bare-minimum",
+  "version": 1,
+  "description": "The core with zero devices: a fresh Home Assistant (its three default areas, the default Met.no forecast, one local calendar, one person). Tests that the engine still produces a working alarm-clock dashboard: no speaker so audio falls back to the screens, no lights so dawn is visual on the screens, weather from the default forecast plus Open-Meteo, Today from the one calendar, every optional integration off.",
+  "ha": {
+    "config": {
+      "location_name": "Home",
+      "latitude": 45.42,
+      "longitude": -75.7,
+      "elevation": 70,
+      "unit_system": "metric",
+      "time_zone": "America/Toronto",
+      "country": "CA",
+      "language": "en",
+      "version": "2026.11.1"
+    },
+    "areas": [
+      {
+        "area_id": "living_room",
+        "name": "Living Room",
+        "floor_id": null,
+        "aliases": [],
+        "icon": null
+      },
+      {
+        "area_id": "kitchen",
+        "name": "Kitchen",
+        "floor_id": null,
+        "aliases": [],
+        "icon": null
+      },
+      {
+        "area_id": "bedroom",
+        "name": "Bedroom",
+        "floor_id": null,
+        "aliases": [],
+        "icon": null
+      }
+    ],
+    "devices": [
+      {
+        "id": "dev_met",
+        "name": "Forecast",
+        "name_by_user": null,
+        "manufacturer": "Met.no",
+        "model": "Forecast",
+        "area_id": null
+      }
+    ],
+    "entities": [
+      {
+        "entity_id": "weather.forecast_home",
+        "platform": "met",
+        "device_id": "dev_met",
+        "area_id": null,
+        "name": null,
+        "original_name": null,
+        "entity_category": null,
+        "disabled_by": null,
+        "hidden_by": null
+      },
+      {
+        "entity_id": "calendar.personal",
+        "platform": "local_calendar",
+        "device_id": null,
+        "area_id": null,
+        "name": null,
+        "original_name": null,
+        "entity_category": null,
+        "disabled_by": null,
+        "hidden_by": null
+      },
+      {
+        "entity_id": "todo.shopping_list",
+        "platform": "shopping_list",
+        "device_id": null,
+        "area_id": null,
+        "name": null,
+        "original_name": null,
+        "entity_category": null,
+        "disabled_by": null,
+        "hidden_by": null
+      },
+      {
+        "entity_id": "person.robin",
+        "platform": "person",
+        "device_id": null,
+        "area_id": null,
+        "name": null,
+        "original_name": null,
+        "entity_category": null,
+        "disabled_by": null,
+        "hidden_by": null
+      }
+    ],
+    "states": [
+      {
+        "entity_id": "weather.forecast_home",
+        "state": "cloudy",
+        "attributes": {
+          "friendly_name": "Forecast Home",
+          "supported_features": 3,
+          "temperature": 4,
+          "temperature_unit": "\u00b0C"
+        }
+      },
+      {
+        "entity_id": "calendar.personal",
+        "state": "off",
+        "attributes": {
+          "friendly_name": "Personal"
+        }
+      },
+      {
+        "entity_id": "todo.shopping_list",
+        "state": "0",
+        "attributes": {
+          "friendly_name": "Shopping list",
+          "supported_features": 15
+        }
+      },
+      {
+        "entity_id": "person.robin",
+        "state": "home",
+        "attributes": {
+          "friendly_name": "Robin",
+          "user_id": "user_robin",
+          "device_trackers": []
+        }
+      }
+    ],
+    "services": {
+      "notify": []
+    }
+  },
+  "expected": {
+    "home": {
+      "name": "Home",
+      "zone": "zone.home"
+    },
+    "rooms": [
+      {
+        "area": "bedroom",
+        "kind": "bedroom"
+      },
+      {
+        "area": "kitchen",
+        "kind": "kitchen"
+      },
+      {
+        "area": "living_room",
+        "kind": "living"
+      }
+    ],
+    "people": {
+      "ask": false,
+      "list": [
+        {
+          "id": "robin",
+          "person": "person.robin",
+          "wakes": true,
+          "notify": null
+        }
+      ]
+    },
+    "roles": {
+      "bedroom": {
+        "pick": "bedroom",
+        "confidence": "high",
+        "ask": false
+      },
+      "sleep_speaker": {
+        "pick": null,
+        "confidence": "none",
+        "ask": false
+      },
+      "alarm_speaker": {
+        "pick": null,
+        "confidence": "high",
+        "ask": false
+      },
+      "sleep_sound_on": {
+        "pick": "screens",
+        "confidence": "high",
+        "ask": false
+      },
+      "wake_lights": {
+        "pick": [],
+        "confidence": "none",
+        "ask": false
+      },
+      "ring_lights": {
+        "pick": [],
+        "confidence": "high",
+        "ask": false
+      },
+      "goodnight_off": {
+        "pick": {
+          "lights": "all",
+          "switches": [],
+          "media": "all",
+          "except": []
+        },
+        "confidence": "high",
+        "ask": false
+      },
+      "thermostat": {
+        "pick": null,
+        "confidence": "none",
+        "ask": false
+      },
+      "thermostat_sensor": {
+        "pick": null,
+        "confidence": "none",
+        "ask": false
+      },
+      "indoor_temperature": {
+        "pick": [],
+        "confidence": "none",
+        "ask": false
+      },
+      "weather": {
+        "pick": [
+          "weather.forecast_home",
+          "open_meteo"
+        ],
+        "confidence": "high",
+        "ask": false
+      },
+      "weather_feels_like": {
+        "pick": null,
+        "confidence": "none",
+        "ask": false
+      },
+      "agenda_calendars": {
+        "pick": [
+          "calendar.personal"
+        ],
+        "confidence": "high",
+        "ask": false
+      },
+      "wake_rule_calendars": {
+        "pick": [],
+        "confidence": "none",
+        "ask": false
+      },
+      "wake_rule_due": {
+        "pick": false,
+        "confidence": "high",
+        "ask": false
+      },
+      "due": {
+        "pick": [],
+        "confidence": "none",
+        "ask": false
+      },
+      "vacuum": {
+        "pick": null,
+        "confidence": "none",
+        "ask": false
+      },
+      "vacuum_map": {
+        "pick": null,
+        "confidence": "none",
+        "ask": false
+      },
+      "cameras": {
+        "pick": [],
+        "confidence": "none",
+        "ask": false
+      },
+      "doorbell": {
+        "pick": null,
+        "confidence": "none",
+        "ask": false
+      },
+      "security": {
+        "pick": null,
+        "confidence": "none",
+        "ask": false
+      },
+      "tvs": {
+        "pick": [],
+        "confidence": "none",
+        "ask": false
+      },
+      "ai": {
+        "pick": null,
+        "confidence": "none",
+        "ask": false
+      },
+      "hidden": {
+        "pick": [],
+        "confidence": "high",
+        "ask": false
+      }
+    },
+    "modules": {
+      "launch_alarm": true,
+      "goodnight": true,
+      "comfort_schedule": false,
+      "smart_comfort": false,
+      "space": true,
+      "cameras": false,
+      "vacuum": false,
+      "countdowns": true,
+      "builder_desk": false,
+      "ai_brief": false,
+      "flight_plan": false,
+      "weather": true,
+      "room_sensors": false,
+      "house_check": false,
+      "morrowdock": false
+    },
+    "defaults": {
+      "time_format": "12h",
+      "units": "metric"
+    }
+  },
+  "accepted_config": {
+    "version": 1,
+    "home": {
+      "name": "Home",
+      "zone": "zone.home"
+    },
+    "people": [
+      {
+        "id": "robin",
+        "person": "person.robin",
+        "notify": null,
+        "wakes": true,
+        "legacy_key": null,
+        "private_sources": [],
+        "builder_desk": false
+      }
+    ],
+    "rooms": [
+      {
+        "area": "bedroom",
+        "kind": "bedroom"
+      },
+      {
+        "area": "kitchen",
+        "kind": "kitchen"
+      },
+      {
+        "area": "living_room",
+        "kind": "living"
+      }
+    ],
+    "roles": {
+      "bedroom": "bedroom",
+      "sleep_speaker": null,
+      "alarm_speaker": null,
+      "sleep_sound_on": "screens",
+      "wake_lights": [],
+      "ring_lights": [],
+      "goodnight_off": {
+        "lights": "all",
+        "switches": [],
+        "media": "all",
+        "except": []
+      },
+      "thermostat": null,
+      "thermostat_sensor": null,
+      "indoor_temperature": [],
+      "weather": [
+        "weather.forecast_home",
+        "open_meteo"
+      ],
+      "weather_feels_like": null,
+      "agenda_calendars": [
+        "calendar.personal"
+      ],
+      "wake_rule_calendars": [],
+      "wake_rule_due": false,
+      "due": [],
+      "vacuum": null,
+      "vacuum_map": null,
+      "cameras": [],
+      "doorbell": null,
+      "security": null,
+      "tvs": [],
+      "ai": null,
+      "hidden": []
+    },
+    "screens": [],
+    "modules": {
+      "launch_alarm": true,
+      "goodnight": true,
+      "comfort_schedule": false,
+      "smart_comfort": false,
+      "space": true,
+      "cameras": false,
+      "vacuum": false,
+      "countdowns": true,
+      "builder_desk": false,
+      "ai_brief": false,
+      "flight_plan": false,
+      "weather": true,
+      "room_sensors": false,
+      "house_check": false,
+      "morrowdock": false
+    },
+    "countdowns": []
+  },
+  "_recorded_source": {
+    "path": "fixtures/synthetic-homes/bare-minimum.json",
+    "sha256": "a10204bf67e05fe7d123b464dc53b1ac3090775e260c4a91a03ba10c6c293c64"
+  }
+}

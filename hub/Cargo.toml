@@ -1,0 +1,47 @@
+[package]
+name = "omarchy-wall"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Cached space dashboard hub and privacy-preserving local AI usage collector"
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", features = ["ws"] }
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream", "gzip"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_path_to_error = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.10"
+clap = { version = "4", features = ["derive", "env"] }
+toml = "0.8"
+utoipa = { version = "5", features = ["chrono"] }
+tower-http = { version = "0.6", features = ["fs", "cors"] }
+walkdir = "2"
+sha2 = "0.10"
+subtle = "2"
+futures-util = "0.3"
+httpdate = "1"
+rand = "0.9"
+rusqlite = { version = "0.42.0", features = ["bundled"] }
+tempfile = "3"
+sgp4 = "2.4.0"
+quick-xml = "0.37"
+base64 = "0.22"
+p256 = { version = "0.13", features = ["ecdsa", "pem"] }
+
+ed25519-dalek = { version = "2", features = ["pem", "pkcs8"] }
+serde_jcs = "0.1"
+regex = "1"
+
+[dev-dependencies]
+flate2 = "1"
+tower = { version = "0.5", features = ["util"] }
+tokio-tungstenite = "0.29"
+
+[profile.dev]
+debug = 0
+[profile.test]
+debug = 0

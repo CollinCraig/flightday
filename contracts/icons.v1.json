@@ -1,0 +1,199 @@
+{
+ "$comment": "Flight Day icon vocabulary v1 for lines and checks (INTEGRATIONS §4.2). Names are semantic; each client maps them to its own set. Web: draw each in js/icons.js style (BRAND §5: 24-unit grid, 2-unit stroke, round caps). Apple: SF Symbol names below; FE-A11 verifies each in Xcode and substitutes the closest available symbol with a PARITY note. Additive only within v1.",
+ "version": 1,
+ "pattern": "^(mdi:)?[a-z0-9-]{1,32}$",
+ "icons": {
+  "recycle": {
+   "sf": "arrow.3.trianglepath",
+   "web": "recycle"
+  },
+  "trash": {
+   "sf": "trash",
+   "web": "trash"
+  },
+  "calendar": {
+   "sf": "calendar",
+   "web": "calendar"
+  },
+  "clock": {
+   "sf": "clock",
+   "web": "clock"
+  },
+  "alarm": {
+   "sf": "alarm",
+   "web": "alarm"
+  },
+  "bell": {
+   "sf": "bell",
+   "web": "bell"
+  },
+  "door": {
+   "sf": "door.left.hand.closed",
+   "web": "door"
+  },
+  "window": {
+   "sf": "window.vertical.closed",
+   "web": "window"
+  },
+  "lock": {
+   "sf": "lock",
+   "web": "lock"
+  },
+  "key": {
+   "sf": "key",
+   "web": "key"
+  },
+  "light": {
+   "sf": "lightbulb",
+   "web": "light"
+  },
+  "lamp": {
+   "sf": "lamp.table",
+   "web": "lamp"
+  },
+  "plug": {
+   "sf": "powerplug",
+   "web": "plug"
+  },
+  "power": {
+   "sf": "power",
+   "web": "power"
+  },
+  "battery": {
+   "sf": "battery.25",
+   "web": "battery"
+  },
+  "water": {
+   "sf": "drop",
+   "web": "water"
+  },
+  "leak": {
+   "sf": "drop.triangle",
+   "web": "leak"
+  },
+  "thermometer": {
+   "sf": "thermometer.medium",
+   "web": "thermometer"
+  },
+  "fan": {
+   "sf": "fan",
+   "web": "fan"
+  },
+  "air-filter": {
+   "sf": "air.purifier",
+   "web": "air-filter"
+  },
+  "snow": {
+   "sf": "snowflake",
+   "web": "snow"
+  },
+  "sun": {
+   "sf": "sun.max",
+   "web": "sun"
+  },
+  "moon": {
+   "sf": "moon",
+   "web": "moon"
+  },
+  "cloud": {
+   "sf": "cloud",
+   "web": "cloud"
+  },
+  "rain": {
+   "sf": "cloud.rain",
+   "web": "rain"
+  },
+  "wind": {
+   "sf": "wind",
+   "web": "wind"
+  },
+  "storm": {
+   "sf": "cloud.bolt.rain",
+   "web": "storm"
+  },
+  "car": {
+   "sf": "car",
+   "web": "car"
+  },
+  "package": {
+   "sf": "shippingbox",
+   "web": "package"
+  },
+  "person": {
+   "sf": "person",
+   "web": "person"
+  },
+  "pet": {
+   "sf": "pawprint",
+   "web": "pet"
+  },
+  "plant": {
+   "sf": "leaf",
+   "web": "plant"
+  },
+  "wrench": {
+   "sf": "wrench.and.screwdriver",
+   "web": "wrench"
+  },
+  "vacuum": {
+   "sf": "fan.floor",
+   "web": "vacuum"
+  },
+  "camera": {
+   "sf": "video",
+   "web": "camera"
+  },
+  "wifi": {
+   "sf": "wifi",
+   "web": "wifi"
+  },
+  "phone": {
+   "sf": "iphone",
+   "web": "phone"
+  },
+  "mail": {
+   "sf": "envelope",
+   "web": "mail"
+  },
+  "cart": {
+   "sf": "cart",
+   "web": "cart"
+  },
+  "food": {
+   "sf": "fork.knife",
+   "web": "food"
+  },
+  "coffee": {
+   "sf": "cup.and.saucer",
+   "web": "coffee"
+  },
+  "medicine": {
+   "sf": "pills",
+   "web": "medicine"
+  },
+  "school": {
+   "sf": "graduationcap",
+   "web": "school"
+  },
+  "briefcase": {
+   "sf": "briefcase",
+   "web": "briefcase"
+  },
+  "star": {
+   "sf": "star",
+   "web": "star"
+  },
+  "info": {
+   "sf": "info.circle",
+   "web": "info"
+  },
+  "warning": {
+   "sf": "exclamationmark.triangle",
+   "web": "warning"
+  },
+  "check": {
+   "sf": "checkmark.circle",
+   "web": "check"
+  }
+ }
+}

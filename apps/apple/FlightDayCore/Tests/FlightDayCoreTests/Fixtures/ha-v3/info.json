@@ -1,0 +1,12 @@
+{
+  "contract": 3,
+  "contract_minor": 0,
+  "version": "1.0.0",
+  "min_client": {
+    "apple": "0"
+  },
+  "legacy_v2": false,
+  "principal": "screen",
+  "screen_id": "scr_sample",
+  "pairing": true
+}

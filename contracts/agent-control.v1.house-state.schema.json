@@ -1,0 +1,2042 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flightday.app/contracts/agent-control.v1.house-state.schema.json",
+  "title": "Flight Day agent control v1: house-state",
+  "description": "\u00a78 exact house-level projection. Single product slot; \u226416 KiB; expiresAt = asOf +15 min. No per-agent fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "flightday.house-state/v1"
+    },
+    "asOf": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "home": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "timeZone": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "timeFormat": {
+          "enum": [
+            "12h",
+            "24h"
+          ]
+        },
+        "units": {
+          "enum": [
+            "imperial",
+            "metric"
+          ]
+        }
+      },
+      "required": [
+        "timeZone",
+        "timeFormat",
+        "units"
+      ]
+    },
+    "quiet": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "reason": {
+          "enum": [
+            "sleep_mode",
+            "night_window",
+            null
+          ]
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "active",
+        "reason",
+        "from",
+        "until"
+      ]
+    },
+    "sleep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sleepMode": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "launchState": {
+          "enum": [
+            "idle",
+            "armed",
+            "countdown",
+            "ringing",
+            "snoozed",
+            "up",
+            "scrubbed",
+            "back_to_bed",
+            null
+          ]
+        },
+        "tomorrow": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "weekday": {
+              "enum": [
+                "mon",
+                "tue",
+                "wed",
+                "thu",
+                "fri",
+                "sat",
+                "sun"
+              ]
+            },
+            "alarmOn": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wake": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "override": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "setBy": {
+              "enum": [
+                "agent",
+                "person",
+                null
+              ]
+            }
+          },
+          "required": [
+            "date",
+            "weekday",
+            "alarmOn",
+            "wake",
+            "override",
+            "setBy"
+          ]
+        }
+      },
+      "required": [
+        "sleepMode",
+        "launchState",
+        "tomorrow"
+      ]
+    },
+    "alarmDays": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mon": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "on": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wake": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "on",
+            "wake"
+          ]
+        },
+        "tue": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "on": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wake": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "on",
+            "wake"
+          ]
+        },
+        "wed": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "on": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wake": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "on",
+            "wake"
+          ]
+        },
+        "thu": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "on": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wake": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "on",
+            "wake"
+          ]
+        },
+        "fri": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "on": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wake": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "on",
+            "wake"
+          ]
+        },
+        "sat": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "on": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wake": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "on",
+            "wake"
+          ]
+        },
+        "sun": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "on": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wake": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "on",
+            "wake"
+          ]
+        }
+      },
+      "required": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+      ]
+    },
+    "comfort": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "disabled",
+            "schedule",
+            "auto",
+            "manual_hold",
+            "manual_off",
+            "fresh_air",
+            "door_pause",
+            "fault",
+            null
+          ]
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 140,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mode": {
+          "enum": [
+            "heat",
+            "cool",
+            "off",
+            "other",
+            null
+          ]
+        },
+        "targets": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "night": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wake": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "day": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "night",
+            "wake",
+            "day"
+          ]
+        },
+        "holdUntil": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "indoor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outdoor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "F",
+            "C"
+          ]
+        },
+        "nudge": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "step": {
+              "type": "number"
+            },
+            "leftToday": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "night": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "wake": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "day": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "night",
+                "wake",
+                "day"
+              ]
+            }
+          },
+          "required": [
+            "min",
+            "max",
+            "step",
+            "leftToday"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "line",
+        "mode",
+        "targets",
+        "holdUntil",
+        "indoor",
+        "outdoor",
+        "unit",
+        "nudge"
+      ]
+    },
+    "lights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]{1,40}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 40,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+          },
+          "on": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "brightness_pct": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "area": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z0-9_]{1,40}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bedroom": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "on",
+          "brightness_pct",
+          "area",
+          "bedroom"
+        ]
+      },
+      "maxItems": 40
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]{1,40}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 40,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+          }
+        },
+        "required": [
+          "key",
+          "name"
+        ]
+      },
+      "maxItems": 20
+    },
+    "vacuum": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "docked",
+                "idle",
+                "cleaning",
+                "paused",
+                "returning",
+                "error",
+                null
+              ]
+            },
+            "battery": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "error": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 80,
+                  "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "runsLeftToday": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rooms": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{1,40}$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 40,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+                  }
+                },
+                "required": [
+                  "key",
+                  "name"
+                ]
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "state",
+            "battery",
+            "error",
+            "runsLeftToday",
+            "rooms"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]{1,24}$"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+          },
+          "until": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "by": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,15}$"
+          }
+        },
+        "required": [
+          "key",
+          "text",
+          "until",
+          "by"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 12
+    },
+    "actions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "light.set": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "enum": [
+                    "allowed",
+                    "confirm"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "const": "refused"
+                },
+                "code": {
+                  "enum": [
+                    "ok",
+                    "noop",
+                    "unknown_action",
+                    "invalid",
+                    "unknown_target",
+                    "never_tier",
+                    "policy_denied",
+                    "off_sacred",
+                    "manual_hold",
+                    "fresh_air_open",
+                    "quiet_hours",
+                    "launch_active",
+                    "too_early",
+                    "recent_manual",
+                    "state_changed",
+                    "rate_limited",
+                    "quota_exceeded",
+                    "expired",
+                    "id_conflict",
+                    "nonce_reused",
+                    "agents_off",
+                    "agent_disabled",
+                    "paused",
+                    "confirm_denied",
+                    "confirm_expired",
+                    "undo_unavailable",
+                    "ha_unavailable",
+                    "stale_state"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now",
+                "code"
+              ]
+            }
+          ]
+        },
+        "light.scene": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "enum": [
+                    "allowed",
+                    "confirm"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "const": "refused"
+                },
+                "code": {
+                  "enum": [
+                    "ok",
+                    "noop",
+                    "unknown_action",
+                    "invalid",
+                    "unknown_target",
+                    "never_tier",
+                    "policy_denied",
+                    "off_sacred",
+                    "manual_hold",
+                    "fresh_air_open",
+                    "quiet_hours",
+                    "launch_active",
+                    "too_early",
+                    "recent_manual",
+                    "state_changed",
+                    "rate_limited",
+                    "quota_exceeded",
+                    "expired",
+                    "id_conflict",
+                    "nonce_reused",
+                    "agents_off",
+                    "agent_disabled",
+                    "paused",
+                    "confirm_denied",
+                    "confirm_expired",
+                    "undo_unavailable",
+                    "ha_unavailable",
+                    "stale_state"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now",
+                "code"
+              ]
+            }
+          ]
+        },
+        "vacuum.clean_rooms": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "enum": [
+                    "allowed",
+                    "confirm"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "const": "refused"
+                },
+                "code": {
+                  "enum": [
+                    "ok",
+                    "noop",
+                    "unknown_action",
+                    "invalid",
+                    "unknown_target",
+                    "never_tier",
+                    "policy_denied",
+                    "off_sacred",
+                    "manual_hold",
+                    "fresh_air_open",
+                    "quiet_hours",
+                    "launch_active",
+                    "too_early",
+                    "recent_manual",
+                    "state_changed",
+                    "rate_limited",
+                    "quota_exceeded",
+                    "expired",
+                    "id_conflict",
+                    "nonce_reused",
+                    "agents_off",
+                    "agent_disabled",
+                    "paused",
+                    "confirm_denied",
+                    "confirm_expired",
+                    "undo_unavailable",
+                    "ha_unavailable",
+                    "stale_state"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now",
+                "code"
+              ]
+            }
+          ]
+        },
+        "vacuum.dock": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "enum": [
+                    "allowed",
+                    "confirm"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "const": "refused"
+                },
+                "code": {
+                  "enum": [
+                    "ok",
+                    "noop",
+                    "unknown_action",
+                    "invalid",
+                    "unknown_target",
+                    "never_tier",
+                    "policy_denied",
+                    "off_sacred",
+                    "manual_hold",
+                    "fresh_air_open",
+                    "quiet_hours",
+                    "launch_active",
+                    "too_early",
+                    "recent_manual",
+                    "state_changed",
+                    "rate_limited",
+                    "quota_exceeded",
+                    "expired",
+                    "id_conflict",
+                    "nonce_reused",
+                    "agents_off",
+                    "agent_disabled",
+                    "paused",
+                    "confirm_denied",
+                    "confirm_expired",
+                    "undo_unavailable",
+                    "ha_unavailable",
+                    "stale_state"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now",
+                "code"
+              ]
+            }
+          ]
+        },
+        "vacuum.pause": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "enum": [
+                    "allowed",
+                    "confirm"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "const": "refused"
+                },
+                "code": {
+                  "enum": [
+                    "ok",
+                    "noop",
+                    "unknown_action",
+                    "invalid",
+                    "unknown_target",
+                    "never_tier",
+                    "policy_denied",
+                    "off_sacred",
+                    "manual_hold",
+                    "fresh_air_open",
+                    "quiet_hours",
+                    "launch_active",
+                    "too_early",
+                    "recent_manual",
+                    "state_changed",
+                    "rate_limited",
+                    "quota_exceeded",
+                    "expired",
+                    "id_conflict",
+                    "nonce_reused",
+                    "agents_off",
+                    "agent_disabled",
+                    "paused",
+                    "confirm_denied",
+                    "confirm_expired",
+                    "undo_unavailable",
+                    "ha_unavailable",
+                    "stale_state"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now",
+                "code"
+              ]
+            }
+          ]
+        },
+        "note.post": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "enum": [
+                    "allowed",
+                    "confirm"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "const": "refused"
+                },
+                "code": {
+                  "enum": [
+                    "ok",
+                    "noop",
+                    "unknown_action",
+                    "invalid",
+                    "unknown_target",
+                    "never_tier",
+                    "policy_denied",
+                    "off_sacred",
+                    "manual_hold",
+                    "fresh_air_open",
+                    "quiet_hours",
+                    "launch_active",
+                    "too_early",
+                    "recent_manual",
+                    "state_changed",
+                    "rate_limited",
+                    "quota_exceeded",
+                    "expired",
+                    "id_conflict",
+                    "nonce_reused",
+                    "agents_off",
+                    "agent_disabled",
+                    "paused",
+                    "confirm_denied",
+                    "confirm_expired",
+                    "undo_unavailable",
+                    "ha_unavailable",
+                    "stale_state"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now",
+                "code"
+              ]
+            }
+          ]
+        },
+        "note.clear": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "enum": [
+                    "allowed",
+                    "confirm"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "const": "refused"
+                },
+                "code": {
+                  "enum": [
+                    "ok",
+                    "noop",
+                    "unknown_action",
+                    "invalid",
+                    "unknown_target",
+                    "never_tier",
+                    "policy_denied",
+                    "off_sacred",
+                    "manual_hold",
+                    "fresh_air_open",
+                    "quiet_hours",
+                    "launch_active",
+                    "too_early",
+                    "recent_manual",
+                    "state_changed",
+                    "rate_limited",
+                    "quota_exceeded",
+                    "expired",
+                    "id_conflict",
+                    "nonce_reused",
+                    "agents_off",
+                    "agent_disabled",
+                    "paused",
+                    "confirm_denied",
+                    "confirm_expired",
+                    "undo_unavailable",
+                    "ha_unavailable",
+                    "stale_state"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now",
+                "code"
+              ]
+            }
+          ]
+        },
+        "schedule.set_tomorrow_wake": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "enum": [
+                    "allowed",
+                    "confirm"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "const": "refused"
+                },
+                "code": {
+                  "enum": [
+                    "ok",
+                    "noop",
+                    "unknown_action",
+                    "invalid",
+                    "unknown_target",
+                    "never_tier",
+                    "policy_denied",
+                    "off_sacred",
+                    "manual_hold",
+                    "fresh_air_open",
+                    "quiet_hours",
+                    "launch_active",
+                    "too_early",
+                    "recent_manual",
+                    "state_changed",
+                    "rate_limited",
+                    "quota_exceeded",
+                    "expired",
+                    "id_conflict",
+                    "nonce_reused",
+                    "agents_off",
+                    "agent_disabled",
+                    "paused",
+                    "confirm_denied",
+                    "confirm_expired",
+                    "undo_unavailable",
+                    "ha_unavailable",
+                    "stale_state"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now",
+                "code"
+              ]
+            }
+          ]
+        },
+        "schedule.clear_tomorrow_wake": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "enum": [
+                    "allowed",
+                    "confirm"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "const": "refused"
+                },
+                "code": {
+                  "enum": [
+                    "ok",
+                    "noop",
+                    "unknown_action",
+                    "invalid",
+                    "unknown_target",
+                    "never_tier",
+                    "policy_denied",
+                    "off_sacred",
+                    "manual_hold",
+                    "fresh_air_open",
+                    "quiet_hours",
+                    "launch_active",
+                    "too_early",
+                    "recent_manual",
+                    "state_changed",
+                    "rate_limited",
+                    "quota_exceeded",
+                    "expired",
+                    "id_conflict",
+                    "nonce_reused",
+                    "agents_off",
+                    "agent_disabled",
+                    "paused",
+                    "confirm_denied",
+                    "confirm_expired",
+                    "undo_unavailable",
+                    "ha_unavailable",
+                    "stale_state"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now",
+                "code"
+              ]
+            }
+          ]
+        },
+        "comfort.nudge": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "enum": [
+                    "allowed",
+                    "confirm"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "const": "refused"
+                },
+                "code": {
+                  "enum": [
+                    "ok",
+                    "noop",
+                    "unknown_action",
+                    "invalid",
+                    "unknown_target",
+                    "never_tier",
+                    "policy_denied",
+                    "off_sacred",
+                    "manual_hold",
+                    "fresh_air_open",
+                    "quiet_hours",
+                    "launch_active",
+                    "too_early",
+                    "recent_manual",
+                    "state_changed",
+                    "rate_limited",
+                    "quota_exceeded",
+                    "expired",
+                    "id_conflict",
+                    "nonce_reused",
+                    "agents_off",
+                    "agent_disabled",
+                    "paused",
+                    "confirm_denied",
+                    "confirm_expired",
+                    "undo_unavailable",
+                    "ha_unavailable",
+                    "stale_state"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now",
+                "code"
+              ]
+            }
+          ]
+        },
+        "house.ping": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "enum": [
+                    "allowed",
+                    "confirm"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "const": "refused"
+                },
+                "code": {
+                  "enum": [
+                    "ok",
+                    "noop",
+                    "unknown_action",
+                    "invalid",
+                    "unknown_target",
+                    "never_tier",
+                    "policy_denied",
+                    "off_sacred",
+                    "manual_hold",
+                    "fresh_air_open",
+                    "quiet_hours",
+                    "launch_active",
+                    "too_early",
+                    "recent_manual",
+                    "state_changed",
+                    "rate_limited",
+                    "quota_exceeded",
+                    "expired",
+                    "id_conflict",
+                    "nonce_reused",
+                    "agents_off",
+                    "agent_disabled",
+                    "paused",
+                    "confirm_denied",
+                    "confirm_expired",
+                    "undo_unavailable",
+                    "ha_unavailable",
+                    "stale_state"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now",
+                "code"
+              ]
+            }
+          ]
+        },
+        "thermostat.set_mode": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "enum": [
+                    "allowed",
+                    "confirm"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "const": "refused"
+                },
+                "code": {
+                  "enum": [
+                    "ok",
+                    "noop",
+                    "unknown_action",
+                    "invalid",
+                    "unknown_target",
+                    "never_tier",
+                    "policy_denied",
+                    "off_sacred",
+                    "manual_hold",
+                    "fresh_air_open",
+                    "quiet_hours",
+                    "launch_active",
+                    "too_early",
+                    "recent_manual",
+                    "state_changed",
+                    "rate_limited",
+                    "quota_exceeded",
+                    "expired",
+                    "id_conflict",
+                    "nonce_reused",
+                    "agents_off",
+                    "agent_disabled",
+                    "paused",
+                    "confirm_denied",
+                    "confirm_expired",
+                    "undo_unavailable",
+                    "ha_unavailable",
+                    "stale_state"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now",
+                "code"
+              ]
+            }
+          ]
+        },
+        "alarm.set_day": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "enum": [
+                    "allowed",
+                    "confirm"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "const": "refused"
+                },
+                "code": {
+                  "enum": [
+                    "ok",
+                    "noop",
+                    "unknown_action",
+                    "invalid",
+                    "unknown_target",
+                    "never_tier",
+                    "policy_denied",
+                    "off_sacred",
+                    "manual_hold",
+                    "fresh_air_open",
+                    "quiet_hours",
+                    "launch_active",
+                    "too_early",
+                    "recent_manual",
+                    "state_changed",
+                    "rate_limited",
+                    "quota_exceeded",
+                    "expired",
+                    "id_conflict",
+                    "nonce_reused",
+                    "agents_off",
+                    "agent_disabled",
+                    "paused",
+                    "confirm_denied",
+                    "confirm_expired",
+                    "undo_unavailable",
+                    "ha_unavailable",
+                    "stale_state"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now",
+                "code"
+              ]
+            }
+          ]
+        },
+        "goodnight.start": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "enum": [
+                    "allowed",
+                    "confirm"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "const": "refused"
+                },
+                "code": {
+                  "enum": [
+                    "ok",
+                    "noop",
+                    "unknown_action",
+                    "invalid",
+                    "unknown_target",
+                    "never_tier",
+                    "policy_denied",
+                    "off_sacred",
+                    "manual_hold",
+                    "fresh_air_open",
+                    "quiet_hours",
+                    "launch_active",
+                    "too_early",
+                    "recent_manual",
+                    "state_changed",
+                    "rate_limited",
+                    "quota_exceeded",
+                    "expired",
+                    "id_conflict",
+                    "nonce_reused",
+                    "agents_off",
+                    "agent_disabled",
+                    "paused",
+                    "confirm_denied",
+                    "confirm_expired",
+                    "undo_unavailable",
+                    "ha_unavailable",
+                    "stale_state"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now",
+                "code"
+              ]
+            }
+          ]
+        },
+        "undo": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "enum": [
+                    "allowed",
+                    "confirm"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "never"
+                  ]
+                },
+                "now": {
+                  "const": "refused"
+                },
+                "code": {
+                  "enum": [
+                    "ok",
+                    "noop",
+                    "unknown_action",
+                    "invalid",
+                    "unknown_target",
+                    "never_tier",
+                    "policy_denied",
+                    "off_sacred",
+                    "manual_hold",
+                    "fresh_air_open",
+                    "quiet_hours",
+                    "launch_active",
+                    "too_early",
+                    "recent_manual",
+                    "state_changed",
+                    "rate_limited",
+                    "quota_exceeded",
+                    "expired",
+                    "id_conflict",
+                    "nonce_reused",
+                    "agents_off",
+                    "agent_disabled",
+                    "paused",
+                    "confirm_denied",
+                    "confirm_expired",
+                    "undo_unavailable",
+                    "ha_unavailable",
+                    "stale_state"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "now",
+                "code"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "light.set",
+        "light.scene",
+        "vacuum.clean_rooms",
+        "vacuum.dock",
+        "vacuum.pause",
+        "note.post",
+        "note.clear",
+        "schedule.set_tomorrow_wake",
+        "schedule.clear_tomorrow_wake",
+        "comfort.nudge",
+        "house.ping",
+        "thermostat.set_mode",
+        "alarm.set_day",
+        "goodnight.start",
+        "undo"
+      ]
+    },
+    "agents": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "enabled"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "asOf",
+    "expiresAt",
+    "home",
+    "quiet",
+    "sleep",
+    "alarmDays",
+    "comfort",
+    "lights",
+    "scenes",
+    "vacuum",
+    "notes",
+    "actions",
+    "agents"
+  ]
+}

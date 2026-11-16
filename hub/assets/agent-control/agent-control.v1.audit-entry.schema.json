@@ -1,0 +1,469 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flightday.app/contracts/agent-control.v1.audit-entry.schema.json",
+  "title": "Flight Day agent control v1: audit-entry",
+  "description": "Private executor audit: action rows or \u00a77.8 pairing events. Pairing stores SHA-256 fingerprintHash, never the words.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,15}$"
+        },
+        "requestId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "action": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "target": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]+$"
+            },
+            "on": {
+              "type": "boolean"
+            },
+            "brightness_pct": {
+              "type": "number"
+            },
+            "transition_s": {
+              "type": "number"
+            },
+            "rooms": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "minItems": 1,
+              "maxItems": 4
+            },
+            "key": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{1,24}$"
+            },
+            "show": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "briefing",
+                  "home"
+                ]
+              }
+            },
+            "until": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "time": {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            "period": {
+              "enum": [
+                "night",
+                "wake",
+                "day"
+              ]
+            },
+            "delta": {
+              "enum": [
+                -2,
+                -1,
+                -0.5,
+                0.5,
+                1,
+                2
+              ]
+            },
+            "mode": {
+              "enum": [
+                "heat",
+                "cool",
+                "off"
+              ]
+            },
+            "day": {
+              "enum": [
+                "mon",
+                "tue",
+                "wed",
+                "thu",
+                "fri",
+                "sat",
+                "sun"
+              ]
+            },
+            "unit": {
+              "enum": [
+                "F",
+                "C"
+              ]
+            }
+          },
+          "required": []
+        },
+        "tier": {
+          "enum": [
+            "low",
+            "medium",
+            "never"
+          ]
+        },
+        "decision": {
+          "enum": [
+            "received",
+            "pending_confirm",
+            "done",
+            "noop",
+            "denied",
+            "rejected",
+            "expired",
+            "failed",
+            "undone"
+          ]
+        },
+        "code": {
+          "enum": [
+            "ok",
+            "noop",
+            "unknown_action",
+            "invalid",
+            "unknown_target",
+            "never_tier",
+            "policy_denied",
+            "off_sacred",
+            "manual_hold",
+            "fresh_air_open",
+            "quiet_hours",
+            "launch_active",
+            "too_early",
+            "recent_manual",
+            "state_changed",
+            "rate_limited",
+            "quota_exceeded",
+            "expired",
+            "id_conflict",
+            "nonce_reused",
+            "agents_off",
+            "agent_disabled",
+            "paused",
+            "confirm_denied",
+            "confirm_expired",
+            "undo_unavailable",
+            "ha_unavailable",
+            "stale_state",
+            "seq_stale",
+            "not_found"
+          ]
+        },
+        "confirmedBy": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "domain": {
+                "type": "string",
+                "pattern": "^[a-z_]+$"
+              },
+              "service": {
+                "type": "string",
+                "pattern": "^[a-z_]+$"
+              },
+              "entity": {
+                "type": "string",
+                "pattern": "^[a-z_]+\\.[a-z0-9_]+$"
+              }
+            },
+            "required": [
+              "domain",
+              "service",
+              "entity"
+            ]
+          }
+        },
+        "before": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "values": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              }
+            },
+            "required": [
+              "target",
+              "values"
+            ]
+          }
+        },
+        "after": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "values": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              }
+            },
+            "required": [
+              "target",
+              "values"
+            ]
+          }
+        },
+        "undoOf": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "latencyMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "logbook": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "at",
+        "agent",
+        "requestId",
+        "action",
+        "params",
+        "tier",
+        "decision",
+        "code",
+        "confirmedBy",
+        "calls",
+        "before",
+        "after",
+        "undoOf",
+        "latencyMs",
+        "logbook"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event": {
+          "enum": [
+            "pair_requested",
+            "pair_approved",
+            "pair_denied",
+            "pair_expired"
+          ]
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "fingerprintHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "agent": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,15}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "by": {
+          "type": "string",
+          "pattern": "^(scr_[a-z0-9]{4,12}|[a-z][a-z0-9-]{1,23})$"
+        },
+        "code": {
+          "enum": [
+            "ok",
+            "denied",
+            "expired",
+            "fingerprint_mismatch",
+            "ambiguous",
+            "rate_limited",
+            "scope_denied",
+            "request_replaced",
+            "not_found",
+            "invalid",
+            "unauthorized",
+            "reconsent_required",
+            "relay_backoff",
+            "relay_unavailable",
+            "relay_refused",
+            "relay_invalid"
+          ]
+        }
+      },
+      "required": [
+        "event",
+        "at",
+        "clientId",
+        "fingerprintHash",
+        "agent",
+        "by",
+        "code"
+      ]
+    }
+  ]
+}

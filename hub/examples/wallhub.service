@@ -1,0 +1,15 @@
+[Unit]
+Description=Flight Day Hub
+After=network-online.target
+[Service]
+ExecStart=/usr/local/bin/wallhub --config /etc/wallhub/wallhub.toml
+Environment=WALLHUB_DATA_DIR=/var/lib/wallhub
+EnvironmentFile=-/etc/wallhub/environment
+DynamicUser=yes
+StateDirectory=wallhub
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+[Install]
+WantedBy=multi-user.target

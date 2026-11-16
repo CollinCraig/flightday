@@ -1,0 +1,454 @@
+#!/usr/bin/env python3
+"""usage-collector — AI usage + agent activity summary for Flight Day (Builder desk).
+
+Parses, on THIS machine only:
+  * Claude Code session logs   ~/.claude/projects/**/*.jsonl   (ccusage-style)
+  * Codex CLI session logs     ~/.codex/sessions/**/*.jsonl
+and writes one JSON document that matches web/usage.schema.json.
+
+PRIVACY: only token counts, cost estimates, limit percentages, model names,
+timestamps and thread *titles* are read. Prompt / response content is never
+read into the output — message bodies are skipped while parsing.
+
+Python 3.8+, standard library only.
+
+  usage-collector                       print this host's report to stdout
+  usage-collector -o report.json        write it to a file (atomic)
+  usage-collector --publish             write <publish-dir>/<host>.json
+  usage-collector --merge DIR -o usage.json
+                                        merge DIR/*.json host reports into one document
+  usage-collector --push DEVICE_IP:5555 [--package app.flightday]
+                                        also adb-push the report onto a wall device
+"""
+import argparse
+import glob
+import json
+import os
+import platform
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+from datetime import datetime, timedelta, timezone
+
+SCHEMA = "omarchy-wall.usage/1"
+DEFAULT_PUBLISH_DIR = os.environ.get("FLIGHTDAY_USAGE_DIR", os.path.expanduser("~/.local/share/flightday/usage"))
+DEFAULT_ANDROID_PACKAGE = os.environ.get("FLIGHTDAY_ANDROID_PACKAGE", "app.flightday")
+WALL_FILE_TEMPLATE = "/sdcard/Android/data/{package}/files/usage.json"
+
+# USD per million tokens: (input, output, cache_read, cache_write). API list-price
+# ESTIMATES for the "what would this have cost" number — subscriptions are not billed this way.
+# Edit freely, or pass --prices prices.json ({"model-prefix": [in, out, cache_read, cache_write]}).
+PRICES = {
+    "claude-fable": (15.0, 75.0, 1.5, 18.75),
+    "claude-mythos": (15.0, 75.0, 1.5, 18.75),
+    "claude-opus": (15.0, 75.0, 1.5, 18.75),
+    "claude-sonnet": (3.0, 15.0, 0.3, 3.75),
+    "claude-haiku": (1.0, 5.0, 0.1, 1.25),
+    "gpt-": (1.25, 10.0, 0.125, 1.25),
+    "o": (1.25, 10.0, 0.125, 1.25),
+    "codex": (1.25, 10.0, 0.125, 1.25),
+}
+LABELS = [
+    ("claude-fable-", "Fable "), ("claude-mythos-", "Mythos "), ("claude-opus-", "Opus "),
+    ("claude-sonnet-", "Sonnet "), ("claude-haiku-", "Haiku "), ("gpt-", "GPT-"),
+]
+
+
+def iso(ts):
+    return datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_ts(value):
+    """ISO-8601 string or epoch (s / ms) -> epoch seconds, or None."""
+    if value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return value / 1000.0 if value > 1e11 else float(value)
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return None
+
+
+def price_for(model, prices):
+    best = None
+    for prefix, p in prices.items():
+        if model.startswith(prefix) and (best is None or len(prefix) > len(best[0])):
+            best = (prefix, p)
+    return best[1] if best else (0.0, 0.0, 0.0, 0.0)
+
+
+def label_for(model):
+    for prefix, nice in LABELS:
+        if model.startswith(prefix):
+            rest = re.sub(r"-20\d{6}$", "", model[len(prefix):])          # drop date suffixes like -20251001
+            if nice == "GPT-":
+                return "GPT-" + rest.replace("-", " ").title()
+            return (nice + rest.replace("-", ".")).strip()
+    return model
+
+
+class Bucket:
+    """Token/cost accumulator for one model."""
+
+    def __init__(self):
+        self.today = dict(input=0, output=0, cache_read=0, cache_write=0)
+        self.week = dict(input=0, output=0, cache_read=0, cache_write=0)
+        self.req_today = 0
+        self.req_week = 0
+
+    def add(self, ts, day_start, week_start, inp, out, cr, cw):
+        if ts < week_start:
+            return
+        for target, on in ((self.week, True), (self.today, ts >= day_start)):
+            if on:
+                target["input"] += inp
+                target["output"] += out
+                target["cache_read"] += cr
+                target["cache_write"] += cw
+        self.req_week += 1
+        if ts >= day_start:
+            self.req_today += 1
+
+
+def tokens_obj(t):
+    return dict(t, total=t["input"] + t["output"] + t["cache_read"] + t["cache_write"])
+
+
+def cost(t, p):
+    return round((t["input"] * p[0] + t["output"] * p[1] + t["cache_read"] * p[2] + t["cache_write"] * p[3]) / 1e6, 2)
+
+
+def models_out(buckets, prices):
+    out = []
+    for model, b in sorted(buckets.items(), key=lambda kv: -sum(kv[1].week.values())):
+        if not sum(b.week.values()):
+            continue
+        p = price_for(model, prices)
+        out.append({
+            "model": model, "label": label_for(model),
+            "tokens_today": tokens_obj(b.today), "tokens_week": tokens_obj(b.week),
+            "cost_today_usd": cost(b.today, p), "cost_week_usd": cost(b.week, p),
+            "requests_today": b.req_today, "requests_week": b.req_week,
+        })
+    return out
+
+
+def recent_files(pattern, since):
+    for path in glob.iglob(pattern, recursive=True):
+        try:
+            if os.path.getmtime(path) >= since:
+                yield path
+        except OSError:
+            continue
+
+
+def title_from_cwd(cwd):
+    """T3 Code scratch dirs look like 2026-11-13-some-thread-title-7a487e1a."""
+    name = os.path.basename((cwd or "").rstrip("/")) or "session"
+    parts = name.split("-")
+    if len(parts) > 4 and parts[0].isdigit() and len(parts[0]) == 4:
+        parts = parts[3:]
+        if len(parts[-1]) == 8 and all(c in "0123456789abcdef" for c in parts[-1]):
+            parts = parts[:-1]
+        return " ".join(parts).capitalize()
+    return name
+
+
+# ----------------------------------------------------------------------------- Claude Code
+def collect_claude(home, now, day_start, week_start, args, prices, host):
+    root = os.path.join(home, ".claude", "projects")
+    buckets, seen, threads = {}, set(), {}
+    block_tokens = []          # (ts, billable tokens) for the 5-hour estimate
+    week_tokens = 0
+    for path in recent_files(os.path.join(root, "**", "*.jsonl"), week_start):
+        sid = os.path.splitext(os.path.basename(path))[0]
+        th = threads.setdefault(sid, dict(id=sid, title=None, cwd=None, first=None, last=None, model=None, t3=False))
+        try:
+            fh = open(path, "r", errors="ignore")
+        except OSError:
+            continue
+        with fh:
+            for line in fh:
+                kind = line[:80]
+                # cheap pre-filter: only three record types matter, everything else is skipped unparsed
+                if '"assistant"' not in line and '"custom-title"' not in line and '"user"' not in kind:
+                    continue
+                try:
+                    o = json.loads(line)
+                except ValueError:
+                    continue
+                t = o.get("type")
+                if t == "custom-title":
+                    title = o.get("customTitle")
+                    if isinstance(title, str) and title.strip():
+                        th["title"] = title.strip()[:80]
+                    continue
+                ts = parse_ts(o.get("timestamp"))
+                if ts is None:
+                    continue
+                if o.get("cwd") and not th["cwd"]:
+                    th["cwd"] = o["cwd"]
+                    th["t3"] = "/.t3/" in o["cwd"]
+                if not o.get("isSidechain"):
+                    th["first"] = ts if th["first"] is None else min(th["first"], ts)
+                    th["last"] = ts if th["last"] is None else max(th["last"], ts)
+                if t != "assistant":
+                    continue
+                msg = o.get("message") or {}
+                usage = msg.get("usage")
+                model = msg.get("model")
+                if not isinstance(usage, dict) or not isinstance(model, str) or model.startswith("<"):
+                    continue
+                key = (msg.get("id"), o.get("requestId"))
+                if key != (None, None):
+                    if key in seen:        # streamed messages are logged more than once
+                        continue
+                    seen.add(key)
+                inp = int(usage.get("input_tokens") or 0)
+                out = int(usage.get("output_tokens") or 0)
+                cr = int(usage.get("cache_read_input_tokens") or 0)
+                cw = int(usage.get("cache_creation_input_tokens") or 0)
+                buckets.setdefault(model, Bucket()).add(ts, day_start, week_start, inp, out, cr, cw)
+                th["model"] = model
+                if ts >= week_start:
+                    block_tokens.append((ts, inp + out + cw))
+                    week_tokens += inp + out + cw
+    if not buckets:
+        return None, []
+
+    # 5-hour window (ccusage-style): a block starts at the first message after a >=5 h gap.
+    block_tokens.sort()
+    start, used = None, 0
+    for ts, n in block_tokens:
+        if start is None or ts >= start + 5 * 3600:
+            start, used = ts - (ts % 3600), 0     # blocks are floored to the hour
+        used += n
+    limits = {"estimated": True, "limit_hit": False, "limit_hit_until": None}
+    if start is not None and now < start + 5 * 3600:
+        pct = min(100.0, round(used / args.claude_5h_budget * 100, 1)) if args.claude_5h_budget else 0.0
+        limits["five_hour"] = {"used_pct": pct, "resets_at": iso(start + 5 * 3600)}
+        if pct >= 100:
+            limits["limit_hit"] = True
+            limits["limit_hit_until"] = iso(start + 5 * 3600)
+    else:
+        limits["five_hour"] = {"used_pct": 0.0, "resets_at": None}
+    if args.claude_weekly_budget:
+        limits["weekly"] = {"used_pct": min(100.0, round(week_tokens / args.claude_weekly_budget * 100, 1)), "resets_at": None}
+
+    provider = {"id": "claude", "label": "Claude", "sources": ["claude-code"] + (["t3-code"] if any(t["t3"] for t in threads.values()) else []),
+                "models": models_out(buckets, prices), "limits": limits}
+    out_threads = []
+    for th in threads.values():
+        if th["last"] is None or th["first"] is None:
+            continue
+        running = now - th["last"] < args.running_window
+        out_threads.append({
+            "id": th["id"][:12], "title": th["title"] or title_from_cwd(th["cwd"]), "provider": "claude", "model": th["model"], "machine": host,
+            "status": "running" if running else "finished", "started_at": iso(th["first"]), "ended_at": None if running else iso(th["last"]),
+            "duration_s": int((now if running else th["last"]) - th["first"]),
+        })
+    return provider, out_threads
+
+
+# ----------------------------------------------------------------------------- Codex CLI
+def collect_codex(home, now, day_start, week_start, args, prices, host):
+    root = os.path.join(home, ".codex", "sessions")
+    buckets, threads = {}, []
+    latest_limits, latest_limits_ts = None, 0
+    for path in recent_files(os.path.join(root, "**", "*.jsonl"), week_start):
+        model, cwd, first, last, sid = "codex", None, None, None, os.path.basename(path)[-17:-6]
+        try:
+            fh = open(path, "r", errors="ignore")
+        except OSError:
+            continue
+        with fh:
+            for line in fh:
+                if '"token_count"' not in line and '"turn_context"' not in line and '"session_meta"' not in line:
+                    continue
+                try:
+                    o = json.loads(line)
+                except ValueError:
+                    continue
+                p = o.get("payload") if isinstance(o.get("payload"), dict) else {}
+                ts = parse_ts(o.get("timestamp"))
+                kind = o.get("type")
+                if kind == "session_meta":
+                    cwd = p.get("cwd") or cwd
+                    sid = str(p.get("id") or p.get("session_id") or sid)[:12]
+                    continue
+                if kind == "turn_context":
+                    if isinstance(p.get("model"), str):
+                        model = p["model"]
+                    cwd = p.get("cwd") or cwd
+                    continue
+                if ts is None or p.get("type") != "token_count":
+                    continue
+                first = ts if first is None else min(first, ts)
+                last = ts if last is None else max(last, ts)
+                info = p.get("info") or {}
+                u = info.get("last_token_usage") or {}
+                cached = int(u.get("cached_input_tokens") or 0)
+                inp = max(0, int(u.get("input_tokens") or 0) - cached)      # input_tokens includes the cached part
+                out = int(u.get("output_tokens") or 0)
+                cw = int(u.get("cache_write_input_tokens") or 0)
+                buckets.setdefault(model, Bucket()).add(ts, day_start, week_start, inp, out, cached, cw)
+                rl = p.get("rate_limits")
+                if isinstance(rl, dict) and ts > latest_limits_ts:
+                    latest_limits, latest_limits_ts = rl, ts
+        if first is not None:
+            running = now - last < args.running_window
+            threads.append({"id": sid, "title": title_from_cwd(cwd), "provider": "codex", "model": model, "machine": host,
+                            "status": "running" if running else "finished", "started_at": iso(first), "ended_at": None if running else iso(last),
+                            "duration_s": int((now if running else last) - first)})
+    if not buckets:
+        return None, []
+    limits = {"estimated": False, "limit_hit": False, "limit_hit_until": None}
+
+    def window(w):
+        if not isinstance(w, dict) or w.get("used_percent") is None:
+            return None, None
+        resets = parse_ts(w.get("resets_at"))
+        if resets is None and w.get("resets_in_seconds") is not None:
+            resets = latest_limits_ts + float(w["resets_in_seconds"])
+        pct = float(w["used_percent"])
+        if resets and resets < now:
+            pct = 0.0                                  # the window rolled over since the last turn
+        return {"used_pct": round(pct, 1), "resets_at": iso(resets) if resets and resets > now else None}, w.get("window_minutes")
+
+    if latest_limits:
+        for key in ("primary", "secondary"):
+            win, minutes = window(latest_limits.get(key))
+            if not win:
+                continue
+            slot = "five_hour" if (minutes or 0) <= 24 * 60 else "weekly"
+            limits[slot] = win
+            if win["used_pct"] >= 100:
+                limits["limit_hit"] = True
+                limits["limit_hit_until"] = win["resets_at"]
+        if latest_limits.get("rate_limit_reached_type"):
+            limits["limit_hit"] = True
+    return {"id": "codex", "label": "Codex", "sources": ["codex-cli"], "models": models_out(buckets, prices), "limits": limits}, threads
+
+
+# ----------------------------------------------------------------------------- host telemetry
+def machine_info():
+    info = {"os": platform.system().replace("Darwin", "macOS") + " " + platform.machine(), "cpu_count": os.cpu_count() or 1,
+            "load1": None, "mem_used_pct": None, "disk_free_gb": None, "uptime_s": None}
+    try:
+        info["load1"] = round(os.getloadavg()[0], 2)
+    except OSError:
+        pass
+    try:
+        info["disk_free_gb"] = round(shutil.disk_usage(os.path.expanduser("~")).free / 1e9, 1)
+    except OSError:
+        pass
+    try:
+        if sys.platform == "darwin":
+            total = int(subprocess.check_output(["sysctl", "-n", "hw.memsize"], timeout=5))
+            vm = subprocess.check_output(["vm_stat"], timeout=5).decode()
+            page = int(vm.split("page size of")[1].split()[0])
+            stats = {l.split(":")[0]: int(l.split(":")[1].strip().rstrip(".")) for l in vm.splitlines()[1:] if ":" in l}
+            used = (stats.get("Pages active", 0) + stats.get("Pages wired down", 0) + stats.get("Pages occupied by compressor", 0)) * page
+            info["mem_used_pct"] = round(used / total * 100, 1)
+            boot = subprocess.check_output(["sysctl", "-n", "kern.boottime"], timeout=5).decode()
+            info["uptime_s"] = int(time.time() - int(boot.split("sec =")[1].split(",")[0]))
+        else:
+            mem = {l.split(":")[0]: int(l.split()[1]) for l in open("/proc/meminfo") if ":" in l}
+            info["mem_used_pct"] = round((1 - mem["MemAvailable"] / mem["MemTotal"]) * 100, 1)
+            info["uptime_s"] = int(float(open("/proc/uptime").read().split()[0]))
+    except Exception:
+        pass
+    return info
+
+
+def write_atomic(path, doc):
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=".usage-", dir=os.path.dirname(os.path.abspath(path)))
+    with os.fdopen(fd, "w") as fh:
+        json.dump(doc, fh, indent=1)
+    os.replace(tmp, path)
+
+
+def merge(directory):
+    hosts = []
+    for path in sorted(glob.glob(os.path.join(directory, "*.json"))):
+        try:
+            d = json.load(open(path))
+        except (OSError, ValueError):
+            continue
+        if d.get("schema") != SCHEMA:
+            continue
+        hosts.extend(d["hosts"] if "hosts" in d else [{k: d[k] for k in ("host", "generated_at", "providers", "threads", "machine") if k in d}])
+    return {"schema": SCHEMA, "generated_at": iso(time.time()), "hosts": hosts}
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Summarise local Claude Code / Codex usage for Flight Day (counts only, never content).")
+    ap.add_argument("-o", "--output", help="write the report to this file instead of stdout")
+    ap.add_argument("--publish", action="store_true", help="write <publish-dir>/<host>.json")
+    ap.add_argument("--publish-dir", default=DEFAULT_PUBLISH_DIR)
+    ap.add_argument("--merge", metavar="DIR", help="merge host reports in DIR into one document")
+    ap.add_argument("--push", metavar="ADB_SERIAL", action="append", default=[], help="adb-push the report onto a wall device (repeatable)")
+    ap.add_argument("--package", default=DEFAULT_ANDROID_PACKAGE, help="Android app package to push into (default app.flightday, or $FLIGHTDAY_ANDROID_PACKAGE)")
+    ap.add_argument("--host", default=socket.gethostname().split(".")[0].lower())
+    ap.add_argument("--home", default=os.path.expanduser("~"))
+    ap.add_argument("--claude-5h-budget", type=float, default=220e6 / 50, help="billable tokens (input+output+cache writes) that count as 100%% of a 5-hour window; calibrate to your plan (estimate)")
+    ap.add_argument("--claude-weekly-budget", type=float, default=0, help="billable tokens that count as 100%% of a week (0 = do not report)")
+    ap.add_argument("--running-window", type=int, default=180, help="seconds since the last log line for a thread to count as running")
+    ap.add_argument("--prices", help="JSON file overriding the per-model price table")
+    args = ap.parse_args()
+
+    if args.merge:
+        doc = merge(args.merge)
+    else:
+        prices = dict(PRICES)
+        if args.prices:
+            prices.update({k: tuple(v) for k, v in json.load(open(args.prices)).items()})
+        now = time.time()
+        local_midnight = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
+        week_start = now - 7 * 86400
+        providers, threads = [], []
+        for fn in (collect_claude, collect_codex):
+            try:
+                p, t = fn(args.home, now, local_midnight, week_start, args, prices, args.host)
+            except Exception as exc:                      # one broken log must not kill the report
+                print("usage-collector: %s failed: %s" % (fn.__name__, exc), file=sys.stderr)
+                continue
+            if p:
+                providers.append(p)
+            threads.extend(t)
+        threads.sort(key=lambda t: (t["status"] != "running", t["ended_at"] or "9"), reverse=False)
+        threads = [t for t in threads if t["status"] == "running"] + sorted([t for t in threads if t["status"] != "running"], key=lambda t: t["ended_at"], reverse=True)[:12]
+        doc = {"schema": SCHEMA, "generated_at": iso(now), "host": args.host, "providers": providers, "threads": threads, "machine": machine_info()}
+
+    targets = []
+    if args.output:
+        targets.append(args.output)
+    if args.publish:
+        targets.append(os.path.join(args.publish_dir, args.host + ".json"))
+    for path in targets:
+        write_atomic(path, doc)
+    if args.push:
+        src = targets[0] if targets else None
+        tmp = None
+        if not src:
+            fd, tmp = tempfile.mkstemp(suffix=".json")
+            with os.fdopen(fd, "w") as fh:
+                json.dump(doc, fh)
+            src = tmp
+        for serial in args.push:
+            subprocess.run(["adb", "-s", serial, "push", src, WALL_FILE_TEMPLATE.format(package=args.package)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60, check=False)
+        if tmp:
+            os.unlink(tmp)
+    if not targets and not args.push:
+        json.dump(doc, sys.stdout, indent=1)
+        sys.stdout.write("\n")
+
+
+if __name__ == "__main__":
+    main()

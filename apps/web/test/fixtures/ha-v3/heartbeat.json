@@ -1,0 +1,17 @@
+{
+  "spec": "HA-API-V3 \u00a75.2; additive screen-presence fields, synthetic messages",
+  "v3": {
+    "type": "flightday/screen/heartbeat",
+    "state": "day",
+    "app_version": "2.0.1",
+    "contract": 3,
+    "foreground": true,
+    "last_input_s": null
+  },
+  "v2": {
+    "type": "flightday/screen/heartbeat",
+    "state": "day",
+    "app_version": "2.0.1",
+    "contract": 2
+  }
+}

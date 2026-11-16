@@ -1,0 +1,16 @@
+{
+  "entity_id": "sensor.house_check",
+  "state": "stale",
+  "attributes": {
+    "bullets": [],
+    "summary": "",
+    "findings": [],
+    "checked_at": null,
+    "model": "fixture",
+    "reason": "daily",
+    "errors_checked": false,
+    "dismissed": [
+      ""
+    ]
+  }
+}

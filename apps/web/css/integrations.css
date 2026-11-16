@@ -1,0 +1,30 @@
+/* Model-backed list/detail; uses theme semantic colours. All rows grow with content. */
+.integrations-ui {font-size:1cqw;line-height:1.5;min-width:0;}
+.int-list {display:flex;flex-direction:column;gap:.45cqw;}
+.int-list>button {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2cqw .6cqw;text-align:left;min-height:44px;padding:.65cqw;background:rgb(0 0 0/.15);border:1px solid var(--c-line);border-radius:.35cqw;color:var(--c-fg);flex-shrink:0;}
+.int-list>button>b,.int-summary {overflow-wrap:anywhere;}
+.int-summary,.int-list>button>small {grid-column:1/-1;}
+.int-summary,.int-note,.int-version {color:var(--c-sub);}
+.int-status {font-size:.85em;align-self:start;white-space:nowrap;}
+.int-on {color:var(--c-grn);}.int-off {color:var(--c-sub);}.int-needs_setup,.int-unavailable,.int-attention {color:var(--c-yel);}.int-error,.int-problem {color:var(--c-red);}
+.integrations-ui h4 {margin:1cqw 0 .5cqw;font-size:1.15em;}
+.integrations-ui .btn {white-space:normal;min-height:44px;margin:.2cqw;max-width:100%;line-height:1.4;overflow-wrap:anywhere;}
+.int-build {display:block;margin-top:.7cqw;overflow-wrap:anywhere;}
+.int-weather-source {display:flex;flex-wrap:wrap;align-items:center;gap:.3cqw;padding:.5cqw 0;border-bottom:1px solid var(--c-line);}
+.int-weather-source>span {flex:1 0 100%;}
+.int-role-editor select {max-width:100%;color:var(--c-fg);background:var(--c-bg);padding:.4cqw;}
+.extension-lines {flex-shrink:0;font-size:.85cqw;line-height:1.4;max-height:6cqw;overflow:auto;}
+.extension-line {display:flex;align-items:flex-start;gap:.4cqw;margin:.35cqw 0;overflow-wrap:anywhere;flex-shrink:0;}
+.extension-icon {width:1.2em;height:1.2em;flex-shrink:0;margin-top:.1em;}
+.extension-lines details>summary {cursor:pointer;min-height:24px;}
+.extension-checks {display:flex;flex-direction:column;gap:.55cqw;min-height:0;overflow:auto;}
+.extension-check {display:flex;align-items:flex-start;gap:.5cqw;padding:.7cqw 0;flex-shrink:0;border-bottom:1px solid var(--c-line);font-size:1cqw;line-height:1.5;}
+.extension-check>div {flex:1;min-width:0;overflow-wrap:anywhere;}.extension-check b,.extension-check p {color:var(--c-fg);}.extension-check p {margin:.3cqw 0;}
+.extension-check .btn {white-space:normal;min-height:44px;flex-shrink:0;max-width:35%;}
+.int-brief-count {font-size:1cqw;line-height:1.5;margin:.4cqw 0;}
+.extension-night,.int-night,.int-night * {color:#a84a2c!important;border-color:#3a1811!important;box-shadow:none!important;}
+.int-night .extension-icon,.extension-night .extension-icon {display:none;}
+.mode-tv .integrations-ui {font-size:1.2cqw;}.mode-tv .extension-lines {font-size:1.05cqw;}
+[data-settings-group="integrations"] {min-width:0;}
+.tile-houseCheck .extension-checks {flex:1;min-height:0;max-height:100%;}
+.extension-lines details>summary {min-height:44px;}

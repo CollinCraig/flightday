@@ -1,0 +1,2517 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0005E8C89A2C32B90917DDE5 /* WallpaperCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D87BF198A2AFFD2D7BE4113A /* WallpaperCaptureTests.swift */; };
+		00175D4648D7154C94E98595 /* TelevisionOnboardingCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68DB326953857250E9BC6840 /* TelevisionOnboardingCaptureTests.swift */; };
+		01087BB691C0750927B16B65 /* PortfolioCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCA9F0CCB687468B2BD3B15A /* PortfolioCaptureTests.swift */; };
+		023E0BE8D58B613F5DC50CAB /* TelevisionOnboardingCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68DB326953857250E9BC6840 /* TelevisionOnboardingCaptureTests.swift */; };
+		043CD1DF2929D858A6979A29 /* FlightDayWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A93BAB8A0965D70ED81DC958 /* FlightDayWatchApp.swift */; };
+		07649E48E318DF0D8D1AB111 /* WatchSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 703CA5A006313D583E428E2B /* WatchSync.swift */; };
+		0B067E63BCE9F4B4FB9DA1A3 /* DemoCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEBF0CFAF4D9E752A6D93471 /* DemoCaptureTests.swift */; };
+		0D7ADFF2DC28AC3FA6A4EE1D /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 219F517D1EFA0C37F78699B6 /* Controls.swift */; };
+		0DE4EE44669126EAAB8D133E /* wallpaper in Resources */ = {isa = PBXBuildFile; fileRef = 8D67A8A5460BF9B1DDB6A94A /* wallpaper */; };
+		107194AF1A6A6643D48132FC /* FootageV2CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4D2A230DDABCFF105FB08C /* FootageV2CaptureTests.swift */; };
+		10BA4CFB34371FDFF4297948 /* WallpaperWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93F6BBF205A4A78314020787 /* WallpaperWidget.swift */; };
+		13B40FD8D9F06112A99592B7 /* WatchSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 703CA5A006313D583E428E2B /* WatchSync.swift */; };
+		19A45800F794FD0F69199063 /* flightday-sting.caf in Resources */ = {isa = PBXBuildFile; fileRef = 7D8E450ABD4FCDB6D215110F /* flightday-sting.caf */; };
+		1B4B694FA15D262AEB7EECCD /* WakePhase2TVCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02C96643925179053F050F3D /* WakePhase2TVCaptureTests.swift */; };
+		1BE416800EDD0E70F398073A /* Widgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 213BF5D5298605D043FB848C /* Widgets.swift */; };
+		20937E8179EEBEBF8873ECC7 /* FlightDayCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7B78A40A02D179EC959627E9 /* FlightDayCore */; };
+		22BE04059896DE922B6F406D /* FlightDayUI in Frameworks */ = {isa = PBXBuildFile; productRef = EE598B430A38BBA1ABC8D2C5 /* FlightDayUI */; };
+		23F160F664FF4D36284E0A84 /* RevisionTwoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A981C5D90B2F5F56A6920DD0 /* RevisionTwoTests.swift */; };
+		24AA0CE1C49C85DAA5D3C6E4 /* GoodnightCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51EA979351A900B6C39B59CE /* GoodnightCaptureTests.swift */; };
+		2552A4A8760A5E91112669F7 /* AgentControlCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC902D20C5D02F1E555DEF6D /* AgentControlCaptureTests.swift */; };
+		25C21BC2E545573F5427415C /* FlightDayUI in Frameworks */ = {isa = PBXBuildFile; productRef = 5DC0819B78BE6295C9DA97B0 /* FlightDayUI */; };
+		277DAF0A635163BCF0D38EE7 /* WallpaperCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D87BF198A2AFFD2D7BE4113A /* WallpaperCaptureTests.swift */; };
+		27F32D29D3FAE7D12F542ADB /* WakePhase2TVCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02C96643925179053F050F3D /* WakePhase2TVCaptureTests.swift */; };
+		2A1E4F9DC43C2E0F0486BF05 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 26B2547564170B80A64135E4 /* Assets.xcassets */; };
+		2BA2A3423765EBB2EC9CD50C /* PortfolioCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCA9F0CCB687468B2BD3B15A /* PortfolioCaptureTests.swift */; };
+		2BC9B91C8ACB6625BBB0C914 /* flightday-sting.caf in Resources */ = {isa = PBXBuildFile; fileRef = 7D8E450ABD4FCDB6D215110F /* flightday-sting.caf */; };
+		2DAD12759EE4722371010BBD /* Bundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB9EBC29B81062F889EAE9C6 /* Bundle.swift */; };
+		2E0F966B0032E36F959E4CE3 /* DemoCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEBF0CFAF4D9E752A6D93471 /* DemoCaptureTests.swift */; };
+		2E2800422ADFA228C3FC805B /* WakeIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7716EE06058E6C86E7D7327 /* WakeIntents.swift */; };
+		2E7A60423A8D08BD5465E23F /* WakeIntentRelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 812EB80DFB86FB41FE9AC2D9 /* WakeIntentRelay.swift */; };
+		2F8C494C27460F951CFC7CD9 /* WakeIntentRelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 812EB80DFB86FB41FE9AC2D9 /* WakeIntentRelay.swift */; };
+		2FA116D29D5F4F442FD108B6 /* TelevisionOnboardingCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68DB326953857250E9BC6840 /* TelevisionOnboardingCaptureTests.swift */; };
+		3105EF924F9B7C58771C9C30 /* FlightDayCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9B6F84EE5AE5943FE0B950D6 /* FlightDayCore */; };
+		31787E613162ACD1713A4C4F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 26B2547564170B80A64135E4 /* Assets.xcassets */; };
+		33E918C9C1EBA03A2591FA70 /* FlightDayTVApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B32B5AD1F6DF448ED9F1689 /* FlightDayTVApp.swift */; };
+		34564CFE4354769C144A036C /* LaunchActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D8C01EEB63B7BD35F59C8CD /* LaunchActivity.swift */; };
+		35804437CA90FD49701506DC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B63257EB1AEDB3CFDF4214DF /* Assets.xcassets */; };
+		35F1578BCED9FE19CE75F88C /* FlightDayMacWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AFAB06860A8A8F3C0627FD95 /* FlightDayMacWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		374466CB444B7B150A075A43 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 26B2547564170B80A64135E4 /* Assets.xcassets */; };
+		3B5BEFAA47DF1F9231F75856 /* flightday-sting.caf in Resources */ = {isa = PBXBuildFile; fileRef = 7D8E450ABD4FCDB6D215110F /* flightday-sting.caf */; };
+		4098CE3085CBB93873ABD80A /* AgentControlCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC902D20C5D02F1E555DEF6D /* AgentControlCaptureTests.swift */; };
+		44F6C1E909607B6D58BABBB8 /* wallpaper in Resources */ = {isa = PBXBuildFile; fileRef = 8D67A8A5460BF9B1DDB6A94A /* wallpaper */; };
+		450333C552BCDA7487E80665 /* wallpaper in Resources */ = {isa = PBXBuildFile; fileRef = 8D67A8A5460BF9B1DDB6A94A /* wallpaper */; };
+		47544E6CA7D4C3A82C2FED22 /* SleepLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B631701C747EF61A1CD5F6CF /* SleepLog.swift */; };
+		4988DB071691C5F25C930802 /* flightday-sting.caf in Resources */ = {isa = PBXBuildFile; fileRef = 7D8E450ABD4FCDB6D215110F /* flightday-sting.caf */; };
+		4A7D475D5FB140737403D940 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFE3B544871297B9841550AE /* Intents.swift */; };
+		4E113B490F61C510E252D27C /* FlightDayWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 7D8900F9C04881C62B9080D8 /* FlightDayWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		4EE4F8E2C07B30114530BFC6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 47C018C9FC9D90D234EBC48D /* PrivacyInfo.xcprivacy */; };
+		4FC19C5BE6AC95350CE40F85 /* LaunchLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E69B7C643DCA047C3088E67 /* LaunchLiveActivity.swift */; };
+		509511E379150E4EA1E251D6 /* flightday-sting.caf in Resources */ = {isa = PBXBuildFile; fileRef = 7D8E450ABD4FCDB6D215110F /* flightday-sting.caf */; };
+		557067B939EA1A1A4D73D8A8 /* WallpaperCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D87BF198A2AFFD2D7BE4113A /* WallpaperCaptureTests.swift */; };
+		5604CB1971745C38D768BAE6 /* FlightDayTopShelf.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = EA78A6FD891A9126A0622D12 /* FlightDayTopShelf.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		561166E543F8E82EEB0DC3DC /* WakePhase2TVCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02C96643925179053F050F3D /* WakePhase2TVCaptureTests.swift */; };
+		562FC2EF415AF3B1A42BDFB3 /* WallpaperShelfItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11858E28B6E59B7D8E8BAD5D /* WallpaperShelfItem.swift */; };
+		5BD11D2472136BD368C2C758 /* LaunchLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E69B7C643DCA047C3088E67 /* LaunchLiveActivity.swift */; };
+		5C6A388F9B92C33152191833 /* CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF98643B669530BC41EFF606 /* CaptureTests.swift */; };
+		5D4532EA1FBD096B975D58E0 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFE3B544871297B9841550AE /* Intents.swift */; };
+		5D74EEB808BBE8C93B5125EA /* LaunchActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D8C01EEB63B7BD35F59C8CD /* LaunchActivity.swift */; };
+		5F3E2585977ACCD98F3551A7 /* FlightDayCore in Frameworks */ = {isa = PBXBuildFile; productRef = 1A15F627BBB063B5E5D00616 /* FlightDayCore */; };
+		5F72CD4420B1385ECA82F809 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFE3B544871297B9841550AE /* Intents.swift */; };
+		60A7DCB87353A7385B25916F /* WakeIntentRelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 812EB80DFB86FB41FE9AC2D9 /* WakeIntentRelay.swift */; };
+		60EFC2D6D4AB88C75635122A /* FlightDayUI in Frameworks */ = {isa = PBXBuildFile; productRef = 7E9EFB49CF4F0F5DD2613FC5 /* FlightDayUI */; };
+		6228F43094FF43F10EBB238D /* wallpaper in Resources */ = {isa = PBXBuildFile; fileRef = 8D67A8A5460BF9B1DDB6A94A /* wallpaper */; };
+		6592ED5380AB0E2585DE61C1 /* Widgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 213BF5D5298605D043FB848C /* Widgets.swift */; };
+		68A80DF44CCCD8AF895903DA /* flightday-sting.caf in Resources */ = {isa = PBXBuildFile; fileRef = 7D8E450ABD4FCDB6D215110F /* flightday-sting.caf */; };
+		69CE58A1B469B172C0633FDD /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 219F517D1EFA0C37F78699B6 /* Controls.swift */; };
+		6ADD6364C962676CF71B42DC /* FlightDayWatchWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AF12B36764EB20CA56552317 /* FlightDayWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		6CBDA30E55C63CBE7EFD57DE /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 47C018C9FC9D90D234EBC48D /* PrivacyInfo.xcprivacy */; };
+		6DE28D9568FFE51201E7BDC4 /* FlightDayUI in Frameworks */ = {isa = PBXBuildFile; productRef = 2CD73E8AD3F5780B37BE7ADA /* FlightDayUI */; };
+		6E11290FCBE8C74134A1FF97 /* CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF98643B669530BC41EFF606 /* CaptureTests.swift */; };
+		7185B9374024E2EF998D72F2 /* DemoHouse in Resources */ = {isa = PBXBuildFile; fileRef = 7A32431FB026ECEB5EFD6EDD /* DemoHouse */; };
+		73FB228FA7B9DB140648950F /* Shortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1B8818DE4D2CEBD71B52475 /* Shortcuts.swift */; };
+		74759E370F88A0061F2554EF /* Dashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F1381A6654B1E30980D9D77 /* Dashboard.swift */; };
+		78511536813345AE7740D5F1 /* GoodnightCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51EA979351A900B6C39B59CE /* GoodnightCaptureTests.swift */; };
+		78C6ACE1651F141A3A821612 /* wallpaper in Resources */ = {isa = PBXBuildFile; fileRef = 8D67A8A5460BF9B1DDB6A94A /* wallpaper */; };
+		7B922F7EE942DCB05450A541 /* WakeControlCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8B31AD8BB1FDAB888532707 /* WakeControlCaptureTests.swift */; };
+		7D57334E43A372B35A977905 /* LaunchLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E69B7C643DCA047C3088E67 /* LaunchLiveActivity.swift */; };
+		7DFDA5561A483D7F8E2EABFA /* WakeParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD4FD09639EB023A1EDD973E /* WakeParityTests.swift */; };
+		7FEB4E592DDF1CE7130E6A0E /* FlightDayCore in Frameworks */ = {isa = PBXBuildFile; productRef = E11B3E694206F99CF810B807 /* FlightDayCore */; };
+		808CF5FC474E19FD0557F9AF /* FlightDayCore in Frameworks */ = {isa = PBXBuildFile; productRef = 66AE224586AB3BBE46987AD3 /* FlightDayCore */; };
+		83490E1C1A7F60B4266F6A5E /* FlightDayUI in Frameworks */ = {isa = PBXBuildFile; productRef = 8E6749BB8C7D603EAE99C9A2 /* FlightDayUI */; };
+		83C89DB2F15F0F8BFA590608 /* WakeIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7716EE06058E6C86E7D7327 /* WakeIntents.swift */; };
+		85B480D998BBE1339D39E9F6 /* FlightDayUI in Frameworks */ = {isa = PBXBuildFile; productRef = DC837C9A11B0B83C1F25B9A8 /* FlightDayUI */; };
+		88434E42B5AF39681BF75F0F /* FlightDayUI in Frameworks */ = {isa = PBXBuildFile; productRef = 1F14646D6FDEB68CA7385CF4 /* FlightDayUI */; };
+		8BFEA8AA0C7A036AF33A8F9C /* WallpaperWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93F6BBF205A4A78314020787 /* WallpaperWidget.swift */; };
+		8D37BCB421835ED835060DA0 /* GoodnightCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51EA979351A900B6C39B59CE /* GoodnightCaptureTests.swift */; };
+		8EC523C4D9505377105320E3 /* FlightDayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C211DA767DFC17A668B86BA8 /* FlightDayApp.swift */; };
+		8F230FCA9B6CFD694F0E63D7 /* FlightDayCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5A3E5077700D46403F24A7C3 /* FlightDayCore */; };
+		911560D543F3779EF6542235 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 47C018C9FC9D90D234EBC48D /* PrivacyInfo.xcprivacy */; };
+		911ECCE9EFC88F2793A0E1E3 /* DemoHouse in Resources */ = {isa = PBXBuildFile; fileRef = 7A32431FB026ECEB5EFD6EDD /* DemoHouse */; };
+		913D8B20520C793AE40B04F6 /* WakeIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7716EE06058E6C86E7D7327 /* WakeIntents.swift */; };
+		91A9EF184BF99E1EC400FBF8 /* FlightDayUI in Frameworks */ = {isa = PBXBuildFile; productRef = E26F6C7E8C9663F682F159FC /* FlightDayUI */; };
+		946592C758CE586D07430BFC /* WatchSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 703CA5A006313D583E428E2B /* WatchSync.swift */; };
+		98518C27AEB004B916F2E849 /* Bundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB9EBC29B81062F889EAE9C6 /* Bundle.swift */; };
+		9924124CF622E7841ED3C958 /* wallpaper in Resources */ = {isa = PBXBuildFile; fileRef = 8D67A8A5460BF9B1DDB6A94A /* wallpaper */; };
+		9954CAAF23DA401FA869D225 /* Bundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB9EBC29B81062F889EAE9C6 /* Bundle.swift */; };
+		9999AD86034FFBEA81EEEAA9 /* LaunchActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6095A8FBA33D2C2F95831331 /* LaunchActivityManager.swift */; };
+		9B3C9F14A7D3ABDD51559D9E /* GoodnightCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51EA979351A900B6C39B59CE /* GoodnightCaptureTests.swift */; };
+		9B6D3FBB49E606712AAAA931 /* FlightDayCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3C996757FE24E3E229FE15A0 /* FlightDayCore */; };
+		9F0882EB1D0330D8CD19B42B /* FootageV2CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4D2A230DDABCFF105FB08C /* FootageV2CaptureTests.swift */; };
+		A0F3431ECA1AA53AF5AFE94C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 47C018C9FC9D90D234EBC48D /* PrivacyInfo.xcprivacy */; };
+		A2BB74FF00CF6E3ED9A21D4A /* flightday-sting.caf in Resources */ = {isa = PBXBuildFile; fileRef = 7D8E450ABD4FCDB6D215110F /* flightday-sting.caf */; };
+		A6BEB4394868F20C84F6C850 /* WakeControlCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8B31AD8BB1FDAB888532707 /* WakeControlCaptureTests.swift */; };
+		A7B367FFDBC70CC1536F00B7 /* DemoHouse in Resources */ = {isa = PBXBuildFile; fileRef = 7A32431FB026ECEB5EFD6EDD /* DemoHouse */; };
+		A87C0487B4DD0144A90CF302 /* AgentControlCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC902D20C5D02F1E555DEF6D /* AgentControlCaptureTests.swift */; };
+		AC4C42BEFBEC505B787DF7E1 /* DemoHouse in Resources */ = {isa = PBXBuildFile; fileRef = 7A32431FB026ECEB5EFD6EDD /* DemoHouse */; };
+		B17DDBB722579C554C3B06CE /* wallpaper in Resources */ = {isa = PBXBuildFile; fileRef = 8D67A8A5460BF9B1DDB6A94A /* wallpaper */; };
+		B245DFB650D7B2DCCF4D3B3C /* FlightDayCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2107F839ED9A936FF5BDF0F5 /* FlightDayCore */; };
+		B3FE41860ECB6FB6D63D195A /* Widgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 213BF5D5298605D043FB848C /* Widgets.swift */; };
+		B5DDCDF567E0AD133244A782 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFE3B544871297B9841550AE /* Intents.swift */; };
+		B763991EB532D06DFE520B69 /* DemoCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEBF0CFAF4D9E752A6D93471 /* DemoCaptureTests.swift */; };
+		BB137DB5F568AC8BECE2B07A /* flightday-sting.caf in Resources */ = {isa = PBXBuildFile; fileRef = 7D8E450ABD4FCDB6D215110F /* flightday-sting.caf */; };
+		BB1FA6A9BAF8259CC9DFB766 /* FlightDayCore in Frameworks */ = {isa = PBXBuildFile; productRef = FC6BBB597425E789BD6BFBFF /* FlightDayCore */; };
+		BC0385E3045963EE39507849 /* ContentProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AE6AFD2C1CE5EA9B85A7270 /* ContentProvider.swift */; };
+		BC6076992FA0FCF836609045 /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 219F517D1EFA0C37F78699B6 /* Controls.swift */; };
+		C0497677E23B2556FC3ABFAA /* DemoHouse in Resources */ = {isa = PBXBuildFile; fileRef = 7A32431FB026ECEB5EFD6EDD /* DemoHouse */; };
+		C3EB9F81DCF41C498B6628FA /* CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF98643B669530BC41EFF606 /* CaptureTests.swift */; };
+		CA8D388B13B72AC9805B3B3C /* WallpaperWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93F6BBF205A4A78314020787 /* WallpaperWidget.swift */; };
+		D145E9C8A3656C16B6962A73 /* AlarmTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4D5B2695C5BFB2C86A46C4 /* AlarmTests.swift */; };
+		D2943D719DFD1E5CF29C907C /* Shortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1B8818DE4D2CEBD71B52475 /* Shortcuts.swift */; };
+		D5090BA02E3346D7D3A19B6F /* DemoCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEBF0CFAF4D9E752A6D93471 /* DemoCaptureTests.swift */; };
+		D6A2628B2CA1031B1DEE88CC /* PortfolioCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCA9F0CCB687468B2BD3B15A /* PortfolioCaptureTests.swift */; };
+		D917A45CCA1705B18ACCC008 /* LaunchActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D8C01EEB63B7BD35F59C8CD /* LaunchActivity.swift */; };
+		D9BFD50B72345B949B5217FC /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC31B5E05D7151E898475887 /* Notifier.swift */; };
+		DB9795F40EE83AD09B04078D /* FlightDayWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BD636BEB3E9B3788FF121AB3 /* FlightDayWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		DCC7597A267DB3B8C3AB67E5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 47C018C9FC9D90D234EBC48D /* PrivacyInfo.xcprivacy */; };
+		DD26F0EA485BA43D08A9CECC /* DemoHouse in Resources */ = {isa = PBXBuildFile; fileRef = 7A32431FB026ECEB5EFD6EDD /* DemoHouse */; };
+		DD2A8E2E8945E2A4AA6FE343 /* Dashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F1381A6654B1E30980D9D77 /* Dashboard.swift */; };
+		E1F816F4E5188B8F8F1CAD94 /* FlightDayMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54A8122171B33C860ACA967D /* FlightDayMacApp.swift */; };
+		E36763ED198C35689FB459EC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 47C018C9FC9D90D234EBC48D /* PrivacyInfo.xcprivacy */; };
+		E41E04F8853F2B3FEAB73958 /* Shortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1B8818DE4D2CEBD71B52475 /* Shortcuts.swift */; };
+		E69F2C4A1A289551429CB5C3 /* wallpaper in Resources */ = {isa = PBXBuildFile; fileRef = 8D67A8A5460BF9B1DDB6A94A /* wallpaper */; };
+		EC5F3C45A7B81728230193F1 /* WakeControlCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8B31AD8BB1FDAB888532707 /* WakeControlCaptureTests.swift */; };
+		EE90FC7A40434972398046B9 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 47C018C9FC9D90D234EBC48D /* PrivacyInfo.xcprivacy */; };
+		EFF24455222CA6CB0EBE9DEA /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFE3B544871297B9841550AE /* Intents.swift */; };
+		F2298A518C9845F8F70062DD /* FootageV2CaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4D2A230DDABCFF105FB08C /* FootageV2CaptureTests.swift */; };
+		FCAF36BAA9C194951B98F68F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 47C018C9FC9D90D234EBC48D /* PrivacyInfo.xcprivacy */; };
+		FE8621990E7C76BF5D3FEA27 /* DemoHouse in Resources */ = {isa = PBXBuildFile; fileRef = 7A32431FB026ECEB5EFD6EDD /* DemoHouse */; };
+		FF1CECE9606C3176EDB00F64 /* DemoHouse in Resources */ = {isa = PBXBuildFile; fileRef = 7A32431FB026ECEB5EFD6EDD /* DemoHouse */; };
+		FF91C1D56246F679ABD5756B /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFE3B544871297B9841550AE /* Intents.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		01094421A1D41D21B0EADD6A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29492C02A723787DEBF488E0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 777B8394B35234943B8E5904;
+			remoteInfo = FlightDayWidgets;
+		};
+		19750A02BA532C6A56FC9AD6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29492C02A723787DEBF488E0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 50BF7E60D5661EEA59B1CE74;
+			remoteInfo = FlightDayWatch;
+		};
+		37DE457DCA50DB8338931450 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29492C02A723787DEBF488E0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D8EFF6AF491ABF03B4D1CCAB;
+			remoteInfo = FlightDayWatchWidgets;
+		};
+		3F19E83E4B6C7251205A316D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29492C02A723787DEBF488E0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FBE82CD3C8C864AB6337FD25;
+			remoteInfo = FlightDay;
+		};
+		9FEE206A69254C32209576D8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29492C02A723787DEBF488E0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 50BF7E60D5661EEA59B1CE74;
+			remoteInfo = FlightDayWatch;
+		};
+		B6ECDC4EC47AF88951C78A98 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29492C02A723787DEBF488E0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2F0269AD2CF442EBAC761BBF;
+			remoteInfo = FlightDayTopShelf;
+		};
+		DB219EF0ABBE3DC2C15B7998 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29492C02A723787DEBF488E0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 205A982DBD77EE202C35FC31;
+			remoteInfo = FlightDayMacWidgets;
+		};
+		F730049A9C9DCB9C3D87CDD1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29492C02A723787DEBF488E0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BF1365F5EAC7E15E8E07D764;
+			remoteInfo = FlightDayTV;
+		};
+		FD9537AF882BEAA9944495FC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29492C02A723787DEBF488E0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4FAB3F9DFADE82201B9D23A2;
+			remoteInfo = FlightDayMac;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3BF4B95A6F6F3857E4248415 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				35F1578BCED9FE19CE75F88C /* FlightDayMacWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		941AEA9694BAD2602BEF1D98 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				4E113B490F61C510E252D27C /* FlightDayWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB9EC1ECF7EA8788DFA9A97F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DB9795F40EE83AD09B04078D /* FlightDayWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CD447AAAEBADFFEBAA88243F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5604CB1971745C38D768BAE6 /* FlightDayTopShelf.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D581DDAE5CE031633172CE69 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				6ADD6364C962676CF71B42DC /* FlightDayWatchWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		02C96643925179053F050F3D /* WakePhase2TVCaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakePhase2TVCaptureTests.swift; sourceTree = "<group>"; };
+		0D8C01EEB63B7BD35F59C8CD /* LaunchActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchActivity.swift; sourceTree = "<group>"; };
+		11858E28B6E59B7D8E8BAD5D /* WallpaperShelfItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperShelfItem.swift; sourceTree = "<group>"; };
+		1DA068D905CE051D4D34D257 /* FlightDayWatchCaptures.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FlightDayWatchCaptures.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		213BF5D5298605D043FB848C /* Widgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widgets.swift; sourceTree = "<group>"; };
+		219F517D1EFA0C37F78699B6 /* Controls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controls.swift; sourceTree = "<group>"; };
+		26B2547564170B80A64135E4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		273D6E6AD2D56820970FFCBE /* Project.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Project.xcconfig; sourceTree = "<group>"; };
+		2A35800D08F9C91CEB671AC0 /* FlightDayCaptures.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FlightDayCaptures.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2EC8B7CC5F45B530AE5B03A0 /* FlightDayTV.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FlightDayTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3B32B5AD1F6DF448ED9F1689 /* FlightDayTVApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightDayTVApp.swift; sourceTree = "<group>"; };
+		47C018C9FC9D90D234EBC48D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		51EA979351A900B6C39B59CE /* GoodnightCaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoodnightCaptureTests.swift; sourceTree = "<group>"; };
+		54A8122171B33C860ACA967D /* FlightDayMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightDayMacApp.swift; sourceTree = "<group>"; };
+		6095A8FBA33D2C2F95831331 /* LaunchActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchActivityManager.swift; sourceTree = "<group>"; };
+		626559462CAD470696C0973B /* FlightDayCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FlightDayCore; path = FlightDayCore; sourceTree = SOURCE_ROOT; };
+		68DB326953857250E9BC6840 /* TelevisionOnboardingCaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelevisionOnboardingCaptureTests.swift; sourceTree = "<group>"; };
+		6AE6AFD2C1CE5EA9B85A7270 /* ContentProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentProvider.swift; sourceTree = "<group>"; };
+		703CA5A006313D583E428E2B /* WatchSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSync.swift; sourceTree = "<group>"; };
+		77C4E03B7A233C4DDE43F6D9 /* FlightDayMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FlightDayMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7A32431FB026ECEB5EFD6EDD /* DemoHouse */ = {isa = PBXFileReference; lastKnownFileType = folder; name = DemoHouse; path = FlightDayCore/Sources/FlightDayCore/Resources/DemoHouse; sourceTree = SOURCE_ROOT; };
+		7D8900F9C04881C62B9080D8 /* FlightDayWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FlightDayWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7D8E450ABD4FCDB6D215110F /* flightday-sting.caf */ = {isa = PBXFileReference; path = "flightday-sting.caf"; sourceTree = "<group>"; };
+		7E69B7C643DCA047C3088E67 /* LaunchLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchLiveActivity.swift; sourceTree = "<group>"; };
+		7F1381A6654B1E30980D9D77 /* Dashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dashboard.swift; sourceTree = "<group>"; };
+		812EB80DFB86FB41FE9AC2D9 /* WakeIntentRelay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeIntentRelay.swift; sourceTree = "<group>"; };
+		8BD03E7499593AF39A1C283C /* FlightDay.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FlightDay.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8D67A8A5460BF9B1DDB6A94A /* wallpaper */ = {isa = PBXFileReference; lastKnownFileType = folder; name = wallpaper; path = "../omarchy-wall/fixtures/wallpaper"; sourceTree = SOURCE_ROOT; };
+		93F6BBF205A4A78314020787 /* WallpaperWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperWidget.swift; sourceTree = "<group>"; };
+		9F55E94F1B155B586918D09B /* FlightDayMacCaptures.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FlightDayMacCaptures.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3A65827DC04E0F92CC15FA6 /* House.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = House.xcconfig; sourceTree = "<group>"; };
+		A93BAB8A0965D70ED81DC958 /* FlightDayWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightDayWatchApp.swift; sourceTree = "<group>"; };
+		A981C5D90B2F5F56A6920DD0 /* RevisionTwoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevisionTwoTests.swift; sourceTree = "<group>"; };
+		AF12B36764EB20CA56552317 /* FlightDayWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FlightDayWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AFAB06860A8A8F3C0627FD95 /* FlightDayMacWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FlightDayMacWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AFE3B544871297B9841550AE /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
+		B631701C747EF61A1CD5F6CF /* SleepLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepLog.swift; sourceTree = "<group>"; };
+		B63257EB1AEDB3CFDF4214DF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BC31B5E05D7151E898475887 /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifier.swift; sourceTree = "<group>"; };
+		BD636BEB3E9B3788FF121AB3 /* FlightDayWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = FlightDayWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		BEBF0CFAF4D9E752A6D93471 /* DemoCaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoCaptureTests.swift; sourceTree = "<group>"; };
+		C211DA767DFC17A668B86BA8 /* FlightDayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightDayApp.swift; sourceTree = "<group>"; };
+		C8B31AD8BB1FDAB888532707 /* WakeControlCaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeControlCaptureTests.swift; sourceTree = "<group>"; };
+		CD4FD09639EB023A1EDD973E /* WakeParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeParityTests.swift; sourceTree = "<group>"; };
+		D1B8818DE4D2CEBD71B52475 /* Shortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shortcuts.swift; sourceTree = "<group>"; };
+		D87BF198A2AFFD2D7BE4113A /* WallpaperCaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperCaptureTests.swift; sourceTree = "<group>"; };
+		DCA9F0CCB687468B2BD3B15A /* PortfolioCaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioCaptureTests.swift; sourceTree = "<group>"; };
+		DDF1AAB1012D3B35868A6C81 /* FlightDayTVCaptures.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FlightDayTVCaptures.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DF98643B669530BC41EFF606 /* CaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureTests.swift; sourceTree = "<group>"; };
+		E7716EE06058E6C86E7D7327 /* WakeIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeIntents.swift; sourceTree = "<group>"; };
+		EA78A6FD891A9126A0622D12 /* FlightDayTopShelf.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = FlightDayTopShelf.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		FB4D2A230DDABCFF105FB08C /* FootageV2CaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FootageV2CaptureTests.swift; sourceTree = "<group>"; };
+		FB4D5B2695C5BFB2C86A46C4 /* AlarmTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmTests.swift; sourceTree = "<group>"; };
+		FB9EBC29B81062F889EAE9C6 /* Bundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bundle.swift; sourceTree = "<group>"; };
+		FC902D20C5D02F1E555DEF6D /* AgentControlCaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentControlCaptureTests.swift; sourceTree = "<group>"; };
+		FDEB79A3D7CCA3E6B53F6FB3 /* FlightDayWakeTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FlightDayWakeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		11045CA627EE855F8B03F109 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B245DFB650D7B2DCCF4D3B3C /* FlightDayCore in Frameworks */,
+				25C21BC2E545573F5427415C /* FlightDayUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4B6C8104B0DF8CB705727B32 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8F230FCA9B6CFD694F0E63D7 /* FlightDayCore in Frameworks */,
+				85B480D998BBE1339D39E9F6 /* FlightDayUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA3A176C07F78065F84B32A1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				20937E8179EEBEBF8873ECC7 /* FlightDayCore in Frameworks */,
+				22BE04059896DE922B6F406D /* FlightDayUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E03E58CB8A01AD472A065BE5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7FEB4E592DDF1CE7130E6A0E /* FlightDayCore in Frameworks */,
+				60EFC2D6D4AB88C75635122A /* FlightDayUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E0B7E12221C23763F9D24B69 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5F3E2585977ACCD98F3551A7 /* FlightDayCore in Frameworks */,
+				6DE28D9568FFE51201E7BDC4 /* FlightDayUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E5D2AED2148BEFD1CC6B0963 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				808CF5FC474E19FD0557F9AF /* FlightDayCore in Frameworks */,
+				88434E42B5AF39681BF75F0F /* FlightDayUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E61C6720EBC6EA1656256913 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B6D3FBB49E606712AAAA931 /* FlightDayCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FCEFCA088750CB144972AE89 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3105EF924F9B7C58771C9C30 /* FlightDayCore in Frameworks */,
+				91A9EF184BF99E1EC400FBF8 /* FlightDayUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD75B6D82AE416D60D8F2E40 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB1FA6A9BAF8259CC9DFB766 /* FlightDayCore in Frameworks */,
+				83490E1C1A7F60B4266F6A5E /* FlightDayUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0265A3C93FA8D174B4B5FA0F /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				54A8122171B33C860ACA967D /* FlightDayMacApp.swift */,
+			);
+			path = macOS;
+			sourceTree = "<group>";
+		};
+		048057CB3B3B8B1C9528D65A /* TopShelf */ = {
+			isa = PBXGroup;
+			children = (
+				6AE6AFD2C1CE5EA9B85A7270 /* ContentProvider.swift */,
+				11858E28B6E59B7D8E8BAD5D /* WallpaperShelfItem.swift */,
+			);
+			path = TopShelf;
+			sourceTree = "<group>";
+		};
+		07DF964C8C05290B011F00BA /* Assets */ = {
+			isa = PBXGroup;
+			children = (
+				26B2547564170B80A64135E4 /* Assets.xcassets */,
+			);
+			path = Assets;
+			sourceTree = "<group>";
+		};
+		162BF0F09CABEA394A7A727B /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				FB9EBC29B81062F889EAE9C6 /* Bundle.swift */,
+				219F517D1EFA0C37F78699B6 /* Controls.swift */,
+				7E69B7C643DCA047C3088E67 /* LaunchLiveActivity.swift */,
+				93F6BBF205A4A78314020787 /* WallpaperWidget.swift */,
+				213BF5D5298605D043FB848C /* Widgets.swift */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		18A20F1DAFB979018EF40EB5 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				626559462CAD470696C0973B /* FlightDayCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		18C337B30278B0490C102DD3 = {
+			isa = PBXGroup;
+			children = (
+				9E5114A525A3C857A4A3C486 /* 2026-11-13-research-only-project-requested-by-7a487e1a */,
+				E14033DA10470E58258AC958 /* Apps */,
+				B68426B8B5A1B3901950DD47 /* Config */,
+				932A604469CA58B6980E1098 /* FlightDayCore */,
+				18A20F1DAFB979018EF40EB5 /* Packages */,
+				D1EF4DBBFCE15252490A63C1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		319B09AC583456E3A3A79226 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				AFE3B544871297B9841550AE /* Intents.swift */,
+				0D8C01EEB63B7BD35F59C8CD /* LaunchActivity.swift */,
+				D1B8818DE4D2CEBD71B52475 /* Shortcuts.swift */,
+				E7716EE06058E6C86E7D7327 /* WakeIntents.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
+		33002AC84271A9AA4852AE85 /* LaunchSounds */ = {
+			isa = PBXGroup;
+			children = (
+				7D8E450ABD4FCDB6D215110F /* flightday-sting.caf */,
+			);
+			path = LaunchSounds;
+			sourceTree = "<group>";
+		};
+		42DC9EF9FCB0CA8D7DE47982 /* FlightDayUI */ = {
+			isa = PBXGroup;
+			children = (
+				F8C3394E13957969DB1E8440 /* Resources */,
+			);
+			path = FlightDayUI;
+			sourceTree = "<group>";
+		};
+		4727FAA43ADF2A8D084F275F /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				C211DA767DFC17A668B86BA8 /* FlightDayApp.swift */,
+				6095A8FBA33D2C2F95831331 /* LaunchActivityManager.swift */,
+				BC31B5E05D7151E898475887 /* Notifier.swift */,
+				B631701C747EF61A1CD5F6CF /* SleepLog.swift */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		554F0F1C669D3D8B4B546724 /* fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				8D67A8A5460BF9B1DDB6A94A /* wallpaper */,
+			);
+			path = fixtures;
+			sourceTree = "<group>";
+		};
+		58E2EB7E21D222F37F51A25A /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				EAA0D91755D85F1A5F4BD7DE /* FlightDayCore */,
+				42DC9EF9FCB0CA8D7DE47982 /* FlightDayUI */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		5DCCDBF736D217D8CCC8646A /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				7F1381A6654B1E30980D9D77 /* Dashboard.swift */,
+				812EB80DFB86FB41FE9AC2D9 /* WakeIntentRelay.swift */,
+				703CA5A006313D583E428E2B /* WatchSync.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		735AAC6C4B592F0D5C276661 /* Privacy */ = {
+			isa = PBXGroup;
+			children = (
+				47C018C9FC9D90D234EBC48D /* PrivacyInfo.xcprivacy */,
+			);
+			path = Privacy;
+			sourceTree = "<group>";
+		};
+		798D1E64DFD1C61D33580EE9 /* tvOS */ = {
+			isa = PBXGroup;
+			children = (
+				B63257EB1AEDB3CFDF4214DF /* Assets.xcassets */,
+				3B32B5AD1F6DF448ED9F1689 /* FlightDayTVApp.swift */,
+			);
+			path = tvOS;
+			sourceTree = "<group>";
+		};
+		9092A2217637E746C23EB65C /* FlightDayCoreTests */ = {
+			isa = PBXGroup;
+			children = (
+				FB4D5B2695C5BFB2C86A46C4 /* AlarmTests.swift */,
+				A981C5D90B2F5F56A6920DD0 /* RevisionTwoTests.swift */,
+				CD4FD09639EB023A1EDD973E /* WakeParityTests.swift */,
+			);
+			path = FlightDayCoreTests;
+			sourceTree = "<group>";
+		};
+		932A604469CA58B6980E1098 /* FlightDayCore */ = {
+			isa = PBXGroup;
+			children = (
+				58E2EB7E21D222F37F51A25A /* Sources */,
+				F4CD6253E370CDDCE43BF725 /* Tests */,
+			);
+			path = FlightDayCore;
+			sourceTree = "<group>";
+		};
+		9C05AC2BE0CDBB86436FA6A9 /* watchOS */ = {
+			isa = PBXGroup;
+			children = (
+				A93BAB8A0965D70ED81DC958 /* FlightDayWatchApp.swift */,
+			);
+			path = watchOS;
+			sourceTree = "<group>";
+		};
+		9E5114A525A3C857A4A3C486 /* 2026-11-13-research-only-project-requested-by-7a487e1a */ = {
+			isa = PBXGroup;
+			children = (
+				B4E51EE2A34DA7801E493B52 /* omarchy-wall */,
+			);
+			name = "2026-11-13-research-only-project-requested-by-7a487e1a";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		B4E51EE2A34DA7801E493B52 /* omarchy-wall */ = {
+			isa = PBXGroup;
+			children = (
+				554F0F1C669D3D8B4B546724 /* fixtures */,
+			);
+			path = "omarchy-wall";
+			sourceTree = "<group>";
+		};
+		B68426B8B5A1B3901950DD47 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				A3A65827DC04E0F92CC15FA6 /* House.xcconfig */,
+				273D6E6AD2D56820970FFCBE /* Project.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		BEB08DBBBF4449B9247E954F /* Captures */ = {
+			isa = PBXGroup;
+			children = (
+				FC902D20C5D02F1E555DEF6D /* AgentControlCaptureTests.swift */,
+				DF98643B669530BC41EFF606 /* CaptureTests.swift */,
+				BEBF0CFAF4D9E752A6D93471 /* DemoCaptureTests.swift */,
+				FB4D2A230DDABCFF105FB08C /* FootageV2CaptureTests.swift */,
+				51EA979351A900B6C39B59CE /* GoodnightCaptureTests.swift */,
+				DCA9F0CCB687468B2BD3B15A /* PortfolioCaptureTests.swift */,
+				68DB326953857250E9BC6840 /* TelevisionOnboardingCaptureTests.swift */,
+				C8B31AD8BB1FDAB888532707 /* WakeControlCaptureTests.swift */,
+				02C96643925179053F050F3D /* WakePhase2TVCaptureTests.swift */,
+				D87BF198A2AFFD2D7BE4113A /* WallpaperCaptureTests.swift */,
+			);
+			path = Captures;
+			sourceTree = "<group>";
+		};
+		D1EF4DBBFCE15252490A63C1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8BD03E7499593AF39A1C283C /* FlightDay.app */,
+				2A35800D08F9C91CEB671AC0 /* FlightDayCaptures.xctest */,
+				77C4E03B7A233C4DDE43F6D9 /* FlightDayMac.app */,
+				9F55E94F1B155B586918D09B /* FlightDayMacCaptures.xctest */,
+				AFAB06860A8A8F3C0627FD95 /* FlightDayMacWidgets.appex */,
+				EA78A6FD891A9126A0622D12 /* FlightDayTopShelf.appex */,
+				2EC8B7CC5F45B530AE5B03A0 /* FlightDayTV.app */,
+				DDF1AAB1012D3B35868A6C81 /* FlightDayTVCaptures.xctest */,
+				FDEB79A3D7CCA3E6B53F6FB3 /* FlightDayWakeTests.xctest */,
+				7D8900F9C04881C62B9080D8 /* FlightDayWatch.app */,
+				1DA068D905CE051D4D34D257 /* FlightDayWatchCaptures.xctest */,
+				AF12B36764EB20CA56552317 /* FlightDayWatchWidgets.appex */,
+				BD636BEB3E9B3788FF121AB3 /* FlightDayWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E14033DA10470E58258AC958 /* Apps */ = {
+			isa = PBXGroup;
+			children = (
+				07DF964C8C05290B011F00BA /* Assets */,
+				BEB08DBBBF4449B9247E954F /* Captures */,
+				319B09AC583456E3A3A79226 /* Intents */,
+				4727FAA43ADF2A8D084F275F /* iOS */,
+				0265A3C93FA8D174B4B5FA0F /* macOS */,
+				735AAC6C4B592F0D5C276661 /* Privacy */,
+				5DCCDBF736D217D8CCC8646A /* Shared */,
+				048057CB3B3B8B1C9528D65A /* TopShelf */,
+				798D1E64DFD1C61D33580EE9 /* tvOS */,
+				9C05AC2BE0CDBB86436FA6A9 /* watchOS */,
+				162BF0F09CABEA394A7A727B /* Widgets */,
+			);
+			path = Apps;
+			sourceTree = "<group>";
+		};
+		EAA0D91755D85F1A5F4BD7DE /* FlightDayCore */ = {
+			isa = PBXGroup;
+			children = (
+				FEC2C6F02E65CEA13C029920 /* Resources */,
+			);
+			path = FlightDayCore;
+			sourceTree = "<group>";
+		};
+		F4CD6253E370CDDCE43BF725 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				9092A2217637E746C23EB65C /* FlightDayCoreTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		F8C3394E13957969DB1E8440 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				33002AC84271A9AA4852AE85 /* LaunchSounds */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		FEC2C6F02E65CEA13C029920 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				7A32431FB026ECEB5EFD6EDD /* DemoHouse */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1CE354EE6479CCE344BFC1C5 /* FlightDayTVCaptures */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 783C6A036C4B1DBCA6852A41 /* Build configuration list for PBXNativeTarget "FlightDayTVCaptures" */;
+			buildPhases = (
+				59398177775B1C7F705C7E47 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4317CC2BC729B980C2843AB0 /* PBXTargetDependency */,
+			);
+			name = FlightDayTVCaptures;
+			packageProductDependencies = (
+			);
+			productName = FlightDayTVCaptures;
+			productReference = DDF1AAB1012D3B35868A6C81 /* FlightDayTVCaptures.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		205A982DBD77EE202C35FC31 /* FlightDayMacWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FAA550D1039B365FF0DAC464 /* Build configuration list for PBXNativeTarget "FlightDayMacWidgets" */;
+			buildPhases = (
+				75F86F746E81222D0047A262 /* Sources */,
+				6787CBF1DBF1F20348DDEC74 /* Resources */,
+				E5D2AED2148BEFD1CC6B0963 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FlightDayMacWidgets;
+			packageProductDependencies = (
+				66AE224586AB3BBE46987AD3 /* FlightDayCore */,
+				1F14646D6FDEB68CA7385CF4 /* FlightDayUI */,
+			);
+			productName = FlightDayMacWidgets;
+			productReference = AFAB06860A8A8F3C0627FD95 /* FlightDayMacWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		2F0269AD2CF442EBAC761BBF /* FlightDayTopShelf */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 328AC3D3D628F74DCEF27F1A /* Build configuration list for PBXNativeTarget "FlightDayTopShelf" */;
+			buildPhases = (
+				0C02FA050B91179E2E666A26 /* Sources */,
+				C1DD571681F7473EADB04D14 /* Resources */,
+				E61C6720EBC6EA1656256913 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FlightDayTopShelf;
+			packageProductDependencies = (
+				3C996757FE24E3E229FE15A0 /* FlightDayCore */,
+			);
+			productName = FlightDayTopShelf;
+			productReference = EA78A6FD891A9126A0622D12 /* FlightDayTopShelf.appex */;
+			productType = "com.apple.product-type.tv-app-extension";
+		};
+		477F961E8692920D87BE2586 /* FlightDayWakeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C69EF63505A8119A117F11C3 /* Build configuration list for PBXNativeTarget "FlightDayWakeTests" */;
+			buildPhases = (
+				1CA4658E186EB7017619B5A5 /* Sources */,
+				11045CA627EE855F8B03F109 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FlightDayWakeTests;
+			packageProductDependencies = (
+				2107F839ED9A936FF5BDF0F5 /* FlightDayCore */,
+				5DC0819B78BE6295C9DA97B0 /* FlightDayUI */,
+			);
+			productName = FlightDayWakeTests;
+			productReference = FDEB79A3D7CCA3E6B53F6FB3 /* FlightDayWakeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		4FAB3F9DFADE82201B9D23A2 /* FlightDayMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0863AEF07EEFAE2C17C574AF /* Build configuration list for PBXNativeTarget "FlightDayMac" */;
+			buildPhases = (
+				549C74A0B249EB163640BA44 /* Sources */,
+				3F9B41C4872FBFF23A7A6B13 /* Resources */,
+				E03E58CB8A01AD472A065BE5 /* Frameworks */,
+				3BF4B95A6F6F3857E4248415 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B76015F91007EBEBE506A11E /* PBXTargetDependency */,
+			);
+			name = FlightDayMac;
+			packageProductDependencies = (
+				E11B3E694206F99CF810B807 /* FlightDayCore */,
+				7E9EFB49CF4F0F5DD2613FC5 /* FlightDayUI */,
+			);
+			productName = FlightDayMac;
+			productReference = 77C4E03B7A233C4DDE43F6D9 /* FlightDayMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		50BF7E60D5661EEA59B1CE74 /* FlightDayWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 60254CA6F1B02822F76F7016 /* Build configuration list for PBXNativeTarget "FlightDayWatch" */;
+			buildPhases = (
+				3A00A754F3D10C0F0AC4EC20 /* Sources */,
+				D028FC0AF26E44C12D1CE4CE /* Resources */,
+				AA3A176C07F78065F84B32A1 /* Frameworks */,
+				D581DDAE5CE031633172CE69 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1EFE0A4CB15B963897C0AB90 /* PBXTargetDependency */,
+			);
+			name = FlightDayWatch;
+			packageProductDependencies = (
+				7B78A40A02D179EC959627E9 /* FlightDayCore */,
+				EE598B430A38BBA1ABC8D2C5 /* FlightDayUI */,
+			);
+			productName = FlightDayWatch;
+			productReference = 7D8900F9C04881C62B9080D8 /* FlightDayWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		777B8394B35234943B8E5904 /* FlightDayWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 39CBDF1379101182E046E83A /* Build configuration list for PBXNativeTarget "FlightDayWidgets" */;
+			buildPhases = (
+				95201B6CE6FD0F44074F9A75 /* Sources */,
+				E6A3317D585C7E7C69F6C5C4 /* Resources */,
+				E0B7E12221C23763F9D24B69 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FlightDayWidgets;
+			packageProductDependencies = (
+				1A15F627BBB063B5E5D00616 /* FlightDayCore */,
+				2CD73E8AD3F5780B37BE7ADA /* FlightDayUI */,
+			);
+			productName = FlightDayWidgets;
+			productReference = BD636BEB3E9B3788FF121AB3 /* FlightDayWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		A4DAE8F905C723704884183C /* FlightDayWatchCaptures */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3668224D6177E3960A32B605 /* Build configuration list for PBXNativeTarget "FlightDayWatchCaptures" */;
+			buildPhases = (
+				93BF3BD9548B96D32FA220CE /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2083CCAB4919CD54B776001C /* PBXTargetDependency */,
+			);
+			name = FlightDayWatchCaptures;
+			packageProductDependencies = (
+			);
+			productName = FlightDayWatchCaptures;
+			productReference = 1DA068D905CE051D4D34D257 /* FlightDayWatchCaptures.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		B24B3DE369D6D2C3D8A3BC30 /* FlightDayCaptures */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D3C1B4DFBC8DDC613299E4BC /* Build configuration list for PBXNativeTarget "FlightDayCaptures" */;
+			buildPhases = (
+				7750ED0AC7C23FCB87BF610C /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2CA4377CA2F0B3EDE57FE4A7 /* PBXTargetDependency */,
+			);
+			name = FlightDayCaptures;
+			packageProductDependencies = (
+			);
+			productName = FlightDayCaptures;
+			productReference = 2A35800D08F9C91CEB671AC0 /* FlightDayCaptures.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		BF1365F5EAC7E15E8E07D764 /* FlightDayTV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7493E38776B6009182D5562B /* Build configuration list for PBXNativeTarget "FlightDayTV" */;
+			buildPhases = (
+				B54E5C626A2E9804A58F351A /* Sources */,
+				1162A469EBE28F692A228BFE /* Resources */,
+				FD75B6D82AE416D60D8F2E40 /* Frameworks */,
+				CD447AAAEBADFFEBAA88243F /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D3B552F631ABC857858309C5 /* PBXTargetDependency */,
+			);
+			name = FlightDayTV;
+			packageProductDependencies = (
+				FC6BBB597425E789BD6BFBFF /* FlightDayCore */,
+				8E6749BB8C7D603EAE99C9A2 /* FlightDayUI */,
+			);
+			productName = FlightDayTV;
+			productReference = 2EC8B7CC5F45B530AE5B03A0 /* FlightDayTV.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D8EFF6AF491ABF03B4D1CCAB /* FlightDayWatchWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4C3566FE8206BA0CC26F79CB /* Build configuration list for PBXNativeTarget "FlightDayWatchWidgets" */;
+			buildPhases = (
+				1315F1DEFDC8A5FC35E7CF56 /* Sources */,
+				59DA25DEF2068B4E6F09DD55 /* Resources */,
+				FCEFCA088750CB144972AE89 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FlightDayWatchWidgets;
+			packageProductDependencies = (
+				9B6F84EE5AE5943FE0B950D6 /* FlightDayCore */,
+				E26F6C7E8C9663F682F159FC /* FlightDayUI */,
+			);
+			productName = FlightDayWatchWidgets;
+			productReference = AF12B36764EB20CA56552317 /* FlightDayWatchWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		E6D1BDF811D744DAAD97F2CC /* FlightDayMacCaptures */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C5F0104F7B87F7E65494341C /* Build configuration list for PBXNativeTarget "FlightDayMacCaptures" */;
+			buildPhases = (
+				F9F0146F5DC8E8759788C3D9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D7CA7B4B50053A149DE3663D /* PBXTargetDependency */,
+			);
+			name = FlightDayMacCaptures;
+			packageProductDependencies = (
+			);
+			productName = FlightDayMacCaptures;
+			productReference = 9F55E94F1B155B586918D09B /* FlightDayMacCaptures.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		FBE82CD3C8C864AB6337FD25 /* FlightDay */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BBEDC028256AE885CE69D558 /* Build configuration list for PBXNativeTarget "FlightDay" */;
+			buildPhases = (
+				71B242A0B9226D262A10096F /* Sources */,
+				7D1D7E0A7E855DE37E127042 /* Resources */,
+				4B6C8104B0DF8CB705727B32 /* Frameworks */,
+				AB9EC1ECF7EA8788DFA9A97F /* Embed Foundation Extensions */,
+				941AEA9694BAD2602BEF1D98 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8F641C6A0986D81D2D70330D /* PBXTargetDependency */,
+				9F12CB8BB7723D38DC7B5083 /* PBXTargetDependency */,
+			);
+			name = FlightDay;
+			packageProductDependencies = (
+				5A3E5077700D46403F24A7C3 /* FlightDayCore */,
+				DC837C9A11B0B83C1F25B9A8 /* FlightDayUI */,
+			);
+			productName = FlightDay;
+			productReference = 8BD03E7499593AF39A1C283C /* FlightDay.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		29492C02A723787DEBF488E0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					1CE354EE6479CCE344BFC1C5 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = BF1365F5EAC7E15E8E07D764;
+					};
+					205A982DBD77EE202C35FC31 = {
+						ProvisioningStyle = Automatic;
+					};
+					2F0269AD2CF442EBAC761BBF = {
+						ProvisioningStyle = Automatic;
+					};
+					477F961E8692920D87BE2586 = {
+						ProvisioningStyle = Automatic;
+					};
+					4FAB3F9DFADE82201B9D23A2 = {
+						ProvisioningStyle = Automatic;
+					};
+					50BF7E60D5661EEA59B1CE74 = {
+						ProvisioningStyle = Automatic;
+					};
+					777B8394B35234943B8E5904 = {
+						ProvisioningStyle = Automatic;
+					};
+					A4DAE8F905C723704884183C = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 50BF7E60D5661EEA59B1CE74;
+					};
+					B24B3DE369D6D2C3D8A3BC30 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = FBE82CD3C8C864AB6337FD25;
+					};
+					BF1365F5EAC7E15E8E07D764 = {
+						ProvisioningStyle = Automatic;
+					};
+					D8EFF6AF491ABF03B4D1CCAB = {
+						ProvisioningStyle = Automatic;
+					};
+					E6D1BDF811D744DAAD97F2CC = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 4FAB3F9DFADE82201B9D23A2;
+					};
+					FBE82CD3C8C864AB6337FD25 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = DC601CF9F4EF5F3912C4B367 /* Build configuration list for PBXProject "FlightDay" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 18C337B30278B0490C102DD3;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				9167C7348B6AB995092DAE96 /* XCLocalSwiftPackageReference "FlightDayCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D1EF4DBBFCE15252490A63C1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FBE82CD3C8C864AB6337FD25 /* FlightDay */,
+				777B8394B35234943B8E5904 /* FlightDayWidgets */,
+				4FAB3F9DFADE82201B9D23A2 /* FlightDayMac */,
+				205A982DBD77EE202C35FC31 /* FlightDayMacWidgets */,
+				BF1365F5EAC7E15E8E07D764 /* FlightDayTV */,
+				2F0269AD2CF442EBAC761BBF /* FlightDayTopShelf */,
+				50BF7E60D5661EEA59B1CE74 /* FlightDayWatch */,
+				D8EFF6AF491ABF03B4D1CCAB /* FlightDayWatchWidgets */,
+				477F961E8692920D87BE2586 /* FlightDayWakeTests */,
+				B24B3DE369D6D2C3D8A3BC30 /* FlightDayCaptures */,
+				1CE354EE6479CCE344BFC1C5 /* FlightDayTVCaptures */,
+				E6D1BDF811D744DAAD97F2CC /* FlightDayMacCaptures */,
+				A4DAE8F905C723704884183C /* FlightDayWatchCaptures */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1162A469EBE28F692A228BFE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				35804437CA90FD49701506DC /* Assets.xcassets in Resources */,
+				DD26F0EA485BA43D08A9CECC /* DemoHouse in Resources */,
+				6CBDA30E55C63CBE7EFD57DE /* PrivacyInfo.xcprivacy in Resources */,
+				A2BB74FF00CF6E3ED9A21D4A /* flightday-sting.caf in Resources */,
+				44F6C1E909607B6D58BABBB8 /* wallpaper in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3F9B41C4872FBFF23A7A6B13 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				374466CB444B7B150A075A43 /* Assets.xcassets in Resources */,
+				FE8621990E7C76BF5D3FEA27 /* DemoHouse in Resources */,
+				FCAF36BAA9C194951B98F68F /* PrivacyInfo.xcprivacy in Resources */,
+				4988DB071691C5F25C930802 /* flightday-sting.caf in Resources */,
+				E69F2C4A1A289551429CB5C3 /* wallpaper in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		59DA25DEF2068B4E6F09DD55 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7185B9374024E2EF998D72F2 /* DemoHouse in Resources */,
+				4EE4F8E2C07B30114530BFC6 /* PrivacyInfo.xcprivacy in Resources */,
+				509511E379150E4EA1E251D6 /* flightday-sting.caf in Resources */,
+				B17DDBB722579C554C3B06CE /* wallpaper in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6787CBF1DBF1F20348DDEC74 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FF1CECE9606C3176EDB00F64 /* DemoHouse in Resources */,
+				911560D543F3779EF6542235 /* PrivacyInfo.xcprivacy in Resources */,
+				19A45800F794FD0F69199063 /* flightday-sting.caf in Resources */,
+				450333C552BCDA7487E80665 /* wallpaper in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D1D7E0A7E855DE37E127042 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2A1E4F9DC43C2E0F0486BF05 /* Assets.xcassets in Resources */,
+				911ECCE9EFC88F2793A0E1E3 /* DemoHouse in Resources */,
+				DCC7597A267DB3B8C3AB67E5 /* PrivacyInfo.xcprivacy in Resources */,
+				BB137DB5F568AC8BECE2B07A /* flightday-sting.caf in Resources */,
+				9924124CF622E7841ED3C958 /* wallpaper in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1DD571681F7473EADB04D14 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AC4C42BEFBEC505B787DF7E1 /* DemoHouse in Resources */,
+				EE90FC7A40434972398046B9 /* PrivacyInfo.xcprivacy in Resources */,
+				68A80DF44CCCD8AF895903DA /* flightday-sting.caf in Resources */,
+				0DE4EE44669126EAAB8D133E /* wallpaper in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D028FC0AF26E44C12D1CE4CE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				31787E613162ACD1713A4C4F /* Assets.xcassets in Resources */,
+				A7B367FFDBC70CC1536F00B7 /* DemoHouse in Resources */,
+				A0F3431ECA1AA53AF5AFE94C /* PrivacyInfo.xcprivacy in Resources */,
+				2BC9B91C8ACB6625BBB0C914 /* flightday-sting.caf in Resources */,
+				6228F43094FF43F10EBB238D /* wallpaper in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E6A3317D585C7E7C69F6C5C4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0497677E23B2556FC3ABFAA /* DemoHouse in Resources */,
+				E36763ED198C35689FB459EC /* PrivacyInfo.xcprivacy in Resources */,
+				3B5BEFAA47DF1F9231F75856 /* flightday-sting.caf in Resources */,
+				78C6ACE1651F141A3A821612 /* wallpaper in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0C02FA050B91179E2E666A26 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC0385E3045963EE39507849 /* ContentProvider.swift in Sources */,
+				562FC2EF415AF3B1A42BDFB3 /* WallpaperShelfItem.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1315F1DEFDC8A5FC35E7CF56 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2DAD12759EE4722371010BBD /* Bundle.swift in Sources */,
+				0D7ADFF2DC28AC3FA6A4EE1D /* Controls.swift in Sources */,
+				FF91C1D56246F679ABD5756B /* Intents.swift in Sources */,
+				4FC19C5BE6AC95350CE40F85 /* LaunchLiveActivity.swift in Sources */,
+				CA8D388B13B72AC9805B3B3C /* WallpaperWidget.swift in Sources */,
+				1BE416800EDD0E70F398073A /* Widgets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1CA4658E186EB7017619B5A5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D145E9C8A3656C16B6962A73 /* AlarmTests.swift in Sources */,
+				23F160F664FF4D36284E0A84 /* RevisionTwoTests.swift in Sources */,
+				7DFDA5561A483D7F8E2EABFA /* WakeParityTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3A00A754F3D10C0F0AC4EC20 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				043CD1DF2929D858A6979A29 /* FlightDayWatchApp.swift in Sources */,
+				B5DDCDF567E0AD133244A782 /* Intents.swift in Sources */,
+				73FB228FA7B9DB140648950F /* Shortcuts.swift in Sources */,
+				2F8C494C27460F951CFC7CD9 /* WakeIntentRelay.swift in Sources */,
+				83C89DB2F15F0F8BFA590608 /* WakeIntents.swift in Sources */,
+				07649E48E318DF0D8D1AB111 /* WatchSync.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		549C74A0B249EB163640BA44 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DD2A8E2E8945E2A4AA6FE343 /* Dashboard.swift in Sources */,
+				E1F816F4E5188B8F8F1CAD94 /* FlightDayMacApp.swift in Sources */,
+				5D4532EA1FBD096B975D58E0 /* Intents.swift in Sources */,
+				34564CFE4354769C144A036C /* LaunchActivity.swift in Sources */,
+				D2943D719DFD1E5CF29C907C /* Shortcuts.swift in Sources */,
+				60A7DCB87353A7385B25916F /* WakeIntentRelay.swift in Sources */,
+				913D8B20520C793AE40B04F6 /* WakeIntents.swift in Sources */,
+				13B40FD8D9F06112A99592B7 /* WatchSync.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		59398177775B1C7F705C7E47 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4098CE3085CBB93873ABD80A /* AgentControlCaptureTests.swift in Sources */,
+				C3EB9F81DCF41C498B6628FA /* CaptureTests.swift in Sources */,
+				B763991EB532D06DFE520B69 /* DemoCaptureTests.swift in Sources */,
+				107194AF1A6A6643D48132FC /* FootageV2CaptureTests.swift in Sources */,
+				8D37BCB421835ED835060DA0 /* GoodnightCaptureTests.swift in Sources */,
+				D6A2628B2CA1031B1DEE88CC /* PortfolioCaptureTests.swift in Sources */,
+				2FA116D29D5F4F442FD108B6 /* TelevisionOnboardingCaptureTests.swift in Sources */,
+				7B922F7EE942DCB05450A541 /* WakeControlCaptureTests.swift in Sources */,
+				561166E543F8E82EEB0DC3DC /* WakePhase2TVCaptureTests.swift in Sources */,
+				277DAF0A635163BCF0D38EE7 /* WallpaperCaptureTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		71B242A0B9226D262A10096F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				74759E370F88A0061F2554EF /* Dashboard.swift in Sources */,
+				8EC523C4D9505377105320E3 /* FlightDayApp.swift in Sources */,
+				5F72CD4420B1385ECA82F809 /* Intents.swift in Sources */,
+				5D74EEB808BBE8C93B5125EA /* LaunchActivity.swift in Sources */,
+				9999AD86034FFBEA81EEEAA9 /* LaunchActivityManager.swift in Sources */,
+				D9BFD50B72345B949B5217FC /* Notifier.swift in Sources */,
+				E41E04F8853F2B3FEAB73958 /* Shortcuts.swift in Sources */,
+				47544E6CA7D4C3A82C2FED22 /* SleepLog.swift in Sources */,
+				2E7A60423A8D08BD5465E23F /* WakeIntentRelay.swift in Sources */,
+				2E2800422ADFA228C3FC805B /* WakeIntents.swift in Sources */,
+				946592C758CE586D07430BFC /* WatchSync.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		75F86F746E81222D0047A262 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9954CAAF23DA401FA869D225 /* Bundle.swift in Sources */,
+				69CE58A1B469B172C0633FDD /* Controls.swift in Sources */,
+				EFF24455222CA6CB0EBE9DEA /* Intents.swift in Sources */,
+				7D57334E43A372B35A977905 /* LaunchLiveActivity.swift in Sources */,
+				10BA4CFB34371FDFF4297948 /* WallpaperWidget.swift in Sources */,
+				6592ED5380AB0E2585DE61C1 /* Widgets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7750ED0AC7C23FCB87BF610C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A87C0487B4DD0144A90CF302 /* AgentControlCaptureTests.swift in Sources */,
+				5C6A388F9B92C33152191833 /* CaptureTests.swift in Sources */,
+				D5090BA02E3346D7D3A19B6F /* DemoCaptureTests.swift in Sources */,
+				F2298A518C9845F8F70062DD /* FootageV2CaptureTests.swift in Sources */,
+				78511536813345AE7740D5F1 /* GoodnightCaptureTests.swift in Sources */,
+				2BA2A3423765EBB2EC9CD50C /* PortfolioCaptureTests.swift in Sources */,
+				023E0BE8D58B613F5DC50CAB /* TelevisionOnboardingCaptureTests.swift in Sources */,
+				EC5F3C45A7B81728230193F1 /* WakeControlCaptureTests.swift in Sources */,
+				27F32D29D3FAE7D12F542ADB /* WakePhase2TVCaptureTests.swift in Sources */,
+				0005E8C89A2C32B90917DDE5 /* WallpaperCaptureTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		93BF3BD9548B96D32FA220CE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2552A4A8760A5E91112669F7 /* AgentControlCaptureTests.swift in Sources */,
+				6E11290FCBE8C74134A1FF97 /* CaptureTests.swift in Sources */,
+				2E0F966B0032E36F959E4CE3 /* DemoCaptureTests.swift in Sources */,
+				9F0882EB1D0330D8CD19B42B /* FootageV2CaptureTests.swift in Sources */,
+				9B3C9F14A7D3ABDD51559D9E /* GoodnightCaptureTests.swift in Sources */,
+				01087BB691C0750927B16B65 /* PortfolioCaptureTests.swift in Sources */,
+				00175D4648D7154C94E98595 /* TelevisionOnboardingCaptureTests.swift in Sources */,
+				A6BEB4394868F20C84F6C850 /* WakeControlCaptureTests.swift in Sources */,
+				1B4B694FA15D262AEB7EECCD /* WakePhase2TVCaptureTests.swift in Sources */,
+				557067B939EA1A1A4D73D8A8 /* WallpaperCaptureTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		95201B6CE6FD0F44074F9A75 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				98518C27AEB004B916F2E849 /* Bundle.swift in Sources */,
+				BC6076992FA0FCF836609045 /* Controls.swift in Sources */,
+				4A7D475D5FB140737403D940 /* Intents.swift in Sources */,
+				D917A45CCA1705B18ACCC008 /* LaunchActivity.swift in Sources */,
+				5BD11D2472136BD368C2C758 /* LaunchLiveActivity.swift in Sources */,
+				8BFEA8AA0C7A036AF33A8F9C /* WallpaperWidget.swift in Sources */,
+				B3FE41860ECB6FB6D63D195A /* Widgets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B54E5C626A2E9804A58F351A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				33E918C9C1EBA03A2591FA70 /* FlightDayTVApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F9F0146F5DC8E8759788C3D9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0B067E63BCE9F4B4FB9DA1A3 /* DemoCaptureTests.swift in Sources */,
+				24AA0CE1C49C85DAA5D3C6E4 /* GoodnightCaptureTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1EFE0A4CB15B963897C0AB90 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D8EFF6AF491ABF03B4D1CCAB /* FlightDayWatchWidgets */;
+			targetProxy = 37DE457DCA50DB8338931450 /* PBXContainerItemProxy */;
+		};
+		2083CCAB4919CD54B776001C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 50BF7E60D5661EEA59B1CE74 /* FlightDayWatch */;
+			targetProxy = 19750A02BA532C6A56FC9AD6 /* PBXContainerItemProxy */;
+		};
+		2CA4377CA2F0B3EDE57FE4A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FBE82CD3C8C864AB6337FD25 /* FlightDay */;
+			targetProxy = 3F19E83E4B6C7251205A316D /* PBXContainerItemProxy */;
+		};
+		4317CC2BC729B980C2843AB0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BF1365F5EAC7E15E8E07D764 /* FlightDayTV */;
+			targetProxy = F730049A9C9DCB9C3D87CDD1 /* PBXContainerItemProxy */;
+		};
+		8F641C6A0986D81D2D70330D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 777B8394B35234943B8E5904 /* FlightDayWidgets */;
+			targetProxy = 01094421A1D41D21B0EADD6A /* PBXContainerItemProxy */;
+		};
+		9F12CB8BB7723D38DC7B5083 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 50BF7E60D5661EEA59B1CE74 /* FlightDayWatch */;
+			targetProxy = 9FEE206A69254C32209576D8 /* PBXContainerItemProxy */;
+		};
+		B76015F91007EBEBE506A11E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 205A982DBD77EE202C35FC31 /* FlightDayMacWidgets */;
+			targetProxy = DB219EF0ABBE3DC2C15B7998 /* PBXContainerItemProxy */;
+		};
+		D3B552F631ABC857858309C5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2F0269AD2CF442EBAC761BBF /* FlightDayTopShelf */;
+			targetProxy = B6ECDC4EC47AF88951C78A98 /* PBXContainerItemProxy */;
+		};
+		D7CA7B4B50053A149DE3663D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4FAB3F9DFADE82201B9D23A2 /* FlightDayMac */;
+			targetProxy = FD9537AF882BEAA9944495FC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		01D54AE32B45084F0F9F4E0B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.watchkitapp.captures;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = FlightDayWatch;
+			};
+			name = Release;
+		};
+		0925E58770813312E4995B94 /* House */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/OmarchyWall.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Config/iOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall;
+				SDKROOT = iphoneos;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = House;
+		};
+		09E4432BD948BB7E39CF2432 /* House */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.watchkitapp.captures;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = FlightDayWatch;
+			};
+			name = House;
+		};
+		13A1CD4867D9DE44BF490AFC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.waketests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		163EF639457CA59CD1B42E4E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = Config/TopShelf.entitlements;
+				INFOPLIST_FILE = "Config/TopShelf-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.topshelf;
+				SDKROOT = appletvos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		164348E45F7AE0B0795BB1DE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.captures;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FlightDay;
+			};
+			name = Debug;
+		};
+		18FC7910C2AD84B7B2EF68A3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = "Config/Widgets-macOS.entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Config/Widgets-Info-macOS.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				OMARCHY_APP_GROUP = "$(TeamIdentifierPrefix)com.collincraig.omarchywall";
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.widgets;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		23211C7F4A189913B0B29B72 /* House */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.captures;
+				SDKROOT = appletvos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = FlightDayTV;
+			};
+			name = House;
+		};
+		282796833697A9FE12295D16 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/OmarchyWall.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Config/iOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall;
+				SDKROOT = iphoneos;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		34D9D4108471049023D2650B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = "Config/Widgets-iOS.entitlements";
+				INFOPLIST_FILE = "Config/Widgets-Info-iOS.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.widgets;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		3D0F8937526B11B3B4C8A5D2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.captures;
+				SDKROOT = appletvos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = FlightDayTV;
+			};
+			name = Debug;
+		};
+		41E237DFA386DA61ABAA6AD5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/OmarchyWallMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Config/macOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OMARCHY_APP_GROUP = "$(TeamIdentifierPrefix)com.collincraig.omarchywall";
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall;
+				PRODUCT_NAME = "Flight Day";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		4F9E88EE4740F15CE3D810D3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/OmarchyWall.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Config/iOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall;
+				SDKROOT = iphoneos;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		544CAD148B07CB2A892C167E /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 273D6E6AD2D56820970FFCBE /* Project.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 2.0.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				OMARCHY_APP_GROUP = group.com.collincraig.omarchywall;
+				OMARCHY_KEYCHAIN_GROUP = "$(AppIdentifierPrefix)com.collincraig.omarchywall";
+				PRODUCT_MODULE_NAME = OmarchyWall;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_INSTALL_MODULE = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TVOS_DEPLOYMENT_TARGET = 18.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		54B34A910335E6EA08C5A6CA /* House */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_ENTITLEMENTS = Config/OmarchyWallTV.entitlements;
+				INFOPLIST_FILE = "Config/tvOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = House;
+		};
+		54E72D1A1C62EDEDF303713B /* House */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/OmarchyWallMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Config/macOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OMARCHY_APP_GROUP = "$(TeamIdentifierPrefix)com.collincraig.omarchywall";
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall;
+				PRODUCT_NAME = "Flight Day";
+				SDKROOT = macosx;
+			};
+			name = House;
+		};
+		6D3EE2D877F0C4735A5DE0A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.mac.captures;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = FlightDayMac;
+			};
+			name = Debug;
+		};
+		73559E15D17799CC398C7DF0 /* House */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/OmarchyWallWatch.entitlements;
+				INFOPLIST_FILE = "Config/watchOS-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = House;
+		};
+		74CF41BDE364FCCA67D740F0 /* House */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A3A65827DC04E0F92CC15FA6 /* House.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 2.0.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				OMARCHY_APP_GROUP = group.com.collincraig.omarchywall;
+				OMARCHY_KEYCHAIN_GROUP = "$(AppIdentifierPrefix)com.collincraig.omarchywall";
+				PRODUCT_MODULE_NAME = OmarchyWall;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_INSTALL_MODULE = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TVOS_DEPLOYMENT_TARGET = 18.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = House;
+		};
+		7AF7DA02133EE8F2489B9D49 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/OmarchyWallMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Config/macOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OMARCHY_APP_GROUP = "$(TeamIdentifierPrefix)com.collincraig.omarchywall";
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall;
+				PRODUCT_NAME = "Flight Day";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		7EF947591D7A1E15BE600C74 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = "Config/Widgets-watchOS.entitlements";
+				INFOPLIST_FILE = "Config/Widgets-Info-watchOS.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.watchkitapp.widgets;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		81D0076D399BE9410A94A9C9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.waketests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		85F691DB6F7AB406C0DD30A8 /* House */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = "Config/Widgets-iOS.entitlements";
+				INFOPLIST_FILE = "Config/Widgets-Info-iOS.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.widgets;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = House;
+		};
+		9289B6BC79531188ABF678A4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_ENTITLEMENTS = Config/OmarchyWallTV.entitlements;
+				INFOPLIST_FILE = "Config/tvOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		92C7D32E3CAB8F4A07F80EFB /* House */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = "Config/Widgets-watchOS.entitlements";
+				INFOPLIST_FILE = "Config/Widgets-Info-watchOS.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.watchkitapp.widgets;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = House;
+		};
+		A38FF9522FD50B02F28048C9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = "Config/Widgets-iOS.entitlements";
+				INFOPLIST_FILE = "Config/Widgets-Info-iOS.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.widgets;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A4DBFBBB21CA15CB5CDBDB13 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/OmarchyWallWatch.entitlements;
+				INFOPLIST_FILE = "Config/watchOS-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		A8246126A3DA407297EB6024 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = "Config/Widgets-watchOS.entitlements";
+				INFOPLIST_FILE = "Config/Widgets-Info-watchOS.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.watchkitapp.widgets;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		AF03585A3E347B59AF2A1731 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.captures;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FlightDay;
+			};
+			name = Release;
+		};
+		B0A78D2C90E7C2CDF1DFDC08 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/OmarchyWallWatch.entitlements;
+				INFOPLIST_FILE = "Config/watchOS-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		C2D56E5B1992DC315013AB05 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 273D6E6AD2D56820970FFCBE /* Project.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 2.0.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				OMARCHY_APP_GROUP = group.com.collincraig.omarchywall;
+				OMARCHY_KEYCHAIN_GROUP = "$(AppIdentifierPrefix)com.collincraig.omarchywall";
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_MODULE_NAME = OmarchyWall;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_INSTALL_MODULE = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TVOS_DEPLOYMENT_TARGET = 18.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		C53010E052FB544D4422E338 /* House */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = Config/TopShelf.entitlements;
+				INFOPLIST_FILE = "Config/TopShelf-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.topshelf;
+				SDKROOT = appletvos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = House;
+		};
+		CA58F2447B3E327D61D94A16 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.mac.captures;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = FlightDayMac;
+			};
+			name = Release;
+		};
+		D904E10FBD36DD713ABF01B1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.captures;
+				SDKROOT = appletvos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = FlightDayTV;
+			};
+			name = Release;
+		};
+		D92998E95BC0361CC63023E0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.watchkitapp.captures;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = FlightDayWatch;
+			};
+			name = Debug;
+		};
+		DD0D4051E8F0FDEE2F1F58A5 /* House */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.mac.captures;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = FlightDayMac;
+			};
+			name = House;
+		};
+		E319E10AE37CD81F36E397B1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_ENTITLEMENTS = Config/OmarchyWallTV.entitlements;
+				INFOPLIST_FILE = "Config/tvOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		E5B9AE3D0B1C8F2D711BC7D9 /* House */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = "Config/Widgets-macOS.entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Config/Widgets-Info-macOS.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				OMARCHY_APP_GROUP = "$(TeamIdentifierPrefix)com.collincraig.omarchywall";
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.widgets;
+				SDKROOT = macosx;
+			};
+			name = House;
+		};
+		EB67B60680D4C96132FB2D7E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = Config/TopShelf.entitlements;
+				INFOPLIST_FILE = "Config/TopShelf-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.topshelf;
+				SDKROOT = appletvos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		F68CF307DED92D9D0BF6683B /* House */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.captures;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FlightDay;
+			};
+			name = House;
+		};
+		FDE18BBA6B4EC6852BADB255 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = "Config/Widgets-macOS.entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Config/Widgets-Info-macOS.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				OMARCHY_APP_GROUP = "$(TeamIdentifierPrefix)com.collincraig.omarchywall";
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.widgets;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		FE321B8173CDE82DDC614319 /* House */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.collincraig.omarchywall.waketests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = House;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0863AEF07EEFAE2C17C574AF /* Build configuration list for PBXNativeTarget "FlightDayMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				41E237DFA386DA61ABAA6AD5 /* Debug */,
+				54E72D1A1C62EDEDF303713B /* House */,
+				7AF7DA02133EE8F2489B9D49 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		328AC3D3D628F74DCEF27F1A /* Build configuration list for PBXNativeTarget "FlightDayTopShelf" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				163EF639457CA59CD1B42E4E /* Debug */,
+				C53010E052FB544D4422E338 /* House */,
+				EB67B60680D4C96132FB2D7E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3668224D6177E3960A32B605 /* Build configuration list for PBXNativeTarget "FlightDayWatchCaptures" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D92998E95BC0361CC63023E0 /* Debug */,
+				09E4432BD948BB7E39CF2432 /* House */,
+				01D54AE32B45084F0F9F4E0B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		39CBDF1379101182E046E83A /* Build configuration list for PBXNativeTarget "FlightDayWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A38FF9522FD50B02F28048C9 /* Debug */,
+				85F691DB6F7AB406C0DD30A8 /* House */,
+				34D9D4108471049023D2650B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4C3566FE8206BA0CC26F79CB /* Build configuration list for PBXNativeTarget "FlightDayWatchWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7EF947591D7A1E15BE600C74 /* Debug */,
+				92C7D32E3CAB8F4A07F80EFB /* House */,
+				A8246126A3DA407297EB6024 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		60254CA6F1B02822F76F7016 /* Build configuration list for PBXNativeTarget "FlightDayWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A4DBFBBB21CA15CB5CDBDB13 /* Debug */,
+				73559E15D17799CC398C7DF0 /* House */,
+				B0A78D2C90E7C2CDF1DFDC08 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7493E38776B6009182D5562B /* Build configuration list for PBXNativeTarget "FlightDayTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E319E10AE37CD81F36E397B1 /* Debug */,
+				54B34A910335E6EA08C5A6CA /* House */,
+				9289B6BC79531188ABF678A4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		783C6A036C4B1DBCA6852A41 /* Build configuration list for PBXNativeTarget "FlightDayTVCaptures" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3D0F8937526B11B3B4C8A5D2 /* Debug */,
+				23211C7F4A189913B0B29B72 /* House */,
+				D904E10FBD36DD713ABF01B1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BBEDC028256AE885CE69D558 /* Build configuration list for PBXNativeTarget "FlightDay" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				282796833697A9FE12295D16 /* Debug */,
+				0925E58770813312E4995B94 /* House */,
+				4F9E88EE4740F15CE3D810D3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C5F0104F7B87F7E65494341C /* Build configuration list for PBXNativeTarget "FlightDayMacCaptures" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6D3EE2D877F0C4735A5DE0A8 /* Debug */,
+				DD0D4051E8F0FDEE2F1F58A5 /* House */,
+				CA58F2447B3E327D61D94A16 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C69EF63505A8119A117F11C3 /* Build configuration list for PBXNativeTarget "FlightDayWakeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				13A1CD4867D9DE44BF490AFC /* Debug */,
+				FE321B8173CDE82DDC614319 /* House */,
+				81D0076D399BE9410A94A9C9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D3C1B4DFBC8DDC613299E4BC /* Build configuration list for PBXNativeTarget "FlightDayCaptures" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				164348E45F7AE0B0795BB1DE /* Debug */,
+				F68CF307DED92D9D0BF6683B /* House */,
+				AF03585A3E347B59AF2A1731 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DC601CF9F4EF5F3912C4B367 /* Build configuration list for PBXProject "FlightDay" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C2D56E5B1992DC315013AB05 /* Debug */,
+				74CF41BDE364FCCA67D740F0 /* House */,
+				544CAD148B07CB2A892C167E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FAA550D1039B365FF0DAC464 /* Build configuration list for PBXNativeTarget "FlightDayMacWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				18FC7910C2AD84B7B2EF68A3 /* Debug */,
+				E5B9AE3D0B1C8F2D711BC7D9 /* House */,
+				FDE18BBA6B4EC6852BADB255 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		9167C7348B6AB995092DAE96 /* XCLocalSwiftPackageReference "FlightDayCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = FlightDayCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1A15F627BBB063B5E5D00616 /* FlightDayCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDayCore;
+		};
+		1F14646D6FDEB68CA7385CF4 /* FlightDayUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDayUI;
+		};
+		2107F839ED9A936FF5BDF0F5 /* FlightDayCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDayCore;
+		};
+		2CD73E8AD3F5780B37BE7ADA /* FlightDayUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDayUI;
+		};
+		3C996757FE24E3E229FE15A0 /* FlightDayCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDayCore;
+		};
+		5A3E5077700D46403F24A7C3 /* FlightDayCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDayCore;
+		};
+		5DC0819B78BE6295C9DA97B0 /* FlightDayUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDayUI;
+		};
+		66AE224586AB3BBE46987AD3 /* FlightDayCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDayCore;
+		};
+		7B78A40A02D179EC959627E9 /* FlightDayCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDayCore;
+		};
+		7E9EFB49CF4F0F5DD2613FC5 /* FlightDayUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDayUI;
+		};
+		8E6749BB8C7D603EAE99C9A2 /* FlightDayUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDayUI;
+		};
+		9B6F84EE5AE5943FE0B950D6 /* FlightDayCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDayCore;
+		};
+		DC837C9A11B0B83C1F25B9A8 /* FlightDayUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDayUI;
+		};
+		E11B3E694206F99CF810B807 /* FlightDayCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDayCore;
+		};
+		E26F6C7E8C9663F682F159FC /* FlightDayUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDayUI;
+		};
+		EE598B430A38BBA1ABC8D2C5 /* FlightDayUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDayUI;
+		};
+		FC6BBB597425E789BD6BFBFF /* FlightDayCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlightDayCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 29492C02A723787DEBF488E0 /* Project object */;
+}

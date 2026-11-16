@@ -1,0 +1,1556 @@
+{
+ "fixture": "synthetic-home",
+ "id": "family-house",
+ "version": 1,
+ "description": "Three people (one without an HA user), nine areas, GB, metric, 24h. Tests: bedroom chosen among kids and guest rooms; a Cast group and a Google TV not taken for the sleep speaker; two equal thermostats (ask); sensors on either thermostat kept out of room readings; outdoor and CPU temperatures excluded; a holiday calendar excluded and a school term calendar kept as agenda (not due); a todo list with due dates as the only due source (so no wake rule); two equal vacuums (ask); Ring doorbell event over the camera; an AI Task that is offered but never pre-selected; a person with a phone notify target.",
+ "ha": {
+  "config": {
+   "location_name": "Home",
+   "latitude": 51.75,
+   "longitude": -1.26,
+   "elevation": 70,
+   "unit_system": "metric",
+   "time_zone": "Europe/London",
+   "country": "GB",
+   "language": "en",
+   "version": "2026.11.1"
+  },
+  "areas": [
+   {
+    "area_id": "primary_bedroom",
+    "name": "Primary bedroom",
+    "floor_id": null,
+    "aliases": [],
+    "icon": null
+   },
+   {
+    "area_id": "kids_room",
+    "name": "Kids room",
+    "floor_id": null,
+    "aliases": [],
+    "icon": null
+   },
+   {
+    "area_id": "guest_room",
+    "name": "Guest room",
+    "floor_id": null,
+    "aliases": [],
+    "icon": null
+   },
+   {
+    "area_id": "living_room",
+    "name": "Living room",
+    "floor_id": null,
+    "aliases": [],
+    "icon": null
+   },
+   {
+    "area_id": "kitchen",
+    "name": "Kitchen",
+    "floor_id": null,
+    "aliases": [],
+    "icon": null
+   },
+   {
+    "area_id": "upstairs_landing",
+    "name": "Upstairs landing",
+    "floor_id": null,
+    "aliases": [],
+    "icon": null
+   },
+   {
+    "area_id": "hallway",
+    "name": "Hallway",
+    "floor_id": null,
+    "aliases": [],
+    "icon": null
+   },
+   {
+    "area_id": "garden",
+    "name": "Garden",
+    "floor_id": null,
+    "aliases": [],
+    "icon": null
+   },
+   {
+    "area_id": "family_bathroom",
+    "name": "Family bathroom",
+    "floor_id": null,
+    "aliases": [],
+    "icon": null
+   }
+  ],
+  "devices": [
+   {
+    "id": "dev_bedroom_nest",
+    "name": "Bedroom Nest",
+    "name_by_user": null,
+    "manufacturer": "Google",
+    "model": "Nest Audio",
+    "area_id": "primary_bedroom"
+   },
+   {
+    "id": "dev_kitchen_nest",
+    "name": "Kitchen Nest",
+    "name_by_user": null,
+    "manufacturer": "Google",
+    "model": "Nest Mini",
+    "area_id": "kitchen"
+   },
+   {
+    "id": "dev_home_group",
+    "name": "Home group",
+    "name_by_user": null,
+    "manufacturer": "Google",
+    "model": "Google Cast Group",
+    "area_id": null
+   },
+   {
+    "id": "dev_lg_tv",
+    "name": "Living room TV",
+    "name_by_user": null,
+    "manufacturer": "LG",
+    "model": "OLED55C3",
+    "area_id": "living_room"
+   },
+   {
+    "id": "dev_gtv",
+    "name": "Living room Google TV",
+    "name_by_user": null,
+    "manufacturer": "Google",
+    "model": "Chromecast with Google TV",
+    "area_id": "living_room"
+   },
+   {
+    "id": "dev_pb_ceiling",
+    "name": "Primary bedroom ceiling",
+    "name_by_user": null,
+    "manufacturer": "Signify",
+    "model": "Hue White Ambiance",
+    "area_id": "primary_bedroom"
+   },
+   {
+    "id": "dev_pb_bedside",
+    "name": "Primary bedroom bedside",
+    "name_by_user": null,
+    "manufacturer": "Signify",
+    "model": "Hue Go",
+    "area_id": "primary_bedroom"
+   },
+   {
+    "id": "dev_kids_night",
+    "name": "Kids nightlight",
+    "name_by_user": null,
+    "manufacturer": "IKEA",
+    "model": "TRADFRI bulb E14 WS",
+    "area_id": "kids_room"
+   },
+   {
+    "id": "dev_living_light",
+    "name": "Living room",
+    "name_by_user": null,
+    "manufacturer": "Signify",
+    "model": "Hue White Ambiance",
+    "area_id": "living_room"
+   },
+   {
+    "id": "dev_kitchen_light",
+    "name": "Kitchen",
+    "name_by_user": null,
+    "manufacturer": "Signify",
+    "model": "Hue White Ambiance",
+    "area_id": "kitchen"
+   },
+   {
+    "id": "dev_garden_lights",
+    "name": "Garden string lights",
+    "name_by_user": null,
+    "manufacturer": "Meross",
+    "model": "MSS110",
+    "area_id": "garden"
+   },
+   {
+    "id": "dev_fridge_plug",
+    "name": "Fridge plug",
+    "name_by_user": null,
+    "manufacturer": "TP-Link",
+    "model": "Kasa KP115",
+    "area_id": "kitchen"
+   },
+   {
+    "id": "dev_ecobee_up",
+    "name": "Upstairs",
+    "name_by_user": null,
+    "manufacturer": "ecobee",
+    "model": "SmartThermostat Premium",
+    "area_id": "upstairs_landing"
+   },
+   {
+    "id": "dev_ecobee_down",
+    "name": "Downstairs",
+    "name_by_user": null,
+    "manufacturer": "ecobee",
+    "model": "SmartThermostat Premium",
+    "area_id": "hallway"
+   },
+   {
+    "id": "dev_rs_pb",
+    "name": "Primary bedroom sensor",
+    "name_by_user": null,
+    "manufacturer": "ecobee",
+    "model": "SmartSensor",
+    "area_id": "primary_bedroom"
+   },
+   {
+    "id": "dev_rs_kids",
+    "name": "Kids room sensor",
+    "name_by_user": null,
+    "manufacturer": "ecobee",
+    "model": "SmartSensor",
+    "area_id": "kids_room"
+   },
+   {
+    "id": "dev_met",
+    "name": "Forecast",
+    "name_by_user": null,
+    "manufacturer": "Met.no",
+    "model": "Forecast",
+    "area_id": null
+   },
+   {
+    "id": "dev_netatmo_out",
+    "name": "Garden module",
+    "name_by_user": null,
+    "manufacturer": "Netatmo",
+    "model": "Outdoor Module",
+    "area_id": "garden"
+   },
+   {
+    "id": "dev_nas",
+    "name": "NAS",
+    "name_by_user": null,
+    "manufacturer": "Synology",
+    "model": "DS920+",
+    "area_id": null
+   },
+   {
+    "id": "dev_doorbell",
+    "name": "Front doorbell",
+    "name_by_user": null,
+    "manufacturer": "Ring",
+    "model": "Video Doorbell Pro 2",
+    "area_id": "hallway"
+   },
+   {
+    "id": "dev_garden_cam",
+    "name": "Garden camera",
+    "name_by_user": null,
+    "manufacturer": "Ring",
+    "model": "Stick Up Cam Battery",
+    "area_id": "garden"
+   },
+   {
+    "id": "dev_ring_alarm",
+    "name": "Ring Alarm",
+    "name_by_user": null,
+    "manufacturer": "Ring",
+    "model": "Alarm Base Station",
+    "area_id": "hallway"
+   },
+   {
+    "id": "dev_roomba_down",
+    "name": "Downstairs Roomba",
+    "name_by_user": null,
+    "manufacturer": "iRobot",
+    "model": "Roomba j7",
+    "area_id": "living_room"
+   },
+   {
+    "id": "dev_roomba_up",
+    "name": "Upstairs Roomba",
+    "name_by_user": null,
+    "manufacturer": "iRobot",
+    "model": "Roomba i3",
+    "area_id": "upstairs_landing"
+   },
+   {
+    "id": "dev_pixel",
+    "name": "Jordan's Pixel",
+    "name_by_user": null,
+    "manufacturer": "Google",
+    "model": "Pixel 9",
+    "area_id": null
+   },
+   {
+    "id": "dev_gemini",
+    "name": "Google AI",
+    "name_by_user": null,
+    "manufacturer": "Google",
+    "model": "Gemini",
+    "area_id": null
+   }
+  ],
+  "entities": [
+   {
+    "entity_id": "media_player.bedroom_nest",
+    "platform": "cast",
+    "device_id": "dev_bedroom_nest",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "media_player.kitchen_nest",
+    "platform": "cast",
+    "device_id": "dev_kitchen_nest",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "media_player.home_group",
+    "platform": "cast",
+    "device_id": "dev_home_group",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "media_player.living_room_tv",
+    "platform": "webostv",
+    "device_id": "dev_lg_tv",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "media_player.living_room_google_tv",
+    "platform": "cast",
+    "device_id": "dev_gtv",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "light.primary_bedroom_ceiling",
+    "platform": "hue",
+    "device_id": "dev_pb_ceiling",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "light.primary_bedroom_bedside",
+    "platform": "hue",
+    "device_id": "dev_pb_bedside",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "light.kids_nightlight",
+    "platform": "tradfri",
+    "device_id": "dev_kids_night",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "light.living_room",
+    "platform": "hue",
+    "device_id": "dev_living_light",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "light.kitchen",
+    "platform": "hue",
+    "device_id": "dev_kitchen_light",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "switch.garden_string_lights",
+    "platform": "meross_lan",
+    "device_id": "dev_garden_lights",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "switch.fridge_plug",
+    "platform": "tplink",
+    "device_id": "dev_fridge_plug",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "climate.upstairs",
+    "platform": "ecobee",
+    "device_id": "dev_ecobee_up",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "sensor.upstairs_current_temperature",
+    "platform": "ecobee",
+    "device_id": "dev_ecobee_up",
+    "area_id": null,
+    "name": null,
+    "original_name": "Current temperature",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "climate.downstairs",
+    "platform": "ecobee",
+    "device_id": "dev_ecobee_down",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "sensor.downstairs_current_temperature",
+    "platform": "ecobee",
+    "device_id": "dev_ecobee_down",
+    "area_id": null,
+    "name": null,
+    "original_name": "Current temperature",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "sensor.primary_bedroom_temperature",
+    "platform": "ecobee",
+    "device_id": "dev_rs_pb",
+    "area_id": null,
+    "name": null,
+    "original_name": "Temperature",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "sensor.kids_room_temperature",
+    "platform": "ecobee",
+    "device_id": "dev_rs_kids",
+    "area_id": null,
+    "name": null,
+    "original_name": "Temperature",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "weather.forecast_home",
+    "platform": "met",
+    "device_id": "dev_met",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "sensor.garden_module_temperature",
+    "platform": "netatmo",
+    "device_id": "dev_netatmo_out",
+    "area_id": null,
+    "name": null,
+    "original_name": "Temperature",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "sensor.nas_cpu_temperature",
+    "platform": "synology_dsm",
+    "device_id": "dev_nas",
+    "area_id": null,
+    "name": null,
+    "original_name": "CPU temperature",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "calendar.family_shared",
+    "platform": "google",
+    "device_id": null,
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "calendar.jordan",
+    "platform": "google",
+    "device_id": null,
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "calendar.taylor",
+    "platform": "google",
+    "device_id": null,
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "calendar.school_term_dates",
+    "platform": "google",
+    "device_id": null,
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "calendar.holidays_in_united_kingdom",
+    "platform": "holiday",
+    "device_id": null,
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "todo.homework",
+    "platform": "google_tasks",
+    "device_id": null,
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "todo.shopping_list",
+    "platform": "shopping_list",
+    "device_id": null,
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "person.jordan",
+    "platform": "person",
+    "device_id": null,
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "person.taylor",
+    "platform": "person",
+    "device_id": null,
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "person.sam",
+    "platform": "person",
+    "device_id": null,
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "device_tracker.jordans_pixel",
+    "platform": "mobile_app",
+    "device_id": "dev_pixel",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "camera.front_doorbell",
+    "platform": "ring",
+    "device_id": "dev_doorbell",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "sensor.front_doorbell_battery",
+    "platform": "ring",
+    "device_id": "dev_doorbell",
+    "area_id": null,
+    "name": null,
+    "original_name": "Battery",
+    "entity_category": "diagnostic",
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "event.front_doorbell_ding",
+    "platform": "ring",
+    "device_id": "dev_doorbell",
+    "area_id": null,
+    "name": null,
+    "original_name": "Ding",
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "camera.garden",
+    "platform": "ring",
+    "device_id": "dev_garden_cam",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "alarm_control_panel.home_alarm",
+    "platform": "ring",
+    "device_id": "dev_ring_alarm",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "vacuum.downstairs_roomba",
+    "platform": "roomba",
+    "device_id": "dev_roomba_down",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "vacuum.upstairs_roomba",
+    "platform": "roomba",
+    "device_id": "dev_roomba_up",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   },
+   {
+    "entity_id": "ai_task.google_ai_task",
+    "platform": "google_generative_ai_conversation",
+    "device_id": "dev_gemini",
+    "area_id": null,
+    "name": null,
+    "original_name": null,
+    "entity_category": null,
+    "disabled_by": null,
+    "hidden_by": null
+   }
+  ],
+  "states": [
+   {
+    "entity_id": "media_player.bedroom_nest",
+    "state": "idle",
+    "attributes": {
+     "friendly_name": "Bedroom Nest",
+     "supported_features": 410125,
+     "volume_level": 0.25
+    }
+   },
+   {
+    "entity_id": "media_player.kitchen_nest",
+    "state": "idle",
+    "attributes": {
+     "friendly_name": "Kitchen Nest",
+     "supported_features": 410125,
+     "volume_level": 0.3
+    }
+   },
+   {
+    "entity_id": "media_player.home_group",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Home group",
+     "supported_features": 16909
+    }
+   },
+   {
+    "entity_id": "media_player.living_room_tv",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Living room TV",
+     "device_class": "tv",
+     "supported_features": 17293
+    }
+   },
+   {
+    "entity_id": "media_player.living_room_google_tv",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Living room Google TV",
+     "supported_features": 17293
+    }
+   },
+   {
+    "entity_id": "light.primary_bedroom_ceiling",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Primary bedroom ceiling",
+     "supported_color_modes": [
+      "color_temp"
+     ],
+     "min_color_temp_kelvin": 2200,
+     "max_color_temp_kelvin": 6500
+    }
+   },
+   {
+    "entity_id": "light.primary_bedroom_bedside",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Primary bedroom bedside",
+     "supported_color_modes": [
+      "color_temp"
+     ],
+     "min_color_temp_kelvin": 2200,
+     "max_color_temp_kelvin": 6500
+    }
+   },
+   {
+    "entity_id": "light.kids_nightlight",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Kids nightlight",
+     "supported_color_modes": [
+      "color_temp"
+     ],
+     "min_color_temp_kelvin": 2200,
+     "max_color_temp_kelvin": 6500
+    }
+   },
+   {
+    "entity_id": "light.living_room",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Living room",
+     "supported_color_modes": [
+      "color_temp"
+     ],
+     "min_color_temp_kelvin": 2200,
+     "max_color_temp_kelvin": 6500
+    }
+   },
+   {
+    "entity_id": "light.kitchen",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Kitchen",
+     "supported_color_modes": [
+      "color_temp"
+     ],
+     "min_color_temp_kelvin": 2200,
+     "max_color_temp_kelvin": 6500
+    }
+   },
+   {
+    "entity_id": "switch.garden_string_lights",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Garden string lights"
+    }
+   },
+   {
+    "entity_id": "switch.fridge_plug",
+    "state": "on",
+    "attributes": {
+     "friendly_name": "Fridge plug"
+    }
+   },
+   {
+    "entity_id": "climate.upstairs",
+    "state": "heat",
+    "attributes": {
+     "friendly_name": "Upstairs",
+     "hvac_modes": [
+      "off",
+      "heat",
+      "cool",
+      "heat_cool"
+     ],
+     "supported_features": 387,
+     "current_temperature": 20.5,
+     "temperature": 21
+    }
+   },
+   {
+    "entity_id": "sensor.upstairs_current_temperature",
+    "state": "20.5",
+    "attributes": {
+     "friendly_name": "Upstairs Current temperature",
+     "device_class": "temperature",
+     "unit_of_measurement": "°C"
+    }
+   },
+   {
+    "entity_id": "climate.downstairs",
+    "state": "heat",
+    "attributes": {
+     "friendly_name": "Downstairs",
+     "hvac_modes": [
+      "off",
+      "heat",
+      "cool",
+      "heat_cool"
+     ],
+     "supported_features": 387,
+     "current_temperature": 20.5,
+     "temperature": 21
+    }
+   },
+   {
+    "entity_id": "sensor.downstairs_current_temperature",
+    "state": "20.5",
+    "attributes": {
+     "friendly_name": "Downstairs Current temperature",
+     "device_class": "temperature",
+     "unit_of_measurement": "°C"
+    }
+   },
+   {
+    "entity_id": "sensor.primary_bedroom_temperature",
+    "state": "19.5",
+    "attributes": {
+     "friendly_name": "Primary bedroom sensor Temperature",
+     "device_class": "temperature",
+     "unit_of_measurement": "°C"
+    }
+   },
+   {
+    "entity_id": "sensor.kids_room_temperature",
+    "state": "20.0",
+    "attributes": {
+     "friendly_name": "Kids room sensor Temperature",
+     "device_class": "temperature",
+     "unit_of_measurement": "°C"
+    }
+   },
+   {
+    "entity_id": "weather.forecast_home",
+    "state": "rainy",
+    "attributes": {
+     "friendly_name": "Forecast Home",
+     "supported_features": 3,
+     "temperature": 9,
+     "temperature_unit": "°C"
+    }
+   },
+   {
+    "entity_id": "sensor.garden_module_temperature",
+    "state": "8.4",
+    "attributes": {
+     "friendly_name": "Garden module Temperature",
+     "device_class": "temperature",
+     "unit_of_measurement": "°C"
+    }
+   },
+   {
+    "entity_id": "sensor.nas_cpu_temperature",
+    "state": "41",
+    "attributes": {
+     "friendly_name": "NAS CPU temperature",
+     "device_class": "temperature",
+     "unit_of_measurement": "°C"
+    }
+   },
+   {
+    "entity_id": "calendar.family_shared",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Family"
+    }
+   },
+   {
+    "entity_id": "calendar.jordan",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Jordan"
+    }
+   },
+   {
+    "entity_id": "calendar.taylor",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Taylor"
+    }
+   },
+   {
+    "entity_id": "calendar.school_term_dates",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "School term dates"
+    }
+   },
+   {
+    "entity_id": "calendar.holidays_in_united_kingdom",
+    "state": "off",
+    "attributes": {
+     "friendly_name": "Holidays in United Kingdom"
+    }
+   },
+   {
+    "entity_id": "todo.homework",
+    "state": "3",
+    "attributes": {
+     "friendly_name": "Homework",
+     "supported_features": 95
+    }
+   },
+   {
+    "entity_id": "todo.shopping_list",
+    "state": "5",
+    "attributes": {
+     "friendly_name": "Shopping list",
+     "supported_features": 15
+    }
+   },
+   {
+    "entity_id": "person.jordan",
+    "state": "home",
+    "attributes": {
+     "friendly_name": "Jordan",
+     "user_id": "user_jordan",
+     "device_trackers": [
+      "device_tracker.jordans_pixel"
+     ]
+    }
+   },
+   {
+    "entity_id": "person.taylor",
+    "state": "home",
+    "attributes": {
+     "friendly_name": "Taylor",
+     "user_id": "user_taylor",
+     "device_trackers": []
+    }
+   },
+   {
+    "entity_id": "person.sam",
+    "state": "home",
+    "attributes": {
+     "friendly_name": "Sam",
+     "device_trackers": []
+    }
+   },
+   {
+    "entity_id": "device_tracker.jordans_pixel",
+    "state": "home",
+    "attributes": {
+     "friendly_name": "Jordan's Pixel",
+     "source_type": "gps"
+    }
+   },
+   {
+    "entity_id": "camera.front_doorbell",
+    "state": "idle",
+    "attributes": {
+     "friendly_name": "Front doorbell",
+     "supported_features": 2
+    }
+   },
+   {
+    "entity_id": "sensor.front_doorbell_battery",
+    "state": "87",
+    "attributes": {
+     "friendly_name": "Front doorbell Battery",
+     "device_class": "battery",
+     "unit_of_measurement": "%"
+    }
+   },
+   {
+    "entity_id": "event.front_doorbell_ding",
+    "state": "unknown",
+    "attributes": {
+     "friendly_name": "Front doorbell Ding",
+     "device_class": "doorbell",
+     "event_types": [
+      "ding"
+     ]
+    }
+   },
+   {
+    "entity_id": "camera.garden",
+    "state": "idle",
+    "attributes": {
+     "friendly_name": "Garden camera",
+     "supported_features": 2
+    }
+   },
+   {
+    "entity_id": "alarm_control_panel.home_alarm",
+    "state": "disarmed",
+    "attributes": {
+     "friendly_name": "Home alarm",
+     "supported_features": 3
+    }
+   },
+   {
+    "entity_id": "vacuum.downstairs_roomba",
+    "state": "docked",
+    "attributes": {
+     "friendly_name": "Downstairs Roomba",
+     "supported_features": 14204
+    }
+   },
+   {
+    "entity_id": "vacuum.upstairs_roomba",
+    "state": "docked",
+    "attributes": {
+     "friendly_name": "Upstairs Roomba",
+     "supported_features": 14204
+    }
+   },
+   {
+    "entity_id": "ai_task.google_ai_task",
+    "state": "unknown",
+    "attributes": {
+     "friendly_name": "Google AI Task",
+     "supported_features": 1
+    }
+   }
+  ],
+  "services": {
+   "notify": [
+    "mobile_app_jordans_pixel"
+   ]
+  }
+ },
+ "expected": {
+  "home": {
+   "name": "Home",
+   "zone": "zone.home"
+  },
+  "rooms": [
+   {
+    "area": "family_bathroom",
+    "kind": "bathroom"
+   },
+   {
+    "area": "garden",
+    "kind": "outdoor"
+   },
+   {
+    "area": "guest_room",
+    "kind": "guest"
+   },
+   {
+    "area": "hallway",
+    "kind": "hallway"
+   },
+   {
+    "area": "kids_room",
+    "kind": "kids"
+   },
+   {
+    "area": "kitchen",
+    "kind": "kitchen"
+   },
+   {
+    "area": "living_room",
+    "kind": "living"
+   },
+   {
+    "area": "primary_bedroom",
+    "kind": "bedroom"
+   },
+   {
+    "area": "upstairs_landing",
+    "kind": "hallway"
+   }
+  ],
+  "people": {
+   "ask": true,
+   "list": [
+    {
+     "id": "jordan",
+     "person": "person.jordan",
+     "wakes": true,
+     "notify": "notify.mobile_app_jordans_pixel"
+    },
+    {
+     "id": "sam",
+     "person": "person.sam",
+     "wakes": false,
+     "notify": null
+    },
+    {
+     "id": "taylor",
+     "person": "person.taylor",
+     "wakes": true,
+     "notify": null
+    }
+   ]
+  },
+  "roles": {
+   "bedroom": {
+    "pick": "primary_bedroom",
+    "confidence": "high",
+    "ask": false
+   },
+   "sleep_speaker": {
+    "pick": "media_player.bedroom_nest",
+    "confidence": "high",
+    "ask": false
+   },
+   "alarm_speaker": {
+    "pick": null,
+    "confidence": "high",
+    "ask": false
+   },
+   "sleep_sound_on": {
+    "pick": "speaker",
+    "confidence": "high",
+    "ask": false
+   },
+   "wake_lights": {
+    "pick": [
+     "light.primary_bedroom_bedside",
+     "light.primary_bedroom_ceiling"
+    ],
+    "confidence": "high",
+    "ask": false
+   },
+   "ring_lights": {
+    "pick": [],
+    "confidence": "high",
+    "ask": false
+   },
+   "goodnight_off": {
+    "pick": {
+     "lights": "all",
+     "switches": [
+      "switch.garden_string_lights"
+     ],
+     "media": "all",
+     "except": []
+    },
+    "confidence": "high",
+    "ask": false
+   },
+   "thermostat": {
+    "pick": "climate.downstairs",
+    "confidence": "low",
+    "ask": true
+   },
+   "thermostat_sensor": {
+    "pick": "sensor.downstairs_current_temperature",
+    "confidence": "high",
+    "ask": false
+   },
+   "indoor_temperature": {
+    "pick": [
+     {
+      "temperature": "sensor.kids_room_temperature",
+      "humidity": null,
+      "area": "kids_room",
+      "weight": 1
+     },
+     {
+      "temperature": "sensor.primary_bedroom_temperature",
+      "humidity": null,
+      "area": "primary_bedroom",
+      "weight": 1
+     }
+    ],
+    "confidence": "low",
+    "ask": true
+   },
+   "weather": {
+    "pick": [
+     "weather.forecast_home",
+     "open_meteo"
+    ],
+    "confidence": "high",
+    "ask": false
+   },
+   "weather_feels_like": {
+    "pick": null,
+    "confidence": "none",
+    "ask": false
+   },
+   "agenda_calendars": {
+    "pick": [
+     "calendar.family_shared",
+     "calendar.jordan",
+     "calendar.school_term_dates",
+     "calendar.taylor"
+    ],
+    "confidence": "high",
+    "ask": false
+   },
+   "wake_rule_calendars": {
+    "pick": [
+     "calendar.family_shared",
+     "calendar.jordan",
+     "calendar.taylor"
+    ],
+    "confidence": "high",
+    "ask": false
+   },
+   "wake_rule_due": {
+    "pick": false,
+    "confidence": "high",
+    "ask": false
+   },
+   "due": {
+    "pick": [
+     "todo.homework"
+    ],
+    "confidence": "low",
+    "ask": true
+   },
+   "vacuum": {
+    "pick": "vacuum.downstairs_roomba",
+    "confidence": "low",
+    "ask": true
+   },
+   "vacuum_map": {
+    "pick": null,
+    "confidence": "none",
+    "ask": false
+   },
+   "cameras": {
+    "pick": [
+     {
+      "entity": "camera.front_doorbell",
+      "slot": "front",
+      "last_event": null,
+      "battery": true
+     },
+     {
+      "entity": "camera.garden",
+      "slot": "yard",
+      "last_event": null,
+      "battery": true
+     }
+    ],
+    "confidence": "low",
+    "ask": true
+   },
+   "doorbell": {
+    "pick": "event.front_doorbell_ding",
+    "confidence": "high",
+    "ask": false
+   },
+   "security": {
+    "pick": "alarm_control_panel.home_alarm",
+    "confidence": "high",
+    "ask": false
+   },
+   "tvs": {
+    "pick": [
+     {
+      "media_player": "media_player.living_room_tv",
+      "remote": null,
+      "streamer": "media_player.living_room_google_tv",
+      "area": "living_room",
+      "extras": []
+     }
+    ],
+    "confidence": "high",
+    "ask": false
+   },
+   "ai": {
+    "pick": null,
+    "confidence": "low",
+    "ask": true
+   },
+   "hidden": {
+    "pick": [],
+    "confidence": "high",
+    "ask": false
+   }
+  },
+  "modules": {
+   "launch_alarm": true,
+   "goodnight": true,
+   "comfort_schedule": false,
+   "smart_comfort": false,
+   "space": true,
+   "cameras": true,
+   "vacuum": true,
+   "countdowns": true,
+   "builder_desk": false,
+   "ai_brief": false,
+   "flight_plan": false,
+   "weather": true,
+   "room_sensors": true,
+   "house_check": false,
+   "morrowdock": false
+  },
+  "defaults": {
+   "time_format": "24h",
+   "units": "metric"
+  }
+ },
+ "accepted_config": {
+  "version": 1,
+  "home": {
+   "name": "Home",
+   "zone": "zone.home"
+  },
+  "people": [
+   {
+    "id": "jordan",
+    "person": "person.jordan",
+    "notify": "notify.mobile_app_jordans_pixel",
+    "wakes": true,
+    "legacy_key": null,
+    "private_sources": [],
+    "builder_desk": false
+   },
+   {
+    "id": "sam",
+    "person": "person.sam",
+    "notify": null,
+    "wakes": false,
+    "legacy_key": null,
+    "private_sources": [],
+    "builder_desk": false
+   },
+   {
+    "id": "taylor",
+    "person": "person.taylor",
+    "notify": null,
+    "wakes": true,
+    "legacy_key": null,
+    "private_sources": [],
+    "builder_desk": false
+   }
+  ],
+  "rooms": [
+   {
+    "area": "family_bathroom",
+    "kind": "bathroom"
+   },
+   {
+    "area": "garden",
+    "kind": "outdoor"
+   },
+   {
+    "area": "guest_room",
+    "kind": "guest"
+   },
+   {
+    "area": "hallway",
+    "kind": "hallway"
+   },
+   {
+    "area": "kids_room",
+    "kind": "kids"
+   },
+   {
+    "area": "kitchen",
+    "kind": "kitchen"
+   },
+   {
+    "area": "living_room",
+    "kind": "living"
+   },
+   {
+    "area": "primary_bedroom",
+    "kind": "bedroom"
+   },
+   {
+    "area": "upstairs_landing",
+    "kind": "hallway"
+   }
+  ],
+  "roles": {
+   "bedroom": "primary_bedroom",
+   "sleep_speaker": "media_player.bedroom_nest",
+   "alarm_speaker": null,
+   "sleep_sound_on": "speaker",
+   "wake_lights": [
+    "light.primary_bedroom_bedside",
+    "light.primary_bedroom_ceiling"
+   ],
+   "ring_lights": [],
+   "goodnight_off": {
+    "lights": "all",
+    "switches": [
+     "switch.garden_string_lights"
+    ],
+    "media": "all",
+    "except": []
+   },
+   "thermostat": "climate.downstairs",
+   "thermostat_sensor": "sensor.downstairs_current_temperature",
+   "indoor_temperature": [
+    {
+     "temperature": "sensor.kids_room_temperature",
+     "humidity": null,
+     "area": "kids_room",
+     "weight": 1
+    },
+    {
+     "temperature": "sensor.primary_bedroom_temperature",
+     "humidity": null,
+     "area": "primary_bedroom",
+     "weight": 1
+    }
+   ],
+   "weather": [
+    "weather.forecast_home",
+    "open_meteo"
+   ],
+   "weather_feels_like": null,
+   "agenda_calendars": [
+    "calendar.family_shared",
+    "calendar.jordan",
+    "calendar.school_term_dates",
+    "calendar.taylor"
+   ],
+   "wake_rule_calendars": [
+    "calendar.family_shared",
+    "calendar.jordan",
+    "calendar.taylor"
+   ],
+   "wake_rule_due": false,
+   "due": [
+    "todo.homework"
+   ],
+   "vacuum": "vacuum.downstairs_roomba",
+   "vacuum_map": null,
+   "cameras": [
+    {
+     "entity": "camera.front_doorbell",
+     "slot": "front",
+     "last_event": null,
+     "battery": true
+    },
+    {
+     "entity": "camera.garden",
+     "slot": "yard",
+     "last_event": null,
+     "battery": true
+    }
+   ],
+   "doorbell": "event.front_doorbell_ding",
+   "security": "alarm_control_panel.home_alarm",
+   "tvs": [
+    {
+     "media_player": "media_player.living_room_tv",
+     "remote": null,
+     "streamer": "media_player.living_room_google_tv",
+     "area": "living_room",
+     "extras": []
+    }
+   ],
+   "ai": null,
+   "hidden": []
+  },
+  "screens": [],
+  "modules": {
+   "launch_alarm": true,
+   "goodnight": true,
+   "comfort_schedule": false,
+   "smart_comfort": false,
+   "space": true,
+   "cameras": true,
+   "vacuum": true,
+   "countdowns": true,
+   "builder_desk": false,
+   "ai_brief": false,
+   "flight_plan": false,
+   "weather": true,
+   "room_sensors": true,
+   "house_check": false,
+   "morrowdock": false
+  },
+  "countdowns": []
+ }
+}

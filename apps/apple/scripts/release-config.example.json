@@ -1,0 +1,8 @@
+{
+  "ASC_KEY_ID": "",
+  "ASC_ISSUER": "",
+  "ASC_APP_ID": "",
+  "ASC_KEY_PATH": "",
+  "OMARCHY_HA_URL": "http://homeassistant.local:8123",
+  "OMARCHY_WALLHUB_URL": ""
+}

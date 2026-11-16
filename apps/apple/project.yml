@@ -1,0 +1,507 @@
+# Flight Day — native Apple apps. Generate the Xcode project with:  xcodegen generate
+name: FlightDay
+options:
+  bundleIdPrefix: com.collincraig
+  deploymentTarget: { iOS: "18.0", macOS: "15.0", tvOS: "18.0", watchOS: "11.0" }
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: true
+  defaultConfig: Release
+  # Canonical fixture source; the future monorepo path is ../../fixtures/demo-house.
+  # The generated folder preserves the DemoHouse bundle name for XcodeGen and SwiftPM.
+  preGenCommand: python3 scripts/link-demo-fixture.py
+
+configs:
+  Debug: debug
+  Release: release
+  House: release
+
+configFiles:
+  Debug: Config/Project.xcconfig
+  Release: Config/Project.xcconfig
+  House: Config/House.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    PRODUCT_MODULE_NAME: OmarchyWall
+    # App/extension modules are not imported by clients; avoid shared-name output collisions.
+    SWIFT_INSTALL_MODULE: NO
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "2.0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    GENERATE_INFOPLIST_FILE: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: ""
+    # Shared storage: read by FlightDayCore from each bundle's Info.plist (never hard-wired in code).
+    OMARCHY_APP_GROUP: group.com.collincraig.omarchywall
+    OMARCHY_KEYCHAIN_GROUP: $(AppIdentifierPrefix)com.collincraig.omarchywall
+
+packages:
+  FlightDayCore:
+    path: FlightDayCore
+
+# Every bundle carries the same base Info.plist keys: display name, version, the shared-storage ids read by FlightDayCore,
+# and an ATS exception limited to local networking (Home Assistant on the LAN / Tailscale IPs) and web/media content.
+
+# DemoHouse is a folder reference shared by all apps/extensions. The generated folder is prepared from the canonical source by preGenCommand above.
+# Never edit a bundled copy. SwiftPM and XcodeGen read the prepared DemoHouse folder.
+targetTemplates:
+  DemoHouseResource:
+    sources:
+      - path: FlightDayCore/Sources/FlightDayUI/Resources/LaunchSounds/flightday-sting.caf
+        buildPhase: resources
+      - path: FlightDayCore/Sources/FlightDayCore/Resources/DemoHouse
+        type: folder
+        buildPhase: resources
+      - path: ../omarchy-wall/fixtures/wallpaper
+        type: folder
+        buildPhase: resources
+
+targets:
+  # ---------------------------------------------------------------- iPhone + iPad
+  FlightDay:
+    templates: [DemoHouseResource]
+    type: application
+    platform: iOS
+    sources: [Apps/Shared, Apps/iOS, Apps/Intents, Apps/Assets, Apps/Privacy]
+    dependencies:
+      - package: FlightDayCore
+        product: FlightDayCore
+      - package: FlightDayCore
+        product: FlightDayUI
+      - target: FlightDayWidgets
+      - target: FlightDayWatch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.collincraig.omarchywall
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+    info:
+      path: Config/iOS-Info.plist
+      properties:
+        CFBundleDisplayName: Flight Day
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        OmarchyAppGroup: $(OMARCHY_APP_GROUP)
+        OmarchyKeychainGroup: $(OMARCHY_KEYCHAIN_GROUP)
+        FlightDayBuildTrack: $(FLIGHTDAY_BUILD_TRACK)
+        FlightDayDefaultHAURL: $(FLIGHTDAY_DEFAULT_HA_URL)
+        FlightDayDefaultHubURL: $(FLIGHTDAY_DEFAULT_HUB_URL)
+        ITSAppUsesNonExemptEncryption: false
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoadsInWebContent: true
+          NSAllowsArbitraryLoadsForMedia: true
+        UILaunchScreen: { UIColorName: LaunchBackground, UIImageName: LaunchMark, UIImageRespectsSafeAreaInsets: true }
+        UIUserInterfaceStyle: Dark
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSSupportsLiveActivities: true
+        NSCalendarsFullAccessUsageDescription: Flight Day shows your upcoming events on the dashboard and suggests a wake time from tomorrow's first event.
+        NSBonjourServices: [_home-assistant._tcp]
+        NSLocalNetworkUsageDescription: Flight Day talks to Home Assistant on your home network to control lights, scenes and media.
+        NSHealthShareUsageDescription: Flight Day reads your sleep (bed time, wake time, duration and stages) to show last night and your weekly average. It is only shared with your home screens if you turn sharing on.
+        NSHealthUpdateUsageDescription: Flight Day does not write to Apple Health. This permission text is required by iOS; Flight Day only reads your sleep data.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.collincraig.omarchywall
+            CFBundleURLSchemes: [omarchywall, flightday]
+        LSApplicationQueriesSchemes: [youtube, morrowdock-public]
+    entitlements:
+      path: Config/OmarchyWall.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.security.application-groups: [group.com.collincraig.omarchywall]
+        keychain-access-groups: [$(AppIdentifierPrefix)com.collincraig.omarchywall]
+
+  FlightDayWidgets:
+    templates: [DemoHouseResource]
+    type: app-extension
+    platform: iOS
+    sources:
+      - Apps/Widgets
+      - Apps/Privacy
+      - Apps/Intents/Intents.swift
+      - Apps/Intents/LaunchActivity.swift
+    dependencies:
+      - package: FlightDayCore
+        product: FlightDayCore
+      - package: FlightDayCore
+        product: FlightDayUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.collincraig.omarchywall.widgets
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+    info:
+      path: Config/Widgets-Info-iOS.plist
+      properties:
+        CFBundleDisplayName: Flight Day
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        OmarchyAppGroup: $(OMARCHY_APP_GROUP)
+        OmarchyKeychainGroup: $(OMARCHY_KEYCHAIN_GROUP)
+        FlightDayBuildTrack: $(FLIGHTDAY_BUILD_TRACK)
+        FlightDayDefaultHAURL: $(FLIGHTDAY_DEFAULT_HA_URL)
+        FlightDayDefaultHubURL: $(FLIGHTDAY_DEFAULT_HUB_URL)
+        ITSAppUsesNonExemptEncryption: false
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoadsInWebContent: true
+          NSAllowsArbitraryLoadsForMedia: true
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+        NSCalendarsFullAccessUsageDescription: Shows your next event in the widget.
+    entitlements:
+      path: Config/Widgets-iOS.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.collincraig.omarchywall]
+        keychain-access-groups: [$(AppIdentifierPrefix)com.collincraig.omarchywall]
+
+  # ---------------------------------------------------------------- Mac
+  FlightDayMac:
+    templates: [DemoHouseResource]
+    type: application
+    platform: macOS
+    sources: [Apps/Shared, Apps/macOS, Apps/Intents, Apps/Assets, Apps/Privacy]
+    dependencies:
+      - package: FlightDayCore
+        product: FlightDayCore
+      - package: FlightDayCore
+        product: FlightDayUI
+      - target: FlightDayMacWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.collincraig.omarchywall
+        PRODUCT_NAME: Flight Day
+        ENABLE_HARDENED_RUNTIME: YES
+        # macOS App Groups use the team-prefixed form (no provisioning profile needed).
+        OMARCHY_APP_GROUP: $(TeamIdentifierPrefix)com.collincraig.omarchywall
+    info:
+      path: Config/macOS-Info.plist
+      properties:
+        CFBundleDisplayName: Flight Day
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        OmarchyAppGroup: $(OMARCHY_APP_GROUP)
+        OmarchyKeychainGroup: $(OMARCHY_KEYCHAIN_GROUP)
+        FlightDayBuildTrack: $(FLIGHTDAY_BUILD_TRACK)
+        FlightDayDefaultHAURL: $(FLIGHTDAY_DEFAULT_HA_URL)
+        FlightDayDefaultHubURL: $(FLIGHTDAY_DEFAULT_HUB_URL)
+        ITSAppUsesNonExemptEncryption: false
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoadsInWebContent: true
+          NSAllowsArbitraryLoadsForMedia: true
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSApplicationCategoryType: public.app-category.utilities
+        NSCalendarsFullAccessUsageDescription: Flight Day shows your upcoming events on the dashboard and suggests a wake time from tomorrow's first event.
+        NSBonjourServices: [_home-assistant._tcp]
+        NSLocalNetworkUsageDescription: Flight Day talks to Home Assistant on your home network to control lights, scenes and media.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.collincraig.omarchywall
+            CFBundleURLSchemes: [omarchywall, flightday]
+    entitlements:
+      path: Config/OmarchyWallMac.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.personal-information.calendars: true
+        com.apple.security.application-groups: [$(TeamIdentifierPrefix)com.collincraig.omarchywall]
+        keychain-access-groups: [$(AppIdentifierPrefix)com.collincraig.omarchywall]
+
+  FlightDayMacWidgets:
+    templates: [DemoHouseResource]
+    type: app-extension
+    platform: macOS
+    sources:
+      - Apps/Widgets
+      - Apps/Privacy
+      - Apps/Intents/Intents.swift
+    dependencies:
+      - package: FlightDayCore
+        product: FlightDayCore
+      - package: FlightDayCore
+        product: FlightDayUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.collincraig.omarchywall.widgets
+        ENABLE_HARDENED_RUNTIME: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        OMARCHY_APP_GROUP: $(TeamIdentifierPrefix)com.collincraig.omarchywall
+    info:
+      path: Config/Widgets-Info-macOS.plist
+      properties:
+        CFBundleDisplayName: Flight Day
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        OmarchyAppGroup: $(OMARCHY_APP_GROUP)
+        OmarchyKeychainGroup: $(OMARCHY_KEYCHAIN_GROUP)
+        FlightDayBuildTrack: $(FLIGHTDAY_BUILD_TRACK)
+        FlightDayDefaultHAURL: $(FLIGHTDAY_DEFAULT_HA_URL)
+        FlightDayDefaultHubURL: $(FLIGHTDAY_DEFAULT_HUB_URL)
+        ITSAppUsesNonExemptEncryption: false
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoadsInWebContent: true
+          NSAllowsArbitraryLoadsForMedia: true
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+        NSCalendarsFullAccessUsageDescription: Shows your next event in the widget.
+    entitlements:
+      path: Config/Widgets-macOS.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.personal-information.calendars: true
+        com.apple.security.application-groups: [$(TeamIdentifierPrefix)com.collincraig.omarchywall]
+        keychain-access-groups: [$(AppIdentifierPrefix)com.collincraig.omarchywall]
+
+  # ---------------------------------------------------------------- Apple TV
+  FlightDayTV:
+    templates: [DemoHouseResource]
+    type: application
+    platform: tvOS
+    sources: [Apps/tvOS, Apps/Privacy]
+    dependencies:
+      - package: FlightDayCore
+        product: FlightDayCore
+      - package: FlightDayCore
+        product: FlightDayUI
+      - target: FlightDayTopShelf
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.collincraig.omarchywall
+        ASSETCATALOG_COMPILER_APPICON_NAME: App Icon & Top Shelf Image
+    info:
+      path: Config/tvOS-Info.plist
+      properties:
+        CFBundleDisplayName: Flight Day
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        OmarchyAppGroup: $(OMARCHY_APP_GROUP)
+        OmarchyKeychainGroup: $(OMARCHY_KEYCHAIN_GROUP)
+        FlightDayBuildTrack: $(FLIGHTDAY_BUILD_TRACK)
+        FlightDayDefaultHAURL: $(FLIGHTDAY_DEFAULT_HA_URL)
+        FlightDayDefaultHubURL: $(FLIGHTDAY_DEFAULT_HUB_URL)
+        ITSAppUsesNonExemptEncryption: false
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoadsInWebContent: true
+          NSAllowsArbitraryLoadsForMedia: true
+        UILaunchScreen: { UIColorName: LaunchBackground, UIImageName: LaunchMark }
+        UIUserInterfaceStyle: Dark
+        UIRequiredDeviceCapabilities: [arm64]
+        NSBonjourServices: [_home-assistant._tcp]
+        NSLocalNetworkUsageDescription: Flight Day talks to Home Assistant on your home network to control lights, scenes and media.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.collincraig.omarchywall
+            CFBundleURLSchemes: [omarchywall, flightday]
+        LSApplicationQueriesSchemes: [youtube]
+    entitlements:
+      path: Config/OmarchyWallTV.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.collincraig.omarchywall]
+        keychain-access-groups: [$(AppIdentifierPrefix)com.collincraig.omarchywall]
+
+  FlightDayTopShelf:
+    templates: [DemoHouseResource]
+    type: tv-app-extension
+    platform: tvOS
+    sources: [Apps/TopShelf, Apps/Privacy]
+    dependencies:
+      - package: FlightDayCore
+        product: FlightDayCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.collincraig.omarchywall.topshelf
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+    info:
+      path: Config/TopShelf-Info.plist
+      properties:
+        CFBundleDisplayName: Flight Day
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        OmarchyAppGroup: $(OMARCHY_APP_GROUP)
+        OmarchyKeychainGroup: $(OMARCHY_KEYCHAIN_GROUP)
+        FlightDayBuildTrack: $(FLIGHTDAY_BUILD_TRACK)
+        FlightDayDefaultHAURL: $(FLIGHTDAY_DEFAULT_HA_URL)
+        FlightDayDefaultHubURL: $(FLIGHTDAY_DEFAULT_HUB_URL)
+        ITSAppUsesNonExemptEncryption: false
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoadsInWebContent: true
+          NSAllowsArbitraryLoadsForMedia: true
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.tv-top-shelf
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ContentProvider
+    entitlements:
+      path: Config/TopShelf.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.collincraig.omarchywall]
+        keychain-access-groups: [$(AppIdentifierPrefix)com.collincraig.omarchywall]
+
+  # ---------------------------------------------------------------- Apple Watch
+  FlightDayWatch:
+    templates: [DemoHouseResource]
+    type: application
+    platform: watchOS
+    sources: [Apps/watchOS, Apps/Shared/WatchSync.swift, Apps/Shared/WakeIntentRelay.swift, Apps/Intents/Intents.swift, Apps/Intents/Shortcuts.swift, Apps/Intents/WakeIntents.swift, Apps/Assets, Apps/Privacy]
+    dependencies:
+      - package: FlightDayCore
+        product: FlightDayCore
+      - package: FlightDayCore
+        product: FlightDayUI
+      - target: FlightDayWatchWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.collincraig.omarchywall.watchkitapp
+    info:
+      path: Config/watchOS-Info.plist
+      properties:
+        CFBundleDisplayName: Flight Day
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        OmarchyAppGroup: $(OMARCHY_APP_GROUP)
+        OmarchyKeychainGroup: $(OMARCHY_KEYCHAIN_GROUP)
+        FlightDayBuildTrack: $(FLIGHTDAY_BUILD_TRACK)
+        FlightDayDefaultHAURL: $(FLIGHTDAY_DEFAULT_HA_URL)
+        FlightDayDefaultHubURL: $(FLIGHTDAY_DEFAULT_HUB_URL)
+        ITSAppUsesNonExemptEncryption: false
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoadsInWebContent: true
+          NSAllowsArbitraryLoadsForMedia: true
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.collincraig.omarchywall
+        WKRunsIndependentlyOfCompanionApp: true
+        NSCalendarsFullAccessUsageDescription: Flight Day shows your next event on your wrist.
+        NSLocalNetworkUsageDescription: Flight Day talks to Home Assistant on your home network.
+    entitlements:
+      path: Config/OmarchyWallWatch.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.collincraig.omarchywall]
+        keychain-access-groups: [$(AppIdentifierPrefix)com.collincraig.omarchywall]
+
+  FlightDayWatchWidgets:
+    templates: [DemoHouseResource]
+    type: app-extension
+    platform: watchOS
+    sources:
+      - Apps/Widgets
+      - Apps/Privacy
+      - Apps/Intents/Intents.swift
+    dependencies:
+      - package: FlightDayCore
+        product: FlightDayCore
+      - package: FlightDayCore
+        product: FlightDayUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.collincraig.omarchywall.watchkitapp.widgets
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+    info:
+      path: Config/Widgets-Info-watchOS.plist
+      properties:
+        CFBundleDisplayName: Flight Day
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        OmarchyAppGroup: $(OMARCHY_APP_GROUP)
+        OmarchyKeychainGroup: $(OMARCHY_KEYCHAIN_GROUP)
+        FlightDayBuildTrack: $(FLIGHTDAY_BUILD_TRACK)
+        FlightDayDefaultHAURL: $(FLIGHTDAY_DEFAULT_HA_URL)
+        FlightDayDefaultHubURL: $(FLIGHTDAY_DEFAULT_HUB_URL)
+        ITSAppUsesNonExemptEncryption: false
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoadsInWebContent: true
+          NSAllowsArbitraryLoadsForMedia: true
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+        NSCalendarsFullAccessUsageDescription: Shows your next event in the complication.
+    entitlements:
+      path: Config/Widgets-watchOS.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.collincraig.omarchywall]
+        keychain-access-groups: [$(AppIdentifierPrefix)com.collincraig.omarchywall]
+
+  # ---------------------------------------------------------------- Screenshot runners (UI tests; never shipped)
+  FlightDayWakeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - FlightDayCore/Tests/FlightDayCoreTests/AlarmTests.swift
+      - FlightDayCore/Tests/FlightDayCoreTests/WakeParityTests.swift
+      - FlightDayCore/Tests/FlightDayCoreTests/RevisionTwoTests.swift
+    dependencies:
+      - package: FlightDayCore
+        product: FlightDayCore
+      - package: FlightDayCore
+        product: FlightDayUI
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: com.collincraig.omarchywall.waketests, GENERATE_INFOPLIST_FILE: YES, ASSETCATALOG_COMPILER_APPICON_NAME: "" }
+
+  FlightDayCaptures:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Apps/Captures]
+    dependencies:
+      - target: FlightDay
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: com.collincraig.omarchywall.captures, GENERATE_INFOPLIST_FILE: YES, SWIFT_VERSION: "5.0", TEST_TARGET_NAME: FlightDay, ASSETCATALOG_COMPILER_APPICON_NAME: "" }
+  FlightDayTVCaptures:
+    type: bundle.ui-testing
+    platform: tvOS
+    sources: [Apps/Captures]
+    dependencies:
+      - target: FlightDayTV
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: com.collincraig.omarchywall.captures, GENERATE_INFOPLIST_FILE: YES, SWIFT_VERSION: "5.0", TEST_TARGET_NAME: FlightDayTV, ASSETCATALOG_COMPILER_APPICON_NAME: "" }
+  FlightDayMacCaptures:
+    type: bundle.ui-testing
+    platform: macOS
+    sources: [Apps/Captures/DemoCaptureTests.swift, Apps/Captures/GoodnightCaptureTests.swift]
+    dependencies:
+      - target: FlightDayMac
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: com.collincraig.omarchywall.mac.captures, GENERATE_INFOPLIST_FILE: YES, SWIFT_VERSION: "5.0", TEST_TARGET_NAME: FlightDayMac, ASSETCATALOG_COMPILER_APPICON_NAME: "" }
+  FlightDayWatchCaptures:
+    type: bundle.ui-testing
+    platform: watchOS
+    sources: [Apps/Captures]
+    dependencies:
+      - target: FlightDayWatch
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: com.collincraig.omarchywall.watchkitapp.captures, GENERATE_INFOPLIST_FILE: YES, SWIFT_VERSION: "5.0", TEST_TARGET_NAME: FlightDayWatch, ASSETCATALOG_COMPILER_APPICON_NAME: "" }
+
+schemes:
+  FlightDayWakeParityTests:
+    build: { targets: { FlightDayWakeTests: [test] } }
+    test: { config: Debug, targets: [FlightDayWakeTests] }
+  FlightDay:
+    build: { targets: { FlightDay: all } }
+    run: { config: Debug }
+  FlightDayMac:
+    build: { targets: { FlightDayMac: all } }
+    run: { config: Debug }
+  FlightDayTV:
+    build: { targets: { FlightDayTV: all } }
+    run: { config: Debug }
+  FlightDayWatch:
+    build: { targets: { FlightDayWatch: all } }
+    run: { config: Debug }
+
+  # Screenshot runs only (scripts/capture.sh); the app schemes above stay free of test bundles.
+  FlightDayCapturesiOS:
+    build: { targets: { FlightDay: all, FlightDayCaptures: [test] } }
+    test: { config: Debug, targets: [FlightDayCaptures] }
+  FlightDayCapturesTV:
+    build: { targets: { FlightDayTV: all, FlightDayTVCaptures: [test] } }
+    test: { config: Debug, targets: [FlightDayTVCaptures] }
+  FlightDayCapturesWatch:
+    build: { targets: { FlightDayWatch: all, FlightDayWatchCaptures: [test] } }
+    test: { config: Debug, targets: [FlightDayWatchCaptures] }
+
+  FlightDayCapturesMac:
+    build: { targets: { FlightDayMac: all, FlightDayMacCaptures: [test] } }
+    test: { config: Debug, targets: [FlightDayMacCaptures] }

@@ -1,0 +1,76 @@
+{
+  "flightday/media/browse": {
+    "title": "Favorites",
+    "media_class": "directory",
+    "media_content_type": "favorites",
+    "media_content_id": "",
+    "can_play": false,
+    "can_expand": true,
+    "thumbnail": null,
+    "children": [
+      {
+        "title": "Morning mix",
+        "media_content_type": "favorite_item_id",
+        "media_content_id": "FV:sample/1",
+        "thumbnail": "/api/media_player_proxy/media_player.bedroom_speaker?token=sample-6",
+        "media_class": "track",
+        "can_play": true,
+        "can_expand": false
+      },
+      {
+        "title": "Albums",
+        "media_content_type": "albums",
+        "media_content_id": "albums",
+        "can_play": false,
+        "can_expand": true,
+        "thumbnail": null
+      }
+    ],
+    "truncated": false
+  },
+  "flightday/media/favorites": {
+    "items": [
+      {
+        "title": "Morning mix",
+        "media_content_type": "favorite_item_id",
+        "media_content_id": "FV:sample/1",
+        "thumbnail": "/api/media_player_proxy/media_player.bedroom_speaker?token=sample-6"
+      }
+    ],
+    "source": "favorites",
+    "truncated": false
+  },
+  "favorites-root": {
+    "items": [
+      {
+        "title": "Morning mix",
+        "media_content_type": "favorite_item_id",
+        "media_content_id": "FV:sample/1",
+        "thumbnail": "/api/media_player_proxy/media_player.bedroom_speaker?token=sample-6"
+      }
+    ],
+    "source": "root",
+    "truncated": true
+  },
+  "flightday/vacuum/rooms": {
+    "adapter": "roborock",
+    "map": "image.sample_map",
+    "rooms": [
+      {
+        "id": "16",
+        "name": "Kitchen",
+        "area_id": "kitchen"
+      },
+      {
+        "id": "bedroom-2",
+        "name": "Bedroom 2",
+        "area_id": null
+      }
+    ],
+    "as_of": "2026-11-16T06:30:00-05:00"
+  },
+  "rooms-no-adapter": {
+    "adapter": null,
+    "rooms": []
+  }
+}

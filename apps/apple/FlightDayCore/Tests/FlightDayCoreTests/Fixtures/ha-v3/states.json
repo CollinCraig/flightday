@@ -1,0 +1,37 @@
+[
+  {
+    "entity_id": "light.kitchen",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Kitchen",
+      "area_id": "kitchen",
+      "min_color_temp_kelvin": 2700
+    }
+  },
+  {
+    "entity_id": "select.renamed_clock",
+    "state": "both",
+    "attributes": {
+      "options": [
+        "12h",
+        "24h",
+        "both"
+      ]
+    }
+  },
+  {
+    "entity_id": "time.renamed_monday",
+    "state": "07:00:00",
+    "attributes": {}
+  },
+  {
+    "entity_id": "switch.renamed_alarm",
+    "state": "on",
+    "attributes": {}
+  },
+  {
+    "entity_id": "binary_sensor.renamed_night",
+    "state": "off",
+    "attributes": {}
+  }
+]

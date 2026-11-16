@@ -1,0 +1,68 @@
+bind = "127.0.0.1:8787"
+data_dir = "data"
+# Development host has non-production data. Select ll.thespacedevs.com for deployment.
+ll_base = "https://ll.thespacedevs.com/2.3.0"
+timezone = "UTC"
+# comfort_timezone = "Europe/London" # otherwise HA, system TZ, then UTC
+rotation_seconds = 300
+launch_hours = 6
+media_cap_mb = 256
+theme = "tokyo-night"
+allowed_origins = []
+# ha_url = "http://homeassistant:8123"
+# calendars = ["calendar.example"]
+# collector_tokens_file = "/run/secrets/collector_tokens"
+
+# Optional home location override; otherwise read Home Assistant /api/config.
+# [home]
+# lat = 40.0
+# lon = -75.0
+# elevation = 0.0
+# time_zone = "Europe/London"
+
+# General top stories for /v1/headlines (defaults shown).
+# [headlines]
+# max_items = 10
+# ttl_seconds = 1200
+# feeds = [
+#   { name = "NPR News", url = "https://feeds.npr.org/1001/rss.xml" },
+#   { name = "BBC World", url = "https://feeds.bbci.co.uk/news/world/rss.xml" },
+#   { name = "PBS NewsHour", url = "https://www.pbs.org/newshour/feeds/rss/headlines" },
+# ]
+
+# AI headlines for /v1/ai/news (defaults: Anthropic News mirror, OpenAI, Google DeepMind,
+# Hugging Face, Simon Willison, Import AI, Hacker News front page filtered by AI keywords).
+# [ai_news]
+# max_items = 20
+# ttl_seconds = 1800
+# feeds = [
+#   { name = "OpenAI News", url = "https://openai.com/news/rss.xml" },
+#   { name = "Hacker News", url = "https://hnrss.org/frontpage", keywords = ["AI", "LLM", "OpenAI", "Anthropic"] },
+# ]
+
+# Shared Ambient "live" stream for /v1/background/now `stream` (defaults shown).
+# Each entry is checked without an API key: `channel` + `match` → first live stream on the
+# channel's /streams page whose title contains `match`; `channel` alone → channel /live page;
+# `video_id` → that watch page (falls back to channel/match when it ends). Not-live → dropped.
+[streams]
+enabled = true
+ttl_seconds = 720        # 300–3600; errors back off ttl·2ⁿ up to 6 h
+rotate_seconds = 1800    # rotation among ISS / NASA Live / pad cams when nothing is launching
+pad_window_hours = 24    # pad cams take over while a launch at a matching pad is this close
+entries = [
+  { id = "nasa-iss", kind = "iss", provider = "NASA", channel = "@NASA", match = "International Space Station" },
+  { id = "sen-iss-4k", kind = "iss", provider = "Sen", channel = "@sen", match = "24/7" },
+  { id = "nasa-live", kind = "nasa_live", provider = "NASA", channel = "@NASA", match = "NASA Live" },
+  { id = "nsf-starbase", kind = "pad_cam", provider = "NASASpaceflight", channel = "@NASASpaceflight", match = "Starbase Live", pads = ["Starbase", "Boca Chica"] },
+  { id = "nsf-space-coast", kind = "pad_cam", provider = "NASASpaceflight", channel = "@NASASpaceflight", match = "Space Coast Live", pads = ["Cape Canaveral", "Kennedy"] },
+  { id = "labpadre-starbase", kind = "pad_cam", provider = "LabPadre", channel = "@LabPadre", match = "Starbase Live 24/7", pads = ["Starbase", "Boca Chica"] },
+  { id = "labpadre-cape", kind = "pad_cam", provider = "LabPadre", channel = "@LabPadre", match = "Cape Cam", pads = ["Cape Canaveral", "Kennedy"] },
+]
+
+# Optional: otherwise HA home time zone, then system TZ, then UTC.
+[weatherkit]
+# All four plus WEATHERKIT_KEY_FILE are required for Apple nowcast.
+team_id = ""
+key_id = ""
+service_id = ""
+country_code = ""

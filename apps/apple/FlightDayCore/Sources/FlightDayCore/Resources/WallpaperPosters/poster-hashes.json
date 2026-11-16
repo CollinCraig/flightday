@@ -1,0 +1,22 @@
+{
+  "wallpaper-sky.webp": {
+    "bytes": 4820,
+    "sha256": "15d6f29c62a6c9924d47b2c0a4115f261ce55a727ece9d0e1bbd1d4a1bd51c58"
+  },
+  "wallpaper-stars.webp": {
+    "bytes": 8680,
+    "sha256": "bcf461d30d301d83ada6ca11597e91f1e7e698382e9e58531858f68c8ab25f43"
+  },
+  "wallpaper-earth.webp": {
+    "bytes": 10216,
+    "sha256": "6d3527bc22e8b4908960c7aa3671c550986403351e11585d5efb8a1c0ac8960e"
+  },
+  "wallpaper-weather.webp": {
+    "bytes": 5432,
+    "sha256": "10b793ec9088a0284b02d11443a7b8172dea265af54c0ad2887399cb5a8c6e6e"
+  },
+  "wallpaper-night.webp": {
+    "bytes": 4762,
+    "sha256": "e62a8656409dda53628c8f754860f7f95bd667cac668326a53c144ffdbbdaacf"
+  }
+}

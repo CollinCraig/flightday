@@ -1,0 +1,828 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flightday.app/contracts/roles.v1.schema.json",
+  "title": "Flight Day house config v1 (roles)",
+  "description": "The house configuration the Flight Day integration stores and serves inside flightday/model. API form: every key is present; an unset single role is null and an unset list role is []. Semantics, validation rules beyond this schema, and the suggestion engine: design/ROLES.md (FE-D1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "home",
+    "people",
+    "rooms",
+    "roles",
+    "screens",
+    "modules",
+    "countdowns"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "home": {
+      "$ref": "#/$defs/home"
+    },
+    "people": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/person"
+      }
+    },
+    "rooms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/room"
+      }
+    },
+    "roles": {
+      "$ref": "#/$defs/roles"
+    },
+    "screens": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/screen"
+      }
+    },
+    "modules": {
+      "$ref": "#/$defs/modules"
+    },
+    "countdowns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/countdown"
+      }
+    }
+  },
+  "$defs": {
+    "area_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "area_id_or_null": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "entity_id": {
+      "type": "string",
+      "pattern": "^[a-z_]+\\.[a-z0-9_]+$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,31}$"
+    },
+    "screen_id": {
+      "type": "string",
+      "pattern": "^scr_[a-z0-9]{4,12}$"
+    },
+    "media_player_or_null": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^media_player\\.[a-z0-9_]+$"
+    },
+    "media_player": {
+      "type": "string",
+      "pattern": "^media_player\\.[a-z0-9_]+$"
+    },
+    "light_or_switch": {
+      "type": "string",
+      "pattern": "^(light|switch)\\.[a-z0-9_]+$"
+    },
+    "light": {
+      "type": "string",
+      "pattern": "^light\\.[a-z0-9_]+$"
+    },
+    "switch": {
+      "type": "string",
+      "pattern": "^switch\\.[a-z0-9_]+$"
+    },
+    "climate_or_null": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^climate\\.[a-z0-9_]+$"
+    },
+    "sensor": {
+      "type": "string",
+      "pattern": "^sensor\\.[a-z0-9_]+$"
+    },
+    "sensor_or_null": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^sensor\\.[a-z0-9_]+$"
+    },
+    "calendar": {
+      "type": "string",
+      "pattern": "^calendar\\.[a-z0-9_]+$"
+    },
+    "due_source": {
+      "type": "string",
+      "pattern": "^(calendar|todo)\\.[a-z0-9_]+$"
+    },
+    "vacuum_or_null": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^vacuum\\.[a-z0-9_]+$"
+    },
+    "image_or_null": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^image\\.[a-z0-9_]+$"
+    },
+    "camera": {
+      "type": "string",
+      "pattern": "^camera\\.[a-z0-9_]+$"
+    },
+    "remote_or_null": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^remote\\.[a-z0-9_]+$"
+    },
+    "doorbell_or_null": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(event|binary_sensor|camera)\\.[a-z0-9_]+$"
+    },
+    "alarm_panel_or_null": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^alarm_control_panel\\.[a-z0-9_]+$"
+    },
+    "ai_task_or_null": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^ai_task\\.[a-z0-9_]+$"
+    },
+    "weather_source": {
+      "type": "string",
+      "pattern": "^(weather\\.[a-z0-9_]+|open_meteo)$"
+    },
+    "home": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "zone"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Shown in onboarding and Settings. Default: HA location_name."
+        },
+        "zone": {
+          "type": "string",
+          "pattern": "^zone\\.[a-z0-9_]+$",
+          "description": "Location for weather, sun, visible launches. Default zone.home."
+        }
+      }
+    },
+    "person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "person",
+        "notify",
+        "wakes",
+        "legacy_key",
+        "private_sources",
+        "builder_desk"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug",
+          "description": "Stable wire key used in crew selects and events. Never shown."
+        },
+        "person": {
+          "type": "string",
+          "pattern": "^person\\.[a-z0-9_]+$"
+        },
+        "notify": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^notify\\.[a-z0-9_]+$",
+          "description": "Optional notify service for this person's phone (HA Companion)."
+        },
+        "wakes": {
+          "type": "boolean",
+          "description": "Included in 'everyone' launches."
+        },
+        "legacy_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "wake v2 crew key, legacy house import only, for the legacy event mirror.",
+          "pattern": "^[a-z][a-z0-9_]{0,31}$"
+        },
+        "private_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/due_source"
+          },
+          "uniqueItems": true,
+          "description": "Calendars/lists that are this person's; hidden from an alarm briefing whose crew excludes them."
+        },
+        "builder_desk": {
+          "type": "boolean",
+          "description": "Builder desk and AI briefing lines belong to this person (shown on quiet launches only when they are in the crew)."
+        }
+      }
+    },
+    "room": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "area",
+        "kind"
+      ],
+      "properties": {
+        "area": {
+          "$ref": "#/$defs/area_id"
+        },
+        "kind": {
+          "enum": [
+            "bedroom",
+            "kids",
+            "guest",
+            "living",
+            "kitchen",
+            "dining",
+            "office",
+            "bathroom",
+            "hallway",
+            "garage",
+            "outdoor",
+            "other"
+          ]
+        }
+      }
+    },
+    "tv": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "media_player",
+        "remote",
+        "streamer",
+        "area",
+        "extras"
+      ],
+      "properties": {
+        "media_player": {
+          "$ref": "#/$defs/media_player"
+        },
+        "remote": {
+          "$ref": "#/$defs/remote_or_null"
+        },
+        "streamer": {
+          "$ref": "#/$defs/media_player_or_null",
+          "description": "Apple TV / Google TV box on the same set, for handoff."
+        },
+        "area": {
+          "$ref": "#/$defs/area_id_or_null"
+        },
+        "extras": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "bravia_picture_off",
+              "bring_to_front"
+            ]
+          }
+        },
+        "picture_commands": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "on",
+            "off"
+          ],
+          "properties": {
+            "on": {
+              "type": "string",
+              "pattern": "^rest_command\\.[a-z0-9_]+$"
+            },
+            "off": {
+              "type": "string",
+              "pattern": "^rest_command\\.[a-z0-9_]+$"
+            }
+          },
+          "description": "Optional house adapter (legacy house, G8): HA rest_command entities that turn Bravia Picture on and off at the v2 call points. When set, the Bravia adapter calls these instead of its own pre-shared-key REST calls (HA-API-V3 §9.10). Not suggested by the engine; set by the importer or an admin."
+        }
+      }
+    },
+    "camera_slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity",
+        "slot",
+        "last_event",
+        "battery"
+      ],
+      "properties": {
+        "entity": {
+          "$ref": "#/$defs/camera"
+        },
+        "slot": {
+          "enum": [
+            "front",
+            "drive",
+            "yard",
+            "indoor",
+            "other"
+          ]
+        },
+        "last_event": {
+          "$ref": "#/$defs/image_or_null"
+        },
+        "battery": {
+          "type": "boolean",
+          "description": "Battery camera: live view only on tap, 60 s."
+        }
+      }
+    },
+    "room_sensor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "temperature",
+        "humidity",
+        "area",
+        "weight"
+      ],
+      "properties": {
+        "temperature": {
+          "$ref": "#/$defs/sensor"
+        },
+        "humidity": {
+          "$ref": "#/$defs/sensor_or_null"
+        },
+        "area": {
+          "$ref": "#/$defs/area_id"
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        }
+      }
+    },
+    "goodnight_off": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lights",
+        "switches",
+        "media",
+        "except"
+      ],
+      "properties": {
+        "lights": {
+          "oneOf": [
+            {
+              "enum": [
+                "all",
+                "none"
+              ]
+            },
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/light"
+              }
+            }
+          ]
+        },
+        "switches": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/switch"
+          }
+        },
+        "media": {
+          "oneOf": [
+            {
+              "enum": [
+                "all",
+                "none"
+              ]
+            },
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/media_player"
+              }
+            }
+          ]
+        },
+        "except": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/entity_id"
+          },
+          "description": "Never touched by Goodnight (fridge plug, aquarium, network gear)."
+        }
+      }
+    },
+    "roles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bedroom",
+        "sleep_speaker",
+        "alarm_speaker",
+        "sleep_sound_on",
+        "wake_lights",
+        "ring_lights",
+        "goodnight_off",
+        "thermostat",
+        "thermostat_sensor",
+        "indoor_temperature",
+        "weather",
+        "weather_feels_like",
+        "agenda_calendars",
+        "wake_rule_calendars",
+        "wake_rule_due",
+        "due",
+        "vacuum",
+        "vacuum_map",
+        "cameras",
+        "doorbell",
+        "security",
+        "tvs",
+        "ai",
+        "hidden"
+      ],
+      "properties": {
+        "bedroom": {
+          "$ref": "#/$defs/area_id_or_null",
+          "description": "The bedroom that wakes with Flight Day."
+        },
+        "sleep_speaker": {
+          "$ref": "#/$defs/media_player_or_null",
+          "description": "Speaker whose volume Flight Day owns at night and during the alarm."
+        },
+        "alarm_speaker": {
+          "$ref": "#/$defs/media_player_or_null",
+          "description": "null = same as sleep_speaker."
+        },
+        "sleep_sound_on": {
+          "type": "string",
+          "pattern": "^(screens|speaker|off|screen:scr_[a-z0-9]{4,12})$",
+          "description": "Who produces alarm and sleep audio. screens (default without a speaker): each alarm screen plays alarm audio itself; the sleep sound plays on bedroom-area alarm screens, else on the screen that started Goodnight. speaker: the integration plays on sleep_speaker / alarm_speaker. screen:<id>: that screen only (its audio may route to sleep_speaker, e.g. a TV with a soundbar). off: no sound."
+        },
+        "wake_lights": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/light_or_switch"
+          },
+          "description": "Ramp to 100 % warmest across the countdown."
+        },
+        "ring_lights": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/light_or_switch"
+          },
+          "description": "On at liftoff and at I'm up, off on Snooze/Scrub; full launches only."
+        },
+        "goodnight_off": {
+          "$ref": "#/$defs/goodnight_off"
+        },
+        "thermostat": {
+          "$ref": "#/$defs/climate_or_null"
+        },
+        "thermostat_sensor": {
+          "$ref": "#/$defs/sensor_or_null",
+          "description": "Fallback current temperature when the climate entity reports none."
+        },
+        "indoor_temperature": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/room_sensor"
+          }
+        },
+        "weather": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/weather_source"
+          },
+          "contains": {
+            "const": "open_meteo"
+          },
+          "description": "In order of preference, per section. open_meteo is built in and always last."
+        },
+        "weather_feels_like": {
+          "$ref": "#/$defs/sensor_or_null"
+        },
+        "agenda_calendars": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/calendar"
+          }
+        },
+        "wake_rule_calendars": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/calendar"
+          }
+        },
+        "wake_rule_due": {
+          "type": "boolean",
+          "description": "Items in `due` due before 12:00 can set the must-be-up-by deadline."
+        },
+        "due": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/due_source"
+          }
+        },
+        "vacuum": {
+          "$ref": "#/$defs/vacuum_or_null"
+        },
+        "vacuum_map": {
+          "$ref": "#/$defs/image_or_null"
+        },
+        "cameras": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/camera_slot"
+          }
+        },
+        "doorbell": {
+          "$ref": "#/$defs/doorbell_or_null"
+        },
+        "security": {
+          "$ref": "#/$defs/alarm_panel_or_null"
+        },
+        "tvs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tv"
+          }
+        },
+        "ai": {
+          "$ref": "#/$defs/ai_task_or_null"
+        },
+        "hidden": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/entity_id"
+          },
+          "description": "Never listed by Flight Day (lights tile, speakers, scenes)."
+        }
+      }
+    },
+    "screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "platform",
+        "area",
+        "tv",
+        "night",
+        "alarm",
+        "control",
+        "wakes_person",
+        "legacy_id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/screen_id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "kind": {
+          "enum": [
+            "panel",
+            "tv",
+            "tablet",
+            "phone",
+            "computer",
+            "watch",
+            "browser"
+          ]
+        },
+        "platform": {
+          "enum": [
+            "android",
+            "android_tv",
+            "ios",
+            "ipados",
+            "macos",
+            "tvos",
+            "watchos",
+            "web"
+          ]
+        },
+        "area": {
+          "$ref": "#/$defs/area_id_or_null"
+        },
+        "tv": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^media_player\\.[a-z0-9_]+$",
+          "description": "The TV this screen runs on (a tvs[].media_player), for room scope and bring-to-front. Set at approval; null for panels, tablets, phones, computers."
+        },
+        "night": {
+          "enum": [
+            "dark",
+            "dim",
+            "stay_on"
+          ]
+        },
+        "alarm": {
+          "type": "boolean",
+          "description": "Joins launches (shows the countdown and liftoff)."
+        },
+        "control": {
+          "enum": [
+            "none",
+            "room",
+            "house"
+          ],
+          "description": "Paired screens are read-only HA users; house control goes through flightday/control under this policy (HA-API-V3 §1.4). Ignored for clients signed in as a person."
+        },
+        "wakes_person": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "description": "Phone/watch: this device wakes that person on quiet launches."
+        },
+        "legacy_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "wake v2 device id, legacy house import only.",
+          "pattern": "^[a-z0-9-]{1,40}$"
+        }
+      }
+    },
+    "modules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "launch_alarm",
+        "goodnight",
+        "comfort_schedule",
+        "smart_comfort",
+        "space",
+        "cameras",
+        "vacuum",
+        "countdowns",
+        "builder_desk",
+        "ai_brief",
+        "flight_plan",
+        "weather",
+        "room_sensors",
+        "house_check",
+        "morrowdock"
+      ],
+      "properties": {
+        "launch_alarm": {
+          "type": "boolean"
+        },
+        "goodnight": {
+          "type": "boolean"
+        },
+        "comfort_schedule": {
+          "type": "boolean"
+        },
+        "smart_comfort": {
+          "type": "boolean",
+          "description": "Labs."
+        },
+        "space": {
+          "type": "boolean"
+        },
+        "cameras": {
+          "type": "boolean"
+        },
+        "vacuum": {
+          "type": "boolean"
+        },
+        "countdowns": {
+          "type": "boolean"
+        },
+        "builder_desk": {
+          "type": "boolean"
+        },
+        "ai_brief": {
+          "type": "boolean"
+        },
+        "flight_plan": {
+          "type": "boolean"
+        },
+        "weather": {
+          "type": "boolean",
+          "description": "Weather sources (the `weather` role order)."
+        },
+        "room_sensors": {
+          "type": "boolean",
+          "description": "Room readings (Telemetry) from `indoor_temperature`."
+        },
+        "house_check": {
+          "type": "boolean",
+          "description": "House check: what needs attention (checks), with an optional AI summary."
+        },
+        "morrowdock": {
+          "type": "boolean",
+          "description": "Continue training: Morrowdock deep link on Apple devices where the app is installed."
+        }
+      },
+      "description": "Shown to people as Integrations (Settings → Integrations). Built-in integrations are fixed keys; third-party integrations use x_<id> keys (INTEGRATIONS.md). Wire name stays `modules`.",
+      "patternProperties": {
+        "^x_[a-z0-9_]{1,40}$": {
+          "type": "boolean",
+          "description": "A registered third-party integration (INTEGRATIONS.md §4)."
+        }
+      }
+    },
+    "countdown": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "date",
+        "show"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^cd_[a-z0-9]{4,12}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Shown as '<title> in N days'."
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "show": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "briefing",
+              "night",
+              "home"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

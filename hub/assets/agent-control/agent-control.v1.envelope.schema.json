@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flightday.app/contracts/agent-control.v1.envelope.schema.json",
+  "title": "Flight Day agent control v1: envelope",
+  "description": "\u00a79.4 relay-owned envelope; runtime verifies JCS SHA-256, matching body id and receipt validity. Agents cannot supply envelope identity.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "product": {
+      "const": "flightday"
+    },
+    "type": {
+      "const": "flightday.action-request/v1"
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "grantFamily": {
+          "type": "string",
+          "minLength": 36,
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "description": "Relay grant family id; identical to whoami grantId and device/revoke grantId."
+        },
+        "grantExpiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$",
+          "description": "Relay-set RFC 3339 UTC expiry, consent +30 days. Absolute grant deadline; refresh rotation never extends it. No idle expiry."
+        }
+      },
+      "required": [
+        "clientId",
+        "grantFamily",
+        "grantExpiresAt"
+      ]
+    },
+    "receivedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Lowercase hex SHA-256 over the RFC 8785 JCS bytes of body."
+    },
+    "body": {
+      "$ref": "agent-control.v1.action-request.schema.json"
+    }
+  },
+  "required": [
+    "id",
+    "product",
+    "type",
+    "agent",
+    "receivedAt",
+    "sha256",
+    "body"
+  ]
+}

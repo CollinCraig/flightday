@@ -1,0 +1,2655 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flightday.app/contracts/agent-control.v1.action-result.schema.json",
+  "title": "Flight Day agent control v1: action-result",
+  "description": "\u00a74.2 result; latest seq wins, \u22644 KiB. Confirm expiry equals request expiry. Optional kid and sig must appear together. Ed25519 signature covers JCS with sig removed and kid retained.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "flightday.action-result/v1"
+        },
+        "requestId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "const": "received"
+        },
+        "code": {
+          "enum": [
+            "ok",
+            "noop",
+            "unknown_action",
+            "invalid",
+            "unknown_target",
+            "never_tier",
+            "policy_denied",
+            "off_sacred",
+            "manual_hold",
+            "fresh_air_open",
+            "quiet_hours",
+            "launch_active",
+            "too_early",
+            "recent_manual",
+            "state_changed",
+            "rate_limited",
+            "quota_exceeded",
+            "expired",
+            "id_conflict",
+            "nonce_reused",
+            "agents_off",
+            "agent_disabled",
+            "paused",
+            "confirm_denied",
+            "confirm_expired",
+            "undo_unavailable",
+            "ha_unavailable",
+            "stale_state"
+          ]
+        },
+        "tier": {
+          "enum": [
+            "low",
+            "medium",
+            "never"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "decidedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "confirm": {
+          "type": "null"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "from": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              },
+              "to": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              }
+            },
+            "required": [
+              "target",
+              "from",
+              "to"
+            ]
+          }
+        },
+        "undo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "until": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "available",
+            "until"
+          ]
+        },
+        "confirmedBy": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hourLeft": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "dayLeft": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "hourLeft",
+            "dayLeft"
+          ]
+        },
+        "sig": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$"
+        },
+        "retryAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "kid": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+        }
+      },
+      "required": [
+        "schema",
+        "requestId",
+        "seq",
+        "status",
+        "code",
+        "tier",
+        "message",
+        "decidedAt",
+        "confirm",
+        "changes",
+        "undo",
+        "confirmedBy",
+        "budget"
+      ],
+      "dependentRequired": {
+        "sig": [
+          "kid"
+        ],
+        "kid": [
+          "sig"
+        ]
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "flightday.action-result/v1"
+        },
+        "requestId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "const": "pending_confirm"
+        },
+        "code": {
+          "enum": [
+            "ok",
+            "noop",
+            "unknown_action",
+            "invalid",
+            "unknown_target",
+            "never_tier",
+            "policy_denied",
+            "off_sacred",
+            "manual_hold",
+            "fresh_air_open",
+            "quiet_hours",
+            "launch_active",
+            "too_early",
+            "recent_manual",
+            "state_changed",
+            "rate_limited",
+            "quota_exceeded",
+            "expired",
+            "id_conflict",
+            "nonce_reused",
+            "agents_off",
+            "agent_disabled",
+            "paused",
+            "confirm_denied",
+            "confirm_expired",
+            "undo_unavailable",
+            "ha_unavailable",
+            "stale_state"
+          ]
+        },
+        "tier": {
+          "const": "medium"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "decidedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "confirm": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "expiresAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "surfaces": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "panel",
+                  "apps"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 2,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "expiresAt",
+            "surfaces"
+          ]
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "from": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              },
+              "to": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              }
+            },
+            "required": [
+              "target",
+              "from",
+              "to"
+            ]
+          }
+        },
+        "undo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "until": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "available",
+            "until"
+          ]
+        },
+        "confirmedBy": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hourLeft": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "dayLeft": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "hourLeft",
+            "dayLeft"
+          ]
+        },
+        "sig": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$"
+        },
+        "retryAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "kid": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+        }
+      },
+      "required": [
+        "schema",
+        "requestId",
+        "seq",
+        "status",
+        "code",
+        "tier",
+        "message",
+        "decidedAt",
+        "confirm",
+        "changes",
+        "undo",
+        "confirmedBy",
+        "budget"
+      ],
+      "dependentRequired": {
+        "sig": [
+          "kid"
+        ],
+        "kid": [
+          "sig"
+        ]
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "flightday.action-result/v1"
+        },
+        "requestId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "const": "done"
+        },
+        "code": {
+          "enum": [
+            "ok",
+            "noop",
+            "unknown_action",
+            "invalid",
+            "unknown_target",
+            "never_tier",
+            "policy_denied",
+            "off_sacred",
+            "manual_hold",
+            "fresh_air_open",
+            "quiet_hours",
+            "launch_active",
+            "too_early",
+            "recent_manual",
+            "state_changed",
+            "rate_limited",
+            "quota_exceeded",
+            "expired",
+            "id_conflict",
+            "nonce_reused",
+            "agents_off",
+            "agent_disabled",
+            "paused",
+            "confirm_denied",
+            "confirm_expired",
+            "undo_unavailable",
+            "ha_unavailable",
+            "stale_state"
+          ]
+        },
+        "tier": {
+          "enum": [
+            "low",
+            "medium",
+            "never"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "decidedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "confirm": {
+          "type": "null"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "from": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              },
+              "to": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              }
+            },
+            "required": [
+              "target",
+              "from",
+              "to"
+            ]
+          }
+        },
+        "undo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "until": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "available",
+            "until"
+          ]
+        },
+        "confirmedBy": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hourLeft": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "dayLeft": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "hourLeft",
+            "dayLeft"
+          ]
+        },
+        "sig": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$"
+        },
+        "retryAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "kid": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+        }
+      },
+      "required": [
+        "schema",
+        "requestId",
+        "seq",
+        "status",
+        "code",
+        "tier",
+        "message",
+        "decidedAt",
+        "confirm",
+        "changes",
+        "undo",
+        "confirmedBy",
+        "budget"
+      ],
+      "dependentRequired": {
+        "sig": [
+          "kid"
+        ],
+        "kid": [
+          "sig"
+        ]
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "flightday.action-result/v1"
+        },
+        "requestId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "const": "noop"
+        },
+        "code": {
+          "enum": [
+            "ok",
+            "noop",
+            "unknown_action",
+            "invalid",
+            "unknown_target",
+            "never_tier",
+            "policy_denied",
+            "off_sacred",
+            "manual_hold",
+            "fresh_air_open",
+            "quiet_hours",
+            "launch_active",
+            "too_early",
+            "recent_manual",
+            "state_changed",
+            "rate_limited",
+            "quota_exceeded",
+            "expired",
+            "id_conflict",
+            "nonce_reused",
+            "agents_off",
+            "agent_disabled",
+            "paused",
+            "confirm_denied",
+            "confirm_expired",
+            "undo_unavailable",
+            "ha_unavailable",
+            "stale_state"
+          ]
+        },
+        "tier": {
+          "enum": [
+            "low",
+            "medium",
+            "never"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "decidedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "confirm": {
+          "type": "null"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "from": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              },
+              "to": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              }
+            },
+            "required": [
+              "target",
+              "from",
+              "to"
+            ]
+          }
+        },
+        "undo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "until": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "available",
+            "until"
+          ]
+        },
+        "confirmedBy": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hourLeft": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "dayLeft": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "hourLeft",
+            "dayLeft"
+          ]
+        },
+        "sig": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$"
+        },
+        "retryAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "kid": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+        }
+      },
+      "required": [
+        "schema",
+        "requestId",
+        "seq",
+        "status",
+        "code",
+        "tier",
+        "message",
+        "decidedAt",
+        "confirm",
+        "changes",
+        "undo",
+        "confirmedBy",
+        "budget"
+      ],
+      "dependentRequired": {
+        "sig": [
+          "kid"
+        ],
+        "kid": [
+          "sig"
+        ]
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "flightday.action-result/v1"
+        },
+        "requestId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "const": "denied"
+        },
+        "code": {
+          "enum": [
+            "ok",
+            "noop",
+            "unknown_action",
+            "invalid",
+            "unknown_target",
+            "never_tier",
+            "policy_denied",
+            "off_sacred",
+            "manual_hold",
+            "fresh_air_open",
+            "quiet_hours",
+            "launch_active",
+            "too_early",
+            "recent_manual",
+            "state_changed",
+            "rate_limited",
+            "quota_exceeded",
+            "expired",
+            "id_conflict",
+            "nonce_reused",
+            "agents_off",
+            "agent_disabled",
+            "paused",
+            "confirm_denied",
+            "confirm_expired",
+            "undo_unavailable",
+            "ha_unavailable",
+            "stale_state"
+          ]
+        },
+        "tier": {
+          "enum": [
+            "low",
+            "medium",
+            "never"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "decidedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "confirm": {
+          "type": "null"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "from": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              },
+              "to": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              }
+            },
+            "required": [
+              "target",
+              "from",
+              "to"
+            ]
+          }
+        },
+        "undo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "until": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "available",
+            "until"
+          ]
+        },
+        "confirmedBy": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hourLeft": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "dayLeft": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "hourLeft",
+            "dayLeft"
+          ]
+        },
+        "sig": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$"
+        },
+        "retryAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "kid": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+        }
+      },
+      "required": [
+        "schema",
+        "requestId",
+        "seq",
+        "status",
+        "code",
+        "tier",
+        "message",
+        "decidedAt",
+        "confirm",
+        "changes",
+        "undo",
+        "confirmedBy",
+        "budget"
+      ],
+      "dependentRequired": {
+        "sig": [
+          "kid"
+        ],
+        "kid": [
+          "sig"
+        ]
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "flightday.action-result/v1"
+        },
+        "requestId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "const": "rejected"
+        },
+        "code": {
+          "enum": [
+            "ok",
+            "noop",
+            "unknown_action",
+            "invalid",
+            "unknown_target",
+            "never_tier",
+            "policy_denied",
+            "off_sacred",
+            "manual_hold",
+            "fresh_air_open",
+            "quiet_hours",
+            "launch_active",
+            "too_early",
+            "recent_manual",
+            "state_changed",
+            "rate_limited",
+            "quota_exceeded",
+            "expired",
+            "id_conflict",
+            "nonce_reused",
+            "agents_off",
+            "agent_disabled",
+            "paused",
+            "confirm_denied",
+            "confirm_expired",
+            "undo_unavailable",
+            "ha_unavailable",
+            "stale_state"
+          ]
+        },
+        "tier": {
+          "enum": [
+            "low",
+            "medium",
+            "never"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "decidedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "confirm": {
+          "type": "null"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "from": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              },
+              "to": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              }
+            },
+            "required": [
+              "target",
+              "from",
+              "to"
+            ]
+          }
+        },
+        "undo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "until": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "available",
+            "until"
+          ]
+        },
+        "confirmedBy": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hourLeft": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "dayLeft": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "hourLeft",
+            "dayLeft"
+          ]
+        },
+        "sig": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$"
+        },
+        "retryAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "kid": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+        }
+      },
+      "required": [
+        "schema",
+        "requestId",
+        "seq",
+        "status",
+        "code",
+        "tier",
+        "message",
+        "decidedAt",
+        "confirm",
+        "changes",
+        "undo",
+        "confirmedBy",
+        "budget"
+      ],
+      "dependentRequired": {
+        "sig": [
+          "kid"
+        ],
+        "kid": [
+          "sig"
+        ]
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "flightday.action-result/v1"
+        },
+        "requestId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "const": "expired"
+        },
+        "code": {
+          "enum": [
+            "ok",
+            "noop",
+            "unknown_action",
+            "invalid",
+            "unknown_target",
+            "never_tier",
+            "policy_denied",
+            "off_sacred",
+            "manual_hold",
+            "fresh_air_open",
+            "quiet_hours",
+            "launch_active",
+            "too_early",
+            "recent_manual",
+            "state_changed",
+            "rate_limited",
+            "quota_exceeded",
+            "expired",
+            "id_conflict",
+            "nonce_reused",
+            "agents_off",
+            "agent_disabled",
+            "paused",
+            "confirm_denied",
+            "confirm_expired",
+            "undo_unavailable",
+            "ha_unavailable",
+            "stale_state"
+          ]
+        },
+        "tier": {
+          "enum": [
+            "low",
+            "medium",
+            "never"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "decidedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "confirm": {
+          "type": "null"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "from": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              },
+              "to": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              }
+            },
+            "required": [
+              "target",
+              "from",
+              "to"
+            ]
+          }
+        },
+        "undo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "until": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "available",
+            "until"
+          ]
+        },
+        "confirmedBy": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hourLeft": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "dayLeft": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "hourLeft",
+            "dayLeft"
+          ]
+        },
+        "sig": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$"
+        },
+        "retryAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "kid": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+        }
+      },
+      "required": [
+        "schema",
+        "requestId",
+        "seq",
+        "status",
+        "code",
+        "tier",
+        "message",
+        "decidedAt",
+        "confirm",
+        "changes",
+        "undo",
+        "confirmedBy",
+        "budget"
+      ],
+      "dependentRequired": {
+        "sig": [
+          "kid"
+        ],
+        "kid": [
+          "sig"
+        ]
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "flightday.action-result/v1"
+        },
+        "requestId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "const": "failed"
+        },
+        "code": {
+          "enum": [
+            "ok",
+            "noop",
+            "unknown_action",
+            "invalid",
+            "unknown_target",
+            "never_tier",
+            "policy_denied",
+            "off_sacred",
+            "manual_hold",
+            "fresh_air_open",
+            "quiet_hours",
+            "launch_active",
+            "too_early",
+            "recent_manual",
+            "state_changed",
+            "rate_limited",
+            "quota_exceeded",
+            "expired",
+            "id_conflict",
+            "nonce_reused",
+            "agents_off",
+            "agent_disabled",
+            "paused",
+            "confirm_denied",
+            "confirm_expired",
+            "undo_unavailable",
+            "ha_unavailable",
+            "stale_state"
+          ]
+        },
+        "tier": {
+          "enum": [
+            "low",
+            "medium",
+            "never"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "decidedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "confirm": {
+          "type": "null"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "from": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              },
+              "to": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              }
+            },
+            "required": [
+              "target",
+              "from",
+              "to"
+            ]
+          }
+        },
+        "undo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "until": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "available",
+            "until"
+          ]
+        },
+        "confirmedBy": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hourLeft": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "dayLeft": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "hourLeft",
+            "dayLeft"
+          ]
+        },
+        "sig": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$"
+        },
+        "retryAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "kid": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+        }
+      },
+      "required": [
+        "schema",
+        "requestId",
+        "seq",
+        "status",
+        "code",
+        "tier",
+        "message",
+        "decidedAt",
+        "confirm",
+        "changes",
+        "undo",
+        "confirmedBy",
+        "budget"
+      ],
+      "dependentRequired": {
+        "sig": [
+          "kid"
+        ],
+        "kid": [
+          "sig"
+        ]
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "flightday.action-result/v1"
+        },
+        "requestId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "const": "undone"
+        },
+        "code": {
+          "enum": [
+            "ok",
+            "noop",
+            "unknown_action",
+            "invalid",
+            "unknown_target",
+            "never_tier",
+            "policy_denied",
+            "off_sacred",
+            "manual_hold",
+            "fresh_air_open",
+            "quiet_hours",
+            "launch_active",
+            "too_early",
+            "recent_manual",
+            "state_changed",
+            "rate_limited",
+            "quota_exceeded",
+            "expired",
+            "id_conflict",
+            "nonce_reused",
+            "agents_off",
+            "agent_disabled",
+            "paused",
+            "confirm_denied",
+            "confirm_expired",
+            "undo_unavailable",
+            "ha_unavailable",
+            "stale_state"
+          ]
+        },
+        "tier": {
+          "enum": [
+            "low",
+            "medium",
+            "never"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "decidedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "confirm": {
+          "type": "null"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "from": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              },
+              "to": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "brightness_pct": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "mode": {
+                    "enum": [
+                      "heat",
+                      "cool",
+                      "off"
+                    ]
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "time": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "docked",
+                      "idle",
+                      "cleaning",
+                      "paused",
+                      "returning"
+                    ]
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": []
+              }
+            },
+            "required": [
+              "target",
+              "from",
+              "to"
+            ]
+          }
+        },
+        "undo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "until": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "available",
+            "until"
+          ]
+        },
+        "confirmedBy": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hourLeft": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "dayLeft": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "hourLeft",
+            "dayLeft"
+          ]
+        },
+        "sig": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$"
+        },
+        "retryAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "kid": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+        }
+      },
+      "required": [
+        "schema",
+        "requestId",
+        "seq",
+        "status",
+        "code",
+        "tier",
+        "message",
+        "decidedAt",
+        "confirm",
+        "changes",
+        "undo",
+        "confirmedBy",
+        "budget"
+      ],
+      "dependentRequired": {
+        "sig": [
+          "kid"
+        ],
+        "kid": [
+          "sig"
+        ]
+      }
+    }
+  ]
+}
