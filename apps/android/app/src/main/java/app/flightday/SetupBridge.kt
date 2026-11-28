@@ -29,7 +29,7 @@ class SetupBridge(private val activity: WallActivity, private val web: WebView) 
             val args = request.optJSONObject("args") ?: JSONObject()
             when (request.optString("method")) {
                 "haHttp" -> worker.execute { try {
-                    val url=args.getString("url");require(HaUrlPolicy.permits(url))
+                    val url=args.getString("url");require(HaUrlPolicy.permitsConfiguredOrigin(url))
                     val c=java.net.URL(url).openConnection() as java.net.HttpURLConnection
                     c.instanceFollowRedirects=false;c.connectTimeout=10000;c.readTimeout=10000
                     c.requestMethod=args.optString("method","GET")

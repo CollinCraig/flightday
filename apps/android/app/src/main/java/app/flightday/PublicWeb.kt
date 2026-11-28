@@ -68,7 +68,7 @@ object WallWeb {
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                 val u = request.url
                 if(u.scheme == "http") {
-                    if(!HaUrlPolicy.permits(u.toString()) || request.method!="GET") return denied()
+                    if(!HaUrlPolicy.permitsConfiguredOrigin(u.toString()) || request.method!="GET") return denied()
                     return try {
                         val c=java.net.URL(u.toString()).openConnection() as java.net.HttpURLConnection
                         c.instanceFollowRedirects=false;c.connectTimeout=8000;c.readTimeout=15000
@@ -92,7 +92,7 @@ object WallWeb {
             // The dashboard never navigates anywhere.
             // the dashboard page itself never navigates away; embedded players (webcasts) may load in frames
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
-                (request.url.scheme == "http" && !HaUrlPolicy.permits(request.url.toString())) || request.isForMainFrame && request.url.host != HOST
+                (request.url.scheme == "http" && !HaUrlPolicy.permitsConfiguredOrigin(request.url.toString())) || request.isForMainFrame && request.url.host != HOST
         }
         web.webChromeClient = object : WebChromeClient() {
             // WebView's stock poster is a large grey play glyph; a connecting stream shows nothing instead

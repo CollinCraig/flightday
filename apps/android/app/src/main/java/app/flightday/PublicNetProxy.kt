@@ -40,11 +40,11 @@ class NetProxy(private val ctx: Context) {
             }
             val u = uri.getQueryParameter("u") ?: return error(400, "Bad Request")
             val target = URL(u)
+            targetRejection(uri.path, target)?.let { return error(it, "Forbidden") }
             when (uri.path) {
                 // live pictures from the LAN (Home Assistant camera frames, album art): no cache, images only.
                 // The page is https, HA is plain http; this keeps them same-origin instead of mixed content.
                 "/net/pass" -> {
-                    if (!lanHost(target) && !publicHost(target)) return error(403, "Forbidden")
                     val c = open(target, "image/*")
                     c.readTimeout = 15000
                     if (c.responseCode != 200) return error(404, "Not Found")
@@ -53,11 +53,9 @@ class NetProxy(private val ctx: Context) {
                     WebResourceResponse(type, null, 200, "OK", mapOf("Cache-Control" to "no-store"), c.inputStream)
                 }
                 "/net/json" -> {
-                    if (!allowedJson(target)) return error(403, "Forbidden")
                     json(target, (uri.getQueryParameter("ttl")?.toLongOrNull() ?: 900L).coerceIn(5L, 7 * 86400L))
                 }
                 "/net/img" -> {
-                    if (!allowedImage(target)) return error(403, "Forbidden")
                     image(target, (uri.getQueryParameter("w")?.toIntOrNull() ?: 1920).coerceIn(32, 3840))
                 }
                 else -> error(404, "Not Found")
@@ -70,21 +68,25 @@ class NetProxy(private val ctx: Context) {
 
     // ---- policy -----------------------------------------------------------------
 
-    private val publicHosts = listOf(
-        "nasa.gov", "thespacedevs.com", "digitaloceanspaces.com",
-        "wheretheiss.at", "spaceflightnewsapi.net", "open-meteo.com", "weather.gov",
-    )
+    companion object {
+        private val publicHosts = listOf(
+            "nasa.gov", "thespacedevs.com", "digitaloceanspaces.com",
+            "wheretheiss.at", "spaceflightnewsapi.net", "open-meteo.com", "weather.gov",
+        )
 
-    private fun publicHost(u: URL) =
-        u.protocol == "https" && publicHosts.any { u.host == it || u.host.endsWith(".$it") }
+        private fun publicHost(u: URL) =
+            u.protocol == "https" && publicHosts.any { u.host == it || u.host.endsWith(".$it") }
 
-    /** LAN targets (Home Assistant, the usage.json share) may be plain http. */
-    private fun lanHost(u: URL): Boolean {
-        return HaUrlPolicy.permits(u.toString()) && (u.protocol == "http" || u.protocol == "https")
+        private fun lanHost(u: URL) = HaUrlPolicy.permitsConfiguredOrigin(u.toString())
+
+        internal fun allowsTarget(u: URL) = lanHost(u) ||
+            (publicHost(u) && runCatching { HaUrlPolicy.validate(u.toString()) }.isSuccess)
+
+        internal fun targetRejection(path: String?, target: URL): Int? = when (path) {
+            "/net/pass", "/net/json", "/net/img" -> if (allowsTarget(target)) null else 403
+            else -> null
+        }
     }
-
-    private fun allowedJson(u: URL) = publicHost(u) || lanHost(u)
-    private fun allowedImage(u: URL) = publicHost(u) || lanHost(u)   // wallhub serves its cached launch / background images
 
     // ---- json -------------------------------------------------------------------
 
@@ -189,7 +191,7 @@ class NetProxy(private val ctx: Context) {
     // ---- helpers ----------------------------------------------------------------
 
     private fun open(u: URL, accept: String): HttpURLConnection {
-        require(HaUrlPolicy.permits(u.toString())) { HaUrlPolicy.MESSAGE }
+        require(allowsTarget(u)) { HaUrlPolicy.MESSAGE }
         val c = u.openConnection() as HttpURLConnection
         c.connectTimeout = 8000
         c.readTimeout = 20000

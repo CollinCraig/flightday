@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.media.*
 import android.os.IBinder
+import java.net.URL
 import org.json.JSONObject
 
 /** Public-only foreground playback. Alarm focus belongs to the service, not individual voices. */
@@ -77,7 +78,8 @@ class NightAudioService : Service() {
         fallback?.stop(); fallback = null; focus?.let { audio.abandonAudioFocusRequest(it) }; focus = null; isAlarm = false; NightAudio.alarmUsage(false); super.onDestroy()
     }
     companion object {
-        private fun valid(url: String) = url.startsWith("asset:///web/audio/") || url.startsWith("https://")
+        internal fun valid(url: String) = url.startsWith("asset:///web/audio/") ||
+            runCatching { NetProxy.allowsTarget(URL(url)) }.getOrDefault(false)
         fun command(context: Context, command: String, args: JSONObject) {
             if (command == "state") return
             if (command in listOf("play", "shot") && !valid(args.optString("url"))) return

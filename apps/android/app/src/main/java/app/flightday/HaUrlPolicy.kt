@@ -16,6 +16,10 @@ object HaUrlPolicy {
         val u=validate(value)
         return "${u.scheme}://${u.host}:${if(u.port<0) if(u.scheme=="http")80 else 443 else u.port}"
     }
+    fun permitsConfiguredOrigin(value: String): Boolean {
+        val home = configured ?: return false
+        return runCatching { origin(home).equals(origin(value), ignoreCase = true) }.getOrDefault(false)
+    }
     fun permits(value: String): Boolean = runCatching {
         val u=validate(value)
         u.scheme=="https" || configured?.let { origin(it)==origin(value) }==true
