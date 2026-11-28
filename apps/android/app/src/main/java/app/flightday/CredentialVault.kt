@@ -26,12 +26,16 @@ class CredentialVault(private val context: Context) {
     }
     @Synchronized fun save(value: JSONObject) {
         require(value.getString("token").isNotBlank())
-        val uri = android.net.Uri.parse(value.getString("url"))
-        require(uri.scheme in listOf("http", "https") && !uri.host.isNullOrBlank() && uri.userInfo == null)
+        HaUrlPolicy.validate(value.getString("url"))
         val cipher = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, key()); updateAAD(context.packageName.toByteArray()) }
         val blob = JSONObject().put("iv", Base64.encodeToString(cipher.iv, Base64.NO_WRAP))
             .put("data", Base64.encodeToString(cipher.doFinal(value.toString().toByteArray(Charsets.UTF_8)), Base64.NO_WRAP))
         check(prefs.edit().putString("v1", blob.toString()).commit())
+        HaUrlPolicy.configured=value.getString("url")
+    }
+    @Synchronized fun clear() {
+        check(prefs.edit().remove("v1").commit())
+        HaUrlPolicy.configured = null
     }
     @Synchronized fun load(): JSONObject? {
         val stored = prefs.getString("v1", null) ?: return null
@@ -41,6 +45,6 @@ class CredentialVault(private val context: Context) {
             updateAAD(context.packageName.toByteArray())
         }
         // Corrupt or invalidated credentials fail closed; never silently overwrite them.
-        return JSONObject(String(cipher.doFinal(Base64.decode(blob.getString("data"), Base64.NO_WRAP)), Charsets.UTF_8))
+        return JSONObject(String(cipher.doFinal(Base64.decode(blob.getString("data"), Base64.NO_WRAP)), Charsets.UTF_8)).also { HaUrlPolicy.validate(it.getString("url")); HaUrlPolicy.configured=it.getString("url") }
     }
 }

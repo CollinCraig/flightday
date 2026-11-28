@@ -62,7 +62,7 @@ public actor NetCache {
                 return Entry(data: try await DemoHouse.transport.cachedPayload(key), fetchedAt: at, stale: true)
             }
             let host = url.host ?? ""
-            let allowed = ["ll.thespacedevs.com", "api.spaceflightnewsapi.net", "api.wheretheiss.at", "api.nasa.gov", "images-assets.nasa.gov", "images-api.nasa.gov"]
+            var allowed = ["ll.thespacedevs.com", "api.spaceflightnewsapi.net", "api.wheretheiss.at", "images-assets.nasa.gov", "images-api.nasa.gov"]
             guard url.scheme == "https", allowed.contains(host) else { throw NetError.offline("Only public space feeds are available in demo") }
             if host == "ll.thespacedevs.com", let cached = cached(key), cached.age < max(ttl, 900) { return cached }
             if host == "ll.thespacedevs.com", !reserveDemoLaunchLibrary() { if let cached = cached(key) { return cached }; throw NetError.rateLimited }

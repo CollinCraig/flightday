@@ -234,7 +234,6 @@ struct HousePage: View {
                 Text("The house isn't connected yet").ofont(.body, .medium).foregroundStyle(t.fg)
             } else {
                 HStack {
-                    Text("\(model.home.lightsOn) of \(model.home.lights.count) on").ofont(.secondary).foregroundStyle(t.fg)
                     Spacer()
                     Button { Task { await model.home.setAllLights(on: false) } } label: { Text("All off").ofont(.chip, .semibold).padding(.horizontal, 9).padding(.vertical, 5) }.buttonStyle(OButtonStyle())
                 }

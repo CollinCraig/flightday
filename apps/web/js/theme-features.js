@@ -9,7 +9,7 @@ function eligible(x){return !x.person&&x.priority==='normal'&&Array.isArray(x.sh
 function observe(){const rows=O.data?.state?.lines;if(!Array.isArray(rows)){stop();return;}const current=new Set(rows.map(x=>JSON.stringify([x.id,x.text,x.at])));if(seen&&rows.some(x=>!seen.has(JSON.stringify([x.id,x.text,x.at]))&&eligible(x)))play();seen=current;if(!allowed())stop();}
 function anniversaryHtml(){if(sleeping()||!O.model?.config?.modules?.space)return '';const d=O.now(),e=days[String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')];if(!e)return '';return '<p class="on-this-day">On this day in '+e.year+': '+O.esc(e.event)+'<small> · <a href="'+O.esc(e.source_url)+'" target="_blank" rel="noopener">Source: '+O.esc(e.source)+'</a></small></p>';}
 O.themeFeatures={allowed,observe,anniversaryHtml,stop,eligible};
-fetch('fixtures/on-this-day.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{days=data;O.views?.update('launches');}).catch(()=>{});
+if(!window.FlightDayPublicAssets)fetch('fixtures/on-this-day.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{days=data;O.views?.update('launches');}).catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 O.data?.on(observe);
 })();

@@ -56,10 +56,11 @@ object NightAudio {
     @Volatile private var bedUrl: String? = null
     var onEvent: ((String, String) -> Unit)? = null
     var onIdle: (() -> Unit)? = null
+    var onAlarmError: (() -> Unit)? = null
 
     private fun newVoice(ctx: Context, url: String, startEnv: Float): Voice {
         val p = ExoPlayer.Builder(ctx).build()
-        p.setAudioAttributes(if(alarmMode) AudioAttributes.Builder().setUsage(C.USAGE_ALARM).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build() else attrs, true)
+        p.setAudioAttributes(if(alarmMode) AudioAttributes.Builder().setUsage(C.USAGE_ALARM).setContentType(C.AUDIO_CONTENT_TYPE_SONIFICATION).build() else attrs, if(alarmMode) AlarmDeliveryPolicy.automaticFocus else true)
         p.setWakeMode(C.WAKE_MODE_NETWORK)
         p.setMediaItem(MediaItem.fromUri(Uri.parse(url)))
         val v = Voice(p, url)
@@ -70,6 +71,7 @@ object NightAudio {
                 lastError = error.errorCodeName
                 Log.w(TAG, "night audio playback failed")
                 onEvent?.invoke("audio-error", JSONObject().put("url", url).put("error", lastError).toString())
+                if (alarmMode) onAlarmError?.invoke()
                 release(v)
                 if (bed === v) { bed = null; bedUrl = null }
             }
@@ -155,7 +157,8 @@ object NightAudio {
             bed = v; bedUrl = url
         } catch (e: Exception) {
             lastError = "Audio unavailable"; bed = null; bedUrl = null
-            Log.w(TAG, "night audio could not start $url: ${e.message}")
+            Log.w(TAG, "night audio could not start")
+            if (alarmMode) onAlarmError?.invoke()
         }
         tick()
     }

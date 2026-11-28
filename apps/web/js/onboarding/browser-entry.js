@@ -1,9 +1,3 @@
-/* First script: remove OAuth callback material before loading the application. Memory only. */
-(function(){
- 'use strict';
- if(!/^\/flightday\/(?:index\.html)?$/.test(location.pathname)||window.OmarchyNative||window.FlightDaySetup)return;
- const url=new URL(location.href);
- if(!['code','state','error'].some(key=>url.searchParams.has(key)))return;
- window.FlightDayBrowserEntry={callbackHref:url.href};
- history.replaceState(null,'',url.origin+'/flightday/');
-})();
+/* Standalone delivery entry. No account or house configuration. */
+
+(function(){const origins=new Set(["https://api.open-meteo.com","https://geocoding-api.open-meteo.com","https://ll.thespacedevs.com","https://lldev.thespacedevs.com","https://api.spaceflightnewsapi.net","https://api.wheretheiss.at","https://api.nasa.gov"]),nativeFetch=window.fetch.bind(window);window.fetch=function(input,options){const u=new URL(typeof input==='string'||input instanceof URL?input:input.url,location.href);if(u.origin===location.origin&&!/^\/(api|auth|net)\//.test(u.pathname)||origins.has(u.origin))return nativeFetch(input,options);return Promise.reject(new Error('This connection is unavailable in the web app'));};window.WebSocket=class{constructor(){throw new Error('Home Assistant integration is coming soon');}};})();

@@ -49,12 +49,12 @@
   if(!dialog)return;
   dialog.classList.toggle('night',night());
   let controls='';
-  if(phase==='choose')controls=button('15','+15')+button('30','+30')+button('60','+60')+button('pick','Pick a time',!next())+button('cancel',"Cancel today's wake");
+  if(phase==='choose')controls=button('keep',next()?'Keep '+clock(next().at):'Keep current wake')+button('15','+15')+button('30','+30')+button('60','+60')+button('pick','Pick a time',!next())+button('cancel',"Cancel today's wake");
   if(phase==='pick')controls='<p>'+esc(O.time.text(picked))+'</p>'+(bounds()?'<p>From '+esc(clock(bounds().earliest))+' to '+esc(clock(bounds().latest))+(bounds().up_by?' · Up by '+esc(clock(bounds().up_by)):'')+'</p>':'')+button('hour-down','Hour −')+button('hour-up','Hour +')+button('minute-down','Minute −')+button('minute-up','Minute +')+button('time','Check this time',!!pickerError());
   if(phase==='confirm')controls=button('confirm',choice.kind==='cancel'?'Confirm cancel today':'Confirm');
   if(phase==='force')controls=button('force','Move anyway');
   dialog.innerHTML='<div class="wake-delay-card"><h2 id="wakeDelayTitle">Delay wake</h2><p role="status" aria-live="polite">'+esc(pending?'Checking with the house…':message||'Choose how much longer to sleep.')+'</p><div class="wake-delay-actions">'+controls+button('close',['done','denied'].includes(phase)?'Done':'Back')+'</div></div>';
-  dialog.querySelectorAll('button').forEach(b=>b.disabled=b.disabled||pending||(Date.now()<rateUntil&&b.dataset.wakeDelay!=='close'));
+  dialog.querySelectorAll('button').forEach(b=>b.disabled=b.disabled||pending||(Date.now()<rateUntil&&!['close','keep'].includes(b.dataset.wakeDelay)));
   dialog.querySelector('button:not(:disabled)')?.focus();
  }
  function close(){if(pending)return;generation++;dialog?.remove();dialog=null;restore?.focus();}
@@ -99,7 +99,7 @@
  }
  function act(id){
   if(pending)return;
-  if(id==='close')return close();
+  if(id==='close'||id==='keep')return close();
   if(Date.now()<rateUntil||phase==='denied')return;
   if(id==='time'&&pickerError()){message=pickerError();return render();}
   if(['15','30','60','cancel','time'].includes(id)){choice={kind:id==='cancel'?'cancel':'delay',args:id==='cancel'?{scope:'today'}:id==='time'?{at:picked}:{minutes:+id}};return request(true);}

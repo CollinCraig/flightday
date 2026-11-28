@@ -15,7 +15,7 @@
     return {parts,epoch,date,local,iso,day};
   }
   class Engine {
-    constructor(raw,{now=Date.now(),scenario='clear',mode='panel',explicitNow=false,assetBase='https://demo.invalid/fixtures/demo-house/'}={}){
+    constructor(raw,{now=Date.now(),scenario='clear',mode='panel',explicitNow=false,assetBase='https://demo.invalid/demo-house/'}={}){
       raw=clone(raw);if(!raw.model?.entity_info||typeof raw.model.entity_info!=='object'||Array.isArray(raw.model.entity_info))throw Error('Demo fixture requires entity_info');this.raw=raw;this.scenario=raw.scenarios[scenario]?scenario:raw.manifest.default_scenario;this.sc=raw.scenarios[this.scenario];if(this.sc.config_override){raw.model.config.roles=clone(this.sc.config_override.roles);raw.model.config.modules=clone(this.sc.config_override.modules);raw.model.lists={lights:[],scenes:[],speakers:[],tvs:[]};}
       this.clock=clock(raw.ha.config.time_zone);this.base=now;
       this.assetBase=assetBase;if(this.sc.clock&&!explicitNow){const [h,m]=this.sc.clock.split(':').map(Number);this.base=this.clock.day(now,0,h,m);}

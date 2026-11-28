@@ -89,12 +89,7 @@ struct DashboardRoot: View {
             SheetContent(sheet: sheet).environment(router).omarchy(theme).frame(minWidth: 760, idealWidth: 980, minHeight: 600, idealHeight: 700)
         }
         #endif
-        .alert("Apply new connection settings?", isPresented: Binding(get: { model.pendingConfig != nil }, set: { if !$0 { model.pendingConfig = nil } })) {
-            Button("Apply") { if let c = model.pendingConfig { model.update(config: c) }; model.pendingConfig = nil }
-            Button("Cancel", role: .cancel) { model.pendingConfig = nil }
-        } message: {
-            Text("A link wants to change the Home Assistant address or token saved on this device.")
-        }
+        .connectionLinkConfirmation(model)
         .agentProduction(
             night: !night.isAwake || router.workspace == .night || router.sheet == .goodnight || router.sheet == .sequence || router.ambient,
             bedroom: model.screen.wakeRoom == "bedroom" || RolesStore.current.isBedroomScreen(model.screen.wakeScreenID),

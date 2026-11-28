@@ -54,6 +54,7 @@ public actor ImageLoader {
         switch b.source {
         case .bundled(let name): await bundled(maxPixel <= 700 ? name + "-small" : name, maxPixel: maxPixel)
         case .remote(let url): await image(url, maxPixel: maxPixel)
+        case .themeColour: nil
         }
     }
 
@@ -124,6 +125,60 @@ public struct AgencyBadge: View {
 
 // MARK: - Backdrop
 
+/// The picture a backdrop view has on screen.
+public struct BackdropShown: Sendable {
+    public let backdrop: Backdrop
+    public let image: DecodedImage
+}
+
+/// What a backdrop view shows and credits. Pure, so tests can pin it without a UI.
+@MainActor public enum BackdropDisplay {
+    /// One fetch for `requested`, never a second one and never another picture. When it fails the view keeps what it
+    /// already shows: on a cold start that is the theme colour. The picture is fetched again the next time the view asks
+    /// for it (a later rotation or launch). `Backdrop.themeColour` shows the colour without fetching.
+    public static func load(_ requested: Backdrop, showing: BackdropShown?, fetch: (Backdrop) async -> DecodedImage?) async -> BackdropShown? {
+        if case .themeColour = requested.source { return nil }
+        guard let image = await fetch(requested) else { return showing }
+        return BackdropShown(backdrop: requested, image: image)
+    }
+
+    /// The credit for the picture actually on screen; empty while the theme colour shows.
+    public static func credit(_ shown: BackdropShown?) -> String {
+        shown.map { "\($0.backdrop.title) — \($0.backdrop.credit)" } ?? ""
+    }
+}
+
+/// The picture a backdrop view is showing and the credit line under it. The credit changes only once a picture is fully
+/// on screen: during a crossfade the outgoing picture's credit stays, and a picture-to-colour change clears the credit only
+/// after the picture has faded out. Pure, so tests can pin it without a UI.
+@MainActor public struct BackdropCreditLine {
+    public struct Fade: Sendable, Equatable {
+        public let id: Int
+        public let seconds: Double
+    }
+    /// The picture fading in or on screen; nil while the theme colour shows.
+    public private(set) var shown: BackdropShown?
+    /// The credit of the picture fully on screen.
+    public private(set) var credit = ""
+    private var fades = 0
+
+    public init() {}
+
+    /// Starts showing `next` (nil: the theme colour). Returns the crossfade to run, or nil when nothing changes.
+    public mutating func begin(_ next: BackdropShown?) -> Fade? {
+        guard next?.backdrop.id != shown?.backdrop.id else { return nil }
+        let seconds = shown == nil ? 0.4 : 1.2
+        shown = next
+        fades += 1
+        return Fade(id: fades, seconds: seconds)
+    }
+
+    /// Crossfade `id` has ended. Only the latest crossfade moves the credit, to the picture now fully on screen.
+    public mutating func finish(_ id: Int) {
+        if id == fades { credit = BackdropDisplay.credit(shown) }
+    }
+}
+
 /// Living background. Operational workspaces show the photo at ~28% over the canvas; only ambient and launch-watch go full-bleed.
 public struct BackdropView: View {
     let backdrop: Backdrop
@@ -131,21 +186,23 @@ public struct BackdropView: View {
     var maxPixel: Int
     /// "Animated" ambient: a very slow drift of the picture (off with Reduce Motion).
     var drift: Bool
+    /// Receives the credit for the picture actually on screen (empty while the theme colour shows).
+    var credit: Binding<String>?
 
     @Environment(\.theme) private var t
     @Environment(\.calm) private var reduceMotion
-    @State private var shown: (id: String, image: DecodedImage)?
+    @State private var line = BackdropCreditLine()
     @State private var drifted = false
 
-    public init(_ backdrop: Backdrop, fullBleed: Bool = false, maxPixel: Int = 1920, drift: Bool = false) {
-        self.backdrop = backdrop; self.fullBleed = fullBleed; self.maxPixel = maxPixel; self.drift = drift
+    public init(_ backdrop: Backdrop, fullBleed: Bool = false, maxPixel: Int = 1920, drift: Bool = false, credit: Binding<String>? = nil) {
+        self.backdrop = backdrop; self.fullBleed = fullBleed; self.maxPixel = maxPixel; self.drift = drift; self.credit = credit
     }
 
     public var body: some View {
         GeometryReader { geo in
             ZStack {
                 t.bg4
-                if let shown {
+                if let shown = line.shown {
                     Image(decorative: shown.image.cg, scale: 1)
                         .resizable()
                         .aspectRatio(contentMode: .fill)
@@ -153,12 +210,12 @@ public struct BackdropView: View {
                         .scaleEffect(drift && fullBleed && !reduceMotion ? (drifted ? 1.07 : 1.0) : 1.0)
                         .clipped()
                         .opacity(fullBleed ? 1 : 0.28)
-                        .id(shown.id)
+                        .id(shown.backdrop.id)
                         .transition(.opacity)
                 }
                 if fullBleed {
                     // Dedicated scrim so text never sits on a bright plume; scales with how bright the picture is.
-                    let k = 0.75 + (shown?.image.luminance ?? 0.3) * 0.7
+                    let k = 0.75 + (line.shown?.image.luminance ?? 0.3) * 0.7
                     LinearGradient(stops: [
                         .init(color: t.bg4.opacity(min(0.9, 0.62 * k)), location: 0),
                         .init(color: t.bg4.opacity(min(0.6, 0.22 * k)), location: 0.4),
@@ -171,10 +228,20 @@ public struct BackdropView: View {
         }
         .ignoresSafeArea()
         .task(id: backdrop.id) {
-            var img = await ImageLoader.shared.backdrop(backdrop, maxPixel: maxPixel)
-            if img == nil, shown == nil { img = await ImageLoader.shared.backdrop(.liftoff, maxPixel: maxPixel) }
-            guard let img else { return }
-            withAnimation(.easeInOut(duration: shown == nil ? 0.4 : 1.2)) { shown = (backdrop.id, img) }
+            credit?.wrappedValue = line.credit
+            let next = await BackdropDisplay.load(backdrop, showing: line.shown) { await ImageLoader.shared.backdrop($0, maxPixel: maxPixel) }
+            guard !Task.isCancelled else { return }
+            var updated = line
+            guard let fade = updated.begin(next) else { return }
+            withAnimation(.easeInOut(duration: fade.seconds)) { line = updated }
+            // The credit follows once the crossfade has ended. This wait is not tied to the view's task, so a backdrop
+            // change mid-fade cannot strand the credit; a later crossfade supersedes it.
+            let report = credit
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(fade.seconds))
+                line.finish(fade.id)
+                report?.wrappedValue = line.credit
+            }
         }
         .onAppear { withAnimation(.easeInOut(duration: 70).repeatForever(autoreverses: true)) { drifted = true } }
         .accessibilityHidden(true)

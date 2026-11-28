@@ -241,6 +241,11 @@ public struct HouseRoomBoard: View {
                         }
                     }
                 }
+                #if os(iOS)
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 240 : 160), alignment: .leading)], alignment: .leading, spacing: 10) {
+                    boardActions
+                }.accessibilityIdentifier("house-action-rail")
+                #else
                 HStack {
                     if quiet { Text("Climate · " + climateSummary(model.home.entities[role: RolesStore.current.roles.thermostat])).ofont(.body).foregroundStyle(ink) }
                     else { detailButton("Cabin climate", "climate") }
@@ -254,6 +259,7 @@ public struct HouseRoomBoard: View {
                 #if !os(tvOS)
                 if !model.home.scenes.isEmpty { detailButton("Scenes", "scenes") }
                 if model.home.nowPlaying != nil && !quiet { detailButton("Now playing", "controls") }
+                #endif
                 #endif
                 if projection.rooms.isEmpty { LightsTile(limit: Int.max); MediaGroups() }
             }.padding(.bottom, 20).foregroundStyle(ink)
@@ -291,6 +297,14 @@ public struct HouseRoomBoard: View {
             if !Task.isCancelled { focusedRoom = first }
         }
         #endif
+    }
+    @ViewBuilder private var boardActions: some View {
+        if quiet { Text("Climate · " + climateSummary(model.home.entities[role: RolesStore.current.roles.thermostat])).ofont(.body).foregroundStyle(ink) }
+        else { detailButton("Cabin climate", "climate") }
+        detailButton("Cameras", "cameras")
+        detailButton("All controls", "controls")
+        if !model.home.scenes.isEmpty { detailButton("Scenes", "scenes") }
+        if model.home.nowPlaying != nil && !quiet { detailButton("Now playing", "controls") }
     }
     private func detailButton(_ title: String, _ id: String) -> some View {
         Button(title) { selected = id }.ofont(.body).buttonStyle(OButtonStyle(padded: true))
@@ -334,7 +348,7 @@ public struct HouseRoomBoard: View {
     private func roomCard(_ room: HouseRooms.Room) -> some View {
         VStack(alignment: .leading, spacing: 6 * u) {
             HStack { Text(room.name).ofont(.body, .semibold).lineLimit(2); Spacer(); if room.outdoor { Text("Outdoor").ofont(.secondary) } }
-            ForEach(Array(room.readings.enumerated()), id: \.offset) { _, reading in
+            ForEach(Array(room.boardReadings.enumerated()), id: \.offset) { _, reading in
                 if let id = reading.temperature, let e = model.home.entities[id], !e.isUnavailable,
                    let value = reading.atThermostat ? e["current_temperature"].double : Double(e.state) {
                     Text("\(Int(value.rounded()))°" + (reading.humidity.flatMap { model.home.entities[$0] }.flatMap { Double($0.state) }.map { " · \(Int($0))%" } ?? "") + (reading.atThermostat ? " · at thermostat" : "")).ofont(.body, .bold)
@@ -347,8 +361,8 @@ public struct HouseRoomBoard: View {
                     .ofont(.secondary).padding(6).foregroundStyle(d.on && !quiet ? t.onLit : ink)
                     .background(d.on && !quiet ? t.lit : Color.clear, in: RoundedRectangle(cornerRadius: 6))
             } }
-            ForEach(room.cardDevices.prefix(television ? 0 : 2)) { d in Text(d.shortName + " · " + (d.state ?? "Unavailable")).ofont(.secondary).lineLimit(2) }
-            let more = room.overflow + (television ? room.cardDevices.count + max(0, room.cardLights.count - 2) : 0)
+            ForEach(room.boardDevices.prefix(television ? 0 : 2)) { d in Text(d.shortName + " · " + (d.state ?? "Unavailable")).ofont(.secondary).lineLimit(2) }
+            let more = max(0, room.lights.count - (television ? 2 : 3)) + max(0, room.boardDevices.count - (television ? 0 : 2))
             if more > 0 { Text("+ \(more) more ›").ofont(.secondary) }
         }.foregroundStyle(ink).frame(maxWidth: .infinity, minHeight: wide ? (television ? 240 : 210) : 0, alignment: .topLeading).padding(television ? 10 : 14 * u)
             .background {

@@ -297,85 +297,13 @@ public struct NowPlayingTile: View {
 
 // MARK: - AI usage
 
-#if FLIGHTDAY_HOUSE
-public struct UsageTile: View {
-    @Environment(AppModel.self) private var model
-    @Environment(\.theme) private var t
-    @Environment(\.uiScale) private var u
-    public init() {}
-
-    public var body: some View {
-        Tile("Plan limits") {
-            if let g = model.usage?.generated { Text(Fmt.ago(g)).ofont(.eyebrow).foregroundStyle(Date.now.timeIntervalSince(g) > 900 ? t.yel : t.mut) }
-            if model.usage?.mock == true { Chip("sample data", color: t.org) }
-        } content: {
-            if let report = model.usage, !report.allHosts.isEmpty {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 10 * u) {
-                        ForEach(report.allHosts) { host in
-                            Text(host.host.uppercased()).ofont(.eyebrow, .medium).tracking(1.5 * u).foregroundStyle(t.mut)
-                            ForEach(host.providers) { p in UsageProviderRow(p) }
-                            let running = (host.threads ?? []).filter { $0.status == "running" }
-                            if !running.isEmpty {
-                                ForEach(running.prefix(4)) { th in
-                                    HStack(spacing: 6 * u) {
-                                        Circle().fill(t.grn).frame(width: 6 * u, height: 6 * u)
-                                        Text(th.title).ofont(.chip).foregroundStyle(t.fg).lineLimit(1)
-                                        Spacer()
-                                        if let d = th.durationS { Text("\(d / 60)m").ofont(.eyebrow, .regular, mono: true).foregroundStyle(t.mut) }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                .scrollIndicators(.hidden)
-            } else {
-                Standby("gauge.with.dots.needle.33percent", "No usage report yet", model.usageError ?? "")
-            }
-        }
-    }
-}
-#else
 public struct UsageTile: View { public init() {}
     public var body: some View { EmptyView() }
 }
-#endif
 
-#if FLIGHTDAY_HOUSE
-public struct UsageProviderRow: View {
-    let p: UsageProvider
-    @Environment(\.theme) private var t
-    @Environment(\.uiScale) private var u
-    public init(_ p: UsageProvider) { self.p = p }
-    public var body: some View {
-        VStack(alignment: .leading, spacing: 4 * u) {
-            HStack {
-                Text(p.label ?? p.id.capitalized).ofont(.secondary, .bold).foregroundStyle(t.fg2)
-                if p.limits?.limitHit == true { Chip("limit hit", color: t.red, dot: true) }
-                if p.limits?.estimated == true { Text("est.").ofont(.eyebrow).foregroundStyle(t.mut) }
-                Spacer()
-                Text("\(Fmt.tokens(p.tokensToday)) tok · $\(String(format: "%.2f", p.costToday))").ofont(.eyebrow, .regular, mono: true).foregroundStyle(t.fg)
-            }
-            if let w = p.limits?.fiveHour { window("5h", w) }
-            if let w = p.limits?.weekly { window("wk", w) }
-        }
-        .accessibilityElement(children: .combine)
-    }
-    private func window(_ label: String, _ w: UsageWindow) -> some View {
-        HStack(spacing: 7 * u) {
-            Text(label).ofont(.eyebrow, .regular, mono: true).foregroundStyle(t.mut).frame(width: 18 * u, alignment: .leading)
-            Meter(w.usedPct / 100)
-            Text("\(Int(w.usedPct))%").ofont(.eyebrow, .regular, mono: true).foregroundStyle(t.fg).frame(width: 34 * u, alignment: .trailing)
-            if let r = w.resets, r > .now { Text("↻ \(Countdown.compact(to: r))").ofont(.eyebrow).foregroundStyle(t.mut).frame(width: 52 * u, alignment: .trailing) }
-        }
-    }
-}
-#else
 public struct UsageProviderRow: View { public init() {}
     public var body: some View { EmptyView() }
 }
-#endif
 
 // MARK: - Cameras
 

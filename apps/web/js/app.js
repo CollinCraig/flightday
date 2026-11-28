@@ -42,7 +42,7 @@
     const wx = w ? OW.views.wxIcon(w) : null;
     const gauges = u ? u.providers.filter((p) => p.fiveHour || p.weekly || p.limitHit).map((p) => {
       const l = OW.usage.level(p);
-      return '<span class="ug t-' + p.tone + ' l-' + l.level + '" title="' + esc(p.label) + '"><b>' + esc(p.label) + ' ' + Math.round(l.pct) + '%</b><i class="meter"><i style="width:' + OW.clamp(l.pct, 3, 100) + '%"></i></i></span>';
+      return '<span class="ug usage-gauge t-' + p.tone + ' l-' + l.level + '" title="' + esc(p.label) + '"><b>' + esc(p.label) + ' ' + Math.round(l.pct) + '%</b><i class="meter"><i style="width:' + OW.clamp(l.pct, 3, 100) + '%"></i></i></span>';
     }).join('') : '';
     const next = OW.space.launches.find((l) => l.net > OW.nowMs() && l.precise);
     $('barRight').innerHTML =
@@ -516,7 +516,7 @@
     // a low rumble that swells under the morning bed, never a blast
     OW.host.log('alarm liftoff go '+new Date(W.now()).toISOString()+' target '+new Date(A.seq.t0).toISOString());
     if(A.alarm) A.alarm.state='ringing'; renderAlarmBar(true);
-    A.seq.after = setTimeout(() => wakeUp(), 9000);
+    A.seq.after = setTimeout(() => wakeUp(), 0);
   }
   function endSequence(keep) {
     if (!A.seq) return;
@@ -620,23 +620,26 @@
         '<div class="b2-wxnow">' + icon(OW.views.wxIcon(w)) + '<b>' + w.temp + '°</b><div><strong>' + esc(OW.time.inline(w.summary || w.text)) + '</strong><span>' + esc(w.text) + (w.feels != null ? ' · ' + esc(OW.weatherSource.feel(w)) : '') + (OW.weatherSource.range(w) ? ' · '+esc(OW.weatherSource.range(w)) : '') + '</span><span class="wx-source">'+esc(OW.weatherSource.credit(w))+'</span></div>' +
           (w.sunrise ? '<div class="b2-sun"><span>' + icon('sunrise') + fmt.hm(w.sunrise) + '</span><span>' + icon('moon') + fmt.hm(w.sunset) + '</span></div>' : '') + '</div>' +
         (w.alert ? '<div class="b2-alert sev-' + esc(String(w.alert.severity).toLowerCase()) + '">' + icon('bolt') + '<b>' + esc(w.alert.event) + '</b><span>' + esc(w.alert.headline) + '</span></div>' : '') +
+        (w.alertsUnavailable ? '<p>Weather alerts temporarily unavailable.</p>' : '') +
         (w.hours && w.hours.length ? OW.views.weatherHours(w, 12) : '') + (OW.smartComfort?.briefing()?'<p class="brief-comfort">'+esc(OW.smartComfort.briefing())+'</p>':'') + houseLine + OW.weatherLink.button('brief-accuweather') + '</section>' : (OW.smartComfort?.briefing()||houseLine?'<section class="b2-card scroll b2-wx" data-focus data-scroll-focus data-fid="brief-wx" aria-label="Weather"><p class="brief-comfort">'+esc(OW.smartComfort?.briefing()||'')+'</p>'+houseLine+'</section>':'');
     // --- today: where to be, and what is due
     const endTomorrow = new Date(OW.now().getFullYear(), OW.now().getMonth(), OW.now().getDate() + 2).getTime();
     const day = OW.agendaDay(a), todays = day.events.filter((e) => e.end > now&&!OW.model.privateSource(e.calendar,A.briefAlarm?A.alarm?.crew:null)), due = OW.views.dueList(3).filter((d) => d.at < endTomorrow&&!OW.model.privateSource(d.calendar,A.briefAlarm?A.alarm?.crew:null));
     const evRow = (e) => '<div class="b2-row"><em class="mono">' + (e.allDay ? 'all day' : fmt.hm(e.start)) + '</em><div><b>' + esc(OW.views.eventName(e)) + '</b>' + (e.where ? '<span>' + esc(e.where) + '</span>' : '') + '</div></div>';
     const today = '<section class="b2-card scroll b2-today" data-focus data-scroll-focus data-fid="brief-today" aria-label="Calendar and due next"><h3>' + day.label + '</h3>' + OW.time.countdownHtml('briefing') + (OW.integrations?.linesHtml('briefing')||'') + (OW.integrations?.briefing()||'') + (OW.agents?.briefingHtml()||'') +
-      (s.calendar && s.calendar.available ? (todays.length ? todays.slice(0, 4).map(evRow).join('') + (todays.length > 4 ? '<div class="b2-more">+ ' + (todays.length - 4) + ' more</div>' : '') : '<div class="b2-none">Nothing scheduled</div>') : '<div class="b2-none">Add a calendar in Settings → Integrations</div>') +
+      (s.calendar && s.calendar.available ? (todays.length ? todays.slice(0, 4).map(evRow).join('') + (todays.length > 4 ? '<div class="b2-more">+ ' + (todays.length - 4) + ' more</div>' : '') : '<div class="b2-none">Nothing scheduled</div>') : '<div class="b2-none">Calendars come with the Android or iPhone app.</div>') +
       (A.sleepPeople.length ? '<h3 class="sub">Last night</h3>' + A.sleepPeople.map((p) => '<div class="b2-row"><em>' + esc(p.name) + '</em><div><b class="mono">' + hm(p.asleep) + '</b><span>' + [p.deep ? hm(p.deep) + ' deep' : '', p.rem ? hm(p.rem) + ' REM' : '', p.bed && p.wake ? fmt.hm(p.bed) + '–' + fmt.hm(p.wake) : '', p.avg ? (p.nights || 7) + '-night average ' + hm(p.avg) : ''].filter(Boolean).join(' · ') + '</span></div></div>').join('') : '') +
       (due.length ? '<h3 class="sub">Due today &amp; tomorrow</h3>' + due.slice(0, 4).map((d) => '<div class="b2-row"><em>' + fmt.when(d.at, false) + '</em><div><b>' + esc(d.title) + '</b><span>' + (d.course ? esc(d.course) + ' · ' : '') + 'by ' + fmt.hm(d.at) + '</span></div></div>').join('') : '') + '</section>';
     // --- space: the next launch and anything notable today
-    const f = S.focus, nl = f || S.launches.find((l) => l.net > now && l.precise);
+    const f = S.focus, nl = f || S.launches.find((l) => l.net > now && l.precise) ||
+      (S.stale?.launches && S.launches.filter(l => l.precise).sort((a, b) => b.net - a.net)[0]);
     const sp = [];
-    if (nl) { const v = S.visibleFromHome(nl); sp.push('<div class="b2-row"><em>' + (/^in flight$/i.test(nl.status) ? 'in flight' : now > nl.net ? 'latest' : 'next') + '</em><div><b>' + esc(nl.rocket + ' · ' + nl.mission) + '</b><span>' + (now > nl.net ? esc(nl.statusName || nl.status) : fmt.when(nl.net) + ' · <span class="mono" data-cd="' + nl.net + '" data-cd-style="tminus"></span>') + (v ? ' · visible from home, look ' + v.compass : '') + '</span></div></div>'); }
+    if (nl) { const v = S.visibleFromHome(nl); sp.push('<div class="b2-row" data-launch-id="' + esc(nl.id) + '" data-launch-at="' + nl.net + '"><em>' + (S.stale?.launches ? 'last known' : /^in flight$/i.test(nl.status) ? 'in flight' : now > nl.net ? 'latest' : 'next') + '</em><div><b>' + esc(nl.rocket + ' · ' + nl.mission) + '</b><span>' + fmt.when(nl.net) + ' · ' + (now > nl.net ? esc(nl.statusName || nl.status) : '<span class="mono" data-cd="' + nl.net + '" data-cd-style="tminus"></span>') + (v ? ' · visible from home, look ' + v.compass : '') + '</span></div></div>'); }
     S.launches.filter((l) => nl && l.id !== nl.id && l.precise && l.net > now && l.net < now + 24 * 3600000).slice(0, 2).forEach((l) => sp.push('<div class="b2-row"><em>today</em><div><b>' + esc(l.rocket + ' · ' + l.mission) + '</b><span>' + fmt.when(l.net) + '</span></div></div>'));
     S.events.filter((e) => e.dayPrecise && e.date > now - 3600000 && e.date < now + 24 * 3600000).slice(0, 1).forEach((e) => sp.push('<div class="b2-row"><em>today</em><div><b>' + esc(e.name) + '</b><span>' + esc(e.type) + (e.precise ? ' · ' + fmt.hm(e.date) : '') + '</span></div></div>'));
     if (S.pass && S.pass.start > now && S.pass.start < now + 24 * 3600000 && S.pass.maxEl >= 30) sp.push('<div class="b2-row"><em>ISS</em><div><b>Overhead at ' + fmt.hm(S.pass.start) + '</b><span>max ' + S.pass.maxEl + '°' + (S.pass.visible ? ' · visible' : '') + '</span></div></div>');
-    const space = sp.length ? '<section class="b2-card scroll b2-space" data-focus data-scroll-focus data-fid="brief-space" aria-label="Space"><h3>Space</h3>' + sp.slice(0, 4).join('') + '</section>' : '';
+    const launchNote = !nl ? '<p data-launch-unavailable>' + (S.error?.launches ? 'Launches temporarily unavailable. We’ll try again later.' : 'Checking upcoming launches…') + '</p>' : S.stale?.launches ? '<p>last known · ' + fmt.ago(S.updated.launches) + '</p>' : '';
+    const space = '<section class="b2-card scroll b2-space" data-focus data-scroll-focus data-fid="brief-space" aria-label="Launches"><h3>Launches</h3>' + launchNote + sp.slice(0, 4).join('') + '</section>';
     // --- news: one or two general headlines (wallhub), the rest from Spaceflight News
     const gen = (B.headlines || []).slice(0, 2), spc = (S.news || []).slice(0, 3 - gen.length);
     const nRow = (n) => '<div class="b2-news-row"><b>' + esc(n.title) + '</b><span>' + esc(n.site || '') + (n.at ? ' · ' + fmt.ago(n.at) : '') + '</span></div>';
@@ -676,7 +679,7 @@
     if (alarm && (briefingDismissed(A.alarm) || briefingEnd() <= OW.wake.now())) return;
     const el = $('liftoff');
     A.briefAlarm = !!alarm;
-    if (alarm && !hadScene) { el.className = 'liftoff dawn-host'; el.innerHTML = dawnScene(); el.hidden = false; stage.classList.add('dawn-on'); paintDawn(1); $('dawn').classList.add('gone'); }
+    if (alarm && !hadScene) { el.className = 'liftoff dawn-host'; el.innerHTML = dawnScene(); const count=el.querySelector('#dwCount'); if(count && Number.isFinite(Date.parse(A.alarm?.launch_at)))count.dataset.cd=Date.parse(A.alarm.launch_at); el.hidden = false; stage.classList.add('dawn-on'); paintDawn(1); $('dawn').classList.add('gone'); }
     if (!alarm) { el.className = 'liftoff dawn-host plain'; el.innerHTML = ''; el.hidden = false; stage.classList.add('dawn-on'); }
     el.classList.add('briefing');
     const muted = $('dwMuted'); if (muted) muted.remove();
@@ -754,7 +757,7 @@
       (OW.wakeDelay?.available()?b('delay','Delay wake',false,true).replace('data-act="alarm.delay"','data-act="wake.delay.open"'):'')+b('up',"I'm up",final,!OW.wakeDelay?.available()&&(snoozed||final||!next.allowed))+b('scrub','Scrub · <small>Alarm off today</small>',true,false)+
       (d.state==='countdown'?b('advance','−1 min',false,false)+b('now','Launch now',false,false):'');
   }
-  function alarmNotes() {
+  function alarmNotes() { return '<small>Web alarms ring only while this tab or app stays open and the device stays awake. Enable sound once after opening. Use the Android or iPhone app for background alarms.</small>';
     const d = A.alarm;
     if (!alarmActive()) return '';
     const hint = OW.isTV || OW.focus.kb ? (d.state === 'countdown' ? 'Arrows move · hold OK 1.2 s = Scrub' : d.state === 'ringing' ? "Back = Snooze · hold OK = I'm up" : 'Hold Scrub to call off the morning') : 'Hold Scrub to call off the morning';
@@ -1095,7 +1098,7 @@
       (OW.integrations?group('Demo house','home',OW.integrations.demoHtml()):'') +
       group('home assistant', 'home',
         row('Data source', seg('provider', [['local', 'local only'], ['ha', 'home assistant']]), esc(ha.provider + ' · ' + (ha.detail || ''))) +
-        input('ha.url', 'Base URL', 'url', 'http://homeassistant.local:8123') + input('ha.token', 'Long-lived token', 'password', 'paste token')) +
+        input('ha.url', 'Base URL', 'url', 'http://homeassistant.local:8123') + (window.FlightDayHaURL?.enabled()&&String(OW.config.get('ha.url')||'').startsWith('http://')?'<p role="note">'+esc(window.FlightDayHaURL.note)+'</p>':'') + input('ha.token', 'Long-lived token', 'password', 'paste token')) +
       group('wallhub', 'satellite', input('wallhub.url', 'Hub URL', 'url', 'http://host:8787') + input('wallhub.token', 'Prefs token (to pin for every screen)', 'password', 'paste token') +
         '<p class="set-note">' + (OW.hub && OW.hub.enabled() ? (OW.hub.reachable() ? 'Connected' + (OW.hub.streaming ? ' · live stream' : '') + '. Featured mission, backgrounds, pins and usage come from the hub.' : 'Not reachable — using the public APIs directly.') : 'Empty = this screen talks to the public APIs itself.') + '</p>') +
       (A.developer ? group('Developer feeds', 'gauge', input('usage.url', 'Usage URL', 'url', 'Report URL')) : '') +
@@ -1144,6 +1147,7 @@
       inp.addEventListener('change', () => {
         const path = inp.dataset.cfg;
         let v = inp.value.trim();
+        if(path==='ha.url'&&v&&window.FlightDayHaURL?.enabled()){try{window.FlightDayHaURL.validate(v);}catch(e){inp.value=OW.config.get(path)||'';return toast(e.message);}}
         if (path === 'home.lat' || path === 'home.lon') { v = v === '' || isNaN(+v) ? null : OW.clamp(+v, path === 'home.lat' ? -90 : -180, path === 'home.lat' ? 90 : 180); OW.config.set('home.source', v == null ? '' : 'manual'); }
         OW.config.set(path, v);
       });
@@ -1911,7 +1915,7 @@
     setInterval(() => OW.views.refreshStale(), 60000);
     if (OW.hub) { OW.hub.on((topic) => { if (topic === 'prefs') pullPrefs(); if (topic === 'ai_brief' || topic === 'up') loadAi(true); if (topic === 'sleep' || topic === 'up') loadSleep(true); }); OW.hub.start(); setTimeout(() => loadAi(true), 6000); setTimeout(() => loadSleep(true), 7000); }
     OW.agents?.start();
-    if(OW.model.builder())OW.usage.start();
+    if(OW.model.builder()||OW.demo?.active)OW.usage.start();
     OW.space.start();
     OW.bg.start();
     bindInput();
@@ -1960,25 +1964,34 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutBlur);
     requestAnimationFrame(() => { layoutBlur(); stage.classList.remove('booting'); });
 
+    // A still stays hidden until a real bitmap has decoded, including sheets and popups.
+    const stillImage=im=>im?.matches?.('img.cam-img:not(.is-live),img[data-event-still]');
+    const settleStill=im=>{const ph=im.parentElement?.querySelector('.cam-ph');if(ph)ph.hidden=!im.hidden;};
+    const failedStill=im=>{im.hidden=true;settleStill(im);};
+    const loadedStill=im=>{if(!im.naturalWidth||!im.naturalHeight){failedStill(im);return;}im.decode().then(()=>{if(im.naturalWidth&&im.naturalHeight){im.hidden=false;settleStill(im);}else failedStill(im);}).catch(()=>failedStill(im));};
+    document.addEventListener('load',e=>{if(stillImage(e.target))loadedStill(e.target);},true);
+    document.addEventListener('error',e=>{if(stillImage(e.target))failedStill(e.target);},true);
+    for(const im of document.querySelectorAll('img.cam-img:not(.is-live),img[data-event-still]'))if(im.complete)loadedStill(im);
+
     // a still or live frame that fails to load just reveals the placeholder underneath
     stage.addEventListener('error', (e) => {
       const im = e.target;
       if(im?.hasAttribute?.('data-vacuum-map')){im.hidden=true;const caption=im.parentElement.querySelector('figcaption');if(caption)caption.textContent='Map unavailable · waiting for the next update';}
-      if (im && im.classList && im.classList.contains('cam-img')) im.style.display = 'none';
+      if (im && im.classList && im.classList.contains('cam-img')&&!stillImage(im)) im.style.display = 'none';
     }, true);
-    // someone at the door: a card on every workspace for 20 s
+    // someone at the door: a card on every workspace for 8 s
     OW.data.on((topic, e) => {
       if (topic !== 'person' || OW.isDream) return;
       const cam = (OW.data.state.cameras || []).find((c) => e.id.indexOf(c.id.split('.')[1]) >= 0);
       const pop = $('popup');
       const bell = /doorbell|ring/i.test(e.id);
       // snapshot first (the last-event still) — live only if the popup is tapped
-      pop.innerHTML = '<button class="pop-in" data-focus data-fid="popup" data-act="cam.open" data-arg="' + esc(cam ? cam.id : '') + '">' + (cam && cam.still ? '<img src="' + esc(cam.still) + (cam.still.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now() + '" alt="">' : '') +
+      pop.innerHTML = '<button class="pop-in" data-focus data-fid="popup" data-act="cam.open" data-arg="' + esc(cam ? cam.id : '') + '">' + '<span class="pop-still">'+(cam && cam.still ? '<img hidden data-event-still src="' + esc(cam.still) + (cam.still.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now() + '" alt="">' : '')+'<span class="cam-ph">no event picture yet</span></span>' +
         '<div><em>' + (bell ? 'doorbell' : 'person detected') + '</em><b>' + esc(e.where || (cam && cam.name) || 'Camera') + '</b><span>' + fmt.hm(e.at) + ' · last-event image' + '</span></div></button>';
       pop.hidden = false;
       if (A.ambient && !OW.isTV) exitAmbient();
       clearTimeout(A.popTimer);
-      A.popTimer = setTimeout(() => { pop.hidden = true; }, 20000);
+      A.popTimer = setTimeout(() => { pop.hidden = true; }, 8000);
     });
 
     // burn-in care: every few minutes the static chrome drifts by a few pixels (never the same spot for hours)

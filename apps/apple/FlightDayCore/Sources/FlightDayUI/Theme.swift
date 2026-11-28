@@ -35,7 +35,7 @@ public struct Theme: Identifiable, Hashable, Sendable {
         line: Color.white.opacity(0.07), dim: Color(hex: "5c668a"), mut: Color(hex: "7d88b0"), fg: Color(hex: "9aa5ce"), fg2: Color(hex: "e6ecff"),
         acc: Color(hex: "7aa2f7"), red: Color(hex: "f7768e"), yel: Color(hex: "ff9e64"), org: Color(hex: "ff9e64"), grn: Color(hex: "9ece6a"),
         cyn: Color(hex: "7aa2f7"), mag: Color(hex: "7aa2f7"), onAcc: Color(hex: "0b0d14"),
-        surface: .frosted, mono: false, radius: 10, backdropID: Backdrop.liftoff.id)
+        surface: .frosted, mono: false, radius: 10, backdropID: Backdrop.themeColour.id)
 
     public static let starship = Theme(
         // Display name is brand-neutral (no real vehicle names); the id stays "starship" so saved settings keep working.
@@ -52,7 +52,7 @@ public struct Theme: Identifiable, Hashable, Sendable {
         line: Color.white.opacity(0.22), dim: Color(hex: "ebf0ff", opacity: 0.45), mut: Color(hex: "ebf0ff", opacity: 0.68), fg: Color(hex: "f4f6ff", opacity: 0.92), fg2: .white,
         acc: Color(hex: "5ac8fa"), red: Color(hex: "ff6b6b"), yel: Color(hex: "ffd60a"), org: Color(hex: "ff9f0a"), grn: Color(hex: "32d74b"),
         cyn: Color(hex: "64d2ff"), mag: Color(hex: "bf5af2"), onAcc: Color(hex: "06121c"),
-        surface: .glass, mono: false, radius: 22, backdropID: Backdrop.liftoff.id)
+        surface: .glass, mono: false, radius: 22, backdropID: Backdrop.themeColour.id)
 
     public static let console = Theme(
         id: "console", name: "Console",
@@ -66,7 +66,7 @@ public struct Theme: Identifiable, Hashable, Sendable {
         id: "house-quiet", name: "Quiet", bg: .black, bg2: .black, bg3: .black, bg4: .black, sel: .black,
         line: Color(hex: "3a1811"), dim: Color(hex: "9a4428"), mut: Color(hex: "e06a3c"), fg: Color(hex: "e06a3c"), fg2: Color(hex: "e06a3c"),
         acc: Color(hex: "e06a3c"), red: Color(hex: "e06a3c"), yel: Color(hex: "e06a3c"), org: Color(hex: "e06a3c"), grn: Color(hex: "e06a3c"), cyn: Color(hex: "e06a3c"), mag: Color(hex: "e06a3c"), onAcc: .black,
-        surface: .console, mono: false, radius: 10, backdropID: Backdrop.liftoff.id)
+        surface: .console, mono: false, radius: 10, backdropID: Backdrop.themeColour.id)
 
     public static let all: [Theme] = [.tokyoNight, .starship, .liquidGlass, .console]
     public static func named(_ id: String) -> Theme { all.first { $0.id == id } ?? .tokyoNight }

@@ -33,54 +33,6 @@ public extension FlightDayClient {
 }
 
 /// The existing house protocol lives only here; Tier 1 has no event bus subscription or writes.
-#if FLIGHTDAY_HOUSE
-public struct LegacyV2Client: FlightDayClient {
-    public let contract = 2
-    let connection: HAConnection
-    let readOnly: Bool
-    public init(_ connection: HAConnection, readOnly: Bool = false) { self.connection = connection; self.readOnly = readOnly }
-    public func info() async throws -> FlightDayInfo {
-        guard !connection.pairedScreen else { throw FlightDayCommandError("unauthorized") }
-        return FlightDayInfo(contract: 2, legacy: !readOnly, readOnly: readOnly)
-    }
-    public func send(_ path: String, method: String, body: JSONValue?) async throws -> Data {
-        guard !DemoHouse.enabled, !connection.pairedScreen else { throw FlightDayCommandError("unauthorized") }
-        guard !readOnly || method == "GET" else { throw FlightDayCommandError("unauthorized") }
-        return try await HAClient(connection).legacySend(path, method: method, body: body)
-    }
-    public func command(_ payload: JSONValue) async throws -> JSONValue {
-        guard !DemoHouse.enabled, !connection.pairedScreen else { throw FlightDayCommandError("unauthorized") }
-        if readOnly {
-            let reads = ["get_states", "get_config", "config/entity_registry/list", "config/device_registry/list", "config/area_registry/list", "camera/stream", "media_player/browse_media"]
-            guard reads.contains(payload["type"].string ?? "") else { throw FlightDayCommandError("unauthorized") }
-        }
-        return try await haLegacyCommand(connection, payload.object)
-    }
-    public func events() async throws -> AsyncThrowingStream<HAEvent, Error> {
-        let info = try await info()
-        return AsyncThrowingStream { continuation in
-            let task = Task {
-                continuation.yield(.contract(info))
-                do {
-                    if readOnly {
-                        let entities = (try? await command(["type": "config/entity_registry/list"]))?.array ?? []
-                        let devices = (try? await command(["type": "config/device_registry/list"]))?.array ?? []
-                        let areas = (try? await command(["type": "config/area_registry/list"]))?.array ?? []
-                        continuation.yield(.registry(RoleRegistry(entities: entities, devices: devices, areas: areas)))
-                        // Tier 1 is discovery/read-only; no custom or generic event bus subscription.
-                        while !Task.isCancelled {
-                            let values = try JSONValue.parse(try await send("states", method: "GET", body: nil)).array.compactMap(HAEntity.init(json:))
-                            continuation.yield(.snapshot(values)); try await Task.sleep(for: .seconds(30))
-                        }
-                    } else { for try await event in haLegacyEventStream(connection) { continuation.yield(event) } }
-                    continuation.finish()
-                } catch { continuation.finish(throwing: error) }
-            }
-            continuation.onTermination = { _ in task.cancel() }
-        }
-    }
-}
-#else
 public struct LegacyV2Client: FlightDayClient {
     public let contract = 2
     private let pairedScreen: Bool
@@ -91,7 +43,6 @@ public struct LegacyV2Client: FlightDayClient {
     public func command(_ payload: JSONValue) async throws -> JSONValue { throw unavailable }
     public func events() async throws -> AsyncThrowingStream<HAEvent, Error> { throw unavailable }
 }
-#endif
 
 public struct DemoFlightDayClient: FlightDayClient {
     public let contract = 3
@@ -132,24 +83,14 @@ public actor FlightDayClients {
         let task = Task<any FlightDayClient, Error> {
             if connection.mode == .legacyV2 {
                 guard !connection.pairedScreen else { throw FlightDayCommandError("unauthorized") }
-                #if FLIGHTDAY_HOUSE
-                let house = HouseSwitchClient(connection, wireFactory: wireFactory)
-                try await house.prepare()
-                return house
-                #else
                 throw FlightDayCommandError("legacy_unavailable")
-                #endif
             }
             let v3 = FlightDayV3Client(connection, wire: wireFactory(connection))
             do { _ = try await v3.info(); return v3 }
             catch let error as FlightDayCommandError where error.code == "unknown_command" {
                 await v3.close()
                 guard connection.mode == .automatic, !connection.pairedScreen else { throw error }
-                #if FLIGHTDAY_HOUSE
-                return LegacyV2Client(connection, readOnly: true)
-                #else
                 throw FlightDayCommandError("legacy_unavailable")
-                #endif
             } catch { await v3.close(); throw error }
         }
         selections.append((connection, task))

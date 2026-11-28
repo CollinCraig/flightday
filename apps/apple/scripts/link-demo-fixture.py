@@ -24,12 +24,12 @@ def materialize(source, destination):
     def fingerprint(folder):
         # Stage A exports contain repeated manifests and scripts, not runtime fixture data.
         return {str(p.relative_to(folder)): hashlib.sha256(p.read_bytes()).hexdigest()
-                for p in folder.rglob('*') if p.is_file() and 'stage-a-export' not in p.relative_to(folder).parts}
-    if destination.is_dir() and not destination.is_symlink() and not (destination / 'stage-a-export').exists() and fingerprint(destination) == fingerprint(source):
+                for p in folder.rglob('*') if p.is_file() and not any(part.startswith('stage-a-') or part == 'packages' for part in p.relative_to(folder).parts)}
+    if destination.is_dir() and not destination.is_symlink() and not any(p.name.startswith('stage-a-') or p.name == 'packages' for p in destination.rglob('*')) and fingerprint(destination) == fingerprint(source):
         return
     temp = Path(tempfile.mkdtemp(prefix='.fixture-stage-', dir=destination.parent))
     try:
-        shutil.copytree(source, temp / 'content', symlinks=False, ignore=shutil.ignore_patterns('stage-a-export'))
+        shutil.copytree(source, temp / 'content', symlinks=False, ignore=shutil.ignore_patterns('stage-a-*', 'packages'))
         if destination.is_symlink():
             destination.unlink()
         elif destination.exists():

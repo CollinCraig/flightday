@@ -21,7 +21,7 @@ import Observation
     public private(set) var weather: Weather?
     public private(set) var weatherAt: Date?
     public private(set) var error: String?
-    public private(set) var alarmDelivery = "Allow notifications to hear the alarm when Flight Day is closed."
+    public private(set) var alarmDelivery = "Allow alarms to hear the alarm when Flight Day is closed."
     private let defaults: UserDefaults
     private let weatherFetch: @Sendable (GeoPoint) async throws -> Weather
     public init(defaults: UserDefaults = .standard, weatherFetch: @escaping @Sendable (GeoPoint) async throws -> Weather = { point in
@@ -39,6 +39,14 @@ import Observation
     }
     @discardableResult public func save(_ value: OnboardingDeviceSchedule) -> Bool {
         guard value.save(defaults: defaults) else { error = "Couldn't save these wake times"; return false }
+        if value != schedule {
+            defaults.removeObject(forKey: "flightday.local.snooze.at")
+            defaults.removeObject(forKey: "flightday.local.dismissed")
+            defaults.removeObject(forKey: StandaloneAlarmPlan.exceptionKey)
+            defaults.removeObject(forKey: StandaloneAlarmPlan.exceptionZoneKey)
+            defaults.removeObject(forKey: StandaloneAlarmPlan.exceptionDelayKey)
+            defaults.removeObject(forKey: StandaloneAlarmPlan.coverKey)
+        }
         schedule = value; error = nil
         NotificationCenter.default.post(name: .flightDayLocalScheduleChanged, object: nil)
         return true

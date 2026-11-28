@@ -101,11 +101,7 @@ public struct HAClient: Sendable {
     }
 
     func legacySend(_ path: String, method: String, body: JSONValue?) async throws -> Data {
-        #if FLIGHTDAY_HOUSE
-        return try await restSend(path, method: method, body: body)
-        #else
         throw HAError.protocolError("Legacy adapter unavailable in Public")
-        #endif
     }
 
     /// Checks reachability + token; returns the instance name.
@@ -465,166 +461,18 @@ public func haEventStream(_ conn: HAConnection) -> AsyncThrowingStream<HAEvent, 
     }
 }
 
-#if FLIGHTDAY_HOUSE
-func haLegacyEventStream(_ conn: HAConnection) -> AsyncThrowingStream<HAEvent, Error> {
-    if DemoHouse.enabled || conn.baseURL.host == "demo.invalid" {
-        return AsyncThrowingStream { continuation in
-            let task = Task { do { for try await event in try await DemoHouse.transport.events() { continuation.yield(event) }; continuation.finish() } catch { continuation.finish(throwing: error) } }
-            continuation.onTermination = { _ in task.cancel() }
-        }
-    }
-    return AsyncThrowingStream { continuation in
-        let task = Task {
-            var comps = URLComponents(url: conn.baseURL.appendingPathComponent("api/websocket"), resolvingAgainstBaseURL: false)!
-            comps.scheme = conn.baseURL.scheme == "https" ? "wss" : "ws"
-            let ws = URLSession.shared.webSocketTask(with: comps.url!)
-            ws.maximumMessageSize = 32 * 1024 * 1024
-            ws.resume()
-            defer { ws.cancel(with: .goingAway, reason: nil) }
-
-            func receive() async throws -> JSONValue {
-                switch try await ws.receive() {
-                case .string(let s): return try JSONValue.parse(Data(s.utf8))
-                case .data(let d): return try JSONValue.parse(d)
-                @unknown default: return .null
-                }
-            }
-            func send(_ v: JSONValue) async throws { try await ws.send(.string(String(decoding: v.data, as: UTF8.self))) }
-
-            do {
-                var msg = try await receive()
-                if msg["type"].string == "auth_required" {
-                    try await send(["type": "auth", "access_token": .string(conn.token)])
-                    msg = try await receive()
-                }
-                guard msg["type"].string == "auth_ok" else {
-                    throw msg["type"].string == "auth_invalid" ? HAError.unauthorized : HAError.protocolError("unexpected handshake")
-                }
-                try await send(["id": 1, "type": "get_states"])
-                try await send(["id": 2, "type": "subscribe_events", "event_type": "state_changed"])
-                try await send(["id": 3, "type": "subscribe_events", "event_type": "omarchy_wall"])
-                try await send(["id": 4, "type": "config/entity_registry/list"])
-                try await send(["id": 9, "type": "config/device_registry/list"])
-                try await send(["id": 10, "type": "config/area_registry/list"])
-                var registry = RoleRegistry()
-                var weatherSubscriptions = Set<Int>()
-                func subscribeWeather(_ entity: HAEntity?) async throws {
-                    guard let entity else { return }
-                    for (id, kind) in HouseWeather.subscriptions(for: entity) {
-                        if weatherSubscriptions.insert(id).inserted {
-                            try await send(["id": .number(Double(id)), "type": "weather/subscribe_forecast", "entity_id": .string(entity.entityID), "forecast_type": .string(kind)])
-                        }
-                    }
-                }
-                let pinger = Task {
-                    var id = 20000
-                    while !Task.isCancelled {
-                        try await Task.sleep(for: .seconds(30))
-                        id += 1
-                        try await send(["id": .number(Double(id)), "type": "ping"])
-                    }
-                }
-                defer { pinger.cancel() }
-                while !Task.isCancelled {
-                    let m = try await receive()
-                    if let id = m["id"].int, let subscription = HouseWeather.subscription(id), m["type"].string == "event" || (m["type"].string == "result" && m["success"].bool == false) {
-                        let kind = subscription.kind
-                        var rows = JSONValue.null
-                        if m["event"]["type"].string == kind, case .array = m["event"]["forecast"] { rows = m["event"]["forecast"] }
-                        continuation.yield(.forecast(entity: subscription.entity, kind: kind, rows: rows))
-                    } else if m["id"].int == 9, m["type"].string == "result" {
-                        continuation.yield(.devices(m["result"].array.compactMap(HADevice.parse)))
-                        registry.devices = Dictionary(m["result"].array.compactMap { v in v["id"].string.map { ($0, v) } }, uniquingKeysWith: { _, b in b })
-                        continuation.yield(.registry(registry))
-                    } else if m["id"].int == 10, m["type"].string == "result" {
-                        registry.areas = Dictionary(m["result"].array.compactMap { v in v["area_id"].string.map { ($0, v) } }, uniquingKeysWith: { _, b in b })
-                        continuation.yield(.registry(registry))
-                    } else if m["id"].int == 4, m["type"].string == "result" {
-                        registry.entities = Dictionary(m["result"].array.compactMap { v in v["entity_id"].string.map { ($0, v) } }, uniquingKeysWith: { _, b in b })
-                        continuation.yield(.registry(registry))
-                        let hidden = m["result"].array.compactMap { e in (!e["hidden_by"].isNull || !e["disabled_by"].isNull) ? e["entity_id"].string : nil }
-                        continuation.yield(.hidden(Set(hidden)))
-                    } else if m["id"].int == 1, m["type"].string == "result" {
-                        let states = m["result"].array.compactMap(HAEntity.init(json:))
-                        continuation.yield(.snapshot(states))
-                        for id in HouseWeather.entities { try await subscribeWeather(states.first { $0.entityID == id }) }
-                    } else if m["type"].string == "event", m["event"]["event_type"].string == "state_changed" {
-                        let d = m["event"]["data"]
-                        if let id = d["entity_id"].string {
-                            let entity = HAEntity(json: d["new_state"])
-                            continuation.yield(.changed(entityID: id, entity))
-                            if HouseWeather.entities.contains(id) { try await subscribeWeather(entity) }
-                        }
-                    } else if m["type"].string == "event", m["event"]["event_type"].string == "omarchy_wall" {
-                        let data = m["event"]["data"]
-                        if SmartComfort.isNudge(data) { continuation.yield(.comfort) }
-                        else if let e = WallEvent(data: data, base: conn.baseURL) { continuation.yield(.wall(e)) }
-                    }
-                }
-                continuation.finish()
-            } catch let e as HAError {
-                continuation.finish(throwing: e)
-            } catch {
-                continuation.finish(throwing: HAError.unreachable(error.localizedDescription))
-            }
-        }
-        continuation.onTermination = { _ in task.cancel() }
-    }
-}
-#else
 func haLegacyEventStream(_ conn: HAConnection) -> AsyncThrowingStream<HAEvent, Error> {
     AsyncThrowingStream { $0.finish(throwing: HAError.protocolError("Legacy adapter unavailable in Public")) }
 }
-#endif
 
 /// One command over a short-lived socket (for things REST cannot do, e.g. `camera/stream`).
 public func haCommand(_ conn: HAConnection, _ payload: [String: JSONValue]) async throws -> JSONValue {
     try await FlightDayClients.shared.client(conn).command(.object(payload))
 }
 
-#if FLIGHTDAY_HOUSE
-func haLegacyCommand(_ conn: HAConnection, _ payload: [String: JSONValue]) async throws -> JSONValue {
-    if DemoHouse.enabled || conn.baseURL.host == "demo.invalid" { return try await DemoHouse.transport.command(.object(payload)) }
-    #if DEBUG
-    if ProcessInfo.processInfo.environment["OMARCHY_CAPTURE_READ_ONLY"] == "1" { throw HAError.protocolError("Read-only capture") }
-    #endif
-    var comps = URLComponents(url: conn.baseURL.appendingPathComponent("api/websocket"), resolvingAgainstBaseURL: false)!
-    comps.scheme = conn.baseURL.scheme == "https" ? "wss" : "ws"
-    let ws = URLSession.shared.webSocketTask(with: comps.url!)
-    ws.resume()
-    defer { ws.cancel(with: .goingAway, reason: nil) }
-    func receive() async throws -> JSONValue {
-        switch try await ws.receive() {
-        case .string(let s): return try JSONValue.parse(Data(s.utf8))
-        case .data(let d): return try JSONValue.parse(d)
-        @unknown default: return .null
-        }
-    }
-    func send(_ v: JSONValue) async throws { try await ws.send(.string(String(decoding: v.data, as: UTF8.self))) }
-    do {
-        var msg = try await receive()
-        if msg["type"].string == "auth_required" {
-            try await send(["type": "auth", "access_token": .string(conn.token)])
-            msg = try await receive()
-        }
-        guard msg["type"].string == "auth_ok" else { throw HAError.unauthorized }
-        var p = payload
-        p["id"] = 1
-        try await send(.object(p))
-        for _ in 0..<20 {
-            let m = try await receive()
-            guard m["id"].int == 1, m["type"].string == "result" else { continue }
-            if m["success"].bool == false { throw HAError.protocolError(m["error"]["message"].string ?? "command failed") }
-            return m["result"]
-        }
-        throw HAError.protocolError("no result")
-    } catch let e as HAError { throw e } catch { throw HAError.unreachable(error.localizedDescription) }
-}
-#else
 func haLegacyCommand(_ conn: HAConnection, _ payload: [String: JSONValue]) async throws -> JSONValue {
     throw HAError.protocolError("Legacy adapter unavailable in Public")
 }
-#endif
 
 /// HLS playlist URL for a camera (`camera/stream`), absolute and ready for AVPlayer.
 public func haCameraStreamURL(_ conn: HAConnection, entityID: String) async throws -> URL {

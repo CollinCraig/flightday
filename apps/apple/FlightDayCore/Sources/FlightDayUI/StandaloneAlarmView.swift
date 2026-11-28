@@ -16,9 +16,10 @@ public struct StandaloneAlarmView: View {
     private let at: Date
     private let preview: Bool
     private let isolated: Bool
+    private let onSnooze: (() -> Void)?
     private let done: () -> Void
-    public init(at: Date, preview: Bool = false, isolated: Bool = false, done: @escaping () -> Void) {
-        self.at = at; self.preview = preview; self.isolated = isolated; self.done = done
+    public init(at: Date, preview: Bool = false, isolated: Bool = false, onSnooze: (() -> Void)? = nil, done: @escaping () -> Void) {
+        self.at = at; self.preview = preview; self.isolated = isolated; self.onSnooze = onSnooze; self.done = done
     }
     public var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
@@ -38,7 +39,7 @@ public struct StandaloneAlarmView: View {
                         Button("Snooze 10 minutes") {
                             Task {
                                 let saved = isolated ? true : await StandaloneAlarmDelivery.trySnooze()
-                                if saved { done() }
+                                if saved { (onSnooze ?? done)() }
                                 else { deliveryError = "Couldn't snooze. Check notifications and try again." }
                             }
                         }
@@ -57,7 +58,7 @@ public struct StandaloneAlarmView: View {
                 let remaining = at.timeIntervalSinceNow
                 let progress = min(1, max(0, 1 - remaining / (preview ? 50 : 60)))
                 dawn.update(progress: progress, active: true)
-                if remaining <= 0, !soundStarted, !isolated, ScreenAudioAssets.url("morning") != nil {
+                if remaining <= 0, !soundStarted, !isolated, (preview || !StandaloneAlarmDelivery.systemOwnsSound), ScreenAudioAssets.url("morning") != nil {
                     sting.play(volume: preview ? 0.25 : 1); soundStarted = true
                     StandaloneAlarmDelivery.setForegroundSoundActive(true)
                 }

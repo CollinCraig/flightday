@@ -216,6 +216,8 @@
   /** Returns {lum:{all,top,bottom,left}, blurUrl} — or neutral defaults if the canvas is tainted. */
   function analyse(im, item) {
     const out = { lum: { all: 0.42, top: 0.42, bottom: 0.42, left: 0.42 }, blurUrl: null };
+    // Remote display images use the existing flat tint; never read their pixels.
+    if (new URL(im.src, location.href).origin !== location.origin) return out;
     try {
       const r = coverRect(im, item.focus);
       const c = document.createElement('canvas');

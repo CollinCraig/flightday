@@ -113,7 +113,6 @@ public final class Router {
     public func handle(url: URL, model: AppModel) {
         guard url.scheme == "omarchywall" else { return }
         switch url.host {
-        case "configure": model.handle(url: url)
         case "goodnight": sheet = .goodnight
         case "sequence": sheet = .sequence
         case "settings": sheet = .settings

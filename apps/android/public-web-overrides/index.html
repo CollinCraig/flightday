@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-theme="tokyo-night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<title>Flight Day</title>
+<script src="js/onboarding/browser-entry.js"></script>
+<link rel="preload" href="fonts/JetBrainsMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/house-tokens.css">
+<link rel="stylesheet" href="css/house-board.css">
+<link rel="stylesheet" href="css/phone.css">
+<link rel="stylesheet" href="css/integrations.css">
+<link rel="stylesheet" href="css/agent-control.css">
+<link rel="stylesheet" href="css/wake-delay.css">
+<link rel="stylesheet" href="css/goodnight.css">
+</head>
+<body>
+<div id="stage" class="stage booting">
+
+  <!-- living background: two crossfading layers + adaptive scrim -->
+  <div class="bg" id="bg">
+    <div class="bg-layer" id="bgA"></div>
+    <div class="bg-layer" id="bgB"></div>
+  </div>
+  <div class="shade" id="shade"></div>
+
+  <!-- waybar -->
+  <header class="bar" id="bar">
+    <nav class="ws" id="ws" aria-label="workspaces"></nav>
+    <div class="bar-c" id="barCenter"></div>
+    <div class="bar-r" id="barRight"></div>
+  </header>
+
+  <!-- global LIVE banner (launch / landing / EVA happening now) -->
+  <div class="live" id="live" hidden></div>
+
+  <!-- workspaces -->
+  <main class="views" id="views">
+    <section class="view" id="v-home" data-ws="home"></section>
+    <section class="view" id="v-space" data-ws="space"></section>
+    <section class="view" id="v-house" data-ws="house"></section>
+    <section class="view" id="v-night" data-ws="night"></section>
+    <section class="view" id="v-status" data-ws="status"></section>
+  </main>
+
+  <!-- mission control feed line: background credit + headline ticker -->
+  <footer class="feed" id="feed">
+    <div class="feed-l" id="feedCredit"></div>
+    <div class="feed-r" id="feedNews"></div>
+  </footer>
+
+  <!-- ambient mode (also the TV screensaver) -->
+  <section class="ambient" id="ambient" hidden></section>
+
+  <!-- morning launch sequence -->
+  <section class="liftoff" id="liftoff" hidden></section>
+
+  <!-- small sheets (arrange Home), power-down sequence, morning alarm bar -->
+  <section class="modal sleep" id="sleep" hidden></section>
+  <section class="shutdown" id="shutdown" hidden></section>
+  <div class="alarm-controls" id="alarmControls" hidden></div>
+
+  <!-- launch watch: the webcast plays here, on this screen -->
+  <section class="watch" id="watch" hidden></section>
+
+  <!-- settings -->
+  <section class="modal" id="settings" hidden></section>
+
+  <div class="toast" id="toast" hidden></div>
+  <div class="popup" id="popup" hidden></div>
+  <div class="softoff" id="softoff" hidden></div>
+</div>
+
+<script src="js/demo-engine.js"></script>
+<script src="js/demo.js"></script>
+  <script src="js/demo-audio.js"></script>
+<script src="js/config.js"></script>
+<script src="js/roles.js"></script>
+<script src="js/time.js"></script>
+<script src="js/net.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/native.js"></script>
+<script src="js/weather-link.js"></script>
+<script src="js/weather-source.js"></script>
+<script src="js/rain-nowcast.js"></script>
+<script src="js/sleep-schedule.js"></script>
+<script src="js/hub.js"></script>
+<script src="js/climate.js"></script>
+<script src="js/smart-comfort.js"></script>
+<script src="js/roborock.js"></script>
+<script src="js/theme-copy.js"></script>
+<script src="js/house-check.js"></script>
+<script src="js/house-switchover.js"></script>
+<script src="js/ha-credentials.js"></script>
+<script src="js/ha-client.js"></script>
+<script src="data.js"></script>
+<script src="js/theme-features.js"></script>
+<script src="js/usage.js"></script>
+<script src="js/flight.js"></script>
+<script src="js/space.js"></script>
+<script src="js/launch-view.js"></script>
+<link rel="stylesheet" href="css/launch-view.css">
+<script src="js/globe.js"></script>
+<script src="js/bgsets.js"></script>
+<script src="backgrounds.js"></script>
+<script src="js/focus.js"></script>
+<script src="js/integrations.js"></script>
+<script src="js/agent-control.js"></script>
+<script src="js/house-rooms.js"></script>
+<script src="js/house-check-actions.js"></script>
+<script src="js/house-board.js"></script>
+<script src="js/views.js"></script>
+<script src="js/wake.js"></script>
+<script src="js/go-no-go.js"></script>
+<script src="js/go-no-go-view.js"></script>
+<link rel="stylesheet" href="js/onboarding/onboarding.css">
+<script src="js/onboarding/standalone.js"></script>
+<script src="js/onboarding/copy.js"></script>
+<script src="js/onboarding/transport.js"></script>
+<script src="js/onboarding/integrations.js"></script>
+<script src="js/onboarding/flow.js"></script>
+<script src="js/onboarding/browser.js"></script>
+<script src="js/wallpaper/model.js"></script>
+<script src="js/wallpaper/catalog.js"></script>
+<script src="js/wallpaper/scenes.js"></script>
+<script src="js/wallpaper/earth.js"></script>
+<script src="js/wallpaper/video.js"></script>
+<script src="js/wallpaper/video-player.js"></script>
+<script src="js/wallpaper/runtime.js"></script>
+<link rel="stylesheet" href="js/wallpaper/wallpaper.css">
+<script src="js/wake-delay.js"></script>
+<script src="js/goodnight.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

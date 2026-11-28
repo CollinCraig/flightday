@@ -93,7 +93,6 @@
 
   F.move = function (dir) {
     const cur = F.current();
-    if(cur?.classList.contains('hb-climate-open')&&['left','right'].includes(dir))return false;
     if (!cur) { F.enter(true); return; }
     // A focused reading card scrolls through its content before moving to the next card.
     if (cur.hasAttribute('data-scroll-focus') && (dir==='down'||dir==='up')) {

@@ -69,7 +69,7 @@
     },
     home: { name: '', lat: null, lon: null, source: '' },   // from Home Assistant's config (or typed in settings); never hardcoded
     visible: { km: 320, alerts: true },          // launches within this distance of home count as "visible from home"
-    ha: { url: '', token: '', lights: [], scenes: [], machines: [], hidden: [] },
+    ha: { url: '', token: '', lights: [], scenes: [], machines: [], hidden: [], roomSensorsNoticeEntity: '' },
     tv: { appleTvInput: '', autoReturn: true, hideApps: [], appleApps: [] },   // appleApps: Apple TV app names to pin on the home row   // TV mode: HDMI input id of the Apple TV ('' = auto-detect)
     people: { partner: { name: '' } },
     sounds: { notice: 'off' },

@@ -5,13 +5,13 @@
     "bullets": [
       {
         "finding_ids": [
-          "maintenance:sensor.demo_robot_sensor_time_left"
+          "maintenance:sensor.sample_vacuum"
         ],
         "entity_ids": [
-          "sensor.demo_robot_sensor_time_left"
+          "sensor.sample_vacuum"
         ],
         "category": "maintenance",
-        "text": "Demo robot: clean the sensor; maintenance is 16 hours overdue.",
+        "text": "Sample vacuum: clean the sensor; maintenance is 16 hours overdue.",
         "link": "house.vacuum",
         "still_true": true
       }
@@ -19,12 +19,12 @@
     "summary": "1 thing needs you today.",
     "findings": [
       {
-        "fid": "maintenance:sensor.demo_robot_sensor_time_left",
+        "fid": "maintenance:sensor.sample_vacuum",
         "category": "maintenance",
         "entity_ids": [
-          "sensor.demo_robot_sensor_time_left"
+          "sensor.sample_vacuum"
         ],
-        "label": "Demo robot",
+        "label": "Sample vacuum",
         "part": "sensor",
         "overdue_h": 16,
         "severity": 2

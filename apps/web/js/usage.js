@@ -181,6 +181,10 @@
   }
 
   async function refresh() {
+    if (OW.demo?.active) {
+      U.data = normalise(mockDoc()); U.source = 'demo'; U.via = 'sample';
+      U.error = null; U.updated = OW.nowMs(); U.emit('usage'); return;
+    }
     const url = (OW.config.get('usage.url') || '').trim();
     let doc = null, stale = false;
     U.via = '';

@@ -1376,8 +1376,9 @@ public final class AppModel {
         return rainNowcast?.summary(now: weatherClock)
     }
 
-    /// Set when a `omarchywall://configure` link arrives; the UI must confirm before it is saved.
-    public var pendingConfig: ConnectionConfig?
+    /// House builds: set when a `omarchywall://configure` link arrives. Only the confirm screen's Apply saves it.
+    /// Public builds ignore the link, so this stays nil.
+    public private(set) var pendingConnectionLink: ConnectionLinkProposal?
 
     private var started = false
     private var loops: [Task<Void, Never>] = []
@@ -1557,10 +1558,6 @@ public final class AppModel {
                     try? await Task.sleep(for: .seconds(ok ? 300 : fresh ? 30 : self?.dueFailed == true ? 10 : 1))
                 }
             },
-            Task { [weak self] in
-                guard let self else { return }
-                self.backgrounds.apod = await SpaceAPI.apod(key: self.config.nasaKey)
-            },
         ]
         startWallhub()
     }
@@ -1650,8 +1647,15 @@ public final class AppModel {
         catch { lastHubError = error.localizedDescription; return false }
     }
 
+    /// Public builds ignore configure links: the saved address and token stay as they are.
     public func handle(url: URL) {
-        if let c = config.applying(configureURL: url), c != config { pendingConfig = c }
+    }
+
+    /// The confirm screen's answer. Only Apply saves, and only when the saved settings are still the ones the link was read against.
+    public func resolvePendingConnectionLink(_ choice: ConnectionLinkProposal.Choice) {
+        guard let link = pendingConnectionLink else { return }
+        pendingConnectionLink = nil
+        if let next = link.resolve(choice, current: config) { update(config: next) }
     }
 
     public func refreshWeather() async {
@@ -1711,16 +1715,7 @@ public final class AppModel {
     }
 
     public func refreshUsage() async {
-        #if FLIGHTDAY_HOUSE
-
-        guard RolesStore.current.modules.builder_desk, !config.usageURL.isEmpty else { usage = nil; usageError = nil; return }
-        do { usage = try await SpaceAPI.usage(from: config.usageURL); usageError = nil }
-        catch { usageError = error.localizedDescription }
-    
-    
-        #else
         usage = nil; usageError = nil
-        #endif
     }
 
     /// Plan limits, agent activity, tracked objects and the shared background scene — all from wallhub when it is set.
@@ -1754,7 +1749,6 @@ public final class AppModel {
         if let both = try? await Hub.sceneAndStream() { backgrounds.shared = both.scene; backgrounds.stream = both.stream; reached = true }
         else { backgrounds.shared = nil; backgrounds.stream = nil }
         if let h = try? await Hub.headlines(), !h.isEmpty { headlines = h }
-        if let a = try? await Hub.apod() { backgrounds.apod = a }
         // These three answer "nothing" and "no answer" the same way, so they are only taken while the hub is answering.
         nextPass = await Hub.nextPass()
         aiBrief = await Hub.aiBrief()
@@ -1798,8 +1792,9 @@ public final class AppModel {
 
     public func syncBackgroundContext() {
         let sel = space.selection
-        let themeBackdrop = (themeID == "starship" || themeID == "console") ? Backdrop.dawn.id : Backdrop.liftoff.id
-        backgrounds.context = BackdropContext(focus: sel.focus, live: sel.live, nextEvent: agenda.next, weather: weather ?? home.weather, themeBackdropID: themeBackdrop)
+        let themeBackdrop = (themeID == "starship" || themeID == "console") ? Backdrop.dawn.id : Backdrop.themeColour.id
+        backgrounds.context = BackdropContext(focus: sel.focus, live: sel.live, nextEvent: agenda.next, weather: weather ?? home.weather, themeBackdropID: themeBackdrop,
+                                              theme: themeID)
     }
 
     // MARK: wallhub (SPEC v1.6 — tracked mission + tiers stored server-side and pushed to every screen)

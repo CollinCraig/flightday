@@ -339,14 +339,7 @@ public struct Roles: Codable, Sendable, Equatable {
     }
     public func privateSources(excluding crew: Set<String>) -> Set<String> { Set(people.filter { !crew.contains($0.id) }.flatMap(\.private_sources)) }
     public func showsBuilderDesk(crew: Set<String>?, quiet: Bool) -> Bool {
-        #if FLIGHTDAY_HOUSE
-
-        return modules.builder_desk && (!quiet || people.contains { $0.builder_desk && (crew ?? []).contains($0.id) })
-    
-    
-        #else
         return false
-        #endif
     }
     public func wakeLights(quiet: Bool, registry: RoleRegistry) -> [String] {
         roles.wake_lights.filter { !quiet || roles.bedroom == nil || registry.area(of: $0) != roles.bedroom }
@@ -449,8 +442,7 @@ public enum RolesStore {
     public static func demoConfig(fixture: JSONValue) throws -> Roles {
         if !fixture["model"]["config"].isNull { return try V3RolesSource(model: fixture["model"]).config }
         if !fixture["roles_config"].isNull { return try Roles.decode(fixture["roles_config"].data) }
-        guard let url = Bundle.module.url(forResource: "roles-demo-provisional", withExtension: "json") else { return .empty }
-        return try Roles.decode(Data(contentsOf: url))
+        return .empty
     }
     public static func activate(origin: URL) {
         if origin.host == "demo.invalid" {
@@ -458,16 +450,8 @@ public enum RolesStore {
             install(LocalRolesSource(config: config)); return
         }
         privateMetadata.withLock { $0 = .null }
-        #if FLIGHTDAY_HOUSE
-        let saved = Keychain.get("roles.v1")
-        #else
         let saved: Data? = nil
-        #endif
-        #if FLIGHTDAY_HOUSE && FLIGHTDAY_BUNDLED_HOUSE_ROLES
-        let bundled = Bundle.module.url(forResource: "house-roles.private", withExtension: "json").flatMap { try? Data(contentsOf: $0) }
-        #else
         let bundled: Data? = nil
-        #endif
         guard let data = saved ?? bundled, let envelope = try? JSONValue.parse(data),
               envelope["origin"].string?.trimmingCharacters(in: CharacterSet(charactersIn: "/")) == origin.absoluteString.trimmingCharacters(in: CharacterSet(charactersIn: "/")),
               let config = try? Roles.decode(envelope["config"].data) else { install(LocalRolesSource(config: .empty)); return }

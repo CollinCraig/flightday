@@ -5,11 +5,7 @@ import os
 /// news, the ISS, plan limits, T3 activity and the background scene from it (one cache for the whole house, no per-device
 /// Launch Library budget); without it the apps talk to the public APIs directly.
 public enum Hub {
-    #if FLIGHTDAY_HOUSE
-    public static let defaultURL = Bundle.main.object(forInfoDictionaryKey: "FlightDayDefaultHubURL") as? String ?? ""
-    #else
     public static let defaultURL = ""
-    #endif
     private static let state = OSAllocatedUnfairLock<URL?>(initialState: Hub.parse(ConnectionConfig.load().wallhubURL))
 
     static func parse(_ s: String) -> URL? {
@@ -124,31 +120,10 @@ public enum Hub {
     }
 
     public static func limits() async throws -> Limits {
-        #if FLIGHTDAY_HOUSE
-
-        let j = try await json("limits")
-        let list = j["limits"].array.compactMap { l -> PlanLimit? in
-            guard let p = l["provider"].string, let used = l["used_percent"].double else { return nil }
-            return PlanLimit(provider: p, account: l["account"].string ?? "", window: l["window"].string ?? "", usedPercent: used,
-                             resetsAt: l["resets_at"].date, stale: l["stale"].bool ?? false)
-        }
-        let limits = Limits(limits: list, unavailable: j["unavailable"].array.compactMap(\.string), generatedAt: j["generated_at"].date)
-        SharedContainer.save(limits.visible, key: "hub.limits")
-        return limits
-    
-    
-        #else
         throw HAError.protocolError("Builder desk unavailable in Public")
-        #endif
     }
     public static func cachedLimits() -> [PlanLimit] {
-        #if FLIGHTDAY_HOUSE
-
-        return SharedContainer.load([PlanLimit].self, key: "hub.limits") ?? []
-    
-        #else
         return []
-        #endif
     }
 
     // MARK: T3 agent activity
@@ -171,28 +146,7 @@ public enum Hub {
     }
 
     public static func activity() async throws -> Activity {
-        #if FLIGHTDAY_HOUSE
-
-        let j = try await json("t3")
-        var running = 0, finished = 0
-        var agents: [Agent] = []
-        for h in j["hosts"].array {
-            let s = h["summary"]
-            running += s["running"].int ?? 0
-            finished += s["finished_today"].int ?? 0
-            agents += s["agents"].array.compactMap { a in
-                guard let id = a["id"].string, let title = a["title"].string else { return nil }
-                return Agent(id: id, title: title, machine: a["machine"].string ?? h["host"].string ?? "", model: a["model"].string ?? "",
-                             project: a["project_title"].string ?? "", status: a["status"].string ?? "", startedAt: a["started_at"].date, endedAt: a["ended_at"].date)
-            }
-        }
-        agents.sort { ($0.isRunning ? 1 : 0, $0.startedAt ?? .distantPast) > ($1.isRunning ? 1 : 0, $1.startedAt ?? .distantPast) }
-        return Activity(running: running, finishedToday: finished, agents: agents)
-    
-    
-        #else
         throw HAError.protocolError("Builder desk unavailable in Public")
-        #endif
     }
 
     // MARK: Shared background scene
@@ -223,11 +177,13 @@ public enum Hub {
 
     static func scene(from j: JSONValue) -> (backdrop: Backdrop, reason: String)? {
         let item = j["item"]
-        guard let id = item["id"].string else { return nil }
-        // Prefer the hub's own cached copy (LAN, already downscaled).
-        let cached = item["cached_src"].string.flatMap { p in base.flatMap { URL(string: $0.absoluteString + p) } }
-        guard let src = cached ?? item["src"].url else { return nil }
-        return (Backdrop(id: "hub:\(id)", source: .remote(src), title: item["title"].string ?? "", credit: item["credit"].string ?? "", tags: []), j["reason"].string ?? "rotation")
+        // FD rule: the device only shows a hub pick that is one of its own cleared NASA pictures, with the app's own title
+        // and credit. Other picks (launch photos, APOD, house art) carry no per-image licence: the device keeps its own rotation.
+        guard let id = item["id"].string, let kept = Backdrop.curated.first(where: { $0.id == id }),
+              case .remote(let nasa) = kept.source else { return nil }
+        // Only the NASA address from the app's own kept list is loaded. The hub's `cached_src` is ignored: the device never
+        // shows bytes it cannot tie to the cleared NASA record (FD-STORE-7).
+        return (Backdrop(id: "hub:\(id)", source: .remote(nasa), title: kept.title, credit: kept.credit, tags: kept.tags), j["reason"].string ?? "rotation")
     }
 
     // MARK: General headlines and the picture of the day
@@ -242,13 +198,6 @@ public enum Hub {
         }
     }
 
-    /// NASA's picture of the day through the hub (which falls back to the NASA Image Library when APOD itself is down).
-    public static func apod() async throws -> SpaceAPI.APOD? {
-        let j = try JSONValue.parse(try await feed("apod").data)
-        guard j["media_type"].string == "image", let url = j["url"].url ?? j["hdurl"].url, let title = j["title"].string else { return nil }
-        let from = j["source"].string == "nasa-images" ? "NASA Image Library" : "APOD"
-        return SpaceAPI.APOD(title: title, url: url, credit: "\(from) · " + (j["copyright"].string?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "NASA"))
-    }
 
     // MARK: Passes over home
 

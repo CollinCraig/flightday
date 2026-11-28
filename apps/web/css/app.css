@@ -2587,3 +2587,17 @@ html.demo-house .stage {
 .mode-dream.dream-alarm .hold-progress { stroke:#a34b43; }
 .mode-dream.dream-alarm .hold-track { stroke:#4c1814; }
 .mode-dream.dream-alarm [data-focus]:focus { outline-color:#a34b43; }
+
+/* A failed event picture must never expose the browser's broken-image glyph. */
+img.cam-img[hidden],img[data-event-still][hidden],.pop-still [hidden]{display:none!important}
+.cam-img[hidden] ~ .cam-ph{opacity:1}
+.pop-still{position:relative;display:block;min-width:160px;min-height:100px}
+.pop-still .cam-ph{display:flex;min-height:100px;justify-content:center}
+
+#web-alarm-note{display:none}.dawn-on #web-alarm-note{display:block;position:fixed;bottom:12px;left:10%;right:10%;z-index:1500;background:#181c29;color:#f5e7d2;padding:10px;text-align:center;font:16px/1.4 system-ui}
+
+.dawn-on:has(.briefing) #web-alarm-note{display:none}
+
+.dawn-host,.dw-pad{overflow:hidden}
+
+.brief2 .b2-space .b2-row em{white-space:normal}

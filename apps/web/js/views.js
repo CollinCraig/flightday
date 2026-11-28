@@ -132,14 +132,14 @@
     show() { return !!D().climate?.id&&!OW.smartComfort?.quiet(); },
     meta() { const c=D().climate;return c?.available ? chip(esc(D().smartComfort?.state==='auto'?'Auto':OW.climate.mode(c.mode)),c.mode==='heat'?'org':c.mode==='cool'?'acc':'mut') : chip('Offline','yel'); },
     render() {
-      const c=D().climate,m=D().smartComfort;if(!c?.id||!OW.climate)return standby('thermostat','Add a thermostat','Settings → Integrations');
+      const c=D().climate,m=D().smartComfort;if(!c?.id||!OW.climate)return standby('thermostat','Add a thermostat','Get the Flight Day app');
       if(OW.smartComfort?.quiet())return '<p class="comfort-status">Comfort is quiet for the night</p>';
       const locked=!c.available||!!OW.app.climatePending||!!OW.app.comfortPending;
       const disabled=extra=>locked||extra?' disabled':'';
       const action=OW.climate.activity(c.action),selected=m?.state==='auto'?'auto':c.mode;
       const modes=['auto','heat','cool','off'].filter(mode=>mode==='auto'?!!m:c.modes.includes(mode)).map(mode=>'<button class="'+(selected===mode?'on':'')+'" '+(selected===mode?'data-focus-first ':'')+'data-focus data-fid="climate-mode-'+mode+'" data-act="'+(mode==='auto'?'comfort.action':'climate.mode')+'" data-arg="'+(mode==='auto'?'resume':mode)+'"'+disabled(mode==='auto'&&!m?.scriptReady.resume)+'>'+(mode==='auto'?'Auto':OW.climate.mode(mode))+'</button>').join('');
       return '<p>'+esc(m?.available?'Smart Comfort · '+m.statusLine:'Thermostat')+'</p><div class="thermostat-scroll scroll"><div class="thermostat"><div class="climate-current">'+icon('thermostat')+'<b class="mono">'+climateTemp(c.current,c.unit)+'</b><span>Inside'+(c.available&&action?' · '+action:'')+'</span></div>'+
-        (!c.available?'<p class="climate-note">'+(c.id?'Thermostat unavailable':'Add a thermostat in Settings → Integrations')+(c.at?' · as of '+fmt.hm(c.at):'')+'</p>':'')+
+        (!c.available?'<p class="climate-note">'+(c.id?'Thermostat unavailable':'Add a thermostat in Get the Flight Day app')+(c.at?' · as of '+fmt.hm(c.at):'')+'</p>':'')+
         '<div class="seg climate-modes">'+modes+'</div>'+
         '<div class="climate-setpoint"><button class="ibtn" data-focus data-fid="climate-minus" data-act="climate.step" data-arg="-1" aria-label="Lower setpoint"'+disabled(c.mode==='off'||c.target==null||c.min==null||c.target<=c.min)+'>'+icon('minus')+'</button><div><small>Setpoint · manual hold</small><b class="mono">'+climateTemp(c.target,c.unit)+'</b></div><button class="ibtn" data-focus data-fid="climate-plus" data-act="climate.step" data-arg="1" aria-label="Raise setpoint"'+disabled(c.mode==='off'||c.target==null||c.max==null||c.target>=c.max)+'>'+icon('plus')+'</button></div>'+
         '<p class="climate-note">'+(OW.app.climatePending?'Waiting for Home Assistant…':c.available&&c.target==null?'Choose Heat or Cool to see its setpoint':c.available?'Adjusts by '+OW.climate.fmt(c.step,c.unit):'Controls are locked until it reconnects')+'</p></div>'+(OW.smartComfort?.card()||'')+(OW.smartComfort?.cabinSupplement()||'')+(OW.smartComfort?.roomsHtml()||'')+comfortSummary(c)+'<button class="btn" data-focus data-fid="thermostat-comfort-settings" data-act="comfort.settings">Comfort settings ›</button></div>';
@@ -230,7 +230,7 @@
       const soonEv = current || (ev && ev.start - OW.nowMs() < 16 * 3600000 ? ev : null);
       const far = current ? '<em>now</em><b>' + esc(current.title) + '</b><span>until ' + fmt.hm(current.end) + '</span>'
         : soonEv && !(hour >= 20 && T2) ? '<em>next</em><b>' + esc(soonEv.title) + '</b><span class="far-summary"><span class="event-when">' + fmt.when(soonEv.start) + '</span><span class="event-in">· in ' + cd(soonEv.start, 'span') + '</span></span>'
-        : T2 ? '<em>wake</em><b class="mono far-wake-clock">' + OW.time.text(T2.time) + '</b><span>' + T2.label.toLowerCase() + (M.master && T2.on ? ' · alarm on' : ' · alarm off') + '</span>'
+        : T2 ? '<em>wake</em><b class="mono far-wake-clock">' + OW.time.text(T2.time) + '</b><span>' + T2.label.toLowerCase() + (M.enabled ? ' · alarm on' : ' · alarm off') + '</span>'
         : ev ? '<em>next</em><b>' + esc(ev.title) + '</b><span>' + fmt.when(ev.start) + '</span>' : '';
       const wxLine = w ? '<span class="nearwx">' + icon(wxIcon(w)) + '<b>' + w.temp + w.unit + '</b> ' + '<span class="wx-short">'+esc(OW.time.inline(OW.isTV?[OW.weatherSource.feel(w),w.summary||w.text].filter(Boolean).join(' · '):w.summary||w.text)) + '</span></span>' : '';
       return '<div class="hero'+(rain?' has-rain':'')+'">' + (window.innerWidth<700?(OW.agents?.homeHtml()||''):'') +
@@ -257,7 +257,7 @@
       if (s.calendar && !s.calendar.available && !OW.data.isDemo('events')) {
         return s.calendar.reason === 'permission'
           ? standby('calendar', 'Calendar access needed', 'allow it once and your real agenda shows here', '<button class="btn" data-focus data-fid="cal-perm" data-act="calendar.permission">' + icon('check') + '<span>Allow calendar</span></button>')
-          : standby('calendar', 'Add a calendar', 'Settings → Integrations');
+          : standby('calendar', 'Calendars on Android or iPhone', 'Get the Flight Day app');
       }
       const row = (e) => { const p = eventParts(e.title); return '<div class="ev s-' + e.state + '"><i class="evbar' + evTone(e) + '"></i><em>' + (e.allDay ? 'all day' : fmt.hm(e.start)) + '</em><div class="evt"><b>' + esc(p.main) + '</b>' +
         '<span>' + p.chips.map((c) => '<i class="evchip">' + esc(c) + '</i>').join('') + esc([p.note, e.where].filter(Boolean).join(' · ')) + '</span></div>' +
@@ -306,7 +306,7 @@
 
   T.playing = {
     title: 'now playing', topics: ['media', 'all'],
-    needs: 'nowPlaying', standby: () => standby('music', 'Add a player', 'Settings → Integrations'),
+    needs: 'nowPlaying', standby: () => standby('music', 'Add a player', 'Get the Flight Day app'),
     meta() { return '<span>' + esc(String(D().nowPlaying.room || '').toLowerCase()) + '</span>'; },
     render() {
       const np = D().nowPlaying, playing = np.state === 'playing';
@@ -322,7 +322,7 @@
 
   T.lights = {
     title: 'lights', topics: ['lights', 'all'],
-    needs: 'lights', standby: () => standby('bulb', 'Add lights', 'Settings → Integrations'),
+    needs: 'lights', standby: () => standby('bulb', 'Add lights', 'Get the Flight Day app'),
     meta() { const on = D().lights.filter((l) => l.on).length; return '<span>' + on + ' on</span>'; },
     render() {
       return '<div class="lights-slot"><div class="rows lights scroll">' + D().lights.map((l) => '<button class="row light' + (l.on ? ' on' : '') + '" data-focus data-fid="light-' + l.id + '" data-act="light.toggle" data-arg="' + l.id + '">' +
@@ -446,7 +446,7 @@
 
   T.sonos = {
     title: 'speakers', topics: ['sonos', 'media', 'all'],
-    needs: 'sonos', standby: () => standby('speaker', 'Add a speaker', 'Settings → Integrations'),
+    needs: 'sonos', standby: () => standby('speaker', 'Add a speaker', 'Get the Flight Day app'),
     render() {
       const tone = { playing: 'grn', grouped: 'acc', paused: 'yel', idle: 'mut' };
       const list = D().sonos, canGroup = OW.data.contract!==3&&list.filter((r) => r.kind !== 'homepod').length > 1;
@@ -457,7 +457,7 @@
 
   T.bedroom = {
     title: 'bedroom tv', topics: ['tv', 'all'],
-    needs: 'bedroomTv', standby: () => standby('tv', 'Add a bedroom TV', 'Settings → Integrations'),
+    needs: 'bedroomTv', standby: () => standby('tv', 'Add a bedroom TV', 'Get the Flight Day app'),
     meta() { return chip(D().bedroomTv.power ? 'on' : 'off', D().bedroomTv.power ? 'grn' : 'mut'); },
     render() {
       const tv = D().bedroomTv;
@@ -507,7 +507,7 @@
         const c = find();
         if (!c) return id === 'drive'
           ? standby('door', 'Doorbell', 'Add a doorbell in Home Assistant')
-          : standby('camera', 'Add a camera', 'Settings → Integrations');
+          : standby('camera', 'Add a camera', 'Get the Flight Day app');
         const live = OW.app.camLive && OW.app.camLive.id === c.id;
         const blocked = OW.app.camPrivacy && OW.nowMs() - (OW.app.camPrivacy[c.id] || 0) < 5 * 60000;   // the stream refused just now
         const privacy = c.state === 'privacy' || (blocked && !live);
@@ -520,7 +520,7 @@
         const src = live ? (mode === 'snap' ? OW.app.camLive.snap : c.live) : c.still;
         return '<div class="cam s-' + (live ? 'live' : c.state) + '" data-focus data-fid="cam-' + c.slot + '" data-camera="' + esc(c.id) + '"' + '' + ' aria-label="' + esc(c.name) + (live ? ' live' : '') + '">' +
           (mode === 'mse' ? '<video class="cam-img cam-vid is-live" muted autoplay playsinline poster="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></video><span class="cam-wait">connecting…</span>'
-            : live ? '<img class="cam-img is-live" alt=""><span class="cam-wait">connecting…</span>' : src && !privacy ? '<img class="cam-img" src="' + esc(src) + '" alt="">' : '') + badge +
+            : live ? '<img class="cam-img is-live" alt=""><span class="cam-wait">connecting…</span>' : src && !privacy ? '<img class="cam-img" hidden src="' + esc(src) + '" alt="">' : '') + badge +
           '<div class="cam-ph">' + icon(privacy ? 'eyeoff' : c.icon || 'camera') + '<span>' + (privacy ? 'privacy mode' : OW.data.isDemo('cameras') ? 'demo camera' : 'no event picture yet') + '</span></div>' +
           '<div class="cam-foot"><span>' + foot + '</span><span class="cam-hint">' + 'Last-event still' + '</span></div></div>';
       },
@@ -682,7 +682,7 @@
   // =================================================================================
   function staleNote(topic) {
     const S = OW.space;
-    if (!S.updated[topic]) return S.error[topic] ? chip('offline', 'red') : chip('loading', 'mut');
+    if (!S.updated[topic]) return S.error[topic] ? chip('temporarily unavailable', 'mut') : chip('loading', 'mut');
     return S.stale[topic] ? chip('last known · ' + fmt.ago(S.updated[topic]), 'yel') : '<span>' + fmt.ago(S.updated[topic]) + '</span>';
   }
 
@@ -699,7 +699,7 @@
     meta() { return staleNote('launches'); },
     render() {
       const S = OW.space, list = manifest(), sel = selectedLaunch();
-      if (!list.length) return empty(S.error.launches ? 'Launch feed unreachable — will retry' : 'Acquiring launch manifest…', 'rocket');
+      if (!list.length) return empty(S.error.launches ? 'Launches temporarily unavailable. We’ll try again later.' : 'Acquiring launch manifest…', 'rocket');
       return (OW.themeFeatures?.anniversaryHtml()||'')+'<div class="launches rail scroll">' + list.map((l) => { const v = S.visibleFromHome(l); return '<button class="lrow' + (sel && sel.id === l.id ? ' first' : '') + (S.tracked === 'l' + l.id ? ' tracked' : '') + '" data-focus data-fid="lr-' + OW.hash(String(l.id)) + '" data-act="launch.select" data-arg="' + esc(l.id) + '">' +
         '<div class="lbay">' + vehicle(l) + '<i>' + esc((l.abbrev || '').slice(0, 5)) + '</i></div>' +
         '<div class="grow"><b>' + esc(l.rocket) + '</b><span>' + esc(l.mission) + '</span><small class="lchips">' + (v ? chip(icon('globe', 'tiny') + 'visible ' + v.compass, 'grn') : '') + (S.tracked === 'l' + l.id ? chip(icon('pin', 'tiny') + 'Tracking', 'acc') : '') + chip(esc(statusLabel(l.status)) + (l.sim ? ' · sim' : ''), statusTone(l.status)) + '</small></div>' +
@@ -855,7 +855,7 @@
     '<em>' + d.short + '</em><b class="mono">' + OW.time.text(d.time) + '</b><small>'+esc(OW.wake.crewName(d.crew))+'</small><i></i></button>';
   const wakeSub = (M, sel, isTarget) => {
     const T = M.target, now = OW.nowMs();
-    return !M.master ? icon('moon') + '<span>alarm is off — sleep in</span>'
+    return (isTarget ? !M.enabled : !M.master) ? icon('moon') + '<span>alarm is off — sleep in</span>'
       : !sel.on ? icon('moon') + '<span>no alarm on ' + esc(sel.name) + ' — sleep in</span>'
       : isTarget && T ? icon('rocket') + '<span>liftoff in <b>' + fmt.span(T.at - now) + '</b>' + (M.scripts ? ' · sunrise from ' + fmt.hm(T.at - 10 * 60000) : '') + '</span>'
       : icon('rocket') + '<span>every ' + esc(sel.name) + '</span>';
@@ -865,10 +865,10 @@
   T.sleep = {
     title: 'sleep &amp; wake', topics: ['all', 'sleep'],
     attrs: 'data-focus data-fid="sleep-card" data-act="ws" data-arg="night"',
-    meta() { const M = sleepModel(); return chip(M.sleeping ? 'sleep mode' : M.master ? 'Alarm armed' : 'Alarm off', M.sleeping ? 'mag' : M.master ? 'grn' : 'mut'); },
+    meta() { const M = sleepModel(); return chip(M.sleeping ? 'sleep mode' : M.enabled ? 'Alarm armed' : 'Alarm off', M.sleeping ? 'mag' : M.enabled ? 'grn' : 'mut'); },
     render() {
       const M = sleepModel(), T = M.target;
-      const armed = !!(M.master && T && T.on);
+      const armed = !!M.enabled;
       return '<div class="sw">' +
         '<div class="sw-top"><div class="sw-time' + (armed ? '' : ' off') + '"><b class="mono">' + (T ? OW.time.text(T.time) : '—') + '</b><span>' + (T ? T.label + (T.name ? ' · ' + T.name : '') : '') + '</span></div>' +
           '<div class="sw-sub">' + (T ? '<span>' + wakeSub(M, T, true) + '</span>' : '') + (M.sound ? '<span class="sw-snd">' + icon(soundIcon(M.sound)) + esc(M.sound) + (M.volume != null && !/^off$/i.test(M.sound) ? ' · ' + M.volume + '%' : '') + '</span>' : '') + '</div></div>' +
@@ -976,9 +976,9 @@
     title: 'weather', topics: ['weather', 'all'],
     attrs: 'data-focus data-fid="wx-tile" data-act="brief.open"',
     show() { return !!D().weather; },
-    meta() { const w = D().weather; return (w.alert ? chip(esc(w.alert.event), /Extreme|Severe/.test(w.alert.severity) ? 'red' : 'yel') : '') + '<span class="wx-source" title="'+esc(OW.weatherSource.credit(w))+'">'+esc(OW.weatherSource.credit(w))+'</span>' + OW.weatherLink.button('weather-accuweather'); },
+    meta() { const w = D().weather; if(!w)return ''; return (w.alert ? chip(esc(w.alert.event), /Extreme|Severe/.test(w.alert.severity) ? 'red' : 'yel') : '') + '<span class="wx-source" title="'+esc(OW.weatherSource.credit(w))+'">'+esc(OW.weatherSource.credit(w))+'</span>' + OW.weatherLink.button('weather-accuweather'); },
     render() {
-      const w = D().weather, rain=OW.rainNowcast.visible(w);
+      const w = D().weather; if(!w)return '<p>Choose Weather location to see a forecast.</p>'; const rain=OW.rainNowcast.visible(w);
       return '<div class="wxc"><div class="wx-now">' + icon(wxIcon(w)) + '<b>' + w.temp + w.unit + '</b><div><span'+(rain?' class="rain-soon"':'')+'>' + esc(rain || OW.time.inline(w.summary || w.text)) + '</span><small>' + esc(w.text) + (w.feels!=null ? ' · '+esc(OW.weatherSource.feel(w)) : '') + (OW.weatherSource.range(w) ? ' · '+esc(OW.weatherSource.range(w)) : '') + '</small></div></div>' +
         OW.rainNowcast.credit(w,'weather-apple-credit') + (w.hours && w.hours.length ? weatherHours(w, 12) : '') + '</div>';
     },
@@ -1298,7 +1298,7 @@
     if(!OW.data.state)return; // Provisioning/model events can precede provider boot.
     if (['model', 'all', 'lights', 'media', 'usage', 'cams', 'machines', 'tv', 'launches', 'live-start', 'status', 'home-tiles', 'iss', 'events', 'weather', 'ai', 'sleepdata'].includes(topic)) V.syncLayouts();
     const house=document.getElementById('v-house');
-    if(house?.classList.contains('g-house'))OW.houseBoard.update(house);
+    if(house?.matches('.g-house.on')&&['all','model','lights','media','cams','tv','launch','launches','status','integrations','climate','comfort','house-check'].includes(topic))OW.houseBoard.update(house);
     Object.keys(T).forEach((id) => {
       const topics = T[id].topics || [];
       if (topics.includes(topic) || (topic === 'all' && topics.includes('all'))) V.renderTile(id);

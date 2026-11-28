@@ -7,7 +7,8 @@ struct WallpaperCreditPreference: PreferenceKey {
 }
 
 struct WallpaperBackground: View {
-    @Binding var ambientCredit: String
+    /// The credit for what is on screen; nil before the wallpaper has shown anything.
+    @Binding var ambientCredit: String?
     @Binding var ambientBlack: Bool
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
@@ -16,6 +17,8 @@ struct WallpaperBackground: View {
     @Environment(\.calm) private var calm
     @State private var runtime = WallpaperRuntime()
     @State private var occluded = false
+    /// Credit for the photo actually on screen in the photo plans; empty while the theme colour shows.
+    @State private var photoCredit = ""
     #if os(iOS) || os(macOS) || os(tvOS)
     @StateObject private var video = WallpaperVideoLibrary()
     #endif
@@ -61,7 +64,7 @@ struct WallpaperBackground: View {
             while !Task.isCancelled { await video.refresh(pack: model.screen.wallpaper.pack, assets: true); try? await Task.sleep(for: .seconds(3)) }
         }
         .task(id: input.black) { ambientBlack = input.black }
-        .onDisappear { ambientBlack = false; ambientCredit = "" }
+        .onDisappear { ambientBlack = false; ambientCredit = nil }
         .ignoresSafeArea().allowsHitTesting(false)
         .overlay(alignment: .topTrailing) {
             #if DEBUG && (os(iOS) || os(tvOS))
@@ -107,9 +110,9 @@ struct WallpaperBackground: View {
                 }
             }
         case .animatedPhoto:
-            BackdropView(model.backgrounds.current, fullBleed: true, drift: !reduceMotion)
+            BackdropView(model.backgrounds.current, fullBleed: true, drift: !reduceMotion, credit: $photoCredit)
         case .stillPhoto:
-            BackdropView(model.backgrounds.current, fullBleed: true, drift: false)
+            BackdropView(model.backgrounds.current, fullBleed: true, drift: false, credit: $photoCredit)
         }
     }
     @ViewBuilder private func liveScene(name: String, input: WallpaperInput, now: Date, fps: Int) -> some View {
@@ -141,7 +144,7 @@ struct WallpaperBackground: View {
         case .black: return ""
         case .poster(let scene): return WallpaperPosterCredit.text(scene: scene)
         case .scene: return input.credit
-        case .animatedPhoto, .stillPhoto: return "\(model.backgrounds.current.title) — \(model.backgrounds.current.credit)"
+        case .animatedPhoto, .stillPhoto: return photoCredit
         }
     }
 }
@@ -175,13 +178,7 @@ struct WallpaperInput {
         let selected = sceneOverride ?? model.screen.wallpaper.scene
         let automatic = WallpaperAstronomy.automatic(at: now, home: model.homeLocation, weather: model.weather, fresh: fresh, wetNow: wetNow, cloudCover: cloudCover)
         scene = night ? "stars" : ["sky", "stars", "earth", "weather"].contains(selected) ? selected : automatic
-        #if os(iOS) || os(macOS)
-        streamAvailable = !DemoHouse.enabled && ["stream", "live"].contains(model.screen.ambient) && !night && model.backgrounds.stream?.live == true
-        #elseif os(tvOS)
-        streamAvailable = !DemoHouse.enabled && ["stream", "live"].contains(model.screen.ambient) && !night && model.backgrounds.stream?.live == true && model.backgrounds.stream.map { Webcast.isHLS($0.url) } == true
-        #else
-        streamAvailable = false
-        #endif
+        streamAvailable = Self.showsStream(model.backgrounds.stream, ambient: model.screen.ambient, night: night, demo: DemoHouse.enabled)
         if streamAvailable, let stream = model.backgrounds.stream {
             credit = "LIVE · \(stream.title)"
             return
@@ -195,5 +192,18 @@ struct WallpaperInput {
         case "weather": credit = "Generated · Weather now, \(weather.source) as of \(weather.observedAt.map { ClockPreferences.time($0) } ?? "unknown")"
         default: credit = model.homeLocation == nil ? "Generated · Sky now · Location unavailable" : "Generated · Sky now, sun from your location"
         }
+    }
+
+    /// Whether the Stream/Live background shows the wall hub's live stream. iPhone, iPad and Mac show only a stream the
+    /// webcast policy admits (`Webcast.ambientStream(for:)`); anything else leaves the wallpaper in place. Apple TV plays HLS only.
+    static func showsStream(_ stream: Hub.Stream?, ambient: String, night: Bool, demo: Bool) -> Bool {
+        guard !demo, ["stream", "live"].contains(ambient), !night, let stream, stream.live else { return false }
+        #if os(iOS) || os(macOS)
+        return Webcast.ambientStream(for: stream.url) != nil
+        #elseif os(tvOS)
+        return Webcast.isHLS(stream.url)
+        #else
+        return false
+        #endif
     }
 }

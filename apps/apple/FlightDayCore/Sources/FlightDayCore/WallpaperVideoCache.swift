@@ -48,6 +48,8 @@ public actor WallpaperVideoCache {
         cap = min(device.cacheBytes, max(0, state.capBytes))
     }
     public func settings() -> WallpaperVideoOptions { options }
+    /// The verified version each pack plays now (pack id to version).
+    public func activeVersions() -> [String: String] { state.active.mapValues(\.version) }
     public func needsRepair(pack: String, version: String) -> Bool {
         if state.pending[pack]?.version == version { return false }
         guard let active = state.active[pack], active.version == version, active.tv4K == options.tv4K else { return true }

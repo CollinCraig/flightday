@@ -13,3 +13,7 @@
 .core-active .mode-tv .g-tv .a-apps{grid-row:3}
 .core-active .mode-tv .g-tv .a-alerts{grid-row:4}
 .core-active .mode-tv .g-tv.no-apps .a-alerts{grid-row:3}
+
+.core-dialog{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:12px;overflow:auto;padding:24px}.core-dialog h1,.core-dialog p{margin:0}.core-dialog input{width:100%;box-sizing:border-box}.core-dialog [data-results]{display:flex;flex-direction:column;gap:8px}
+
+.core-tools{height:auto;flex-wrap:wrap}.core-tools p{flex-basis:100%;font:16px/1.3 system-ui;margin:2px 0}.core-tools button:disabled{opacity:.65}

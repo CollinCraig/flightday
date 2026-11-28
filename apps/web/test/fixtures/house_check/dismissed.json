@@ -5,25 +5,25 @@
     "bullets": [
       {
         "finding_ids": [
-          "stale:binary_sensor.homepod_sensors_ok"
+          "stale:binary_sensor.sample_room_notice"
         ],
         "entity_ids": [
-          "binary_sensor.homepod_sensors_ok"
+          "binary_sensor.sample_room_notice"
         ],
         "category": "stale",
-        "text": "Room sensors are still waiting for the Apple Home automation.",
+        "text": "Room sensor alerts are still waiting for the Apple Home automation.",
         "link": "settings.room_sensors",
         "still_true": true
       },
       {
         "finding_ids": [
-          "backup:sensor.backup_last_successful_automatic_backup"
+          "backup:sensor.sample_sensor_backup"
         ],
         "entity_ids": [
-          "sensor.backup_last_successful_automatic_backup"
+          "sensor.sample_sensor_backup"
         ],
         "category": "backup",
-        "text": "Automatic backups need a successful backup.",
+        "text": "Sample sensor backup need a successful backup.",
         "link": "settings.house_check",
         "still_true": true
       }
@@ -31,23 +31,23 @@
     "summary": "3 things need you today.",
     "findings": [
       {
-        "fid": "stale:binary_sensor.homepod_sensors_ok",
+        "fid": "stale:binary_sensor.sample_room_notice",
         "category": "stale",
         "entity_ids": [
-          "binary_sensor.homepod_sensors_ok"
+          "binary_sensor.sample_room_notice"
         ],
-        "label": "Room sensors",
+        "label": "Room sensor alerts",
         "since_min": 90,
         "notice": "waiting for the Apple Home automation",
         "severity": 2
       },
       {
-        "fid": "backup:sensor.backup_last_successful_automatic_backup",
+        "fid": "backup:sensor.sample_sensor_backup",
         "category": "backup",
         "entity_ids": [
-          "sensor.backup_last_successful_automatic_backup"
+          "sensor.sample_sensor_backup"
         ],
-        "label": "Automatic backups",
+        "label": "Sample sensor backup",
         "last_at": null,
         "severity": 1
       }
@@ -57,7 +57,7 @@
     "reason": "",
     "errors_checked": false,
     "dismissed": [
-      "maintenance:sensor.demo_robot_sensor_time_left:1795252800"
+      "maintenance:sensor.sample_vacuum:1795252800"
     ]
   }
 }

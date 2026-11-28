@@ -22,11 +22,7 @@ public struct HouseMigrationJournal: Codable, Sendable {
 }
 @MainActor public final class HouseClientMigration {
     public static var enabled: Bool {
-        #if FLIGHTDAY_HOUSE
-        true
-        #else
         false
-        #endif
     }
     public static let deleteLegacyCredentialOn = "final"
     public enum Outcome: Sendable, Equatable { case deferred, pending, complete, failed }

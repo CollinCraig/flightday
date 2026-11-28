@@ -2,7 +2,8 @@
 <html lang="en" data-theme="tokyo-night">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://ll.thespacedevs.com https://lldev.thespacedevs.com https://api.spaceflightnewsapi.net https://api.wheretheiss.at https://api.nasa.gov; img-src 'self' data: blob: https://images-assets.nasa.gov https://apod.nasa.gov https://science.nasa.gov https://assets.science.nasa.gov; media-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Flight Day</title>
 <script src="js/onboarding/browser-entry.js"></script>
@@ -43,7 +44,7 @@
     <section class="view" id="v-house" data-ws="house"></section>
     <section class="view" id="v-night" data-ws="night"></section>
     <section class="view" id="v-status" data-ws="status"></section>
-  </main>
+  </main><p id="web-alarm-note">Web alarms ring only while this tab or app stays open and the device stays awake. Enable sound once after opening. Use the Android or iPhone app for background alarms.</p>
 
   <!-- mission control feed line: background credit + headline ticker -->
   <footer class="feed" id="feed">

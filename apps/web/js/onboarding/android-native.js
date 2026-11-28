@@ -12,7 +12,9 @@ O.config.get=path=>path==='ha.token'?token:path==='ha'?{...get('ha'),token}:get(
 O.config.set=(path,value)=>{const legacyHouse=!connection&&O.host?.info?.flavor!=='public'&&O.haClient?.isHouse();if(path==='ha.token'){token=String(value||'');if(legacyHouse)return set(path,token);return;}if(path==='ha'){token=String(value?.token||token);value={...value,token:legacyHouse?token:''};}return set(path,value);};
 function apply(value){connection=value;token=value?.token||legacy();if(value){if(value.rotation)set('ha.credentialRotation',value.rotation);if(value.principal==='screen')set('ha.paired',true);set('ha.url',value.url);set('provider','ha');if(value.screen?.id)set('screen.id',value.screen.id);set('ha.token','');}}
 const N=O.onboardingNative={
- async storeCredential(value){await N.ready;if(await rpc('storeCredential',value).promise!==true)throw Object.assign(Error('Secure sign-in storage did not confirm the save'),{code:'credential_storage_failed'});apply(value);},
+ async storeCredential(value){if(window.FlightDayHaURL?.enabled())window.FlightDayHaURL.validate(value.url);await N.ready;if(await rpc('storeCredential',value).promise!==true)throw Object.assign(Error('Secure sign-in storage did not confirm the save'),{code:'credential_storage_failed'});apply(value);},
+ http:args=>rpc("haHttp",args).promise,
+ selectHaUrl:url=>rpc("selectHaUrl",{url}).promise,
  get credential(){return connection;},
  discover(service,callback){if(service!=='_home-assistant._tcp')throw Error('Unsupported discovery service');const req=rpc('discover',{},callback);req.promise.catch(()=>{});return ()=>{pending.delete(req.id);rpc('stopDiscovery',{id:req.id}).promise.catch(()=>{});};},
  saveLocalSchedule:record=>rpc('saveLocalSchedule',record).promise,

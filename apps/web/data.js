@@ -221,14 +221,18 @@
     async loadAlerts(lat, lon) {
       const s = this.hub.state;
       try {
-        const r = await OW.net.json('https://api.weather.gov/alerts/active?point=' + lat.toFixed(3) + ',' + lon.toFixed(3), 600);
+        const r = await OW.net.json('/feeds/weather-alerts?point=' + lat.toFixed(2) + ',' + lon.toFixed(2), 600);
+        if (!Array.isArray(r.data?.features)) throw new Error('Weather alerts unavailable');
         const order = { Extreme: 0, Severe: 1, Moderate: 2, Minor: 3, Unknown: 4 };
         const list = ((r.data && r.data.features) || []).map((f) => f.properties || {}).filter((p) => p.event && (!p.expires || Date.parse(p.expires) > OW.nowMs()))
           .sort((a, b) => (order[a.severity] == null ? 4 : order[a.severity]) - (order[b.severity] == null ? 4 : order[b.severity]));
         const a = list[0];
         const alert = a ? { event: a.event, headline: String(a.headline || a.event).replace(/\s+/g, ' ').slice(0, 200), severity: a.severity || 'Unknown', ends: Date.parse(a.ends || a.expires) || null, count: list.length } : null;
-        if (!this.weatherStopped) { if(Array.isArray(r.data?.features))s.weatherAlerts={source:true,as_of:OW.nowMs()-(r.ageSec||0)*1000,items:list.map(a=>({event:a.event,severity:String(a.severity||'unknown').toLowerCase(),starts:Date.parse(a.onset||a.effective||a.sent||a.starts),ends:Date.parse(a.ends||a.expires)}))};this.weatherAlert=alert; this.publishWeather(); }
-      } catch (e) { /* no answer: keep what we knew */ }
+        if (!this.weatherStopped) { s.weatherAlerts={source:true,unavailable:!!r.stale,as_of:OW.nowMs()-(r.ageSec||0)*1000,items:list.map(a=>({event:a.event,severity:String(a.severity||'unknown').toLowerCase(),starts:Date.parse(a.onset||a.effective||a.sent||a.starts),ends:Date.parse(a.ends||a.expires)}))};this.weatherAlert=alert; this.publishWeather(); }
+      } catch (e) {
+        // Keep last-known evidence with its original timestamp; failure is not "no alerts".
+        if (!this.weatherStopped) { s.weatherAlerts={...s.weatherAlerts,unavailable:true}; this.publishWeather(); }
+      }
     }
 
     weatherLocation() {
@@ -259,6 +263,7 @@
           }catch(_){} // Storage unavailable/corrupt: omit comparison.
         }
         next.alert=this.weatherAlert || null;
+        next.alertsUnavailable=!!s.weatherAlerts?.unavailable;
         const sun=this.name==='ha' && this.status.connected && this.states?.['sun.sun'];
         if (sun?.attributes) {next.sunrise=Date.parse(sun.attributes.next_rising);next.sunset=Date.parse(sun.attributes.next_setting);}
         next.rainSoonHidden=OW.rainNowcast.bedroomNight(next);
@@ -453,7 +458,8 @@
       this.closed=false;this.connect();
     }
     // ---- connection ----------------------------------------------------------------
-    connect() {
+    connect(haReady=false) {
+      if(!OW.demo?.active&&window.FlightDayHaURL?.enabled()){try{window.FlightDayHaURL.select(this.base);if(!haReady&&OW.onboardingNative?.selectHaUrl){OW.onboardingNative.selectHaUrl(this.base).then(()=>this.connect(true)).catch(e=>this.setStatus(false,e.message));return;}}catch(e){return this.setStatus(false,e.message);}}
       let ws;
       try { ws = new WebSocket(this.base.replace(/^http/, 'ws') + '/api/websocket'); }
       catch (e) { return this.setStatus(false, 'bad URL'); }
@@ -531,13 +537,15 @@
       return this.client.open(hello);
     }
     async onLegacyReady(hello) {
+      this.houseSnapshotComplete=false;
+      let houseRegistriesComplete=true;
       if(this.client?.contract!==2||this.client?.info?.principal==='screen'||OW.config.get('ha.paired')===true)throw Object.assign(Error('Legacy bootstrap is unavailable on paired screens'),{code:'policy_denied'});
       this.setStatus(true, 'HA ' + (hello.ha_version || ''));
       // registries: integration + room of every entity (best effort — a non-admin token just skips them)
       const [ents, devs, areas] = await Promise.all([
-        this.send({ type: 'config/entity_registry/list' }).catch(() => []),
-        this.send({ type: 'config/device_registry/list' }).catch(() => []),
-        this.send({ type: 'config/area_registry/list' }).catch(() => []),
+        this.send({ type: 'config/entity_registry/list' }).catch(() => {houseRegistriesComplete=false;return [];}),
+        this.send({ type: 'config/device_registry/list' }).catch(() => {houseRegistriesComplete=false;return [];}),
+        this.send({ type: 'config/area_registry/list' }).catch(() => {houseRegistriesComplete=false;return [];}),
       ]);
       const areaName = {}; areas.forEach((a) => { areaName[a.area_id] = a.name; });
       const devArea = {}; devs.forEach((d) => { devArea[d.id] = d.area_id; });
@@ -576,6 +584,8 @@
       OW.host.log('HA connected: ' + Object.keys(byDomain).sort().map((d) => d + ' ' + byDomain[d]).join(', '));
       OW.host.log('HA media players: ' + states.filter((s) => s.entity_id.startsWith('media_player.')).map((s) => s.entity_id + '[' + ((this.reg[s.entity_id] || {}).platform || '?') + ']').join(' '));
       this.apply();
+      // Read-side admission metadata only; a failed registry read is not a settled snapshot.
+      this.houseSnapshotComplete=houseRegistriesComplete;
       this.subscribeWeather();
       this.loadRoborockRooms();
       this.loadMornings();
@@ -730,6 +740,7 @@
     }
 
     apply() {
+      this.houseRevision=(this.houseRevision||0)+1;
       const s = this.hub.state, cfg = (k) => this.client?.contract===3 ? OW.model.lists[k]||[] : OW.config.get('ha.' + k);
       const live = (st) => st.state !== 'unavailable' && st.state !== 'unknown';
       const pinned = (list, all) => (Array.isArray(list) && (this.client?.contract===3||list.length) ? list.map((id) => this.states[id]).filter(Boolean).filter(st=>this.platform(st)!=='flightday') : all);
@@ -921,7 +932,9 @@
         if (!t || !/^\d\d:\d\d/.test(t.state || '')) return null;
         return { key: k, name: k.charAt(0).toUpperCase() + k.slice(1), short: k.slice(0, 3), bedtime:OW.sleepSchedule.time(this.states['input_datetime.bedtime_'+k]?.state), crew: this.states['input_select.launch_crew_' + k]?.state || 'both', upBy: (this.states['input_datetime.up_by_' + k]?.state || '00:00').slice(0,5), time: t.state.slice(0, 5), on: this.states['input_boolean.launch_alarm_' + k] ? on('input_boolean.launch_alarm_' + k) : true };
       }).filter(Boolean);
-      if (days.length) {
+      const nextWake = this.states['sensor.flightday_next_wake'];
+      const nextAt = Date.parse(nextWake?.state);
+      if (days.length || Number.isFinite(nextAt)) {
         const master = on('input_boolean.launch_alarm_enabled');
         // the morning being planned: today while today's liftoff is still ahead, otherwise tomorrow
         const n = OW.now(), JS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
@@ -935,10 +948,25 @@
         }
         const override = Date.parse(this.states['input_datetime.launch_override']?.state);
         if (target && override > n.getTime() && new Date(override).toDateString() === new Date(target.at).toDateString()) target = Object.assign({},target,{at:override,time:OW.fmt.time24(override),override:true});
+        // Use the same HA projection as the Delay line, including its armed state.
+        if (Number.isFinite(nextAt)) {
+          const d = new Date(nextAt), key = JS[d.getDay()];
+          const offset = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 86400000);
+          target = Object.assign({}, days.find(x => x.key === key), { key, name: key.charAt(0).toUpperCase() + key.slice(1), at: nextAt, time: OW.fmt.time24(nextAt), offset, label: offset === 0 ? 'Today' : offset === 1 ? 'Tomorrow' : key.charAt(0).toUpperCase() + key.slice(1), on: nextWake.attributes?.armed === true });
+        } else if (target) {
+          // A handled date cannot arm another override until HA resets its id.
+          const consumed = (this.states['input_text.launch_alarm_id']?.state || '').slice(0, 10);
+          const d = new Date(target.at), date = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+          const lastRaw = this.states['input_text.launch_last']?.state;
+          const today=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+          let last,cancelledToday=false;
+          try { const event=JSON.parse(lastRaw);last=Date.parse(event?.id);cancelledToday=event?.outcome==='cancelled'&&String(event.date||event.id||'').slice(0,10)===today; } catch (_) { last = Date.parse(lastRaw); }
+          if (date === consumed || target.at <= last || cancelledToday&&date===today || nextWake?.attributes?.armed === false) target = Object.assign({}, target, {on:false});
+        }
         const snd = this.states['input_select.sleep_sound'], vol = this.states['input_number.sleep_volume'];
         s.launch = {
           days, master, target,
-          time: target ? target.time : days[0].time, enabled: !!(master && target && target.on),     // what the next morning will do
+          time: target ? target.time : days[0]?.time, enabled: !!(target && target.on && (Number.isFinite(nextAt) || master)),     // what the next morning will do
           sleeping: on('input_boolean.sleep_mode') && (this.states['input_select.sleep_scope']?.state !== 'bedroom' || OW.model.isBedroom()), backToBed: on('input_boolean.back_to_bed'), firing: false, scrubbed: false,
           alarm: (() => {
             const val = id => this.states[id]?.state;
@@ -1035,6 +1063,12 @@
     callLegacy(action, p) {
       p = p || {};
       const s = this.hub.state, np = s.nowPlaying, isEntity = (id) => typeof id === 'string' && id.includes('.') && this.states[id];
+      if(action==='house.fix'){
+        if(!this.status.connected)return Promise.reject(Error('Home Assistant is offline'));
+        const c=(OW.integrations?.checks?.()||[]).find(c=>JSON.stringify([c.source,c.key])===p.key);
+        if(!OW.houseBoard.safeFix(c))return Promise.reject(Error('This house finding is no longer available'));
+        const a=c.action;return this.svcLegacy(a.domain,a.service,a.target.entity_id,{});
+      }
       if(action.startsWith('house-check.')){
         try{return this.send({type:'call_service',...OW.houseCheck.command(action,p,this.states,this.status.connected,this.reg,this.houseCheckDevices)});}catch(error){return Promise.reject(error);}
       }
@@ -1080,7 +1114,10 @@
           if (p.on) { s.lights.forEach(l=>this.turnLightOn(l.id)); return true; }
           return this.svc('homeassistant','turn_off',s.lights.map(l=>l.id));
         } break;
-        case 'scene.activate': if (isEntity(p.id)) return this.svc(p.id.split('.')[0], 'turn_on', p.id); break;
+        case 'scene.activate': if (isEntity(p.id)) {
+          try{OW.haClient.guardSceneOff(this.states,OW.model.config?.roles?.thermostat||OW.roles.get('thermostat'),p.id);}catch(e){return Promise.reject(e);}
+          return this.svc(p.id.split('.')[0], 'turn_on', p.id);
+        } break;
         case 'media.playpause': if (np && isEntity(np.id)) return this.svc('media_player', 'media_play_pause', np.id); break;
         case 'media.next': if (np && isEntity(np.id)) return this.svc('media_player', 'media_next_track', np.id); break;
         case 'media.prev': if (np && isEntity(np.id)) return this.svc('media_player', 'media_previous_track', np.id); break;

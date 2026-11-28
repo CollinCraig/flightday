@@ -12,12 +12,14 @@ public struct BriefingView: View {
     @FocusState private var doneFocused: Bool
     @State private var openedAt = Date.now
     private var expiry: Date { model.home.briefingDuration.expiry(wakeDeadline: until, openedAt: openedAt) }
+    private var standaloneContent: AnyView?
     var onSnooze: (() -> Void)?
     var onUp: (() -> Void)?
     var until: Date?
     var onDone: () -> Void
 
-    public init(onSnooze: (() -> Void)? = nil, onUp: (() -> Void)? = nil, until: Date? = nil, onDone: @escaping () -> Void) {
+    public init(standaloneContent: AnyView? = nil, onSnooze: (() -> Void)? = nil, onUp: (() -> Void)? = nil, until: Date? = nil, onDone: @escaping () -> Void) {
+        self.standaloneContent = standaloneContent
         self.onSnooze = onSnooze; self.until = until; self.onDone = onDone
         self.onUp = onUp
     }
@@ -27,6 +29,16 @@ public struct BriefingView: View {
             let wide = geo.size.width > 760 * u
             ScrollView {
                 VStack(alignment: .leading, spacing: 14 * u) {
+                    if let standaloneContent {
+                        Text("Good morning").ofont(.eyebrow, .semibold)
+                        HStack {
+                            ClockText().ofont(.count, .bold, mono: true)
+                            Spacer()
+                            Button("Done", action: onDone).accessibilityIdentifier("standalone-briefing-done")
+                        }
+                        Text(Date.now.formatted(date: .complete, time: .omitted)).ofont(.body)
+                        standaloneContent
+                    } else {
                     GoNoGoLine()
                     header
                     if !model.comfortQuiet, let line = model.home.smartComfort.briefingLine { TimeText(ClockPreferences.inline(line)).ofont(.secondary) }
@@ -41,6 +53,7 @@ public struct BriefingView: View {
                     } else {
                         weather; HouseCheckBriefingLine(close: onDone); SleepTile(); today; due; launch; headlines; picture
                     }
+                    }
                 }
                 .padding(22 * u)
                 .frame(maxWidth: 1100 * u)
@@ -48,15 +61,16 @@ public struct BriefingView: View {
             }
             .scrollIndicators(.hidden)
             // Plan limits stay pinned under the scrolling content, so they are in view on every screen without scrolling.
-            .safeAreaInset(edge: .bottom, spacing: 0) { limits }
+            .safeAreaInset(edge: .bottom, spacing: 0) { if standaloneContent == nil { limits } }
         }
         .background(t.bg4.opacity(0.94).ignoresSafeArea())
         // Apple TV: start on Done at the top, not on the first row further down (which would scroll the header away).
         .defaultFocus($doneFocused, true)
-        .onAppear { model.onBriefing?(expiry) }
-        .onDisappear { model.onBriefingEnd?() }
-        .onChange(of: expiry) { _, end in model.onBriefing?(end) }
+        .onAppear { if standaloneContent == nil { model.onBriefing?(expiry) } }
+        .onDisappear { if standaloneContent == nil { model.onBriefingEnd?() } }
+        .onChange(of: expiry) { _, end in if standaloneContent == nil { model.onBriefing?(end) } }
         .task(id: expiry) {
+            guard standaloneContent == nil else { return }
             let wait = expiry.timeIntervalSinceNow
             if wait > 0 { try? await Task.sleep(for: .seconds(wait)) }
             if !Task.isCancelled { onDone() }
@@ -142,55 +156,7 @@ public struct BriefingView: View {
         WeatherTile()
     }
 
-    #if FLIGHTDAY_HOUSE
-    /// Plan limits as one quiet strip (the full tile lives in Status): one row where it fits, short names on a phone.
-    @ViewBuilder private var limits: some View {
-        if showsBuilderDesk && !model.limits.isEmpty {
-            VStack(spacing: 0) {
-                Hairline()
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 18 * u) {
-                        Text("PLAN LIMITS").ofont(.eyebrow, .semibold).tracking(1.1 * u).foregroundStyle(t.mut).fixedSize()
-                        ForEach(model.limits) { limitRow($0, short: false) }
-                        Spacer(minLength: 0)
-                    }
-                    HStack(spacing: 14 * u) {
-                        ForEach(model.limits) { limitRow($0, short: true) }
-                        Spacer(minLength: 0)
-                    }
-                    VStack(alignment: .leading, spacing: 6 * u) {
-                        ForEach(model.limits) { limitRow($0, short: false) }
-                    }
-                }
-                .padding(.horizontal, 26 * u).padding(.vertical, 9 * u)
-                .frame(maxWidth: 1100 * u, alignment: .leading)
-                .frame(maxWidth: .infinity)
-            }
-            .background(t.bg4)
-            .accessibilityElement(children: .contain)
-            .accessibilityLabel("Plan limits")
-        }
-    }
-
-    /// "Claude" when every limit covers the same window, otherwise "Claude wk" / "Claude 5h".
-    private func shortName(_ l: Hub.PlanLimit) -> String {
-        if Set(model.limits.map(\.window)).count <= 1 { return l.label }
-        return "\(l.label) \(l.window == "seven_day" ? "wk" : l.window == "five_hour" ? "5h" : l.windowLabel)"
-    }
-
-    private func limitRow(_ l: Hub.PlanLimit, short: Bool) -> some View {
-        HStack(spacing: 8 * u) {
-            Text(short ? shortName(l) : "\(l.label) \(l.windowLabel)").ofont(.secondary, .medium).foregroundStyle(t.fg2).lineLimit(1).fixedSize()
-            Meter(l.usedPercent / 100, color: l.usedPercent >= 90 ? t.red : l.label.localizedCaseInsensitiveContains("codex") ? t.cyn : t.yel).frame(width: (short ? 64 : 90) * u)
-            Text("\(Int(l.usedPercent.rounded()))%").ofont(.chip, .semibold, mono: true).foregroundStyle(t.fg2).fixedSize()
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(l.label) \(l.windowLabel): \(Int(l.usedPercent.rounded())) percent used")
-    }
-
-    #else
     private var limits: some View { EmptyView() }
-    #endif
 
     private var today: some View {
         let now = DisplayClock.now
@@ -281,19 +247,8 @@ public struct BriefingView: View {
         }
     }
 
+    /// NASA's picture of the day: House only (SpaceAPI.pictureOfTheDay). A public build never shows this tile.
     @ViewBuilder private var picture: some View {
-        if let apod = model.backgrounds.apod {
-            Tile("Picture of the day", fill: false) {
-                VStack(alignment: .leading, spacing: 8 * u) {
-                    RemoteImage(apod.url, maxPixel: 900) { t.bg3 }
-                        .frame(maxWidth: .infinity).frame(height: 170 * u)
-                        .clipShape(RoundedRectangle(cornerRadius: 8 * min(u, 1.6), style: .continuous))
-                    Text(apod.title).ofont(.secondary, .semibold).foregroundStyle(t.fg2).lineLimit(2)
-                    Text(apod.credit).ofont(.eyebrow).foregroundStyle(t.mut).lineLimit(1)
-                }
-                .accessibilityElement(children: .combine)
-            }
-        }
     }
 }
 

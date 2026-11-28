@@ -34,11 +34,36 @@ object LocalSchedule {
     }
     @Synchronized fun save(ctx: Context, record: JSONObject) {
         validate(record)
+        // The WebView cannot consume an occurrence or overwrite a native transition.
+        val prior = runCatching { load(ctx) }.getOrNull()
+        record.put("lastFired", prefs(ctx).getString("consumedId", ""))
+        val incoming = record.optJSONObject("alarm")
+        val previous = prior?.optJSONObject("alarm")
+        if (incoming?.optString("state") == "ringing" ||
+            (previous != null && incoming?.optString("state") == "countdown" && previous.optString("alarm_id") == incoming.optString("alarm_id") && previous.optString("state") != "countdown")) {
+            record.put("alarm", previous ?: JSONObject.NULL)
+        }
         check(prefs(ctx).edit().putString("schedule", record.toString()).putBoolean("active", true).commit())
+        if (record.optJSONObject("alarm")?.optString("state") in listOf("snoozed", "up", "scrubbed"))
+            dismiss(ctx)
         arm(ctx)
     }
+    private fun dismiss(ctx: Context) {
+        AlarmPresentation.dismiss(ctx)
+    }
+    fun armedAt(ctx: Context) = prefs(ctx).getLong("armedAt", 0)
+    @Synchronized fun clockChanged(ctx: Context) {
+        // A countdown is a wall-clock projection, not an elapsed-time snooze.
+        val record = runCatching { load(ctx) }.getOrNull()
+        if (record?.optJSONObject("alarm")?.optString("state") == "countdown") {
+            record.remove("alarm")
+            check(prefs(ctx).edit().putString("schedule", record.toString()).commit())
+        }
+        prefs(ctx).edit().remove("armedAt").remove("armedId").commit()
+        arm(ctx); WallActivity.current?.localChanged()
+    }
     @Synchronized fun mode(ctx: Context, on: Boolean) {
-        check(prefs(ctx).edit().putBoolean("active", on).commit()); arm(ctx)
+        check(prefs(ctx).edit().putBoolean("active", on).commit()); if (!on) dismiss(ctx); arm(ctx)
     }
     private fun pending(ctx: Context) = PendingIntent.getBroadcast(ctx, 14,
         Intent(ctx, ScheduleReceiver::class.java).setAction("app.flightday.LOCAL_ALARM"),
@@ -48,6 +73,8 @@ object LocalSchedule {
         val manager = ctx.getSystemService(AlarmManager::class.java)
         manager.cancel(pending(ctx))
         val stored = prefs(ctx)
+        val priorAt = stored.getLong("armedAt", 0)
+        val priorId = stored.getString("armedId", null)
         check(stored.edit().remove("armedAt").remove("armedId").commit())
         if (!active(ctx)) return
         val record = runCatching { load(ctx) }.getOrNull() ?: return
@@ -57,7 +84,10 @@ object LocalSchedule {
         val snooze = record.optJSONObject("alarm")?.takeIf { it.optString("state") == "snoozed" }?.let {
             LocalAlarmPlan(Instant.parse(it.getString("launch_at")).toEpochMilli(), it.getString("alarm_id"))
         }
-        val plan = LocalAlarmPlanner.next(weekly, record.getBoolean("enabled"), System.currentTimeMillis(), snooze) ?: return
+        val now = System.currentTimeMillis()
+        val alarmState = record.optJSONObject("alarm")?.optString("state")
+        val overdue = priorId?.takeIf { record.getBoolean("enabled") && LocalAlarmPlanner.due(priorAt, now) && alarmState in listOf("countdown", "snoozed") }?.let { LocalAlarmPlan(priorAt, it) }
+        val plan = overdue ?: LocalAlarmPlanner.next(weekly, record.getBoolean("enabled"), now, snooze) ?: return
         // A late/stale broadcast cannot ring the newly scheduled alarm.
         check(stored.edit().putLong("armedAt", plan.at).putString("armedId", plan.id).commit())
         val show = PendingIntent.getActivity(ctx, 14, Intent(ctx, MainActivity::class.java),
@@ -73,27 +103,38 @@ object LocalSchedule {
         val record = load(ctx) ?: return
         if (!record.getBoolean("enabled")) return
         val old = record.optJSONObject("alarm")
-        if (old?.optString("alarm_id") == id && old.optString("state") in listOf("up", "scrubbed")) { arm(ctx); return }
+        if (!AlarmDeliveryPolicy.shouldRing(id, at, stored.getString("consumedId", "") ?: "", old?.optString("state"), old?.optString("launch_at"))) { arm(ctx); return }
         val alarm = if (old?.optString("alarm_id") == id) JSONObject(old.toString()) else JSONObject()
             .put("alarm_id", id).put("deadline", Instant.ofEpochMilli(at + 1800000).toString())
             .put("screens", JSONArray().put("scr_local")).put("audio_screens", JSONArray().put("scr_local"))
             .put("crew", "everyone").put("quiet", false).put("test", false)
         alarm.put("state", "ringing").put("launch_at", Instant.ofEpochMilli(at).toString())
         record.put("lastFired", id).put("sleeping", false).put("alarm", alarm)
-        check(stored.edit().putString("schedule", record.toString()).commit())
+        check(stored.edit().putString("consumedId", id).putString("schedule", record.toString()).commit())
         NightAudioService.command(ctx, "play", JSONObject().put("url", "asset:///web/audio/morning.m4a")
             .put("gain", 1).put("fadeMs", 1000).put("alarm", true))
         WallActivity.current?.localChanged(); arm(ctx)
     }
+    fun ringing(ctx: Context) = runCatching { load(ctx)?.optJSONObject("alarm")?.optString("state") == "ringing" }.getOrDefault(false)
+    @Synchronized fun snooze(ctx: Context) {
+        val record = load(ctx) ?: return
+        val alarm = record.optJSONObject("alarm") ?: return
+        if (alarm.optString("state") != "ringing") return
+        val at = AlarmDeliveryPolicy.snoozeAt(System.currentTimeMillis())
+        alarm.put("state", "snoozed").put("launch_at", Instant.ofEpochMilli(at).toString()).put("count_at", Instant.ofEpochMilli(at).toString())
+            .put("deadline", Instant.ofEpochMilli(at + 1800000).toString())
+        check(prefs(ctx).edit().putString("schedule", record.toString()).commit())
+        dismiss(ctx)
+         WallActivity.current?.localChanged(); arm(ctx)
+    }
     @Synchronized fun up(ctx: Context) {
-        NightAudioService.command(ctx, "stop", JSONObject().put("fadeMs", 300))
         val record = runCatching { load(ctx) }.getOrNull()
         if (record != null) {
             record.optJSONObject("alarm")?.put("state", "up"); record.put("sleeping", false)
             check(prefs(ctx).edit().putString("schedule", record.toString()).commit())
         }
-        NightAudioService.command(ctx, "stop", JSONObject().put("fadeMs", 300))
-        WallActivity.current?.localChanged(); arm(ctx)
+        dismiss(ctx)
+         WallActivity.current?.localChanged(); arm(ctx)
     }
     @Synchronized fun stopAudio(ctx: Context) {
         NightAudioService.command(ctx, "stop", JSONObject().put("fadeMs", 300))

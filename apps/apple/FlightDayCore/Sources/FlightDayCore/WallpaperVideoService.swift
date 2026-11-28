@@ -93,7 +93,8 @@ public actor WallpaperVideoService {
     }
     public func snapshot(pack: String?, includeAssets: Bool, device: WallpaperVideoDevice) async throws -> WallpaperVideoLibraryState {
         let cache = try store(), options = await cache.settings()
-        let selected = pack.flatMap { options.enabledPacks.contains($0) ? $0 : nil } ?? options.enabledPacks.sorted().first
+        let selected = WallpaperVideoPolicy.playablePack(requested: pack, enabled: options.enabledPacks,
+                                                         cachedVersions: await cache.activeVersions(), listed: index?.packs)
         var asset: WallpaperVideoLocalAsset?, poster: WallpaperVideoLocalAsset?
         if includeAssets, let selected {
             asset = try await cache.current(pack: selected)

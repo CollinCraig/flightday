@@ -104,66 +104,15 @@ public protocol AgentControlTransport: Sendable {
 // Uses the same base URL and prefs bearer as WallhubClient, never HA/relay credentials.
 public extension WallhubClient {
     func agentControlTransport() -> any AgentControlTransport {
-        #if FLIGHTDAY_HOUSE
-        WallhubAgentTransport(hub: self)
-        #else
         UnavailableAgentTransport()
-        #endif
     }
 }
-#if FLIGHTDAY_HOUSE
-struct WallhubAgentTransport: AgentControlTransport {
-    let hub: WallhubClient
-    func request(_ method: String, _ route: String, body: JSONValue?) async throws -> JSONValue {
-        guard !hub.token.isEmpty else { throw AgentControlFailure("unauthorized", status: 401) }
-        var r = URLRequest(url: hub.base.appendingPathComponent("v1/agent/" + route))
-        r.httpMethod = method; r.httpBody = body?.data
-        r.setValue("Bearer \(hub.token)", forHTTPHeaderField: "Authorization")
-        r.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        let (data, response) = try await URLSession.shared.data(for: r)
-        guard let http = response as? HTTPURLResponse else { throw AgentControlFailure("transport") }
-        let value = try JSONValue.parse(data)
-        guard (200..<300).contains(http.statusCode) else {
-            throw AgentControlFailure(value["error"]["code"].string ?? "transport", status: http.statusCode,
-                                      retryAfter: http.value(forHTTPHeaderField: "Retry-After").flatMap(Double.init))
-        }
-        return value
-    }
-    func invalidations() -> AsyncThrowingStream<Void, Error> {
-        AsyncThrowingStream { continuation in
-            var c = URLComponents(url: hub.base.appendingPathComponent("v1/stream"), resolvingAgainstBaseURL: false)!
-            c.scheme = hub.base.scheme == "https" ? "wss" : "ws"
-            var r = URLRequest(url: c.url!)
-            r.setValue("Bearer \(hub.token)", forHTTPHeaderField: "Authorization")
-            let ws = URLSession.shared.webSocketTask(with: r); ws.resume()
-            let task = Task {
-                do {
-                    while !Task.isCancelled {
-                        let data: Data
-                        switch try await ws.receive() {
-                        case .string(let s): data = Data(s.utf8)
-                        case .data(let d): data = d
-                        @unknown default: continue
-                        }
-                        let v = try JSONValue.parse(data)
-                        if ["agent", "snapshot", "resync"].contains(v["topic"].string ?? "") { continuation.yield(()) }
-                    }
-                    continuation.finish()
-                } catch { continuation.finish(throwing: error) }
-            }
-            continuation.onTermination = { _ in task.cancel(); ws.cancel(with: .goingAway, reason: nil) }
-        }
-    }
-}
-
-#else
 private struct UnavailableAgentTransport: AgentControlTransport {
     func request(_ method: String, _ route: String, body: JSONValue?) async throws -> JSONValue {
         throw AgentControlFailure("not_configured", status: 503)
     }
     func invalidations() -> AsyncThrowingStream<Void, Error> { AsyncThrowingStream { $0.finish() } }
 }
-#endif
 
 @MainActor @Observable public final class AgentControlModel {
     public private(set) var featureVisible = false

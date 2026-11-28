@@ -28,6 +28,9 @@ public struct HouseRooms: Sendable {
         public var strength = 0
         public var cardLights: [Device] { Array(lights.prefix(3)) }
         public var cardDevices: [Device] { Array(devices.filter { !["light", "switch"].contains($0.kind) }.prefix(2)) }
+        /// Climate and security already have dedicated vitals above the room cards.
+        public var boardDevices: [Device] { devices.filter { !["light", "switch", "climate", "alarm_control_panel"].contains($0.kind) } }
+        public var boardReadings: [Reading] { readings.filter { !$0.atThermostat } }
         public var overflow: Int { devices.count - cardLights.count - cardDevices.count }
     }
     public let rooms: [Room]

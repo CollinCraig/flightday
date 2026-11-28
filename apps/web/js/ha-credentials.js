@@ -32,7 +32,7 @@ class Credentials {
   return idleTV&&(!role?.streamer||fresh(streamer)&&['off','standby','idle'].includes(streamer.state)&&!streamer.attributes?.media_title);
  }
  async store(record){
-  writes++;try{await O.onboardingNative.storeCredential(record);this.saved=record;
+  writes++;try{if(window.FlightDayHaURL?.enabled())window.FlightDayHaURL.validate(record.url);await O.onboardingNative.storeCredential(record);this.saved=record;
    O.config.set('ha.credentialRotation',record.rotation);O.config.set('ha.paired',record.principal==='screen');
   }finally{writes--;}
  }
@@ -105,7 +105,7 @@ class Credentials {
  async rollbackHouse(){
   const j=this.record?.houseMigration;if(this.c.finalized?.()||j?.finalSeen||!j?.old?.token||!j.candidate)return false;
   await this.p.authenticateCredential(j.old.token);
-  const next={...j,phase:'candidate',candidate:{...j.candidate,token:this.p.token}};
+  const next={...j,phase:'candidate',candidate:{...j.candidate,token:(this.p.token)}};
   await this.store({url:this.p.base,token:j.old.token,principal:'admin',screen:j.screen,houseMigration:next});
   this.c.info=null;O.config.set('ha.paired',false);this.p.reconnectCredential(j.old.token);return true;
  }
@@ -155,3 +155,54 @@ class Credentials {
 }
 O.screenCredentials={MAX_AGE,get writing(){return writes>0;},create:client=>new Credentials(client)};
 })();
+
+/* Canonical HA URL policy. Gradle generates the native matcher from POLICY below. */
+(function(root){
+'use strict';
+const POLICY = {"authority": "^(?:10\\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])|172\\.(?:1[6-9]|2[0-9]|3[01])\\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])|192\\.168\\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])|169\\.254\\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])|100\\.(?:6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])|\\[(?:f[cd][0-9a-f]{2}|fe[89ab][0-9a-f]):[0-9a-f:]+\\]|(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+(?:local|ts\\.net))(?::[1-9][0-9]{0,4})?$", "note": "Unencrypted on your local network. Use this address only on a network you trust.", "error": "Use HTTPS, or enter a local Home Assistant address."};
+const fail=()=>{throw Object.assign(new Error(POLICY.error),{code:'unsafe_ha_url'});};
+function validate(value){
+ const text=String(value);let u;try{u=new URL(text);}catch(_){return fail();}
+ if(!['http:','https:'].includes(u.protocol)||u.username||u.password||/[\\\s]/.test(text))return fail();
+ if(u.protocol==='http:'){
+  const raw=/^http:\/\/([^/?#]+)/.exec(text)?.[1];
+  if(!raw||raw.includes('xn--')||!new RegExp(POLICY.authority).test(raw)||u.port&&Number(u.port)>65535)return fail();
+ }
+ return u;
+}
+function request(value,configured){const u=validate(value);if(u.protocol==='http:'&&(!configured||u.origin!==validate(configured).origin))return fail();return u;}
+let selected=null,locked=null;
+function select(value){
+ const u=validate(value);selected=u.origin;
+ // CSP also constrains frame/media loads and WebSocket redirects, which fetch wrappers cannot inspect.
+ if(root.document){
+  const origin=u.protocol==='http:'?u.origin:'';
+  if(locked!==null&&locked!==origin)throw Object.assign(Error('Reopen Flight Day to change the connection address.'),{code:'connection_reload_required'});
+  if(locked===null){const meta=root.document.createElement('meta');meta.httpEquiv='Content-Security-Policy';meta.content="default-src https: wss: data: blob: 'unsafe-inline' 'unsafe-eval' "+origin+' '+origin.replace(/^http:/,'ws:')+"; object-src 'none'; form-action 'none'";root.document.head.append(meta);locked=origin;}
+ }
+ return u;
+}
+const api={validate,request,select,note:POLICY.note,error:POLICY.error,enabled:()=>root.FlightDayPublicAssets===true||root.OW?.host?.info?.flavor==='public'||root.OW?.host?.info?.flavor!=='house'&&!root.OW?.haClient?.isHouse?.()};
+root.FlightDayHaURL=api;
+if(root.document&&root.fetch&&root.WebSocket){
+ const configured=()=>selected||root.OW?.config?.get('ha.url');
+ const originalFetch=root.fetch.bind(root);
+ root.fetch=async(value,init={})=>{
+  if(!api.enabled())return originalFetch(value,init);
+  const text=typeof value==='string'?value:value.url||String(value),u=new URL(text,root.location.href);
+  if(u.protocol==='http:'){
+   request(text,configured());if(locked===null)select(configured());
+   if(root.OW?.onboardingNative?.http){const data=await root.OW.onboardingNative.http({url:u.href,method:init.method||'GET',headers:Object.fromEntries(new Headers(init.headers).entries()),body:init.body||null});return new Response([204,205,304].includes(data.status)?null:data.body,{status:data.status,headers:data.headers});}
+  }
+  return originalFetch(value,{...init,redirect:'error'});
+ };
+ const Socket=root.WebSocket;
+ root.WebSocket=class extends Socket {
+  constructor(value,protocols){
+   if(api.enabled()&&String(value).startsWith('ws:')){request(String(value).replace(/^ws:/,'http:'),configured());if(locked===null)select(configured());}
+   super(value,...(protocols===undefined?[]:[protocols]));
+  }
+ };
+}
+if(typeof module!=='undefined')module.exports=api;
+})(typeof window==='undefined'?globalThis:window);

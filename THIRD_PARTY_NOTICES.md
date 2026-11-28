@@ -57,6 +57,22 @@ and ISC packages. h3-js includes the native H3 implementation under its Apache
 license and Uber notice. Helvetiker font data is subject to the separate custom
 MAGENTA license below. Keep these notices with redistributed bundles.
 
+## Android WebView 83 bundle
+
+`apps/android/app/src/public/globe-webview83.js` is the Android adaptation of
+the globe.gl 2.46.2 UMD bundle. It contains the same 38 JavaScript packages and
+licenses listed in the table above, including h3-js (Apache-2.0) and its native
+H3 code and Uber attribution. It also embeds Helvetiker regular under the
+MAGENTA/MgOpen font license reproduced below. Android ships these notices
+alongside the bundle in `assets/web/vendor/`.
+
+**Modification notice (Apache-2.0 §4(b)).** Flight Day transpiled and minified
+this bundle, including h3-js, for Android WebView / Chrome 83 with esbuild
+0.28.1 using `--target=chrome83 --minify --legal-comments=none`. The input SHA-256
+is `2c3e445c04d121215910a89688b96091c8a72071c122a4f830081a39b636c94c`.
+The output before adding the modification banner hashes to
+`c9be2d0b4bbc4adb46e21e9fec1bd5e2bd6914bd1d4514b1662c1870f9af594e`.
+
 ## Embedded Helvetiker font
 
 Helvetiker (regular), Copyright (c) 2004 MAGENTA Ltd., is embedded in

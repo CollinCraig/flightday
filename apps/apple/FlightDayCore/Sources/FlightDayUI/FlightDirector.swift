@@ -19,9 +19,67 @@ public enum Webcast {
         return nil
     }
     public static func isHLS(_ url: URL) -> Bool { url.pathExtension.lowercased() == "m3u8" }
+
+    /// How a webcast address may be shown.
+    public enum Presentation: Equatable, Sendable {
+        /// HLS, played in place by AVPlayer.
+        case stream(URL)
+        /// The inline YouTube player for this video id.
+        case youTube(id: String)
+        /// Public builds: a plain "Open webcast" link to the system browser. Never loaded inside the app.
+        case browser(URL)
+        /// House builds only: the provider's page inside the app, as before.
+        case page(URL)
+        /// Public builds: not an https address, so nothing is loaded or offered.
+        case unavailable
+    }
+
+    /// Public builds embed only a checked YouTube id on a YouTube host, send every other https webcast to the browser,
+    /// and load nothing that is not https. House builds keep their earlier behaviour.
+    public static func presentation(for url: URL) -> Presentation {
+        guard url.scheme?.lowercased() == "https", url.host?.isEmpty == false else { return .unavailable }
+        if isHLS(url) { return .stream(url) }
+        if let id = embeddableYouTubeID(url) { return .youTube(id: id) }
+        return .browser(url)
+    }
+
+    /// The video id only when the host is YouTube's own and the id matches `^[A-Za-z0-9_-]{11}$`.
+    public static func embeddableYouTubeID(_ url: URL) -> String? {
+        guard isYouTubeHost(url), let id = youTubeID(url), isYouTubeVideoID(id) else { return nil }
+        return id
+    }
+    /// Exactly 11 characters from A-Z, a-z, 0-9, `_` and `-`. A trailing newline does not pass.
+    public static func isYouTubeVideoID(_ id: String) -> Bool {
+        id.unicodeScalars.count == 11 && id.unicodeScalars.allSatisfy { $0.isASCII && (CharacterSet.alphanumerics.contains($0) || $0 == "_" || $0 == "-") }
+    }
+    /// youtube.com, any subdomain of it, or youtu.be. A host that only contains those words does not count.
+    public static func isYouTubeHost(_ url: URL) -> Bool {
+        guard let host = url.host?.lowercased() else { return false }
+        return host == "youtube.com" || host.hasSuffix(".youtube.com") || host == "youtu.be"
+    }
+
+    /// What the muted ambient background may play for the wall hub's live stream.
+    public enum AmbientStream: Equatable, Sendable {
+        /// HLS, played muted by AVPlayer.
+        case native(URL)
+        /// The muted YouTube embed for this video id.
+        case youTube(id: String)
+    }
+
+    /// Public builds give the ambient stream the same policy as the Flight Director webcast (`presentation(for:)`):
+    /// https HLS plays natively, a checked YouTube id on a YouTube host plays in the embed, and anything else (a provider
+    /// page included) shows nothing (nil). House builds keep their earlier ambient behaviour. (Ported from SEC-05, f9d2e73.)
+    public static func ambientStream(for url: URL) -> AmbientStream? {
+        switch presentation(for: url) {
+        case .stream(let stream): return .native(stream)
+        case .youTube(let id): return .youTube(id: id)
+        case .browser, .page, .unavailable: return nil
+        }
+    }
 }
 
 /// Plays the webcast in place: AVPlayer for HLS, an inline YouTube embed on iPhone / iPad / Mac.
+/// Public builds offer every other https webcast as a link to the browser (see `Webcast.presentation(for:)`).
 /// tvOS has no web view, so a YouTube-only webcast hands off to the YouTube app there.
 public struct WebcastPlayer: View {
     let url: URL
@@ -34,37 +92,81 @@ public struct WebcastPlayer: View {
 
     public var body: some View {
         Group {
-            if Webcast.isHLS(url) {
+            switch Webcast.presentation(for: url) {
+            case .stream(let stream):
                 VideoPlayer(player: player)
-                    .onAppear { player = AVPlayer(url: url); player?.isMuted = muted; player?.play() }
+                    .onAppear { player = AVPlayer(url: stream); player?.isMuted = muted; player?.play() }
                     .onDisappear { player?.pause(); player = nil }
-            } else {
+            case .youTube(let id):
                 #if canImport(WebKit) && (os(iOS) || os(macOS))
-                WebcastWebView(url: url, chromeless: muted)
+                WebcastWebView(content: .youTube(id), chromeless: muted)
                 #else
-                VStack(spacing: 14 * u) {
-                    Text("This webcast is on \(url.host?.replacingOccurrences(of: "www.", with: "") ?? "the web")").ofont(.title, .semibold).foregroundStyle(t.fg2)
-                    Text("Apple TV apps cannot embed it — it opens in its own app.").ofont(.secondary).foregroundStyle(t.fg)
-                    Button {
-                        #if os(tvOS)
-                        if let id = Webcast.youTubeID(url), let app = URL(string: "youtube://www.youtube.com/watch?v=\(id)") { openURL(app) { ok in if !ok { openURL(url) } } }
-                        else { openURL(url) }
-                        #else
-                        openURL(url)
-                        #endif
-                    } label: { Label("Open webcast", systemImage: "play.fill").ofont(.body, .semibold).obuttonLabel(u) }
-                        .buttonStyle(OButtonStyle(prominent: true))
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                handOff(url, youTubeID: id)
                 #endif
+            case .page(let page):
+                #if canImport(WebKit) && (os(iOS) || os(macOS))
+                if !muted { browserLink(page) }
+                #else
+                handOff(page, youTubeID: nil)
+                #endif
+            case .browser(let link):
+                // A muted ambient stream has no controls, so it shows nothing rather than a link.
+                if !muted {
+                    #if canImport(WebKit) && (os(iOS) || os(macOS))
+                    browserLink(link)
+                    #else
+                    handOff(link, youTubeID: nil)
+                    #endif
+                }
+            case .unavailable:
+                if !muted {
+                    Text("Flight Day opens only secure (https) webcast links.").ofont(.secondary).foregroundStyle(t.fg)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
             }
         }
         .background(Color.black)
     }
+
+    private var hostName: String { url.host?.replacingOccurrences(of: "www.", with: "") ?? "the web" }
+
+    /// A plain link to the system browser. The page never loads inside Flight Day.
+    private func browserLink(_ link: URL) -> some View {
+        VStack(spacing: 14 * u) {
+            Text("This webcast is on \(hostName)").ofont(.title, .semibold).foregroundStyle(t.fg2)
+            Text("It opens in your browser.").ofont(.secondary).foregroundStyle(t.fg)
+            Button { openURL(link) } label: { Label("Open webcast", systemImage: "arrow.up.right.square").ofont(.body, .semibold).obuttonLabel(u) }
+                .buttonStyle(OButtonStyle(prominent: true))
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    /// Apple TV and Apple Watch have no web view: the webcast opens in its own app.
+    private func handOff(_ link: URL, youTubeID id: String?) -> some View {
+        VStack(spacing: 14 * u) {
+            Text("This webcast is on \(hostName)").ofont(.title, .semibold).foregroundStyle(t.fg2)
+            Text("Apple TV apps cannot embed it — it opens in its own app.").ofont(.secondary).foregroundStyle(t.fg)
+            Button {
+                #if os(tvOS)
+                if let id, let app = URL(string: "youtube://www.youtube.com/watch?v=\(id)") { openURL(app) { ok in if !ok { openURL(link) } } }
+                else { openURL(link) }
+                #else
+                openURL(link)
+                #endif
+            } label: { Label("Open webcast", systemImage: "play.fill").ofont(.body, .semibold).obuttonLabel(u) }
+                .buttonStyle(OButtonStyle(prominent: true))
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
 }
 
 #if canImport(WebKit) && (os(iOS) || os(macOS))
-private func makeWebcastView(_ url: URL, chromeless: Bool) -> WKWebView {
+/// What the in-app web view may load: the generated YouTube embed, or (House builds only) the provider's page.
+enum WebcastWebContent: Equatable {
+    case youTube(String)
+}
+
+private func makeWebcastView(_ content: WebcastWebContent, chromeless: Bool) -> WKWebView {
     let cfg = WKWebViewConfiguration()
     #if os(iOS)
     cfg.allowsInlineMediaPlayback = true
@@ -76,30 +178,29 @@ private func makeWebcastView(_ url: URL, chromeless: Bool) -> WKWebView {
     view.backgroundColor = .black
     view.scrollView.isScrollEnabled = false
     #endif
-    if let id = Webcast.youTubeID(url) {
+    switch content {
+    case .youTube(let id):
         // Muted autoplay; one tap un-mutes. The base URL gives the embed a referrer, which YouTube requires.
         let html = """
         <html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;background:#000}iframe{border:0;width:100%;height:100%}</style></head>
         <body><iframe src="https://www.youtube.com/embed/\(id)?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1\(chromeless ? "&controls=0&disablekb=1&iv_load_policy=3" : "")" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></body></html>
         """
-        view.loadHTMLString(html, baseURL: URL(string: "https://omarchywall.app"))
-    } else {
-        view.load(URLRequest(url: url))
+        view.loadHTMLString(html, baseURL: URL(string: "https://flightday.app"))
     }
     return view
 }
 #if os(iOS)
 struct WebcastWebView: UIViewRepresentable {
-    let url: URL
+    let content: WebcastWebContent
     var chromeless = false
-    func makeUIView(context: Context) -> WKWebView { makeWebcastView(url, chromeless: chromeless) }
+    func makeUIView(context: Context) -> WKWebView { makeWebcastView(content, chromeless: chromeless) }
     func updateUIView(_ view: WKWebView, context: Context) {}
 }
 #else
 struct WebcastWebView: NSViewRepresentable {
-    let url: URL
+    let content: WebcastWebContent
     var chromeless = false
-    func makeNSView(context: Context) -> WKWebView { makeWebcastView(url, chromeless: chromeless) }
+    func makeNSView(context: Context) -> WKWebView { makeWebcastView(content, chromeless: chromeless) }
     func updateNSView(_ view: WKWebView, context: Context) {}
 }
 #endif

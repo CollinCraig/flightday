@@ -58,6 +58,8 @@
 	<array>
 		<string>_home-assistant._tcp</string>
 	</array>
+	<key>NSAlarmKitUsageDescription</key>
+	<string>Flight Day schedules your wake alarms on this device, including when the app is closed.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Flight Day shows your upcoming events on the dashboard and suggests a wake time from tomorrow's first event.</string>
 	<key>NSHealthShareUsageDescription</key>

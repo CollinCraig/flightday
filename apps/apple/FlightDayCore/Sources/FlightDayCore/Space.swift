@@ -56,6 +56,20 @@ public enum SpaceAPI {
     static func image(_ o: JSONValue) -> URL? { o["image_url"].url ?? o["thumbnail_url"].url }
     static func thumb(_ o: JSONValue) -> URL? { o["thumbnail_url"].url ?? o["image_url"].url }
 
+    /// Public track: launches are text only (FD-STORE-7). No Launch Library picture is kept, so none can be shown.
+    public static let launchPictures = false
+
+
+    /// The launch picture (the launch's own, else its rocket's) and its credit: House track only, under the licence gate.
+    static func launchPicture(_ r: JSONValue) -> (url: URL, credit: String)? {
+        return nil
+    }
+
+    /// An event's picture: House track only, under the licence gate. Event pictures are never displayed.
+    static func eventPicture(_ r: JSONValue) -> URL? {
+        return nil
+    }
+
     static let agencies: [String: String] = [
         "National Aeronautics and Space Administration": "NASA",
         "Russian Federal Space Agency (ROSCOSMOS)": "Roscosmos",
@@ -104,6 +118,7 @@ public enum SpaceAPI {
         let abbrev = lsp["abbrev"].string ?? lspName
         let provider = agencies[lspName] ?? (lspName.count > 26 && !abbrev.isEmpty ? abbrev : lspName)
         let precision = r["net_precision"]["id"].int
+        let picture = launchPicture(r)
         return Launch(
             id: id, name: name,
             rocket: cfg["name"].string ?? parts.first ?? name,
@@ -118,8 +133,8 @@ public enum SpaceAPI {
             net: net, precise: precision.map { $0 <= 2 } ?? true,
             status: r["status"]["abbrev"].string ?? "TBD",
             statusName: r["status"]["name"].string ?? "",
-            imageURL: image(r["image"]) ?? image(cfg["image"]),
-            credit: r["image"]["credit"].string ?? "",
+            imageURL: picture?.url,
+            credit: picture?.credit ?? "",
             webcastURL: vids.first?["url"].url,
             webcastLive: r["webcast_live"].bool ?? false || vids.contains { $0["live"].bool == true },
             infoURL: infos.first?["url"].url,
@@ -159,7 +174,7 @@ public enum SpaceAPI {
         let vids = r["vid_urls"].array.sorted { ($0["priority"].int ?? 99) < ($1["priority"].int ?? 99) }
         return SpaceEvent(id: id, name: name, type: r["type"]["name"].string ?? "Event", date: date,
                           precise: p.map { $0 <= 2 } ?? true, dayPrecise: p.map { $0 <= 5 } ?? true,
-                          location: r["location"].string ?? "", imageURL: image(r["image"]),
+                          location: r["location"].string ?? "", imageURL: eventPicture(r),
                           about: firstSentence(r["description"].string), webcastURL: vids.first?["url"].url,
                           webcastLive: r["webcast_live"].bool ?? false)
     }
@@ -228,7 +243,7 @@ public enum SpaceAPI {
         try JSONValue.parse(data)["results"].array.compactMap { n in
             guard let id = n["id"].string, let title = n["title"].string, let at = n["published_at"].date else { return nil }
             return NewsArticle(id: id, title: title.trimmingCharacters(in: .whitespacesAndNewlines), site: n["news_site"].string ?? "",
-                               url: n["url"].url, imageURL: n["image_url"].url, publishedAt: at)
+                               url: n["url"].url, imageURL: nil, publishedAt: at)   // news pictures carry no licence: never kept
         }
     }
 
@@ -281,16 +296,9 @@ public enum SpaceAPI {
         public var credit: String
     }
 
-    public static func apod(key: String) async -> APOD? {
-        let k = key.isEmpty ? "DEMO_KEY" : key
-        guard let url = URL(string: "https://api.nasa.gov/planetary/apod?api_key=\(k)&thumbs=true"),
-              let e = try? await NetCache.shared.get(url, key: "apod", ttl: 6 * 3600), let j = try? JSONValue.parse(e.data) else { return nil }
-        let title = j["title"].string ?? ""
-        // The API has been returning placeholder "NASA Science" logo entries; never show those.
-        guard j["media_type"].string == "image", let u = j["hdurl"].url ?? j["url"].url,
-              !title.isEmpty, !title.localizedCaseInsensitiveContains("nasa science"), !u.absoluteString.contains("logo") else { return nil }
-        return APOD(title: title, url: u, credit: "APOD · " + (j["copyright"].string?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "NASA"))
-    }
+    /// NASA's picture of the day is House only (FD, 2026-11-27): APOD pictures carry no item-level NASA release and are
+    /// often by non-NASA authors. A public build has no APOD request, no APOD picture and sends no NASA API key.
+    public static let pictureOfTheDay = false
 
     // MARK: Weather (Open-Meteo)
 
@@ -391,17 +399,6 @@ public enum SpaceAPI {
     // MARK: Usage
 
     public static func usage(from urlString: String) async throws -> UsageReport {
-        #if FLIGHTDAY_HOUSE
-
-        guard let url = URL(string: urlString), url.scheme != nil else { throw NetCache.NetError.offline("bad usage URL") }
-        let e = try await NetCache.shared.get(url, key: "usage", ttl: 60)
-        let dec = JSONDecoder()
-        dec.keyDecodingStrategy = .convertFromSnakeCase
-        return try dec.decode(UsageReport.self, from: e.data)
-    
-    
-        #else
         throw HAError.protocolError("Builder desk unavailable in Public")
-        #endif
     }
 }

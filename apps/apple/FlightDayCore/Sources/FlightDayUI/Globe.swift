@@ -116,7 +116,7 @@ public struct GlobeView: View {
         let space = model.space
         let state = self.state
         let viewKey = state.selectedPad.map { "\($0.latitude),\($0.longitude)" } ?? "follow"
-        GlobeRepresentable(state: state, palette: .init(accent: PlatformColor(t.acc), amber: PlatformColor(t.org), green: PlatformColor(t.grn)), interactive: interactive)
+        GlobeRepresentable(state: state, palette: .init(accent: PlatformColor(t.acc), amber: PlatformColor(t.org), green: PlatformColor(t.grn), surface: PlatformColor(t.bg4)), interactive: interactive)
             .overlay {
                 GeometryReader { geo in
                     if let focus = state.focus {
@@ -183,7 +183,12 @@ extension GlobeView {
     }
 }
 
-struct GlobePalette { let accent: PlatformColor, amber: PlatformColor, green: PlatformColor }
+struct GlobePalette {
+    let accent: PlatformColor, amber: PlatformColor, green: PlatformColor
+    /// The globe's own colour when the night-lights texture is not bundled (public track): the theme's colour.
+    var surface: PlatformColor = GlobePalette.night
+    static let night = PlatformColor(red: 0.07, green: 0.11, blue: 0.24, alpha: 1)
+}
 
 @MainActor
 final class GlobeController {
@@ -195,6 +200,12 @@ final class GlobeController {
     private let markers = SCNNode()
     private let sun = SCNNode()
     private var last: GlobeState?
+    /// True when the night-lights texture (NASA Black Marble, `earth-night.jpg`) is bundled. It ships on the House track
+    /// only (FD, 2026-11-27); without it the globe is a plain sphere in the palette's surface colour (the theme colour).
+    private(set) var textured = false
+    private var earthMaterial: SCNMaterial?
+    /// What the globe's surface is drawn with right now (a colour, or the texture's base colour).
+    var earthSurface: Any? { earthMaterial?.diffuse.contents }
 
     /// Rotation that lines the texture's prime meridian up with +z (verified against the home / ISS markers on screen).
     static let textureYaw: Float = 0
@@ -206,12 +217,14 @@ final class GlobeController {
         earth.segmentCount = 96
         let m = earth.firstMaterial!
         m.lightingModel = .lambert
-        m.diffuse.contents = PlatformColor(red: 0.07, green: 0.11, blue: 0.24, alpha: 1)
+        m.diffuse.contents = GlobePalette.night
         if let url = Bundle.module.url(forResource: "earth-night", withExtension: "jpg"),
            let src = CGImageSourceCreateWithURL(url as CFURL, nil), let img = CGImageSourceCreateImageAtIndex(src, 0, nil) {
             m.emission.contents = img
             m.emission.intensity = 1.0
+            textured = true
         }
+        earthMaterial = m
         let earthNode = SCNNode(geometry: earth)
         earthNode.eulerAngles.y = SCNFloat(Self.textureYaw)
         scene.rootNode.addChildNode(earthNode)
@@ -280,6 +293,7 @@ final class GlobeController {
     }
 
     func apply(_ s: GlobeState, palette: GlobePalette, animated: Bool) {
+        if !textured, earthMaterial?.diffuse.contents as? PlatformColor != palette.surface { earthMaterial?.diffuse.contents = palette.surface }
         guard s != last else { return }
         let first = last == nil
         let focusChanged = last?.focus != s.focus || last?.selectedPad != s.selectedPad

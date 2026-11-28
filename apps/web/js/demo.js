@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const O=window.OW=window.OW||{},q=new URLSearchParams(location.search);
-  const D=O.demo={active:O.demoBuild||q.get('demo')==='1',static:!!O.demoBuild,fixturePath:O.asset?O.asset('fixtures/demo-house/'):'fixtures/demo-house/',phase:'canonical',rulesReady:true,scenario:q.get('scenario')||(O.demoBuild?'alarm-clock':'clear'),spaceMode:O.demoBuild?'snapshot':q.get('space')||'live'};
+  const D=O.demo={active:O.demoBuild||q.get('demo')==='1',static:!!O.demoBuild,fixturePath:O.asset?O.asset('demo-house/'):'demo-house/',phase:'canonical',rulesReady:true,scenario:q.get('scenario')||(O.demoBuild?'alarm-clock':'clear'),spaceMode:O.demoBuild?'snapshot':q.get('space')||'live'};
   D.enter=on=>{if(O.demoBuild){if(!on)location.assign('/');return;}const u=new URL(location.href);u.searchParams.set('demo',on?'1':'0');if(!on){u.searchParams.delete('scenario');u.searchParams.delete('now');}location.assign(u.href);};
   if(!D.active)return;
   document.documentElement.classList.add('demo-house');

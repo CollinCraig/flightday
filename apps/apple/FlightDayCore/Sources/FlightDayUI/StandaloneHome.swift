@@ -16,6 +16,7 @@ public struct StandaloneHome: View {
     @State private var editor = false
     @State private var connect = false
     @State private var night = false
+    @State private var briefing = false
     @State private var alarmAt: Date?
     @State private var preview = false
     @State private var lastHandled: Date?
@@ -24,6 +25,10 @@ public struct StandaloneHome: View {
     @State private var deliveryBusy = false
     @State private var deliveryQueued = false
     @State private var showingMissionLog = false
+    @State private var todayTarget: Date?
+    @State private var delayToday = false
+    @State private var confirmToday = false
+    @State private var todayMessage: String?
     private let isolated: Bool
     public init(isolated: Bool = false) {
         self.isolated = isolated
@@ -59,22 +64,31 @@ public struct StandaloneHome: View {
         .sheet(isPresented: $connect) {
             FlightDayOnboardingView { connect = false }.environment(model)
         }
-        .standaloneCover(isPresented: Binding(get: { night || alarmAt != nil }, set: { if !$0 { night = false; alarmAt = nil } })) {
+        .standaloneCover(isPresented: Binding(get: { briefing || night || alarmAt != nil }, set: { if !$0 { briefing = false; night = false; alarmAt = nil } })) {
             if let at = alarmAt {
-                StandaloneAlarmView(at: at, preview: preview, isolated: isolated) {
+                StandaloneAlarmView(at: at, preview: preview, isolated: isolated, onSnooze: {
+                    if !isolated { UserDefaults.standard.set(at, forKey: "flightday.local.dismissed") }
+                    alarmAt = nil; night = false
+                }) {
                     if !preview, !isolated, at <= .now {
                         UserDefaults.standard.set(at, forKey: "flightday.local.dismissed")
                         Task { await StandaloneAlarmDelivery.dismiss(target: at) }
                     }
+                    briefing = LocalAlarmState.showsBriefing(preview: preview, target: at)
                     alarmAt = nil; night = false
                 }
+            } else if briefing {
+                BriefingView(standaloneContent: AnyView(VStack(alignment: .leading, spacing: 24) {
+                    weatherCard; calendarCard; spaceCard
+                })) { briefing = false }
+                    .accessibilityIdentifier("standalone-briefing")
             } else if night { StandaloneNight(isolated: isolated) { night = false } }
         }
         .task { await syncDelivery() }
         .task {
             while !Task.isCancelled {
-                let snooze = isolated ? nil : UserDefaults.standard.object(forKey: "flightday.local.snooze.at") as? Date
-                let dismissed = isolated ? nil : UserDefaults.standard.object(forKey: "flightday.local.dismissed") as? Date
+                let snooze = isolated ? nil : StandaloneAlarmPlan.pendingSnooze()
+                let dismissed = isolated ? nil : StandaloneAlarmPlan.pendingDismissal()
                 if phase == .active, let next = LocalAlarmState.candidate(schedule: provider.schedule, snooze: snooze, dismissed: dismissed),
                    alarmAt == nil || preview && next <= .now, next != lastHandled || next <= .now {
                     preview = false; lastHandled = next; editor = false; alarmAt = next
@@ -93,32 +107,75 @@ public struct StandaloneHome: View {
         .onChange(of: phase) { _, state in
             if state == .active { consumeNotification(); Task { await syncDelivery() } }
         }
-        .onAppear { consumeNotification() }
+        .onAppear {
+            consumeNotification()
+            if isolated && ProcessInfo.processInfo.arguments.contains("-FDStandaloneWakeNow") { preview = false; alarmAt = .now }
+        }
         .onReceive(NotificationCenter.default.publisher(for: .flightDayLocalAlarmOpened)) { _ in consumeNotification() }
-        .onReceive(NotificationCenter.default.publisher(for: .flightDayLocalAlarmDismissed)) { _ in alarmAt = nil }
+        .onReceive(NotificationCenter.default.publisher(for: .flightDayLocalAlarmDismissed)) { _ in
+            briefing = UserDefaults.standard.bool(forKey: "flightday.local.briefing.pending")
+            UserDefaults.standard.removeObject(forKey: "flightday.local.briefing.pending")
+            alarmAt = nil
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange)) { _ in
+            Task { await syncDelivery() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+            Task { await syncDelivery() }
+        }
+        .confirmationDialog("Change today's wake?", isPresented: $confirmToday, titleVisibility: .visible) {
+            Button(delayToday ? "Delay today 10 minutes" : "Skip today") {
+                guard let target = todayTarget else { return }
+                let delay: TimeInterval? = delayToday ? 600 : nil
+                Task {
+                    todayMessage = await StandaloneAlarmDelivery.changeToday(target: target, delay: delay)
+                        ?? StandaloneAlarmDelivery.exceptionMessage()
+                    await syncDelivery()
+                }
+            }
+            Button("Keep my alarm", role: .cancel) {}
+        } message: { Text(StandaloneAlarmPlan.exceptionConfirmation) }
         .onOpenURL { url in
             if url.host == "local-alarm" { preview = false; alarmAt = .now }
         }
     }
+    private var displayedNext: Date? {
+        guard !isolated else { return provider.schedule.next() }
+        let now = Date.now
+        let dismissed = StandaloneAlarmPlan.pendingDismissal()
+        var next = provider.schedule.next()
+        if let dismissed, let scheduled = next, LocalAlarmState.sameAlarm(dismissed, scheduled) {
+            next = provider.schedule.next(after: max(now, dismissed))
+        }
+        if let snooze = StandaloneAlarmPlan.pendingSnooze(), snooze > now {
+            next = next.map { min($0, snooze) } ?? snooze
+        }
+        return next
+    }
     private var alarmCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Your alarm clock").font(.title2.bold())
-            if let next = provider.schedule.next() {
+            if let next = displayedNext {
                 Text("Next liftoff " + next.formatted(.dateTime.weekday(.abbreviated).locale(Locale(identifier: "en_US"))) + " " + next.formatted(.dateTime.hour().minute().locale(Locale(identifier: "en_US"))))
                     .font(.title3).accessibilityIdentifier("standalone-next")
             } else { Text("Alarm off · choose wake times") }
             Text(provider.alarmDelivery).font(.callout).accessibilityIdentifier("standalone-delivery-status")
             Button("Wake times") { editor = true }.accessibilityIdentifier("standalone-schedule")
-            Button("Allow notifications") {
+            Button("Allow alarms") {
                 Task {
-                    if !isolated { _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) }
+                    if !isolated { await StandaloneAlarmDelivery.requestAuthorization() }
                     await syncDelivery()
                 }
             }
+            if let next = provider.schedule.next(), Calendar.current.isDateInToday(next) {
+                Button("Delay today 10 minutes") { todayTarget = next; delayToday = true; confirmToday = true }.disabled(isolated)
+                Button("Skip today") { todayTarget = next; delayToday = false; confirmToday = true }.disabled(isolated)
+            }
+            if let todayMessage { Text(todayMessage).font(.callout) }
             Button("Preview the launch alarm") { preview = true; alarmAt = .now.addingTimeInterval(50) }
                 .accessibilityIdentifier("standalone-preview")
             Text("60 seconds · dawn and sound on this device").font(.caption)
-            Button("Goodnight") { night = true }.accessibilityIdentifier("standalone-goodnight")
+            Button("Goodnight") { night = true; Task { await syncDelivery() } }.accessibilityIdentifier("standalone-goodnight")
         }.padding().frame(maxWidth: .infinity, alignment: .leading).background(.quaternary, in: RoundedRectangle(cornerRadius: 16))
     }
     private var calendarCard: some View {
@@ -196,6 +253,10 @@ public struct StandaloneHome: View {
         } while deliveryQueued && !Task.isCancelled
     }
     private func consumeNotification() {
+        if !isolated && UserDefaults.standard.bool(forKey: "flightday.local.briefing.pending") {
+            UserDefaults.standard.removeObject(forKey: "flightday.local.briefing.pending")
+            briefing = true; alarmAt = nil
+        }
         guard !isolated, let at = UserDefaults.standard.object(forKey: "flightday.local.pending.open") as? Date else { return }
         UserDefaults.standard.removeObject(forKey: "flightday.local.pending.open")
         guard LocalAlarmState.currentOpen(at) else { return }

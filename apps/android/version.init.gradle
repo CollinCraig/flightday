@@ -1,0 +1,1 @@
+allprojects { afterEvaluate { p -> if (p.plugins.hasPlugin('com.android.application')) { p.android.productFlavors.getByName('public').versionName = '1.0.3'; p.android.productFlavors.getByName('public').versionCode = 27 } } }

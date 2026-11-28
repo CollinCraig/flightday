@@ -68,95 +68,13 @@ public struct NightArea: View {
 
 // MARK: - Status
 
-#if FLIGHTDAY_HOUSE
-public struct LimitsTile: View {
-    @Environment(AppModel.self) private var model
-    @Environment(\.theme) private var t
-    @Environment(\.uiScale) private var u
-    public init() {}
-    public var body: some View {
-        let old = model.hubIsStale || (model.limitsAt.map { Date.now.timeIntervalSince($0) > 15 * 60 } ?? true)
-        Tile("Plan limits", fill: false) {
-            AsOf(model.limitsAt, stale: old)
-        } content: {
-            VStack(spacing: 0) {
-                ForEach(model.limits) { l in
-                    VStack(alignment: .leading, spacing: 7 * u) {
-                        HStack(alignment: .firstTextBaseline) {
-                            Text(l.label).ofont(.body, .semibold).foregroundStyle(t.fg2)
-                            Text(l.windowLabel).ofont(.chip).foregroundStyle(t.fg)
-                            if l.stale { Chip("stale", color: t.org) }
-                            Spacer()
-                            Text("\(Int(l.usedPercent.rounded()))% used").ofont(.body, .semibold, mono: true).foregroundStyle(l.usedPercent >= 90 ? t.red : t.fg2)
-                        }
-                        Meter(l.usedPercent / 100, color: l.usedPercent >= 90 ? t.red : l.label.localizedCaseInsensitiveContains("codex") ? t.cyn : t.yel)
-                        HStack {
-                            Text("\(Int(l.leftPercent.rounded()))% left").ofont(.eyebrow, .regular, mono: true).foregroundStyle(t.fg)
-                            Spacer()
-                            if let r = l.resetsAt, r > .now {
-                                TimeText("resets \(r.formatted(.dateTime.weekday(.abbreviated))) \(Fmt.time(r)) · \(Countdown.compact(to: r))").ofont(.eyebrow, .regular, mono: true).foregroundStyle(t.mut)
-                            }
-                        }
-                    }
-                    .padding(.vertical, 10 * u)
-                    .accessibilityElement(children: .combine)
-                    .accessibilityLabel("\(l.label) \(l.windowLabel) limit: \(Int(l.leftPercent.rounded())) percent left")
-                    if l.id != model.limits.last?.id { Hairline() }
-                }
-            }
-            .dimmedWhenStale(old)
-        }
-    }
-}
-#else
 public struct LimitsTile: View { public init() {}
     public var body: some View { EmptyView() }
 }
-#endif
 
-#if FLIGHTDAY_HOUSE
-public struct AgentsTile: View {
-    @Environment(AppModel.self) private var model
-    @Environment(\.theme) private var t
-    @Environment(\.uiScale) private var u
-    var limit: Int
-    public init(limit: Int = 5) { self.limit = limit }
-    public var body: some View {
-        let a = model.activity
-        Tile("Agents", fill: false) {
-            if model.hubIsStale { AsOf(model.hubAt, stale: true) }
-            else if let a { Text("\(a.running) running · \(a.finishedToday) finished today").ofont(.eyebrow, .regular, mono: true).foregroundStyle(t.mut) }
-        } content: {
-            let list = Array((a?.agents ?? []).prefix(limit))
-            if list.isEmpty {
-                Standby("cpu", model.hubIsStale ? "wallhub is not answering" : "No agent activity")
-            } else {
-                VStack(spacing: 0) {
-                    ForEach(list) { g in
-                        HStack(alignment: .top, spacing: 10 * u) {
-                            Capsule().fill(g.isRunning ? t.grn : t.dim).frame(width: 3 * u, height: 30 * u)
-                            VStack(alignment: .leading, spacing: 2 * u) {
-                                Text(g.title).ofont(.secondary, .medium).foregroundStyle(t.fg2).lineLimit(2).fixedSize(horizontal: false, vertical: true)
-                                Text([g.machine, g.model].filter { !$0.isEmpty }.joined(separator: " · ")).ofont(.eyebrow, .regular, mono: true).foregroundStyle(t.fg).lineLimit(1)
-                            }
-                            Spacer(minLength: 6 * u)
-                            Text(g.isRunning ? "running" : (g.endedAt.map { Fmt.ago($0) } ?? g.status)).ofont(.eyebrow, .regular, mono: true).foregroundStyle(g.isRunning ? t.grn : t.mut).fixedSize()
-                        }
-                        .padding(.vertical, 8 * u)
-                        .accessibilityElement(children: .combine)
-                        if g.id != list.last?.id { Hairline() }
-                    }
-                }
-                .dimmedWhenStale(model.hubIsStale)
-            }
-        }
-    }
-}
-#else
 public struct AgentsTile: View { public init() {}
     public var body: some View { EmptyView() }
 }
-#endif
 
 public struct StatusArea: View {
     @Environment(AppModel.self) private var model

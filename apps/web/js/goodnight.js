@@ -38,7 +38,7 @@
  const asleep=()=>!!(model().sleeping||O.app?.night&&!O.app.night.preview);
  const night=()=>asleep()||O.model.isBedroom()&&(O.app?.night||O.now().getHours()>=20||O.now().getHours()<4);
  function ensure(){return draft||(draft=seed());}
- function button(id,label,disabled=false,cls=''){return '<button type="button" class="gn-control '+cls+'" data-focus data-fid="gn-'+id+'" data-gn="'+id+'"'+(disabled?' disabled':'')+(id==='go'?' data-focus-first':'')+(id==='earlier'?' aria-label="15 minutes earlier"':id==='later'?' aria-label="15 minutes later"':'')+'>'+label+'</button>';}
+ function button(id,label,disabled=false,cls=''){return '<button type="button" class="gn-control '+cls+'" data-focus data-fid="gn-'+id+'" data-gn="'+id+'"'+(disabled?' disabled':'')+(id===(asleep()?'close':'go')?' data-focus-first':'')+(id==='earlier'?' aria-label="15 minutes earlier"':id==='later'?' aria-label="15 minutes later"':'')+'>'+label+'</button>';}
  function row(id,label,value,disabled=false){return button(id,'<span>'+esc(label)+'</span><b>'+esc(value)+'</b>',disabled,'gn-row');}
  function offLabel(){
   const off=O.roles.get('goodnight_off');
@@ -83,7 +83,7 @@
  function roots(){return modal?[modal.querySelector('[data-goodnight]')].filter(Boolean):[...D.querySelectorAll('#v-night [data-goodnight]')];}
  function render(fid){const active=fid||D.activeElement?.dataset.fid;for(const root of roots()){const holder=D.createElement('div');holder.innerHTML=html();root.replaceWith(holder.firstChild);}if(active)focus(active);}
  function focus(fid){const root=roots()[0];const b=root?.querySelector('[data-fid="'+fid+'"]');if(b&&!b.disabled){b.focus({preventScroll:true});b.scrollIntoView?.({block:'nearest'});}}
- function open(){if(modal)return;restore=D.activeElement;draft=seed();opening=O.nowMs();modal=D.createElement('div');modal.className='goodnight-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label',copy.title);modal.innerHTML=html();D.body.append(modal);O.app?.goodnightVisibility?.(true);focus('gn-go');}
+ function open(){if(modal)return;restore=D.activeElement;draft=seed();opening=O.nowMs();modal=D.createElement('div');modal.className='goodnight-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label',copy.title);modal.innerHTML=html();D.body.append(modal);O.app?.goodnightVisibility?.(true);focus(asleep()?'gn-close':'gn-go');}
  function close(){if(committing){O.app?.goodnightTouch?.();return;}if(modal){modal.remove();modal=null;O.app?.goodnightVisibility?.(false);restore?.focus();}else O.app?.setWorkspace('home',{navigationOnly:true});draft=null;}
  function changeTime(time){if(!O.sleepSchedule.time(time))return;const s=ensure(),at=new Date(s.at||O.nowMs()),[h,m]=time.split(':').map(Number);at.setHours(h,m,0,0);if(!s.at&&+at<=O.nowMs())at.setDate(at.getDate()+1);s.at=+at;s.alarm=true;s.clear=false;}
  function shift(delta){const s=ensure();if(s.at){s.at+=delta*60000;s.alarm=true;s.clear=false;}}
@@ -171,5 +171,5 @@
  }});
  function resume(){if(!child)return false;child=null;D.body.classList.remove('gn-child-night');if(modal)modal.hidden=false;opening=O.nowMs();render('gn-more');O.app?.goodnightTouch?.();return true;}
  function discardChild(){child=null;D.body.classList.remove('gn-child-night');O.app?.goodnightChildClose?.();close();}
- O.goodnight={copy,resolve,nextLine,html,open,close,night,resume,childOpen:()=>!!child,active:()=>!!activeRoot(),focusPrimary:()=>focus('gn-go'),reset(){draft=seed();opening=O.nowMs();},native(name){if(child&&name==='home'){discardChild();return true;}if(!activeRoot())return false;if(name==='back'){if(ensure().more){draft.more=false;render('gn-more');}else close();return true;}if(name==='home'){close();return true;}return ['menu','fast-forward'].includes(name);}};
+ O.goodnight={copy,resolve,nextLine,html,open,close,night,resume,childOpen:()=>!!child,active:()=>!!activeRoot(),focusPrimary:()=>focus(asleep()?'gn-close':'gn-go'),reset(){draft=seed();opening=O.nowMs();},native(name){if(child&&name==='home'){discardChild();return true;}if(!activeRoot())return false;if(name==='back'){if(ensure().more){draft.more=false;render('gn-more');}else close();return true;}if(name==='home'){close();return true;}return ['menu','fast-forward'].includes(name);}};
 })();

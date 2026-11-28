@@ -126,6 +126,8 @@ private func launch(_ id: String, _ name: String, provider: String, abbrev: Stri
         #expect(l.webcastLive)
         #expect(l.about == "Fifteenth test flight of the two-stage Starship launch vehicle.")
         #expect(l.providerClass == .spacexNasa && l.significance == 90)
+        // The payload's image has a credit but no licence: no picture (FD rule, LaunchImageLicenceTests).
+        #expect(l.imageURL == nil && l.credit == "")
     }
 
     @Test func homeAssistantEntity() throws {
@@ -146,7 +148,7 @@ private func launch(_ id: String, _ name: String, provider: String, abbrev: Stri
 
     @Test func configureLink() {
         let c = ConnectionConfig().applying(configureURL: URL(string: "omarchywall://configure?ha_url=http://192.0.2.41:8123&token=abc&lat=30.1&lon=-97.7")!)
-        #expect(c?.haURL == "http://192.0.2.41:8123" && c?.haToken == "abc" && c?.home?.latitude == 30.1)
+        #expect(c == nil) // Public builds have no configure link (ConnectionLinkSecurityTests).
         #expect(ConnectionConfig().applying(configureURL: URL(string: "https://example.org/configure?token=x")!) == nil)
         #expect(ConnectionConfig().ha == nil)
     }
@@ -307,9 +309,10 @@ private func launch(_ id: String, _ name: String, provider: String, abbrev: Stri
 
 @Suite struct BackgroundTests {
     @Test @MainActor func launchDayTakesOver() {
-        let l = Launch(id: "z", name: "Starship | F15", rocket: "Starship", mission: "F15", provider: "SpaceX", net: .now.addingTimeInterval(600), imageURL: URL(string: "https://example.org/x.jpg"))
-        let p = BackgroundEngine.pool(for: BackdropContext(focus: l))
-        #expect(p.reason == "launch day" && p.items.count == 1)
+        let l = Launch(id: "z", name: "Starship | F15", rocket: "Starship", mission: "F15", provider: "SpaceX", net: .now.addingTimeInterval(600), imageURL: URL(string: "https://example.org/x.jpg"), credit: "SpaceX · CC BY 4.0")
+        let p = BackgroundEngine.pool(for: BackdropContext(focus: l, themeBackdropID: Backdrop.dawn.id))
+        // Public track (FD-STORE-7): launches are text only, so a launch never takes over the backdrop.
+        #expect(p.reason != "launch day" && !p.items.contains { $0.id.hasPrefix("launch:") })
         #expect(!Backdrop.curated.isEmpty)
         #expect(!BackgroundEngine.pool(for: BackdropContext()).items.isEmpty)
     }

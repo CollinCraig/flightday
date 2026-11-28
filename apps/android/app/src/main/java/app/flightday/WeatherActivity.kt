@@ -77,6 +77,8 @@ class WeatherActivity : Activity() {
         }
         page.webViewClient = object : WebViewClient() {
             // Keep HTTPS browsing inside this surface. Never launch intent/market/download handlers.
+            override fun shouldInterceptRequest(view: WebView, request: android.webkit.WebResourceRequest): android.webkit.WebResourceResponse? =
+                if(request.url.scheme=="http") android.webkit.WebResourceResponse("text/plain","utf-8",403,"Forbidden",emptyMap(),java.io.ByteArrayInputStream(byteArrayOf())) else null
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
                 request.url.scheme != "https"
             override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {

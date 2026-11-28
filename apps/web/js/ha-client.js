@@ -42,6 +42,12 @@
       return {foreground,last_input_s:age===null||!Number.isFinite(age)||age<0?null:Math.min(86400,Math.floor(age/1000))};
     }
   };
+  // Off is sacred on both contracts. Opaque and empty scenes cannot attest safety.
+  function guardSceneOff(states,thermostat,entity){
+    if(states[thermostat]?.state!=='off')return;
+    const ids=Array.isArray(entity)?entity:[entity];
+    if(!ids.length||ids.some(id=>{const members=states[id]?.attributes?.entity_id;return !Array.isArray(members)||!members.length||members.some(member=>typeof member!=='string'||!/^\w+\.[\w]+$/.test(member)||member.startsWith('climate.'));}))throw error('domain','Thermostat is Off. Choose Heat or Cool before running a scene.');
+  }
   class LegacyBackend {
     constructor(client){this.client=client;this.contract=2;this.kind='v2';}
     async open(hello){await this.client.p.onLegacyReady(hello);}
@@ -66,7 +72,7 @@
       const epoch=this.epoch;let timer;
       try{const value=await Promise.race([this.p.send(message,listener),new Promise((_,reject)=>{timer=setTimeout(()=>reject(error('timeout','Home Assistant did not answer')),10000);})]);if(epoch!==this.epoch)throw error('closed','Connection changed');return value;}catch(e){const wakeDenied=e?.code==='unauthorized'&&message.type==='flightday/action'&&['wake_delay','wake_cancel'].includes(message.action);if(!wakeDenied&&this.info?.principal==='screen'&&['unauthorized','auth_invalid','invalid_auth','not_authenticated','repair_needed'].includes(e?.code)){this.disconnect();this.p.setStatus(false,e.code==='repair_needed'?'Pair this screen again':'This screen was removed from Flight Day');this.p.hub.emit('auth-required',{reason:e.code==='repair_needed'?'repair_needed':'removed',url:this.p.base,screen:this.model?.config.screens.find(s=>s.id===this.info.screen_id)});}throw e;}finally{clearTimeout(timer);}
     }
-    async open(hello){
+    async open(hello){if(!O.demo?.active&&window.FlightDayHaURL?.enabled())window.FlightDayHaURL.validate(this.p.base);
       const screenCredential=this.info?.principal==='screen'||O.onboardingNative?.credential?.principal==='screen'||O.config.get('ha.paired')===true;
       let running=['countdown','ringing','snoozed'].includes(this.contract===3?this.launch?.state:this.p.states?.['input_select.launch_state']?.state),previous=this.contract,previousModel=this.model;
       this.disconnect();this.active=true;this.ready=false;this.readOnly=true;this.contract=null;this.backend=null;this.revision=-1;this.model=null;
@@ -134,11 +140,11 @@
       if(this.contract!==3)return 'legacy';
       if(this.info?.principal==='screen')return 'screen';
       const record=O.onboardingNative?.credential;
-      return this.info?.principal==='user'||record?.principal==='person'&&record.authMethod==='oauth'&&record.token===this.p.token?'person':'legacy';
+      return this.info?.principal==='user'||record?.principal==='person'&&record.authMethod==='oauth'&&record.token===(this.p.token)?'person':'legacy';
     }
     async reportContract(){
       if(!this.houseSwitch)return;
-      const saved=O.onboardingNative?.credential?.houseMigration,id=this.legacyId(),token=O.config.get('wallhub.token')||saved?.old?.hubToken;
+      const saved=O.onboardingNative?.credential?.houseMigration,id=this.legacyId(),token=(O.config.get('wallhub.token'))||saved?.old?.hubToken;
       const path='/v1/screens/'+encodeURIComponent(id)+'/seen',url=O.hub?.enabled?.()?O.hub.url(path):saved?.old?.hubURL?.replace(/\/+$/,'')+path;
       if(!id||!token||!url||url.startsWith('undefined'))return;
       const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),7000);
@@ -314,10 +320,7 @@
     async set(key,value){key=wireKey(key);if(!this.model.entities[key])throw error('unavailable','This setting is unavailable');return this.action('set',{key,value});}
     async control(domain,service,entity,data={}){
       this.requireWrite();
-      if(domain==='scene'&&service==='turn_on'&&this.info.principal!=='screen'&&this.p.states[this.model?.config?.roles?.thermostat]?.state==='off'){
-        const ids=Array.isArray(entity)?entity:[entity];
-        if(!ids.length||ids.some(id=>{const members=this.p.states[id]?.attributes?.entity_id;return !Array.isArray(members)||members.some(member=>typeof member!=='string'||!/^\w+\.[\w]+$/.test(member)||member.startsWith('climate.'));}))throw error('domain','Thermostat is Off. Choose Heat or Cool before running a scene.');
-      }
+      if(domain==='scene'&&service==='turn_on'&&this.info.principal!=='screen')guardSceneOff(this.p.states,this.model?.config?.roles?.thermostat,entity);
       if(domain==='flightday'&&service==='tv_picture'){if(entity!=null||Object.keys(data).some(k=>k!=='on'))throw error('invalid','Picture control uses this screen’s own TV');return this.tvPicture(data.on);}
       if(this.info.principal==='screen'&&!this.metadataReady)throw error('policy_denied','Device controls are unavailable without screen metadata');
       const ids=Array.isArray(entity)?entity:[entity];if(!ids.length||ids.some(id=>typeof id!=='string'))throw error('invalid','Choose a device');
@@ -486,5 +489,5 @@
     validatePrefs(prefs){if(!prefs||typeof prefs!=='object'||Array.isArray(prefs)||bytes(prefs)>16384)throw error('invalid','Screen settings must be at most 16 KB');return prefs;}
     async setPrefs(prefs){this.requireWrite();this.validatePrefs(prefs);const r=await this.ask({type:'flightday/screen/prefs/set',prefs});this.prefs=this.validatePrefs(r?.prefs||prefs);this.p.hub.emit('screen-prefs',this.prefs);return this.prefs;}
   }
-  O.haClient={VERSION,CLIENT_LEVEL,FEATURES,create:(p,options)=>new Client(p,options),Client,LegacyBackend,V3Backend,DemoBackend,reasonText,isHouse};
+  O.haClient={guardSceneOff,VERSION,CLIENT_LEVEL,FEATURES,create:(p,options)=>new Client(p,options),Client,LegacyBackend,V3Backend,DemoBackend,reasonText,isHouse};
 })();

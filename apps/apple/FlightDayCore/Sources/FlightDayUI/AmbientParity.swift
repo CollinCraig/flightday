@@ -7,7 +7,10 @@ public struct AmbientView: View {
     @Environment(\.theme) private var theme
     @Environment(\.calm) private var calm
     @Environment(\.displayScale) private var displayScale
-    @State private var wallpaperCredit = ""
+    /// nil until the wallpaper reports what it shows.
+    @State private var wallpaperCredit: String?
+    /// Credit for the photo actually on screen; empty while the theme colour shows.
+    @State private var backdropCredit = ""
     @State private var wallpaperBlack = false
     var onWake: (() -> Void)?
     public init(onWake: (() -> Void)? = nil) { self.onWake = onWake }
@@ -23,7 +26,7 @@ public struct AmbientView: View {
                     if usesWallpaper {
                         WallpaperBackground(ambientCredit: $wallpaperCredit, ambientBlack: $wallpaperBlack)
                     } else {
-                        BackdropView(model.backgrounds.current, fullBleed: true, drift: WallpaperFeature.available && WallpaperFeature.ambientMode(model.screen.ambient) == "animated" && !calm)
+                        BackdropView(model.backgrounds.current, fullBleed: true, drift: WallpaperFeature.available && WallpaperFeature.ambientMode(model.screen.ambient) == "animated" && !calm, credit: $backdropCredit)
                         #if os(iOS) || os(macOS)
                         if !WallpaperFeature.available, WallpaperFeature.ambientMode(model.screen.ambient) == "stream", let stream = model.backgrounds.stream {
                             WebcastPlayer(url: stream.url, muted: true).allowsHitTesting(false).ignoresSafeArea()
@@ -81,11 +84,11 @@ public struct AmbientView: View {
     }
     private var ambientBackgroundCredit: String {
         guard WallpaperFeature.usesWallpaper(mode: model.screen.ambient, demo: DemoHouse.enabled) else {
-            return "\(model.backgrounds.current.title) — \(model.backgrounds.current.credit)"
+            return backdropCredit
         }
         let input = WallpaperInput(model: model, router: router)
         if input.black { return "" }
-        return wallpaperCredit.isEmpty ? WallpaperPosterCredit.text(scene: input.scene) : wallpaperCredit
+        return wallpaperCredit ?? WallpaperPosterCredit.text(scene: input.scene)
     }
     private var ambientCreditColor: Color {
         guard WallpaperFeature.usesWallpaper(mode: model.screen.ambient, demo: DemoHouse.enabled) else { return theme.fg2 }

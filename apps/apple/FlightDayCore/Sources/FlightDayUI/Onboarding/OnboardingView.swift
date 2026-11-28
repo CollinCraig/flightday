@@ -66,7 +66,8 @@ public struct FlightDayOnboardingView: View {
         case .welcome: copy("s1.title")
         case .find: copy("s2.title")
         case .signIn: "Sign in with Home Assistant"
-        case .integration: flow.installed ? "Flight Day for Home Assistant ✓" : copy("s4.title")
+        case .integration:
+            copy("s4.public_title")
         case .screen: copy("s5.title")
         case .integrations: copy("s6.title")
         case .wake: copy("s7.title")
@@ -122,20 +123,6 @@ public struct FlightDayOnboardingView: View {
         }
         .onChange(of: flow.step) { _, step in headingFocused = true; if step != .find { discovery.stop() } }
         .onDisappear { discovery.stop(); authentication.cancel() }
-        .task(id: flow.step) {
-            if flow.step == .integration && flow.installed && !ProcessInfo.processInfo.arguments.contains("-FDOnboardingFrame") && ProcessInfo.processInfo.environment["FD_ONBOARDING_FRAME"] == nil {
-                try? await Task.sleep(for: .seconds(1))
-                if !Task.isCancelled { flow.continueIntegration() }
-            }
-            while flow.step == .integration && !flow.installed && !fake {
-                try? await Task.sleep(for: .seconds(5))
-                guard !Task.isCancelled, let candidate, let connection = candidate.ha else { return }
-                do {
-                    let client = try await FlightDayClients().client(connection)
-                    if try await client.info().contract == 3 { await flow.connect(client, clientID: clientID) }
-                } catch { flow.report(copy("s4.restarting")) }
-            }
-        }
         .task {
             if !fake, let data = Keychain.get("flightday.onboarding.pending"),
                let pending = try? JSONDecoder().decode(ConnectionConfig.self, from: data), let connection = pending.ha {
@@ -177,11 +164,7 @@ public struct FlightDayOnboardingView: View {
                 if discovery.empty { Text(copy("s2.none_hint")) }
             }
             TextField(copy("s2.manual"), text: $address).textContentType(.URL).accessibilityIdentifier("onboarding-address")
-            Button(copy("s2.standalone")) {
-                discovery.stop(); candidate = nil
-                if !fake, Keychain.allowsFirstRun { Keychain.set(nil, for: "flightday.onboarding.pending") }
-                flow.continueWithoutHomeAssistant()
-            }
+            Button(copy("s2.standalone")) { continueWithoutHomeAssistant() }
                 .accessibilityIdentifier("onboarding-standalone")
             Text(copy("s2.standalone_note"))
         case .signIn:
@@ -189,16 +172,7 @@ public struct FlightDayOnboardingView: View {
             if !address.isEmpty { Text(address) }
             if !signedIn { Text(copy("s3a.cancelled")) }
         case .integration:
-            if flow.installed { Text("Flight Day for Home Assistant ✓") }
-            else {
-                Text(copy("s4.body"))
-                if flow.admin {
-                    Link("Open in HACS", destination: URL(string: "https://my.home-assistant.io/redirect/hacs_repository/?owner=CollinCraig&repository=flightday-ha&category=integration")!)
-                    Text("Restart Home Assistant")
-                    Link("Add Flight Day", destination: URL(string: "https://my.home-assistant.io/redirect/config_flow_start/?domain=flightday")!)
-                } else { Text(copy("s4.non_admin")) }
-                Button(copy("s4.skip")) { flow.skipIntegration() }
-            }
+            Text(copy("s4.coming_soon"))
         case .screen:
             TextField("Name", text: $flow.screenName).disabled(!flow.admin)
             Picker("Room", selection: Binding(get: { flow.area }, set: { flow.chooseArea($0) })) {
@@ -248,8 +222,8 @@ public struct FlightDayOnboardingView: View {
                     .accessibilityHint(copy("s7.crew_hint"))
                 Text(copy("s7.crew_hint")).font(.subheadline).foregroundStyle(.secondary)
             }
-            Text(copy("s7.notify"))
-            Button("Allow notifications") { if !fake { Task { _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) } } }
+            Text(flow.coreOnDevice ? "Allow alarms to wake you through Silent Mode and Focus on iOS 26 or later. If alarm access is off, notifications follow Silent Mode and Focus." : copy("s7.notify"))
+            Button(flow.coreOnDevice ? "Allow alarms" : "Allow notifications") { if !fake { Task { if flow.coreOnDevice { await StandaloneAlarmDelivery.requestAuthorization() } else { _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) } } } }
             Button("Later") { Task { await flow.saveWake(skip: true) } }
         case .done:
             if flow.coreOnDevice { SoloFlightLabel() }
@@ -373,12 +347,25 @@ public struct FlightDayOnboardingView: View {
         }
         return "Done."
     }
+    private func continueWithoutHomeAssistant() {
+        discovery.stop()
+        Self.continueWithoutHomeAssistant(flow: flow, candidate: &candidate) {
+            if !fake, Keychain.allowsFirstRun { Keychain.set(nil, for: "flightday.onboarding.pending") }
+        }
+    }
+    static func continueWithoutHomeAssistant(flow: FlightDayOnboarding, candidate: inout ConnectionConfig?,
+                                             clearPending: () -> Void) {
+        candidate = nil
+        clearPending()
+        flow.continueWithoutHomeAssistant()
+    }
     private var primaryTitle: String {
         switch flow.step {
         case .welcome: copy("s1.get_started")
         case .find: networkExplained ? "Continue" : "Find Home Assistant"
         case .signIn: "Sign in"
-        case .integration: flow.installed ? "Continue" : "I've done this"
+        case .integration:
+            copy("s4.standalone")
         case .screen: "Continue"
         case .integrations: flow.admin ? copy("s6.confirm") : "Continue"
         case .wake: flow.canEditWake ? "Save" : "Continue"
@@ -412,7 +399,8 @@ public struct FlightDayOnboardingView: View {
                 await flow.connect(client, clientID: clientID); signedIn = flow.metadata != nil
                 expanded = Set(flow.suggestions["roles"].object.filter { $0.value["ask"].bool == true }.keys)
             } catch { flow.report(copy("s3a.cancelled")) }
-        case .integration: flow.continueIntegration()
+        case .integration:
+            continueWithoutHomeAssistant()
         case .screen: await flow.saveScreen()
         case .integrations: await flow.acceptSuggestions(skip: false)
         case .wake:

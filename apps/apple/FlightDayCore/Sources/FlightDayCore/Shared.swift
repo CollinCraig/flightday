@@ -211,11 +211,7 @@ public struct ConnectionConfig: Codable, Sendable, Equatable {
     public var haMode: HAConnection.Mode
     public var pairedScreen: Bool
 
-    #if FLIGHTDAY_HOUSE
-    public static let defaultHAURL = Bundle.main.object(forInfoDictionaryKey: "FlightDayDefaultHAURL") as? String ?? ""
-    #else
     public static let defaultHAURL = ""
-    #endif
 
     public init(haURL: String = ConnectionConfig.defaultHAURL, haToken: String = "", usageURL: String = "", wallhubURL: String = Hub.defaultURL, wallhubToken: String = "",
                 homeLatitude: Double? = nil, homeLongitude: Double? = nil, nasaKey: String = "", haMode: HAConnection.Mode = .automatic, pairedScreen: Bool = false) {
@@ -236,11 +232,7 @@ public struct ConnectionConfig: Codable, Sendable, Equatable {
         homeLongitude = try c.decodeIfPresent(Double.self, forKey: .homeLongitude)
         nasaKey = try c.decodeIfPresent(String.self, forKey: .nasaKey) ?? ""
         // A connection saved by the pre-v3 app is an explicit legacy house connection. New setup defaults to discovery.
-        #if FLIGHTDAY_HOUSE
-        haMode = try c.decodeIfPresent(HAConnection.Mode.self, forKey: .haMode) ?? .legacyV2
-        #else
         haMode = try c.decodeIfPresent(HAConnection.Mode.self, forKey: .haMode) ?? .automatic
-        #endif
         pairedScreen = try c.decodeIfPresent(Bool.self, forKey: .pairedScreen) ?? false
     }
 
@@ -326,25 +318,63 @@ public struct ConnectionConfig: Codable, Sendable, Equatable {
     }
 
     /// Parses `omarchywall://configure?ha_url=…&token=…&usage_url=…&lat=…&lon=…`. The caller must confirm with the user before saving.
+    /// Public builds have no configure link: this returns nil for every URL, so a link can never change the saved connection.
     public func applying(configureURL url: URL) -> ConnectionConfig? {
-        guard url.scheme == "omarchywall", url.host == "configure",
-              let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems else { return nil }
-        var c = self
-        for i in items {
-            guard let v = i.value, !v.isEmpty else { continue }
-            switch i.name {
-            case "ha_url": c.haURL = v
-            case "token": c.haToken = v
-            case "usage_url": c.usageURL = v
-            case "wallhub_url": c.wallhubURL = v
-            case "wallhub_token": c.wallhubToken = v
-            case "nasa_key": c.nasaKey = v
-            case "lat": c.homeLatitude = Double(v)
-            case "lon": c.homeLongitude = Double(v)
-            default: break
-            }
-        }
-        return c
+        return nil
+    }
+
+    /// A configure link as the House confirm screen shows it. Public builds return nil, so no link is ever waiting.
+    /// The link is refused when it changes nothing, or when an address it sets cannot be written out in full.
+    public func connectionLink(_ url: URL) -> ConnectionLinkProposal? {
+        return nil
+    }
+}
+
+/// A `omarchywall://configure` link waiting for an answer on the House confirm screen. Public builds never create one.
+public struct ConnectionLinkProposal: Identifiable, Equatable, Sendable {
+    public enum Choice: Sendable { case cancel, apply }
+    /// One address the link sets, written out in full (scheme, host and port) so the confirm screen hides nothing.
+    public struct Address: Equatable, Sendable {
+        public let service: String
+        public let url: String
+        public let changed: Bool
+        /// The link moves this service to another host and brings no token of its own, so the saved token would be sent there.
+        public let reusesSavedToken: Bool
+        public let bringsToken: Bool
+    }
+    public let id: UUID
+    public let current: ConnectionConfig
+    public let proposed: ConnectionConfig
+    public let addresses: [Address]
+    public let otherChanges: [String]
+    /// Cancel is the safe answer. It is the screen's default action, and dismissing the screen also means Cancel.
+    public static let defaultChoice = Choice.cancel
+
+    public init(current: ConnectionConfig, proposed: ConnectionConfig, addresses: [Address], otherChanges: [String]) {
+        id = UUID(); self.current = current; self.proposed = proposed; self.addresses = addresses; self.otherChanges = otherChanges
+    }
+
+    public var sendsSavedTokenToNewHost: Bool { addresses.contains(where: \.reusesSavedToken) }
+
+    /// What to save for an answer: nothing on Cancel, and nothing when the saved settings changed after the link arrived.
+    public func resolve(_ choice: Choice, current now: ConnectionConfig) -> ConnectionConfig? {
+        guard choice == .apply, now == current else { return nil }
+        return proposed
+    }
+
+    /// `scheme://host:port`, with the default port written out. nil for anything but a plain http(s) address.
+    public static func origin(_ raw: String) -> String? { parts(raw).map { "\($0.scheme)://\($0.host):\($0.port)" } }
+    /// The origin plus any path. User info, query and fragment are refused rather than shown.
+    public static func fullAddress(_ raw: String) -> String? { parts(raw).map { "\($0.scheme)://\($0.host):\($0.port)\($0.path)" } }
+    private static func parts(_ raw: String) -> (scheme: String, host: String, port: Int, path: String)? {
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        guard let c = URLComponents(string: trimmed), let scheme = c.scheme?.lowercased(), scheme == "http" || scheme == "https",
+              c.user == nil, c.password == nil, c.query == nil, c.fragment == nil,
+              var host = c.host?.lowercased(), !host.isEmpty,
+              host.unicodeScalars.allSatisfy({ $0.isASCII && (CharacterSet.alphanumerics.contains($0) || "-.:[]".unicodeScalars.contains($0)) })
+        else { return nil }
+        if host.contains(":") && !host.hasPrefix("[") { host = "[\(host)]" }
+        return (scheme, host, c.port ?? (scheme == "https" ? 443 : 80), c.percentEncodedPath)
     }
 }
 

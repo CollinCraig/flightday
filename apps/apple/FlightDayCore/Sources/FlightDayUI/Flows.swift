@@ -246,8 +246,6 @@ public struct SettingsView: View {
                     field("wallhub address", text: $draft.wallhubURL, prompt: "http://…:8787")
                     Hairline()
                     secure("wallhub preferences token", text: $draft.wallhubToken)
-                    Hairline()
-                    field("NASA API key", text: $draft.nasaKey, prompt: "optional")
                 }
                 section("Screens", note: !model.hubStoresScreens ? "Saved on this device — wallhub is not reachable." : model.config.wallhubToken.isEmpty ? "Saved on this device. Add the wallhub preferences token below to change other screens." : (model.lastHubError ?? "Changes reach every screen through wallhub as you make them.")) {
                     ScreenControls()

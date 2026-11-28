@@ -461,21 +461,19 @@ public struct FlagshipMission: Identifiable, Hashable, Sendable {
     public var since: Date
     public var sinceLabel: String
     public var about: String
-    public var nasaImageID: String
-    public var imageURL: URL? { URL(string: "https://images-assets.nasa.gov/image/\(nasaImageID)/\(nasaImageID)~medium.jpg") }
 
     /// Long-running missions with well-known, fixed start dates (facts, not sample data).
     public static let all: [FlagshipMission] = [
         .init(id: "jwst", name: "James Webb Space Telescope", agency: "NASA · ESA · CSA", since: ISO.parse("2021-12-25T12:20:00Z")!,
-              sinceLabel: "mission elapsed", about: "Infrared observatory at Sun–Earth L2, looking back to the first galaxies.", nasaImageID: "carina_nebula"),
+              sinceLabel: "mission elapsed", about: "Infrared observatory at Sun–Earth L2, looking back to the first galaxies."),
         .init(id: "perseverance", name: "Perseverance · Mars 2020", agency: "NASA JPL", since: ISO.parse("2021-02-18T20:55:00Z")!,
-              sinceLabel: "on Mars", about: "Exploring Jezero crater and caching samples for return to Earth.", nasaImageID: "PIA24937"),
+              sinceLabel: "on Mars", about: "Exploring Jezero crater and caching samples for return to Earth."),
         .init(id: "curiosity", name: "Curiosity · Mars Science Laboratory", agency: "NASA JPL", since: ISO.parse("2012-08-06T05:17:00Z")!,
-              sinceLabel: "on Mars", about: "Climbing Mount Sharp in Gale crater, still doing science.", nasaImageID: "PIA26680"),
+              sinceLabel: "on Mars", about: "Climbing Mount Sharp in Gale crater, still doing science."),
         .init(id: "clipper", name: "Europa Clipper", agency: "NASA JPL", since: ISO.parse("2024-10-14T16:06:00Z")!,
-              sinceLabel: "en route to Jupiter", about: "Cruising to Jupiter to study the ocean moon Europa (arrival 2030).", nasaImageID: "PIA26077"),
+              sinceLabel: "en route to Jupiter", about: "Cruising to Jupiter to study the ocean moon Europa (arrival 2030)."),
         .init(id: "voyager", name: "Voyager 1", agency: "NASA JPL", since: ISO.parse("1977-09-05T12:56:00Z")!,
-              sinceLabel: "in flight", about: "In interstellar space — the farthest human-made object.", nasaImageID: "PIA06193"),
+              sinceLabel: "in flight", about: "In interstellar space — the farthest human-made object."),
     ]
 }
 

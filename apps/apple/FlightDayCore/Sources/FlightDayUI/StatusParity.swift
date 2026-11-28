@@ -1,64 +1,13 @@
 import SwiftUI
 import FlightDayCore
 
-#if FLIGHTDAY_HOUSE
-public struct MachinesTile: View {
-    @Environment(AppModel.self) private var model
-    @Environment(\.theme) private var theme
-    public init() {}
-    public var body: some View {
-        Tile("Machines", fill: false) {
-            VStack(alignment: .leading, spacing: 12) {
-                let hosts = model.usage?.allHosts ?? []
-                if hosts.isEmpty { Text("Machines aren't connected").ofont(.body).foregroundStyle(theme.mut) }
-                ForEach(hosts) { host in
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(host.host).ofont(.body).foregroundStyle(theme.fg2)
-                        if let machine = host.machine {
-                            Text([machine.os, machine.load1.map { "load \(String(format: "%.1f", $0))" }, machine.memUsedPct.map { "memory \(Int($0))%" }, machine.diskFreeGb.map { "\(Int($0)) GB free" }].compactMap { $0 }.joined(separator: " · ")).ofont(.secondary).foregroundStyle(theme.fg).lineLimit(2)
-                        }
-                        if let text = host.generatedAt, let date = ISO.parse(text) { AsOf(date, stale: Date.now.timeIntervalSince(date) > 600) }
-                    }
-                }
-            }
-        }
-    }
-}
-#else
 public struct MachinesTile: View { public init() {}
     public var body: some View { EmptyView() }
 }
-#endif
 
-#if FLIGHTDAY_HOUSE
-public struct BuildsTile: View {
-    @Environment(AppModel.self) private var model
-    @Environment(\.theme) private var theme
-    public init() {}
-    public var body: some View {
-        Tile("Builds & PRs", fill: false) {
-            VStack(alignment: .leading, spacing: 10) {
-                if let at = model.usage?.generated { AsOf(at, stale: model.wallhub != .connected || Date.now.timeIntervalSince(at) > 600) }
-                if !model.buildsAvailable { Text("Builds & PRs aren't connected").ofont(.body).foregroundStyle(theme.mut) }
-                else if model.builds.isEmpty { Text("No pull requests reported").ofont(.body).foregroundStyle(theme.mut) }
-                ForEach(model.builds) { build in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(build.name).ofont(.body).foregroundStyle(theme.fg2)
-                        HStack { Chip(build.label, color: build.state == "fail" ? theme.red : nil); Text(build.detail).ofont(.secondary).foregroundStyle(theme.fg) }
-                        if let url = build.url { Link("Open", destination: url).ofont(.button) }
-                    }
-                    .opacity(model.wallhub == .connected ? 1 : 0.7)
-                }
-                Text("CI build feed not connected").ofont(.secondary).foregroundStyle(theme.mut)
-            }
-        }
-    }
-}
-#else
 public struct BuildsTile: View { public init() {}
     public var body: some View { EmptyView() }
 }
-#endif
 
 public struct InternetTile: View {
     @Environment(\.theme) private var theme

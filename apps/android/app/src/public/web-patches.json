@@ -1,0 +1,74 @@
+{
+  "web/js/onboarding/standalone.js": [
+    [
+      "r.lastFired=id;r.sleeping=false;",
+      "r.sleeping=false;"
+    ],
+    [
+      "if(now>=at){r.alarm.state='ringing';await S.save(r);}",
+      "if(now>=at){const native=await O.onboardingNative.loadLocalSchedule();if(native)S.restore(native);}"
+    ],
+    [
+      "O.nowMs()+600000",
+      "O.nowMs()+300000"
+    ],
+    [
+      "count_at:new Date(at-60000).toISOString()",
+      "count_at:new Date(at).toISOString()"
+    ],
+    [
+      "await O.onboardingNative.saveLocalSchedule(record);localStorage",
+      "await O.onboardingNative.saveLocalSchedule(record);if(O.onboardingNative?.loadLocalSchedule){const native=await O.onboardingNative.loadLocalSchedule();if(native)record=native;}localStorage"
+    ],
+    [
+      "snoozeWindow:30,readyLead:45",
+      "snoozeMinutes:5,snoozeWindow:30,readyLead:45"
+    ]
+  ],
+  "web/js/views.js": [
+    [
+      "M.enabled ? 'Alarm armed'",
+      "M.enabled ? (OW.standalone?.nativeArmed ? 'Alarm armed' : 'Alarm not armed \u00b7 Open Wake times to allow Alarms & reminders')"
+    ]
+  ],
+  "web/js/wallpaper/video.js": [
+    [
+      "return dbPromise||=new Promise",
+      "return dbPromise||(dbPromise=new Promise"
+    ],
+    [
+      "q.onerror=()=>reject(q.error);});}",
+      "q.onerror=()=>reject(q.error);}));}"
+    ]
+  ],
+  "web/js/wallpaper/video-player.js": [
+    [
+      "clearAt||=performance.now()",
+      "clearAt||(clearAt=performance.now())"
+    ]
+  ],
+  "web/js/wallpaper/runtime.js": [
+    [
+      "cleared||=performance.now()",
+      "cleared||(cleared=performance.now())"
+    ]
+  ],
+  "web/js/wallpaper/model.js": [
+    [
+      "this.good??=now",
+      "this.good??(this.good=now)"
+    ]
+  ],
+  "web/js/go-no-go-view.js": [
+    [
+      "function result(){if(!O.data?.state)return null;",
+      "function result(){if(O.standalone?.active() || !O.data?.state)return null;"
+    ]
+  ],
+  "web/js/onboarding/flow.js": [
+    [
+      " if(s===4){if(publicOnboarding()){title=text('s4.public_note');body=button('standalone',text('s4.public_standalone'),true);}else if(this.ok){title=text('s4.ok',{version:this.info.version||'1.0.0'});body='<p>\u2713</p>';}else{title=text(needsClientUpdate(this.info)?'s4.update':'s4.title',{min:'1.0.0'});const links=[['https://my.home-assistant.io/redirect/hacs_repository/?owner=CollinCraig&repository=flightday-ha&category=integration','Open in HACS'],['https://my.home-assistant.io/redirect/config_flow_start/?domain=flightday','Add Flight Day']];if(!this.hacs)links[0]=['https://www.hacs.xyz/docs/use/download/download/',text('s4.hacs_missing')];body=`<p>${text('s4.body')}</p>${!this.admin?'<p>'+text('s4.non_admin')+'</p>':''}${links.map(([url,label])=>`<article><a data-focus href=\"${escape(url)}\" target=\"_blank\" rel=\"noopener\">${escape(label)}</a>${O.isTV?'<div class=\"ob-qr\">'+O.qr.svg(url)+'</div>':''}</article>`).join('')}<p>Restart Home Assistant</p>${this.restarting?'<p>'+text('s4.restarting')+'</p>':''}<div class=\"ob-actions\">${button('check',\"I've done this\",true)}${button('skipIntegration',text('s4.skip'))}</div>`;}}",
+      " if(s===4){title=text('s4.public_note');body=button('standalone',text('s4.public_standalone'),true);}"
+    ]
+  ]
+}

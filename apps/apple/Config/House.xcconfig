@@ -1,5 +1,0 @@
-// House is the only configuration allowed to restore private endpoint defaults.
-#include "Project.xcconfig"
-#include? "Local.xcconfig"
-FLIGHTDAY_BUILD_TRACK = house
-SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) FLIGHTDAY_HOUSE

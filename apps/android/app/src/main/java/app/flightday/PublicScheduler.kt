@@ -22,5 +22,8 @@ object Scheduler {
   alarm.setAlarmClock(AlarmManager.AlarmClockInfo(at.timeInMillis,open),pending)
  }
 }
-class ScheduleReceiver:BroadcastReceiver(){override fun onReceive(context:Context,intent:Intent){if(intent.action=="app.flightday.LOCAL_ALARM")runCatching {LocalSchedule.fire(context)};if(intent.action=="app.flightday.LOCAL_UP")runCatching {LocalSchedule.up(context)};if(intent.action=="app.flightday.LOCAL_STOP")runCatching {LocalSchedule.stopAudio(context)};Scheduler.arm(context)}}
-class BootReceiver:BroadcastReceiver(){override fun onReceive(context:Context,intent:Intent){Scheduler.arm(context)}}
+class ScheduleReceiver:BroadcastReceiver(){override fun onReceive(context:Context,intent:Intent){if(intent.action=="app.flightday.LOCAL_ALARM")runCatching {LocalSchedule.fire(context)};if(intent.action=="app.flightday.LOCAL_SNOOZE")runCatching {LocalSchedule.snooze(context)};if(intent.action=="app.flightday.LOCAL_UP")runCatching {LocalSchedule.up(context)};if(intent.action=="app.flightday.LOCAL_STOP")runCatching {LocalSchedule.stopAudio(context)};Scheduler.arm(context)}}
+class BootReceiver:BroadcastReceiver(){override fun onReceive(context:Context,intent:Intent){
+ if(intent.action in listOf(Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED)) LocalSchedule.clockChanged(context)
+ Scheduler.arm(context)
+}}

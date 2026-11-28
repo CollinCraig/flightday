@@ -80,11 +80,7 @@ class NetProxy(private val ctx: Context) {
 
     /** LAN targets (Home Assistant, the usage.json share) may be plain http. */
     private fun lanHost(u: URL): Boolean {
-        val h = u.host
-        if (u.protocol != "http" && u.protocol != "https") return false
-        return h == "localhost" || h.endsWith(".local") || h.endsWith(".lan") || h.startsWith("10.") ||
-            h.startsWith("192.168.") || Regex("^172\\.(1[6-9]|2\\d|3[01])\\..*").matches(h) ||
-            Regex("^100\\.(6[4-9]|[7-9]\\d|1[01]\\d|12[0-7])\\..*").matches(h) // tailscale CGNAT
+        return HaUrlPolicy.permits(u.toString()) && (u.protocol == "http" || u.protocol == "https")
     }
 
     private fun allowedJson(u: URL) = publicHost(u) || lanHost(u)
@@ -193,10 +189,11 @@ class NetProxy(private val ctx: Context) {
     // ---- helpers ----------------------------------------------------------------
 
     private fun open(u: URL, accept: String): HttpURLConnection {
+        require(HaUrlPolicy.permits(u.toString())) { HaUrlPolicy.MESSAGE }
         val c = u.openConnection() as HttpURLConnection
         c.connectTimeout = 8000
         c.readTimeout = 20000
-        c.instanceFollowRedirects = true
+        c.instanceFollowRedirects = false
         c.setRequestProperty("User-Agent", "FlightDay/${BuildConfig.VERSION_NAME} (Android dashboard)")
         c.setRequestProperty("Accept", accept)
         return c

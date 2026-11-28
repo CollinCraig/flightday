@@ -2,6 +2,9 @@ import Foundation
 
 /// Bounded recovery around liftoff; old notifications never replay an alarm days later.
 public enum LocalAlarmState {
+    public static func showsBriefing(preview: Bool, snoozed: Bool = false, target: Date, now: Date = .now) -> Bool {
+        !preview && !snoozed && target <= now
+    }
     public static func currentOpen(_ at: Date, now: Date = .now) -> Bool {
         at.timeIntervalSince(now) <= 5 && now.timeIntervalSince(at) <= 300
     }

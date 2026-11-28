@@ -6,6 +6,8 @@ public struct Backdrop: Codable, Identifiable, Hashable, Sendable {
     public enum Source: Codable, Hashable, Sendable {
         case bundled(String)
         case remote(URL)
+        /// No picture: the view shows the theme's own colour and credits nothing.
+        case themeColour
     }
     public var id: String
     public var source: Source
@@ -13,10 +15,18 @@ public struct Backdrop: Codable, Identifiable, Hashable, Sendable {
     public var credit: String
     public var tags: [String]
 
-    public static let liftoff = Backdrop(id: "omarchy:liftoff", source: .bundled("liftoff"), title: "Liftoff", credit: "Omarchy wallpaper", tags: ["dusk", "dawn", "rockets", "celebration"])
-    public static let dawn = Backdrop(id: "omarchy:dawn", source: .bundled("dawn"), title: "Flight 14 at dawn", credit: "Omarchy wallpaper", tags: ["dawn", "day", "rockets"])
+    /// Theme home pictures. `dawn` is an entry of the curated NASA set below; every curated entry is cleared in FlightDayUI's PROVENANCE.md.
+    /// `themeColour` is no picture: themes without a cleared NASA home picture open on their own colour. No bundled
+    /// wallpaper ships with the app.
+    public static let themeColour = Backdrop(id: "theme:colour", source: .themeColour, title: "", credit: "", tags: [])
+    public static let dawn = nasa("NHQ202208170016", title: "Artemis I Rollout", credit: "NASA/Joel Kowsky", tags: ["dawn", "rockets"])
 
-    /// Hand-picked NASA Image Library pictures (same curation as the wall panel's `bgsets.js`).
+    private static func nasa(_ id: String, title: String, credit: String, tags: [String]) -> Backdrop {
+        Backdrop(id: "nasa:\(id)", source: .remote(URL(string: "https://images-assets.nasa.gov/image/\(id)/\(id)~large.jpg")!), title: title, credit: credit, tags: tags)
+    }
+
+    /// Hand-picked NASA Image Library pictures. Only pictures whose own NASA record states release and points to the NASA
+    /// media guidelines, credited to NASA alone, are kept (FD rule, checked 2026-11-27; see FlightDayUI's PROVENANCE.md).
     public static let curated: [Backdrop] = {
         struct Raw: Decodable { let id: String; let title: String; let credit: String; let tags: [String] }
         guard let url = Bundle.module.url(forResource: "backgrounds", withExtension: "json"),
@@ -35,8 +45,11 @@ public struct BackdropContext: Sendable, Equatable {
     public var nextEvent: AgendaEvent?
     public var weather: Weather?
     public var themeBackdropID: String
-    public init(focus: Launch? = nil, live: Launch? = nil, nextEvent: AgendaEvent? = nil, weather: Weather? = nil, themeBackdropID: String = Backdrop.liftoff.id) {
-        self.focus = focus; self.live = live; self.nextEvent = nextEvent; self.weather = weather; self.themeBackdropID = themeBackdropID
+    /// The theme itself. Colour themes share one home (`themeColour`), so a switch between them is told apart by this.
+    public var theme: String
+    public init(focus: Launch? = nil, live: Launch? = nil, nextEvent: AgendaEvent? = nil, weather: Weather? = nil, themeBackdropID: String = Backdrop.themeColour.id,
+                theme: String = "") {
+        self.focus = focus; self.live = live; self.nextEvent = nextEvent; self.weather = weather; self.themeBackdropID = themeBackdropID; self.theme = theme
     }
 }
 
@@ -54,7 +67,7 @@ public final class BackgroundEngine {
     static let stressEvery: TimeInterval? = ProcessInfo.processInfo.environment["OW_BACKDROP_EVERY"].flatMap(TimeInterval.init).map { max(2, $0) }
     /// Why this image is up ("launch day", "night", "holidays"…).
     public var reason: String { shared?.reason ?? localReason }
-    private var local: Backdrop = .liftoff
+    private var local: Backdrop = .themeColour
     private var localReason: String = "rotation"
     public var interval: TimeInterval = BackgroundEngine.stressEvery ?? 300
     public var context = BackdropContext() { didSet { if context != oldValue { contextChanged(old: oldValue) } } }
@@ -62,12 +75,14 @@ public final class BackgroundEngine {
 
     private var history: [String] = []
     private var timer: Task<Void, Never>?
+    /// False until the first context arrives. That first sync (at startup) opens the theme, like a theme change.
+    private var contextSynced = false
 
     public init() {}
 
     public func start() {
         guard timer == nil else { return }
-        pick(initial: true)
+        open()
         timer = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(self?.interval ?? 300))
@@ -81,9 +96,19 @@ public final class BackgroundEngine {
     public func advance() { pick(initial: false) }
 
     private func contextChanged(old: BackdropContext) {
-        // A launch taking over (or ending) switches immediately; softer changes wait for the next tick.
-        if old.focus?.id != context.focus?.id || old.live?.id != context.live?.id || old.themeBackdropID != context.themeBackdropID {
-            pick(initial: true)
+        // Startup and theme changes (also from one colour theme to another) open on the theme's own home; a launch
+        // taking over (or ending) later switches immediately; softer changes wait for the next tick.
+        if !contextSynced || old.themeBackdropID != context.themeBackdropID || old.theme != context.theme {
+            contextSynced = true
+            open()
+        } else if old.focus?.id != context.focus?.id || old.live?.id != context.live?.id {
+            // Only a launch picture taking over or ending switches at once. Any other launch change (public track: every
+            // one, since launches are text only) leaves the picture on screen until the next tick, so a colour theme is
+            // never moved off its colour by the launch feed answering after the first context.
+            let launchPools: Set<String> = ["live", "launch day"]
+            if launchPools.contains(Self.pool(for: context, apod: apod).reason) || launchPools.contains(Self.pool(for: old, apod: apod).reason) {
+                pick(initial: true)
+            }
         }
     }
 
@@ -133,13 +158,11 @@ public final class BackgroundEngine {
 
     /// The candidate pool and its reason for a context — pure, so it can be unit-tested.
     public static func pool(for ctx: BackdropContext, now: Date = .now, apod: SpaceAPI.APOD? = nil) -> (reason: String, items: [Backdrop]) {
-        let all = [Backdrop.liftoff, .dawn] + Backdrop.curated
+        let all = [Backdrop.dawn].filter { !Backdrop.curated.contains($0) } + Backdrop.curated
         func tagged(_ tags: [String]) -> [Backdrop] { all.filter { b in tags.contains { b.tags.contains($0) } } }
 
-        if let l = ctx.live ?? ctx.focus, let img = l.imageURL {
-            let b = Backdrop(id: "launch:\(l.id)", source: .remote(img), title: "\(l.rocket) · \(l.mission)", credit: l.credit.isEmpty ? l.provider : l.credit, tags: ["rockets"])
-            return (ctx.live != nil ? "live" : "launch day", [b])
-        }
+        // Public track: launches are text only (FD-STORE-7). No launch picture reaches the rotation, the dashboard, Apple
+        // TV, Ambient or a takeover, whatever a cached or hub-supplied Launch carries.
         if let ev = ctx.nextEvent {
             let minutes = ev.start.timeIntervalSince(now) / 60
             for r in eventRules where minutes > -60 && minutes <= r.leadMinutes && ev.title.range(of: r.pattern, options: [.regularExpression, .caseInsensitive]) != nil {
@@ -158,11 +181,17 @@ public final class BackgroundEngine {
         let part = daypart(now, weather: ctx.weather)
         var set = tagged([part])
         if let s = seasonal(now), s.isSeason { set += tagged(s.tags) }
-        if let apod { set.append(Backdrop(id: "apod:\(apod.url.lastPathComponent)", source: .remote(apod.url), title: apod.title, credit: apod.credit, tags: [part])) }
-        return (part, set.isEmpty ? [Backdrop.liftoff] : set)
+        return (part, set.isEmpty ? [Backdrop.themeColour] : set)
     }
 
     private var stressIndex = 0
+
+    /// A theme opens on its own home, whatever the pool: the cleared NASA picture or the theme colour, never a launch
+    /// picture (the launch pool has one item, so the rotation rule below would pick it at once).
+    private func open() {
+        localReason = Self.pool(for: context, apod: apod).reason
+        set([Backdrop.themeColour, .dawn].first { $0.id == context.themeBackdropID } ?? .themeColour)
+    }
 
     private func pick(initial: Bool) {
         if Self.stressEvery != nil, !initial, !Backdrop.curated.isEmpty {
@@ -172,13 +201,13 @@ public final class BackgroundEngine {
         }
         let (why, items) = Self.pool(for: context, apod: apod)
         localReason = why
-        if initial, items.count > 1, let home = items.first(where: { $0.id == context.themeBackdropID }) ?? ([Backdrop.liftoff, .dawn].first { $0.id == context.themeBackdropID }) {
-            // First frame is always the theme's own wallpaper: instant, offline, on brand.
+        if initial, items.count > 1, let home = items.first(where: { $0.id == context.themeBackdropID }) ?? ([Backdrop.themeColour, .dawn].first { $0.id == context.themeBackdropID }) {
+            // First frame is the theme's own picture (from the disk cache once it has been fetched), or its colour.
             set(home)
             return
         }
         let fresh = items.filter { !history.suffix(max(1, min(6, items.count - 1))).contains($0.id) }
-        set((fresh.isEmpty ? items : fresh).randomElement() ?? .liftoff)
+        set((fresh.isEmpty ? items : fresh).randomElement() ?? .themeColour)
     }
 
     private func set(_ b: Backdrop) {

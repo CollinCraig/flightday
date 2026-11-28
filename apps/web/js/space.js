@@ -32,7 +32,7 @@
   // ---------------------------------------------------------------------------
   // mapping (keep only what the UI needs — never store the huge raw payloads)
   // ---------------------------------------------------------------------------
-  const img = (o) => (o && (o.image_url || o.thumbnail_url)) || null;
+  const img = () => null; // Hosted Launch Library cards use their existing icon fallback.
   const firstSentence = (t) => { t = (t || '').replace(/\s+/g, ' ').trim(); const m = t.match(/^.{20,180}?[.!?](\s|$)/); return (m ? m[0] : t.slice(0, 170)).trim(); };
 
   /** ISO-8601 duration with an optional sign ("-PT35M30S", "PT1M12S") -> seconds */
@@ -228,7 +228,7 @@
     launches: async () => {
       if (await hubPull('launches', '/v1/launches', (d) => { S.launches = mergeLaunches((d.results || []).map(mapLaunch)); })) return;
       S.via.launches = 'direct';
-      return pull('launches', LL() + '/launches/upcoming/?limit=10&mode=detailed', 1800, (d) => { S.launches = withSim((d.results || []).map(mapLaunch)); });
+      return pull('launches', '/feeds/launches', 1800, (d) => { S.launches = withSim((d.results || []).map(mapLaunch)); });
     },
     events: async () => {
       const apply = (d) => { S.events = (d.results || []).map(mapEvent).sort((a, b) => a.date - b.date); };

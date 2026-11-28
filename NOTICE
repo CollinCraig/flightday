@@ -5,6 +5,9 @@ THIRD_PARTY_NOTICES.md for the complete globe.gl 2.46.2 bundle inventory,
 copyright statements and full license texts. The bundled three.js version is
 0.185.1 (revision r185). Helvetiker font data is embedded in the bundle under
 the custom MAGENTA license; apps/web/vendor/Helvetiker-LICENSE.txt preserves its text.
+The Android WebView 83 bundle was transpiled and minified by Flight Day, including
+its Apache-2.0 h3-js code. See the Android bundle modification notice and the
+upstream h3-js and Uber notices in THIRD_PARTY_NOTICES.md.
 
 Inter: Copyright (c) 2016 The Inter Project Authors
 (https://github.com/rsms/inter), SIL Open Font License 1.1.

@@ -55,7 +55,7 @@ object WallWeb {
             allowContentAccess = false
             cacheMode = WebSettings.LOAD_DEFAULT
             // All page code is bundled; a LAN Home Assistant is usually plain http/ws.
-            mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+            mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
         }
 
         val assets = WebViewAssetLoader.Builder()
@@ -67,6 +67,16 @@ object WallWeb {
         web.webViewClient = object : WebViewClient() {
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                 val u = request.url
+                if(u.scheme == "http") {
+                    if(!HaUrlPolicy.permits(u.toString()) || request.method!="GET") return denied()
+                    return try {
+                        val c=java.net.URL(u.toString()).openConnection() as java.net.HttpURLConnection
+                        c.instanceFollowRedirects=false;c.connectTimeout=8000;c.readTimeout=15000
+                        request.requestHeaders.forEach { (k,v)->c.setRequestProperty(k,v) }
+                        if(c.responseCode in 300..399) { c.disconnect();denied() }
+                        else WebResourceResponse(c.contentType?.substringBefore(';')?:"application/octet-stream",null,c.responseCode,c.responseMessage?:"Response",mapOf("Access-Control-Allow-Origin" to "https://$HOST"),if(c.responseCode<400)c.inputStream else c.errorStream)
+                    } catch (_:Exception) {denied()}
+                }
                 if (u.host == HOST && u.path?.startsWith("/net/") == true) return proxy.handle(u)
                 return assets.shouldInterceptRequest(u)
             }
@@ -82,7 +92,7 @@ object WallWeb {
             // The dashboard never navigates anywhere.
             // the dashboard page itself never navigates away; embedded players (webcasts) may load in frames
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
-                request.isForMainFrame && request.url.host != HOST
+                (request.url.scheme == "http" && !HaUrlPolicy.permits(request.url.toString())) || request.isForMainFrame && request.url.host != HOST
         }
         web.webChromeClient = object : WebChromeClient() {
             // WebView's stock poster is a large grey play glyph; a connecting stream shows nothing instead
@@ -106,6 +116,8 @@ object WallWeb {
     fun event(web: WebView?, name: String, payloadJson: String = "null") {
         js(web, "window.OW&&OW.native&&OW.native('$name',$payloadJson)")
     }
+
+    private fun denied() = WebResourceResponse("text/plain","utf-8",403,"Forbidden",emptyMap(),java.io.ByteArrayInputStream(HaUrlPolicy.MESSAGE.toByteArray()))
 
     fun uri(s: String): Uri = Uri.parse(s)
 }

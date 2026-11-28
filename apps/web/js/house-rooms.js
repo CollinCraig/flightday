@@ -65,8 +65,10 @@ function group(model={},states={},areas=[]){
  return {rooms,rail,scenes:array(model.lists?.scenes).slice()};
 }
 function coverage(model={}){
- const rows=inventory(model),domains={};let withArea=0;
- for(const row of rows){const has=!!model.entity_info?.[row.id]?.area_id;withArea+=Number(has);const d=domains[row.domain]||(domains[row.domain]={withArea:0,withoutArea:0});d[has?'withArea':'withoutArea']++;}
+ const c=model.config||model,areas=new Set(array(c.rooms).map(r=>r.area).filter(Boolean)),bindings=new Map();
+ for(const reading of array(c.roles?.indoor_temperature)) if(areas.has(reading.area)) for(const id of [reading.temperature,reading.humidity]) if(id) bindings.set(id,reading.area);
+ const rows=inventory(model).filter(e=>!['climate','vacuum','alarm_control_panel','camera'].includes(e.kind)),domains={};let withArea=0;
+ for(const row of rows){const area=row.kind==='sensor'?(bindings.get(row.id)||model.entity_info?.[row.id]?.area_id):model.entity_info?.[row.id]?.area_id;const has=areas.has(area);withArea+=Number(has);const d=domains[row.domain]||(domains[row.domain]={withArea:0,withoutArea:0});d[has?'withArea':'withoutArea']++;}
  return {total:rows.length,withArea,percentWithArea:rows.length?Math.round(withArea/rows.length*10000)/100:0,rooms:array((model.config||model).rooms).length,domains};
 }
 const api={group,inventory,shortName,coverage};

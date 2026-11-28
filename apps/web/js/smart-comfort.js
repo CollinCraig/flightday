@@ -35,13 +35,16 @@
     if(O.data?.contract===3&&!rooms.length){rooms=(model?.config?.roles?.indoor_temperature||[]).map(r=>{const t=states[r.temperature],h=states[r.humidity],value=valid(t)?num(t.state):null,at=Date.parse(t?.last_updated||t?.last_changed),temp=value===null?null:O.climate.convert(value,t.attributes?.unit_of_measurement||'°F','°F');return {room:r.area,label:model.rooms?.[r.area]?.name||String(r.area||'Room').replaceAll('_',' '),temp,rh:valid(h)?num(h.state):null,weight:r.weight,fresh:connected&&Number.isFinite(at)&&O.nowMs()-at<90*60000,age_min:Number.isFinite(at)?Math.max(0,(O.nowMs()-at)/60000):null};});indoor.used=rooms.filter(r=>r.fresh&&r.temp!==null).map(r=>({room:r.room,weight:r.weight??1}));const used=rooms.filter(r=>r.fresh&&r.temp!==null),weight=used.reduce((n,r)=>n+(r.weight??1),0);indoor.temp=weight?used.reduce((n,r)=>n+r.temp*(r.weight??1),0)/weight:null;}
     const schedule=states[model?.entities?.comfort_status],period=model?.config?.roles?.thermostat&&['night','wake','day'].includes(schedule?.state)?schedule.state:null,configuredLine=period?'Comfort · '+period[0].toUpperCase()+period.slice(1)+' schedule':'Comfort · not set up';
     plan.controls={};for(const key of ['replan','dismiss']){const id=raw?.actions?.[key];if(typeof id==='string'&&/^script\.comfort_/.test(id)&&valid(states[id])&&connected)plan.controls[key]=id;}
-    return {available,state:available?s.state:null,statusLine:available&&typeof a.status_line==='string'?a.status_line:connected?configuredLine:'Comfort offline',sleeping:states['input_boolean.sleep_mode']?.state==='on',notice:available&&a.notice&&typeof a.notice.text==='string'?a.notice:null,briefingLine:available&&typeof a.briefing_line==='string'?a.briefing_line:'',shadow:a.shadow===true,door:a.door,helpers,scriptReady,plan,indoor:{...indoor,rooms},sourceCredit:a.source_credit||'',roomNotice:connected?(indoor.notice||states['binary_sensor.homepod_sensors_ok']?.attributes?.notice||(!rooms.some(r=>num(r.temp)!==null)?'Room sensors · none yet':'')):'Room sensors offline',lastEvent:a.last_event||''};
+    const noticeEntity=O.config.get('ha.roomSensorsNoticeEntity');
+    return {available,state:available?s.state:null,statusLine:available&&typeof a.status_line==='string'?a.status_line:connected?configuredLine:'Comfort offline',sleeping:states['input_boolean.sleep_mode']?.state==='on',notice:available&&a.notice&&typeof a.notice.text==='string'?a.notice:null,briefingLine:available&&typeof a.briefing_line==='string'?a.briefing_line:'',shadow:a.shadow===true,door:a.door,helpers,scriptReady,plan,indoor:{...indoor,rooms},sourceCredit:a.source_credit||'',roomNotice:connected?(indoor.notice||(noticeEntity&&states[noticeEntity]?.attributes?.notice)||(!rooms.some(r=>num(r.temp)!==null)?'Room sensors · none yet':'')):'Room sensors offline',lastEvent:a.last_event||''};
   }
   function quiet(m=O.data.state.smartComfort){return /bed/i.test(O.config.get('room')||'')&&!!(m?.sleeping||O.app?.night||O.app?.shutdown);}
   function command(action,p,states,connected) {
     if(!connected)throw Error('Home Assistant is offline');
     const m=read(states,true),by=O.app.deviceId();
     if(action==='comfort.action'){
+      const thermostat=O.data?.client?.model?.config?.roles?.thermostat||O.model?.config?.roles?.thermostat||O.roles?.get?.('thermostat');
+      if(states[thermostat]?.state==='off'&&['fresh_air','close_up','keep_open','skip'].includes(p.kind))throw Error('Thermostat is Off. Tap Resume to use the schedule.');
       const route=actions[p.kind];if(!route||!m.scriptReady[p.kind])throw Error('Comfort action is unavailable');
       const fields={by};if(route[1]==='comfort_dismiss')fields.kind=p.kind;if(p.kind==='keep_open')fields.minutes=60;
       return {domain:'script',service:route[1],service_data:fields};
@@ -92,7 +95,7 @@
   }
   const esc=v=>O.esc(String(v??''));
   function button(kind,label,prefix='comfort'){
-    const off=O.data.contract===3&&O.data.state.climate?.mode==='off';
+    const off=O.data.state.climate?.mode==='off';
     if(off&&['fresh_air','close_up','keep_open','skip'].includes(kind))return '';
     const m=O.data.state.smartComfort,locked=!!O.app?.comfortPending||!m?.scriptReady[kind];
     return '<button class="btn" data-focus data-fid="'+prefix+'-'+kind+'" data-act="comfort.action" data-arg="'+kind+'"'+(locked?' disabled':'')+'>'+esc(label||actions[kind]?.[0]||kind)+'</button>';
@@ -112,7 +115,7 @@
   function card(){
     const m=O.data.state.smartComfort;if(!m)return '';
     if(quiet(m))return '<p class="comfort-status">Comfort is quiet for the night</p>';
-    const off=O.data.contract===3&&O.data.state.climate?.mode==='off';
+    const off=O.data.state.climate?.mode==='off';
     if(off)return '<div role="status">Thermostat is Off. Tap Resume to hand it back to Smart Comfort.</div>'+button('resume','Resume')+notice()+planHtml();
     const banner=m.state==='manual_hold'?button('resume','Resume'):m.state==='manual_off'?button('resume'):'';
     const fresh=m.state==='fresh_air'?button('close_up','Close up'):['auto','manual_hold','manual_off'].includes(m.state)?button('fresh_air'):'';
@@ -133,7 +136,7 @@
       if(!h.ready&&h.type==='input_select')control='<span>Unavailable</span>';
       return '<div class="climate-routine"><div><b>'+esc(label)+'</b><small>'+esc(!h.ready?'Not set up':hint||'')+'</small></div><div class="climate-options">'+control+'</div></div>';
     }).join('');
-    return '<section class="smart-comfort-settings">'+(O.data.contract===3&&O.data.state.climate?.mode==='off'?'<p role="status">Thermostat is Off. Tap Resume to hand it back to Smart Comfort.</p>'+button('resume','Resume','settings-comfort'):'')+rows+'<p class="muted">'+esc(m.shadow?'Auto is watching only. Manual Heat, Cool and Off still work.':'')+'</p>'+planHtml('settings-plan')+(m.plan.available&&m.plan.received_at?'<p class="muted">Last plan '+esc(O.time.text(m.plan.received_at))+(m.plan.model?' · '+esc(m.plan.model):'')+(['active','suggested'].includes(m.plan.state)?' · checked ✓':'')+'</p>':'')+(O.data.contract===3?'':'<button class="btn" data-focus data-fid="comfort-replan" data-act="comfort.replan"'+(!m.plan.controls.replan||O.app?.comfortPending?' disabled':'')+'>Re-plan now</button>')+'<h3>What I’ve noticed</h3>'+m.plan.insights.map(text=>'<p>'+esc(text)+'</p>').join('')+m.plan.proposals.map(row=>'<div class="comfort-proposal"><p>Suggestion: '+esc(settings[row.key]?.[0]||row.key.replaceAll('_',' '))+' · '+esc(row.value)+' — '+esc(row.why)+'</p>'+(O.data.contract===3?[false]:[false,true]).map(dismiss=>'<button class="btn" data-focus data-act="comfort.proposal" data-arg="'+esc(JSON.stringify({key:row.key,value:row.value,dismiss}))+'"'+(O.app?.comfortPending||(dismiss&&!m.plan.controls.dismiss)?' disabled':'')+'>'+(dismiss?'Dismiss':'Apply')+'</button>').join('')+'</div>').join('')+(!m.plan.insights.length&&!m.plan.proposals.length?'<p class="muted">No observations yet</p>':'')+'</section>';
+    return '<section class="smart-comfort-settings">'+(O.data.state.climate?.mode==='off'?'<p role="status">Thermostat is Off. Tap Resume to hand it back to Smart Comfort.</p>'+button('resume','Resume','settings-comfort'):'')+rows+'<p class="muted">'+esc(m.shadow?'Auto is watching only. Manual Heat, Cool and Off still work.':'')+'</p>'+planHtml('settings-plan')+(m.plan.available&&m.plan.received_at?'<p class="muted">Last plan '+esc(O.time.text(m.plan.received_at))+(m.plan.model?' · '+esc(m.plan.model):'')+(['active','suggested'].includes(m.plan.state)?' · checked ✓':'')+'</p>':'')+(O.data.contract===3?'':'<button class="btn" data-focus data-fid="comfort-replan" data-act="comfort.replan"'+(!m.plan.controls.replan||O.app?.comfortPending?' disabled':'')+'>Re-plan now</button>')+'<h3>What I’ve noticed</h3>'+m.plan.insights.map(text=>'<p>'+esc(text)+'</p>').join('')+m.plan.proposals.map(row=>'<div class="comfort-proposal"><p>Suggestion: '+esc(settings[row.key]?.[0]||row.key.replaceAll('_',' '))+' · '+esc(row.value)+' — '+esc(row.why)+'</p>'+(O.data.contract===3?[false]:[false,true]).map(dismiss=>'<button class="btn" data-focus data-act="comfort.proposal" data-arg="'+esc(JSON.stringify({key:row.key,value:row.value,dismiss}))+'"'+(O.app?.comfortPending||(dismiss&&!m.plan.controls.dismiss)?' disabled':'')+'>'+(dismiss?'Dismiss':'Apply')+'</button>').join('')+'</div>').join('')+(!m.plan.insights.length&&!m.plan.proposals.length?'<p class="muted">No observations yet</p>':'')+'</section>';
   }
   function briefing(){const m=O.data.state.smartComfort;if(!m?.available||quiet(m))return '';const priority=['fresh_air','manual_off'].includes(m.state);return priority?m.briefingLine:m.plan.available&&['active','suggested'].includes(m.plan.state)&&m.plan.summary?m.plan.summary:m.briefingLine;}
   function goodnightLabel(){

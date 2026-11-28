@@ -14,12 +14,10 @@ options:
 configs:
   Debug: debug
   Release: release
-  House: release
 
 configFiles:
   Debug: Config/Project.xcconfig
   Release: Config/Project.xcconfig
-  House: Config/House.xcconfig
 
 settings:
   base:
@@ -100,6 +98,7 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         NSSupportsLiveActivities: true
+        NSAlarmKitUsageDescription: Flight Day schedules your wake alarms on this device, including when the app is closed.
         NSCalendarsFullAccessUsageDescription: Flight Day shows your upcoming events on the dashboard and suggests a wake time from tomorrow's first event.
         NSBonjourServices: [_home-assistant._tcp]
         NSLocalNetworkUsageDescription: Flight Day talks to Home Assistant on your home network to control lights, scenes and media.
