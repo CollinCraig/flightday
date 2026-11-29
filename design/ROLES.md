@@ -73,7 +73,7 @@ The demo house, abridged. The full file is `fixtures/demo-house/model.json` (FE-
   "modules": { "launch_alarm": true, "goodnight": true, "comfort_schedule": false, "smart_comfort": false,
                "space": true, "cameras": true, "vacuum": true, "countdowns": true, "builder_desk": false,
                "ai_brief": false, "flight_plan": false },
-  "countdowns": [{ "id": "cd_trip01", "title": "Trip to Yellowstone", "date": "YYYY-MM-DD", "show": ["briefing", "night"] }]
+  "countdowns": [{ "id": "cd_trip01", "title": "Trip to Yellowstone", "date": "2026-12-20", "show": ["briefing", "night"] }]
 }
 ```
 

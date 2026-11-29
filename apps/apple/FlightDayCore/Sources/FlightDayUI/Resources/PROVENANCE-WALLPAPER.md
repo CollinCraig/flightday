@@ -23,7 +23,7 @@ No endorsement by the catalogue maintainer is implied.
 ## Astronomy
 
 Solar calculation: original Swift implementation of NOAA solar-position equations,
-https://gml.noaa.gov/grad/solcalc/calcdetails.html, geometric
+https://gml.noaa.gov/grad/solcalc/calcdetails.html (checked 2026-11-14), geometric
 solar elevation, with no local atmospheric-refraction model. Moon is a low precision
 geocentric orbital approximation, not an ephemeris for navigation. Sidereal rotation
 is 360.98564736629 degrees per mean solar day. Earth reuses existing globe assets

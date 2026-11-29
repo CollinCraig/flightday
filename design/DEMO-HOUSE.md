@@ -222,11 +222,11 @@ The demo is opt-in and always labelled. That's the no-fake-data rule at work.
 
 | Platform | Recipe |
 |---|---|
-| Web / Android (Playwright in Docker) | `index.html?mode=panel&demo=1&scenario=alarm&now=YYYY-MM-DDT06:41&space=snapshot&theme=tokyo-night` |
-| Android device hook | `am start … --es q 'demo=1&scenario=alarm&now=YYYY-MM-DDT06:41&space=snapshot'` (the existing hook mechanism) |
-| Apple (CaptureTests on a Mac) | Launch arguments `-FDDemo YES -FDScenario alarm -FDNow YYYY-MM-DDT06:41 -FDSpace snapshot` |
+| Web / Android (Playwright in Docker) | `index.html?mode=panel&demo=1&scenario=alarm&now=2026-11-16T06:41&space=snapshot&theme=tokyo-night` |
+| Android device hook | `am start … --es q 'demo=1&scenario=alarm&now=2026-11-16T06:41&space=snapshot'` (the existing hook mechanism) |
+| Apple (CaptureTests on a Mac) | Launch arguments `-FDDemo YES -FDScenario alarm -FDNow 2026-11-16T06:41 -FDSpace snapshot` |
 
-- **Pick a Monday or Tuesday date** for weekday-alarm scenes, and a **Wednesday** for the
+- **Pick a Monday or Tuesday date** (for example 2026-11-16) for weekday-alarm scenes, and a **Wednesday** for the
   quiet-launch scene.
 - **Before publishing, re-run the wallpaper audit** (flightday-site README). Demo mode hides no backgrounds by itself.
   Captures for the site use NASA backgrounds, or hide photo layers as `capture-sample.cjs` does.

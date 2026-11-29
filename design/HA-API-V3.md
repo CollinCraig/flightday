@@ -300,7 +300,7 @@ no user.
 **Fields on every event:**
 - `v: 3`
 - `action`
-- `alarm_id`: the local ISO time of the **original** wake, for example `"YYYY-MM-DDT07:00"`. It stays the same across
+- `alarm_id`: the local ISO time of the **original** wake, for example `"2026-11-16T07:00"`. It stays the same across
   snoozes. It's null for `goodnight`, `wake_now` and `ping`.
 - `seq`: increases with every event for one alarm. Clients deduplicate on (`alarm_id`, `seq`).
 - `test`: boolean.
@@ -497,7 +497,7 @@ launch-viewing card decides when to offer it. This action is the only write.
             "time_zone": "America/New_York", "country": "US", "units": "imperial", "language": "en" },
   "people": { "sam": { "name": "Sam", "picture": "/api/image/serve/…", "user_id": "…", "phone_ready": true } },
   "rooms": { "bedroom": { "name": "Bedroom", "kind": "bedroom" } },
-  "screens": { "scr_7k3q": { "online": true, "last_seen": "YYYY-MM-DDT06:58:00-05:00", "app_version": "1.0.0", "client_level": 2,
+  "screens": { "scr_7k3q": { "online": true, "last_seen": "2026-11-16T06:58:00-05:00", "app_version": "1.0.0", "client_level": 2,
                              "state": "night", "contract": 3 } },
   "entities": { "wake_mon": "time.flightday_wake_mon", "launch_state": "sensor.flightday_launch_state",
                 "screen_scr_7k3q_night": "select.flightday_screen_scr_7k3q_night" },
@@ -511,7 +511,7 @@ launch-viewing card decides when to offer it. This action is the only write.
   "integrations": [{ "id": "launch_alarm", "name": "Launch alarm", "kind": "builtin", "provider": "flightday", "enabled": true,
                     "status": "on", "summary": "Weekdays 6:45 AM · Bedroom speaker", "reason": null, "uses": ["sleep_speaker"], "docs": "…" }],
   "lines": [{ "source": "x_bin_day", "key": "recycling", "text": "Recycling goes out tonight", "show": ["briefing", "home"],
-             "priority": "normal", "until": "YYYY-MM-DDT09:00:00-05:00", "icon": "recycle", "person": null, "posted_at": "…" }],
+             "priority": "normal", "until": "2026-11-17T09:00:00-05:00", "icon": "recycle", "person": null, "posted_at": "…" }],
   "checks": [{ "source": "house_check", "key": "porch_lights_late", "status": "attention", "title": "Porch string lights are on",
               "detail": "On since 6:10 PM", "since": "…", "morning": false, "action": { "label": "Turn off", "domain": "switch",
               "service": "turn_off", "target": { "entity_id": "switch.porch_string_lights" } } }]
@@ -617,14 +617,14 @@ the integration never sends preformatted clock text, except the English `summary
 This is the same object as the `launch_state` attributes.
 
 ```json
-{ "state": "snoozed", "alarm_id": "YYYY-MM-DDT07:00", "seq": 9, "test": false,
-  "launch_at": "YYYY-MM-DDT07:12:00-05:00", "count_at": "YYYY-MM-DDT07:11:00-05:00",
-  "deadline": "YYYY-MM-DDT07:30:00-05:00",
-  "deadline_reason": { "kind": "event", "title": "Team sync", "at": "YYYY-MM-DDT08:15:00-05:00", "lead_min": 45 },
+{ "state": "snoozed", "alarm_id": "2026-11-16T07:00", "seq": 9, "test": false,
+  "launch_at": "2026-11-16T07:12:00-05:00", "count_at": "2026-11-16T07:11:00-05:00",
+  "deadline": "2026-11-16T07:30:00-05:00",
+  "deadline_reason": { "kind": "event", "title": "Team sync", "at": "2026-11-16T08:15:00-05:00", "lead_min": 45 },
   "crew": ["sam", "riley"], "quiet": false, "bedroom": "full", "snoozes": 1, "can_snooze": true,
   "screens": ["scr_7k3q", "scr_p4n1"], "up_at": null, "sleep_scope": "house", "back_to_bed": false,
-  "next_wake": { "at": "YYYY-MM-DDT06:45:00-05:00", "date": "YYYY-MM-DD", "source": "weekly", "armed": true,
-                 "skipped_today": false, "delay": { "earliest": "YYYY-MM-DDT06:56:00-05:00", "latest": "YYYY-MM-DDT18:45:00-05:00", "up_by": null } } }
+  "next_wake": { "at": "2026-11-17T06:45:00-05:00", "date": "2026-11-17", "source": "weekly", "armed": true,
+                 "skipped_today": false, "delay": { "earliest": "2026-11-17T06:56:00-05:00", "latest": "2026-11-17T18:45:00-05:00", "up_by": null } } }
 ```
 
 ---
