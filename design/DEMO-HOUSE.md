@@ -1,8 +1,5 @@
 # The demo house (FE-D3)
 
-*Design lead, 14 November 2026. Binding for FE-W5, FE-A4, FE-W10, FE-S3, FE-S7, FE-L1 and FE-A8. Staging HA (FE-H2) may load
-the same data.*
-
 - **Fixture (canonical):** [`../fixtures/demo-house/`](../fixtures/demo-house/). The fixture root and how each consumer copies
   it are in [`../fixtures/README.md`](../fixtures/README.md).
 - **Contracts it follows:** roles v1 ([ROLES.md](ROLES.md)), HA API v3 ([HA-API-V3.md](HA-API-V3.md)), integrations

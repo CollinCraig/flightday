@@ -6,9 +6,8 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-// FE-C3 may change this one constant before the first public release.
 val publicApplicationId = "app.flightday"
-// Public release is intentionally unsigned; signing happens only on the Mac.
+// Public release is intentionally unsigned; contributors supply their own signing configuration.
 
 val haPolicyText = rootProject.file("../web/js/ha-credentials.js").readText()
 val haPolicy = groovy.json.JsonSlurper().parseText(haPolicyText.substringAfter("const POLICY = ").substringBefore(";")) as Map<*, *>

@@ -11,10 +11,10 @@ struct FlightDayMacApp: App {
     @State private var dashboardReady: Bool
 
     init() {
-        OmarchyFonts.register()
-        OmarchyShortcuts.updateAppShortcutParameters()
+        FlightDayFonts.register()
+        FlightDayShortcuts.updateAppShortcutParameters()
         let model = AppModel.shared
-        ClockPreferences.shared.installChangeHandler { WidgetCenter.shared.reloadAllTimelines(); OmarchyShortcuts.updateAppShortcutParameters() }
+        ClockPreferences.shared.installChangeHandler { WidgetCenter.shared.reloadAllTimelines(); FlightDayShortcuts.updateAppShortcutParameters() }
         model.space.onPrefsChanged = { _ in WidgetCenter.shared.reloadAllTimelines() }
         model.home.onAlarmChanged = { _ in WidgetCenter.shared.reloadAllTimelines() }
         let setup = PlatformSetupPolicy.recorded || PlatformSetupPolicy.needsSetup(hasConnection: model.config.ha != nil, keychainAllowsFirstRun: Keychain.allowsFirstRun, standalone: UserDefaults.standard.bool(forKey: LocalProvider.enabledKey), demo: model.isDemo)
@@ -130,7 +130,7 @@ struct MenuPanel: View {
         .frame(width: 360)
         .background(t.bg4)
         .environment(router)
-        .omarchy(t)
+        .flightDayTypography(t)
     }
 
     private func open(_ url: String) {

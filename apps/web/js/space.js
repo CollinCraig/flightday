@@ -641,7 +641,7 @@
     clearInterval(issTimer);
     issTimer = setInterval(fetchers.iss, S.watchingIss ? 10000 : 60000);
   }
-  /** The mission-control workspace asks for 10 s position updates while it is on screen. */
+  /** The mission control workspace asks for 10 s position updates while it is on screen. */
   S.watchIss = function (on) {
     if (S.watchingIss === !!on) return;
     S.watchingIss = !!on;

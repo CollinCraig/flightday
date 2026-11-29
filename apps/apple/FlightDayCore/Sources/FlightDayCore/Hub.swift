@@ -1,7 +1,7 @@
 import Foundation
 import os
 
-/// wallhub (`../omarchy-wall-rust`) — the house's shared backend. When its address is set, every screen reads launches,
+/// the Flight Day hub — the house's shared backend. When its address is set, every screen reads launches,
 /// news, the ISS, plan limits, T3 activity and the background scene from it (one cache for the whole house, no per-device
 /// Launch Library budget); without it the apps talk to the public APIs directly.
 public enum Hub {

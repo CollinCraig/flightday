@@ -1906,7 +1906,7 @@ public final class AppModel {
 
 public enum WallhubStatus: Sendable, Equatable { case notConfigured, connecting, connected, unreachable }
 
-/// Client for wallhub (`../omarchy-wall-rust`): `GET/PUT /v1/prefs` (PUT needs the preferences bearer token) and the
+/// Client for the Flight Day hub: `GET/PUT /v1/prefs` (PUT needs the preferences bearer token) and the
 /// `/v1/stream` WebSocket, which sends a `snapshot` and then `{topic, data}` updates (`prefs`, `featured`, `resync`, …).
 public struct WallhubClient: Sendable {
     let base: URL

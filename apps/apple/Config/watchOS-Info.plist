@@ -41,10 +41,10 @@
 	<string>Flight Day shows your next event on your wrist.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Flight Day talks to Home Assistant on your home network.</string>
-	<key>OmarchyAppGroup</key>
-	<string>$(OMARCHY_APP_GROUP)</string>
-	<key>OmarchyKeychainGroup</key>
-	<string>$(OMARCHY_KEYCHAIN_GROUP)</string>
+	<key>FlightDayAppGroup</key>
+	<string>$(FLIGHTDAY_APP_GROUP)</string>
+	<key>FlightDayKeychainGroup</key>
+	<string>$(FLIGHTDAY_KEYCHAIN_GROUP)</string>
 	<key>WKApplication</key>
 	<true/>
 	<key>WKCompanionAppBundleIdentifier</key>

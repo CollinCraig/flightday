@@ -6,7 +6,7 @@ const path = require('node:path');
 const { JSDOM } = require('jsdom');
 const FakeTimers = require('@sinonjs/fake-timers');
 const root = path.resolve(__dirname, '..');
-const source = (p) => fs.readFileSync(path.join(root, 'web', p), 'utf8');
+const source = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 let count = 0;
 function screen({ houseConfig, mode = 'tv', audio = 'auto', room = 'living room', behavior = 'off', retained, dismissed, now = Date.parse('2026-11-14T12:00:00Z') } = {}) {
   const dom = new JSDOM(source('index.html').replace(/<script[^>]*src=[^>]*><\/script>/g, ''), { url: 'https://wall.test/?mode=' + mode, runScripts: 'outside-only', pretendToBeVisual: true });

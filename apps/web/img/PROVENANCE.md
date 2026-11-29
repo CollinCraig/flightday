@@ -65,7 +65,7 @@ These generated posters use the same pinned NASA texture or HYG data described i
       "licence": "NASA public domain (United States); NASA media usage guidelines",
       "credit": "Generated Flight Day scene; NASA / NASA Earth Observatory; Reto St\u00f6ckli",
       "fetched_utc": "2026-11-14T21:59:00.653800+00:00",
-      "derivation": "Original generated globe poster using the existing NASA Blue Marble texture; source fetch time inherited from that texture record. Processing documented in web/js/wallpaper/PROVENANCE.md."
+      "derivation": "Original generated globe poster using the existing NASA Blue Marble texture; source fetch time inherited from that texture record. Processing documented in apps/web/js/wallpaper/PROVENANCE.md."
     },
     {
       "asset": "js/wallpaper/stars.webp",
@@ -75,7 +75,7 @@ These generated posters use the same pinned NASA texture or HYG data described i
       "licence": "CC-BY-SA-4.0 (HYG data adaptation and generated derivative)",
       "credit": "Generated Flight Day star field; HYG database by David Nash (astronexus), CC BY-SA 4.0",
       "fetched_utc": "2026-11-15T00:23:31.343Z",
-      "derivation": "Generated scene poster from the pinned HYG 4.1 subset. fetched_utc is the documented upstream data fetch; this asset is a generated derivative, not a downloaded photograph. Processing documented in web/js/wallpaper/PROVENANCE.md."
+      "derivation": "Generated scene poster from the pinned HYG 4.1 subset. fetched_utc is the documented upstream data fetch; this asset is a generated derivative, not a downloaded photograph. Processing documented in apps/web/js/wallpaper/PROVENANCE.md."
     }
   ]
 }

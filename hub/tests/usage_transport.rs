@@ -16,7 +16,7 @@ async fn large_t3_payload_round_trips_and_errors_are_distinct() {
     let d = tempfile::tempdir().unwrap();
     let token = "synthetic-token-at-least-32-characters";
     let keys = d.path().join("keys.json");
-    std::fs::write(&keys, json!({"macbook":token}).to_string()).unwrap();
+    std::fs::write(&keys, json!({"demo-laptop":token}).to_string()).unwrap();
     let app = App::new(Config {
         data_dir: d.path().join("data"),
         collector_tokens_file: Some(keys),
@@ -24,7 +24,7 @@ async fn large_t3_payload_round_trips_and_errors_are_distinct() {
     })
     .await
     .unwrap();
-    let mut report = collector::collect(d.path(), "macbook".into(), Utc::now()).0;
+    let mut report = collector::collect(d.path(), "demo-laptop".into(), Utc::now()).0;
     report.t3 = Some(Summary {
         activity_available: true,
         prs: (0..256)
@@ -109,7 +109,7 @@ fn configured_collector_scans_logs_with_t3_and_retains_limits() {
     .unwrap();
     let config = d.path().join("config.toml");
     std::fs::write(&config, "[t3]\ninclude_titles = false\n").unwrap();
-    let out = std::process::Command::new(env!("CARGO_BIN_EXE_wall-usage"))
+    let out = std::process::Command::new(env!("CARGO_BIN_EXE_flightday-usage"))
         .args(["--dry-run", "--host", "test", "--home"])
         .arg(d.path())
         .arg("--config")

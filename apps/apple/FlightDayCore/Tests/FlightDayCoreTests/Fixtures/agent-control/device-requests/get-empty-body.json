@@ -1,0 +1,22 @@
+{
+  "testOnly": true,
+  "label": "PUBLIC TEST-ONLY THROWAWAY KEY. Never register, deploy or use for credentials.",
+  "publicKeyRawBase64url": "B4hbRwzienJc09XCUauyfxF9Qh8PHmRDV9oFL1wZ4xI",
+  "request": {
+    "method": "GET",
+    "path": "/products/flightday/device/pull?limit=50",
+    "bodyUtf8": "",
+    "redirect": "error",
+    "headers": {
+      "content-type": "application/json",
+      "x-device-timestamp": "1893499200",
+      "x-device-nonce": "test_only_device_nonce_000001",
+      "x-device-signature": "cLq1y4dZERrYBTKnY7Xz2Zsmp70_G6bIJskZoC_AZmU-s460wMPyrEYTPXeteJYkUaU79Y_MsPYmiBb_xCwhBQ"
+    }
+  },
+  "expected": {
+    "signedString": "GET\n/products/flightday/device/pull?limit=50\n1893499200\ntest_only_device_nonce_000001\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "signature": "cLq1y4dZERrYBTKnY7Xz2Zsmp70_G6bIJskZoC_AZmU-s460wMPyrEYTPXeteJYkUaU79Y_MsPYmiBb_xCwhBQ",
+    "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

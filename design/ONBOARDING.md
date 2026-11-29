@@ -1,9 +1,5 @@
 # Onboarding (FE-D4)
 
-*Design lead, 14 November 2026. Binding for FE-W6, FE-W8, FE-A5, FE-A6, FE-H8 (the approve page), FE-H9 and FE-S4 (the Concept
-set). Contracts: [HA-API-V3.md](HA-API-V3.md), [ROLES.md](ROLES.md), [INTEGRATIONS.md](INTEGRATIONS.md),
-[DEMO-HOUSE.md](DEMO-HOUSE.md). This describes the setup flow.*
-
 **The promise on the first screen: "Your alarm clock and day, in one place."** The core (ROLES §5) works with **zero
 devices**, and even without Home Assistant (standalone). Integrations (speaker, lights, thermostat…) are
 offered **after** the core works, as "Add …", and never block it.
@@ -11,7 +7,7 @@ offered **after** the core works, as "Add …", and never block it.
 **Goal.** A stranger with Home Assistant goes from first launch to "Done. Next liftoff …" in **under 5 minutes** on their
 first screen, and a person without Home Assistant in **under 1 minute** (standalone), and in **about 1 minute** on each screen after that. We publish that number only after gate G3 measures it (§8).
 
-**Naming (the maintainer, 14 Nov).** The people who live in the home are the **Crew**, and each is a **crew member**. This is
+**Naming.** The people who live in the home are the **Crew**, and each is a **crew member**. This is
 the display term in UI, docs and copy. On the wire the field stays `people` (HA-API-V3 §0 glossary). Honesty beats theme:
 where permissions are meant, say "Home Assistant admin", never "crew".
 

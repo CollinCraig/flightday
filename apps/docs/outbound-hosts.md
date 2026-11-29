@@ -1,6 +1,6 @@
 # Web outbound hosts
 
-Reviewed against the web source on 2026-11-14 for FE-H9. The HA shell lives at
+The HA shell lives at
 `/flightday/`; script, CSS, font, fixture, Earth texture, Apple Weather mark and
 bundled audio URLs are relative to that directory. No remote script or font CDN
 is required. This is a source audit, not a live network capture.

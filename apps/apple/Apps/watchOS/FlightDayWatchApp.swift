@@ -9,11 +9,11 @@ struct FlightDayWatchApp: App {
     @State private var model = AppModel.shared
 
     init() {
-        OmarchyFonts.register()
+        FlightDayFonts.register()
         if AgentCaptureGate.enabled { return }
-        OmarchyShortcuts.updateAppShortcutParameters()
+        FlightDayShortcuts.updateAppShortcutParameters()
         let model = AppModel.shared
-        ClockPreferences.shared.installChangeHandler { WidgetCenter.shared.reloadAllTimelines(); OmarchyShortcuts.updateAppShortcutParameters() }
+        ClockPreferences.shared.installChangeHandler { WidgetCenter.shared.reloadAllTimelines(); FlightDayShortcuts.updateAppShortcutParameters() }
         model.space.onPrefsChanged = { _ in WidgetCenter.shared.reloadAllTimelines() }
         model.home.onAlarmChanged = { _ in WidgetCenter.shared.reloadAllTimelines() }
         if !PlatformSetupPolicy.watchNeedsPhone(hasConnection: model.config.ha != nil || !Keychain.allowsFirstRun, demo: model.isDemo) { model.start() }
@@ -31,7 +31,7 @@ struct FlightDayWatchApp: App {
                     }.padding().accessibilityIdentifier("watch-setup-phone")
                 } else { WatchRoot() }
             }
-            }.environment(model).omarchy(Theme.named(model.themeID), scale: 0.86)
+            }.environment(model).flightDayTypography(Theme.named(model.themeID), scale: 0.86)
                 .onChange(of: model.config.ha != nil) { _, connected in if connected && !AgentCaptureGate.enabled { model.start() } }
         }
     }
@@ -56,7 +56,7 @@ struct WatchRoot: View {
         NavigationStack {
             if inlineAlarm {
                 // Active alarms are root content: no system sheet X over the alarm header.
-                AlarmSheet(previewCountdown: 5).omarchy(Theme.named(model.themeID), scale: 0.8)
+                AlarmSheet(previewCountdown: 5).flightDayTypography(Theme.named(model.themeID), scale: 0.8)
             } else {
             TabView(selection: $page) {
                 HomePage().tag(0)
@@ -99,7 +99,7 @@ struct WatchRoot: View {
                 }
             }
             .environment(router)
-            .omarchy(Theme.named(model.themeID), scale: 0.8)
+            .flightDayTypography(Theme.named(model.themeID), scale: 0.8)
             .safeAreaInset(edge: .top) { if sheet != .goodnight { DemoHouseChip(night: page == 3 || (page == 2 && model.houseBoardQuiet)) } }
         }
     }

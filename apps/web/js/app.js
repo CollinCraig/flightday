@@ -59,7 +59,7 @@
   let newsIndex = 0;
   function renderFeed() {
     const b = OW.bg.current;
-    const src = { omarchy: 'omarchy', apod: 'apod', nasa: 'nasa', launch: 'launch library' }[b && b.source] || 'feed';
+    const src = { bundled: 'local wallpaper', apod: 'apod', nasa: 'nasa', launch: 'launch library' }[b && b.source] || 'feed';
     $('feedCredit').innerHTML = OW.demo?.active ? '' : icon('satellite') + '<b>feed · ' + esc(OW.bg.reason && OW.bg.reason !== src ? OW.bg.reason : src) + '</b><span>' + (b ? esc(b.title) + ' — ' + esc(b.credit) : '') + '</span>';
     const news = OW.space.news;
     const el = $('feedNews');
@@ -561,7 +561,7 @@
   /** Person sleep summary. */
   const sleepLine = (p) => esc(p.name) + ' ' + hm(p.asleep) + (p.deep ? ' · ' + hm(p.deep) + ' deep' : '');
 
-  // AI: a daily brief written on Omarchy (5–7 sourced bullets) and the latest AI headlines, both from wallhub.
+  // AI: a daily brief from the hub (5–7 sourced bullets) and the latest AI headlines, both from wallhub.
   // Shown only while the brief exists and is fresh (the hub marks it stale after 26 h; never older than 36 h here).
   A.ai = { brief: null, news: [], at: 0 };
   A.aiBrief = () => { const b = A.ai.brief; return b && !b.stale && b.at && OW.nowMs() - b.at < 36 * 3600000 && b.bullets.length ? b : null; };
@@ -1025,7 +1025,7 @@
     const colMe =
       (OW.integrations?group('Integrations','plug',OW.integrations.settingsHtml()+(OW.agents?.settingsHtml()||'')):'') +
       group('Screens', 'tv', screensHtml()) +
-      group('About','home','<details><summary data-focus aria-label="What&#39;s new">What’s new</summary><article aria-label="What&#39;s new"><h2>Mission Log</h2><p>What’s new in each release</p><p>2026-11-14 · Flight Day terminology, sourced spaceflight anniversaries and an optional notice sound.</p></article></details><details><summary data-focus>Acknowledgements</summary><p>Star data: HYG database by David Nash (astronexus), CC BY-SA 4.0, adapted: subset to magnitude 5.0</p><p><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 licence</a></p></details>') +
+      group('About','home','<details><summary data-focus aria-label="What&#39;s new">What’s new</summary><article aria-label="What&#39;s new"><h2>Mission Log</h2><p>What’s new in each release</p><p>Systems check shows what needs attention at home. You can turn on the Quindar tone in Sounds.</p></article></details><details><summary data-focus>Acknowledgements</summary><p>Star data: HYG database by David Nash (astronexus), CC BY-SA 4.0, adapted: subset to magnitude 5.0</p><p><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 licence</a></p></details>') +
       group('Storage', 'grid', OW.wallpaper?.video?.html() || '') +
       group('Sounds','music',row('Notice sound',seg('sounds.notice',[['off','Off'],['quindar','Quindar tone']]),'The Apollo radio beep before notices. Never at night')) +
       (OW.standalone?.active()?group('Connection','home','<p aria-label="Standalone mode">Solo flight</p><p>This device only, no Home Assistant</p>'):'') +
@@ -1856,7 +1856,7 @@
     OW.bg.on(() => { renderFeed(); OW.views.update('bg'); if (A.ambient) renderAmbient(); });
     OW.config.on((path, value) => {
       if (path === 'display.timeFormat') refreshTimeFormat();
-      if (path === 'theme') { applyTheme(); renderBarRight(); layoutBlur(); const item = OW.bgBundled.find((b) => (b.themes || [b.theme]).includes(value)); if (item) OW.bg.next({ item, why: 'omarchy', force: true }); }
+      if (path === 'theme') { applyTheme(); renderBarRight(); layoutBlur(); const item = OW.bgBundled.find((b) => (b.themes || [b.theme]).includes(value)); if (item) OW.bg.next({ item, why: 'bundled', force: true }); }
       if (!OW.screenCredentials?.writing && (path === 'provider' || (OW.standalone?.allowed()&&path.startsWith('standalone.')) || path.startsWith('ha.') || path === 'house' || path === 'demo')) { clearTimeout(A.dataRestart); A.dataRestart = setTimeout(() => { OW.data.start(); if (A.panel && OW.data.provider.panelStats) OW.data.provider.panelStats(A.panel); }, 250); }
       if (path === 'units' || path.startsWith('home.')) { if (OW.data.provider && OW.data.provider.loadWeather) OW.data.provider.loadWeather(); }
       if (path.startsWith('schedule.')) { OW.host.setSchedule(OW.config.get('schedule')); OW.views.update('schedule'); }

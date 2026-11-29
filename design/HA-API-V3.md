@@ -1,7 +1,5 @@
 # Flight Day HA API, contract v3 (FE-D2)
 
-*Design lead, 14 November 2026. Binding for FE-H3, FE-H5–H10, FE-W4, FE-A3, FE-W6, FE-A5/A6 and FE-S2.*
-
 - **What it covers:** everything the Flight Day integration (`custom_components/flightday`) exposes to clients, automations
   and the person.
 - **Supersedes:** wake v2 (the YAML-package launch alarm) for every house except an existing v2 installation while it runs
@@ -21,7 +19,6 @@
   - new entities, fields, actions, event types or enum values
   - clients ignore unknown fields and event actions
   - clients render an unknown enum value as "unknown"
-- **Planned 3.1:** Smart Comfort (Labs, FE-H12) and AI (FE-H13).
 - **Client compatibility is a capability level, never a version string** (the maintainer's decision: the public store
   release reads "1.0"):
   - Clients compile in an integer **`CLIENT_LEVEL`**: 1 = the G1 client, 2 = the switch-over client.
@@ -193,7 +190,7 @@ call `vacuum/rooms` when the vacuum card opens.
 
 **Legacy integration-owned actions:** on the legacy house only, explicit comfort and house-check gestures use `flightday/action {action, data}`. The normative action table, guards and Off rules are in §11 (Guarded comfort bridge).
 
-**Climate and Off (owner decision, the maintainer, 14 Nov 2026):** a person's explicit Heat or Cool through the climate row above (throttled, logbook entry naming the screen) may end a thermostat Off, because it is a deliberate manual action, like Resume. Automatic and indirect resumes are forbidden: no automation, schedule, scene, script side effect or comfort action other than a person's `comfort_resume` (§11).
+**Climate and Off:** a person's explicit Heat or Cool through the climate row above (throttled, logbook entry naming the screen) may end a thermostat Off, because it is a deliberate manual action, like Resume. Automatic and indirect resumes are forbidden: no automation, schedule, scene, script side effect or comfort action other than a person's `comfort_resume` (§11).
 
 - **Not allowed in v3.0:** scripts, locks, covers, alarm panels and todo writes.
 - **"Off is sacred": no automated path turns a thermostat on from Off.** The paths that can never do it:
@@ -1144,7 +1141,7 @@ All rows require an authenticated screen, `control: house`, live legacy mode and
 
 **Off is sacred:** only a person's dedicated `comfort_resume` gesture may resume from Off. All other thermostat rows fail closed while the thermostat is Off. In particular the production fresh-air-end script calls Resume internally, so Close up must not dispatch from Off; the person must use Resume explicitly. No automatic caller may invoke Resume. Script-side schedule/safety checks remain in force. A person's explicit Heat or Cool through the climate row may also end an Off (§1.4, owner decision).
 
-Replan and suggestion dismiss are **not available on the legacy house (no HA script); clients hide them unless advertised**. More precisely, replan is an Omarchy systemd path-unit workflow, with no HA script or `actions.replan`. Production has `script.comfort_plan_dismiss`, but the plan sensor does not advertise `actions.dismiss`; it is therefore not admitted to this allowlist. Neither `comfort_suggest` (fresh-air notices) nor a guessed script name is a substitute. Future advertisement requires a separately reviewed schema before dispatch is admitted.
+Replan and suggestion dismiss are **not available on the legacy house (no HA script); clients hide them unless advertised**. Clients enable these actions only when the integration advertises them.
 
 The legacy shim accepts only `flightday/control {domain: "script", service: "turn_on", target: {entity_id: "script.<action>"}, data: <fields>}` (or `service_data` instead of `data`, never both). Fields are the same flat object as in the table, without an HA `variables` wrapper. It invokes the same validator, lock, Off guard and throttle as `flightday/action`; arbitrary script control remains refused. Only the server wraps validated fields and its authenticated `by` in HA `script.turn_on` variables.
 The legacy soundbar helper retains its fixed house-only scoped bridge.
@@ -1280,9 +1277,9 @@ future preferences ([ROLES §3.1](ROLES.md)).
   the switch-over.
 - **Screen ids** come from the connection's refresh token; screens never send their own id.
 - **The model** lists entity ids by key (`entities`) and lists what to show (`lists`).
-- **Core with zero roles** (14 Nov): `sleep_sound_on: screens` is the default without a speaker. Events carry
+- **Core with zero roles**: `sleep_sound_on: screens` is the default without a speaker. Events carry
   `audio_screens`. Visual dawn and screen-only Goodnight are spelled out (§9.1, §9.6).
-- **Integrations framing** (14 Nov):
+- **Integrations framing**:
   - `model.integrations` statuses, `lines` and `checks`;
   - the extension services `register_integration`, `post_line` and `report_check` (and their pairs);
   - label role hints;

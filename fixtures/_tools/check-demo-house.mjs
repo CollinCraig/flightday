@@ -39,13 +39,14 @@ for (const sc of Object.values(data['scenarios.json'])) if (sc.states) refs.push
 const missing = [...new Set(refs)].filter((r) => !ids.has(r) && r !== 'open_meteo');
 console.log(`entity references: ${new Set(refs).size}, missing: ${missing.length}`, missing);
 const regIds = new Set(data['ha.json'].entities.map((e) => e.entity_id)), devIds = new Set(data['ha.json'].devices.map((d) => d.id));
-console.log('registry entries with unknown device:', data['ha.json'].entities.filter((e) => e.device_id && !devIds.has(e.device_id)).length,
-            '| states without registry:', [...ids].filter((i) => !regIds.has(i)).length);
-const scen = data['scenarios.json'];
-for (const [k, v] of Object.entries(scen)) if (typeof v.weather === 'string' && !scen[v.weather]) console.log('bad weather ref', k);
-console.log('this_screen ids ok:', Object.values(data['manifest.json'].this_screen).every((s) => cfg.screens.some((x) => x.id === s)));
-const tmp = `${process.env.TMPDIR || '/tmp'}/demo-config-resolved.json`;
-import('node:fs').then(({ writeFileSync }) => {
-  writeFileSync(tmp, JSON.stringify(cfg));
-  console.log(execFileSync('node', [validator, schema, tmp], { encoding: 'utf8' }).trim().replace(/\S*demo-config-resolved\.json/, 'model.config (resolved)'));
-});
+const unknownDevices = data['ha.json'].entities.filter(e => e.device_id && !devIds.has(e.device_id));
+const unknownStates = [...ids].filter(id => !regIds.has(id));
+const scenarios = data['scenarios.json'];
+const badWeather = Object.values(scenarios).filter(s => typeof s.weather === 'string' && !scenarios[s.weather]);
+const screensOK = Object.values(data['manifest.json'].this_screen).every(id => cfg.screens.some(screen => screen.id === id));
+console.log('Unknown devices:', unknownDevices.length, 'unknown states:', unknownStates.length,
+            'unresolved weather scenarios:', badWeather.length, 'screen IDs valid:', screensOK);
+if (bad.length || missing.length || unknownDevices.length || unknownStates.length || badWeather.length || !screensOK) {
+  process.exitCode = 1;
+}
+execFileSync(process.execPath, [validator, schema, '-'], { input: JSON.stringify(cfg), stdio: ['pipe', 'inherit', 'inherit'] });

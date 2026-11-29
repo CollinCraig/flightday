@@ -7,7 +7,7 @@ import UniformTypeIdentifiers
 
 let repo = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
 let root = repo.appendingPathComponent("Apps")
-let brand = repo.appendingPathComponent("../omarchy-wall/design/brand").standardized
+let brand = repo.appendingPathComponent("../../design/brand").standardized
 let fm = FileManager.default
 let space = CGColorSpace(name: CGColorSpace.sRGB)!
 

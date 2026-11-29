@@ -24,8 +24,8 @@ WebSocket `/v1/stream` includes `snapshot.data.weather_nowcast`; subsequent
 `{topic:"weather_nowcast",data:<same response>}` messages report summary/availability changes.
 Clients may GET every five minutes for fresh minutes even when the summary stays unchanged.
 
-Compose mounts `deploy/secrets/weatherkit.p8` as `/run/secrets/weatherkit_key`, selected by
-`WEATHERKIT_KEY_FILE`. Provision it for container uid 65532, mode 600; keep it out of Git and
+Mount your WeatherKit signing key as a read-only secret and set
+`WEATHERKIT_KEY_FILE` to its path in the container. Provision it for container uid 65532, mode 600; keep it out of Git and
 the build context. JWTs use ES256 and the configured `[weatherkit]` identifiers, Apple's required header `id`, and one-hour expiry.
 
 **Apple Weather attribution required:** show the official **Apple Weather** mark and link to
@@ -33,7 +33,7 @@ the returned `attribution_url` whenever Apple data is shown. This includes chart
 forecasts. Follow [Apple's attribution guidance](https://developer.apple.com/weatherkit/)
 and [legal attribution](https://weatherkit.apple.com/legal-attribution.html).
 
-`wallhub` is a shared, cached space-data service and background director for Flight Day screens. `wall-usage` summarizes local Claude Code and Codex CLI logs without sending conversation content. MIT OR Apache-2.0.
+`wallhub` is a shared, cached space-data service and background director for Flight Day screens. `flightday-usage` summarizes local Claude Code and Codex CLI logs without sending conversation content. MIT OR Apache-2.0.
 
 ```mermaid
 flowchart LR
@@ -41,7 +41,7 @@ flowchart LR
   HA[Home Assistant calendars / weather / sun] --> Director[Shared director]
   Cache --> Director
   Prefs[Stored mission preferences] --> Director
-  Logs[Local AI logs] --> Collector[wall-usage allowlisted summary]
+  Logs[Local AI logs] --> Collector[flightday-usage allowlisted summary]
   Collector -->|Authenticated POST| Hub[wallhub]
   Cache --> Hub
   Director --> Hub
@@ -56,7 +56,7 @@ Rust 1.95 or newer; no external native TLS library needed. Binaries are native t
 cargo build --locked --release --bins
 cp wallhub.example.toml wallhub.toml
 ./target/release/wallhub --config wallhub.toml
-./target/release/wall-usage --dry-run --host example-host
+./target/release/flightday-usage --dry-run --host example-host
 ```
 
 By default Flight Day Hub binds to loopback, uses `data/`, UTC and the production Launch Library API. A durable rolling-hour budget allows at most 15 requests across all LL feeds; failures retain cache and back off, honoring Retry-After. Configuration: TOML plus overrides `WALLHUB_CONFIG`, `WALLHUB_BIND`, `WALLHUB_DATA_DIR`, `WALLHUB_LL_BASE`, `WALLHUB_TIMEZONE`, `WALLHUB_HA_URL`, `WALLHUB_COLLECTOR_TOKENS_FILE`. Set an IANA timezone; do not depend on the container's local timezone. See `.env.example` (not automatically loaded).
@@ -167,8 +167,8 @@ Changes persist before acknowledgement and immediately broadcast `prefs` and `fe
 Each person opts in on their own phone; only a summary is sent, never samples. Shape (camelCase, times RFC 3339 UTC truncated to whole seconds):
 
 ```json
-{"id":"<personId>","name":"Example","source":"apple-watch","updatedAt":"2026-11-14T12:00:00Z","nights":6,"averageAsleepMinutes":418,
- "lastNight":{"bed":"2026-11-14T03:00:00Z","wake":"2026-11-14T11:00:00Z","asleepMinutes":431,"inBedMinutes":468,"awakeMinutes":22,"remMinutes":96,"coreMinutes":262,"deepMinutes":73}}
+{"id":"<personId>","name":"Example","source":"apple-watch","updatedAt":"YYYY-MM-DDT12:00:00Z","nights":6,"averageAsleepMinutes":418,
+ "lastNight":{"bed":"YYYY-MM-DDT03:00:00Z","wake":"YYYY-MM-DDT11:00:00Z","asleepMinutes":431,"inBedMinutes":468,"awakeMinutes":22,"remMinutes":96,"coreMinutes":262,"deepMinutes":73}}
 ```
 
 - `PUT /v1/sleep/{personId}` creates or replaces → 200 with the stored object. `DELETE /v1/sleep/{personId}` ("stop sharing") removes the person entirely → 204, also when absent. `GET /v1/sleep` → `{"people":[…]}` sorted by id.
@@ -196,18 +196,20 @@ Streams come from `[streams]` in `wallhub.toml` (see `wallhub.example.toml`; def
 
 LL launches/events: 30 min; previous: 1 hour; astronauts: 6 hours; programs: 24 hours. ISS: 10 sec; news: 15 min; headlines: 20 min; APOD: 6 hours; NASA search: 24 hours. Each feed retains last-known data on disk, with exponential backoff and numeric/date `Retry-After` handling. Restart honors saved retry deadlines. Failed feeds do not block other routes. Outbound responses are bounded at 4 MiB, images at 16 MiB. Media uses a configurable 256 MiB default disk cap and oldest-file eviction. URL hashes form filenames; only HTTPS NASA/SpaceDevs hosts (including their two named DigitalOcean CDN hosts) and raster image MIME types are accepted, redirects disabled. Video URLs are metadata; the hub does not download/proxy livestreams.
 
-**Headlines.** `[headlines]` in `wallhub.toml` lists 1–8 HTTPS RSS/Atom feeds (`feeds = [{ name = "NPR News", url = "https://feeds.npr.org/1001/rss.xml" }]`), `max_items` (default 10) and `ttl_seconds` (default 1200). Defaults: NPR News, BBC World, PBS NewsHour. AP top-news RSS is not used: apnews.com returns HTTP 403 to non-browser clients (checked 2026-11-14). Each feed is fetched independently (2 MiB bound, no redirects); a failing feed backs off exponentially (honoring `Retry-After`) and keeps serving its last-good items. Items are HTML-stripped, entity-decoded, length-bounded and http(s)-only, then deduplicated by URL (query/fragment/`www.` ignored) and normalized title, picked round-robin across sources and sorted newest first. Top-level `error` is set only when every feed is failing; per-feed status is in `data.sources`. Restarts restore the saved items and retry deadline.
+**Headlines.** `[headlines]` in `wallhub.toml` lists 1–8 HTTPS RSS/Atom feeds (`feeds = [{ name = "NPR News", url = "https://feeds.npr.org/1001/rss.xml" }]`), `max_items` (default 10) and `ttl_seconds` (default 1200). Defaults: NPR News, BBC World, PBS NewsHour. AP top-news RSS is not used: apnews.com returns HTTP 403 to non-browser clients. Each feed is fetched independently (2 MiB bound, no redirects); a failing feed backs off exponentially (honoring `Retry-After`) and keeps serving its last-good items. Items are HTML-stripped, entity-decoded, length-bounded and http(s)-only, then deduplicated by URL (query/fragment/`www.` ignored) and normalized title, picked round-robin across sources and sorted newest first. Top-level `error` is set only when every feed is failing; per-feed status is in `data.sources`. Restarts restore the saved items and retry deadline.
 
-**APOD.** `api.nasa.gov/planetary/apod` (with `thumbs=true`) is validated before use. As of 2026-11-14 it intermittently returns HTTP 500 and otherwise answers every recent date with a scraped placeholder (`title:"NASA Science"`, NASA logo `url`) since APOD moved to science.nasa.gov; such responses are rejected. A real `NASA_API_KEY` only lifts the DEMO_KEY rate limit (10/hour per IP); it does not fix the placeholder. Video days use the API thumbnail as `url` with `media_type:"image"`, `original_media_type:"video"` and `video_url`. When APOD fails, `/v1/apod` serves the last good APOD (up to 7 days old) with `stale:true`, otherwise a daily-stable NASA Image Library nebula/galaxy image in APOD shape (`source:"nasa-images"`, `fallback:true`, `nasa_id`). APOD retries start at 30 minutes and double to 6 hours, honoring `Retry-After`. `data.source` is `apod` or `nasa-images`.
+**APOD.** `api.nasa.gov/planetary/apod` (with `thumbs=true`) is validated before use. The hub rejects upstream errors and scraped placeholders (`title:"NASA Science"`, NASA logo `url`) from the APOD upstream. A real `NASA_API_KEY` only lifts the DEMO_KEY rate limit (10/hour per IP); it does not fix the placeholder. Video days use the API thumbnail as `url` with `media_type:"image"`, `original_media_type:"video"` and `video_url`. When APOD fails, `/v1/apod` serves the last good APOD (up to 7 days old) with `stale:true`, otherwise a daily-stable NASA Image Library nebula/galaxy image in APOD shape (`source:"nasa-images"`, `fallback:true`, `nasa_id`). APOD retries start at 30 minutes and double to 6 hours, honoring `Retry-After`. `data.source` is `apod` or `nasa-images`.
 
 The director uses the dashboard's curated NASA catalog and weights: theme, time, rain/storm/snow, northern-hemisphere seasons/holidays, calendar keywords, launches. It avoids five recent choices. Shared featured missions drive the background during the launch window or while explicitly pinned/live. A constant conservative `scrim:0.65` is provided; adaptive luminance analysis remains a client responsibility. Bundled wallpaper URLs (`img/...`) refer to the existing frontend bundle; copyrighted artwork is not copied into this service. Remote image failure leaves the source URL available; the client should retain its previous scene or bundled fallback.
 
 HA is optional: configure `ha_url`, `calendars` and `HA_TOKEN_FILE`. Reads `/api/states` every minute and each selected calendar's REST events every five minutes. Sun/weather fields inform scenes; without sun data, explicit 06:00/18:00 local fallback times are used. Calendar raw payloads stay in private local cache and never enter public REST/WS snapshots; background exposes the matched rule and event start, not its title. No HA service calls or alarm/TV controls are performed.
 
+For collector upgrades, see the [hub changelog](CHANGELOG.md).
+
 ## Collector semantics and privacy
 
 ```sh
-wall-usage --host example-host --url https://wallhub.example/v1/usage \
+flightday-usage --host example-host --url https://wallhub.example/v1/usage \
   --token-file /path/to/private-token --interval 300
 ```
 
@@ -225,8 +227,7 @@ Mount your TOML at `/etc/wallhub.toml` and set `WALLHUB_CONFIG` to that path.
 Mount private credential files separately and ensure uid 65532 can read them.
 Back up the named volume to retain preferences and usage. Corrupt stored usage or
 preferences fail startup rather than being overwritten. `examples/wallhub.service`
-is a generic systemd alternative. Private household collector/AI templates live in
-`deploy/house/` and are excluded from public exports.
+is a generic systemd alternative.
 
 ## Verification and release limits
 
@@ -235,16 +236,15 @@ cargo fmt --all --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
 cargo build --locked --bins
-python3 deploy/house/scripts/smoke.py  # opt-in real APIs + real local dry-run, localhost only
 ```
 
-The smoke script uses cached responses across runs, tests REST, WebSocket snapshot/preferences pushes, synthetic authenticated upload, then runs the local collector without uploading real results. It writes sanitized status results to ignored `.local/`. CI runs Rust checks on Linux/macOS/Windows plus Docker build; CI has not run remotely. Docker and Linux/Windows runtime validation remain deployment gates.
+Run the commands above from `hub/`. The root CI workflow runs the locked Rust tests on Linux.
 
-See [VALIDATION.md](VALIDATION.md) for observed results. Choose the production API/NASA key, home timezone, HA calendar/weather entities, client CORS origins and optional price table before installation. NASA/LL media credits remain attached; API metadata/catalog references are not a blanket license to redistribute third-party imagery. API references: [LL docs](https://ll.thespacedevs.com/docs/), [NASA APIs](https://api.nasa.gov/), [Axum](https://docs.rs/axum/latest/axum/). The supplied local `SPEC.md` is ignored and excluded from Docker because it contains private deployment context.
+Choose the production API/NASA key, home timezone, HA calendar/weather entities, client CORS origins and optional price table before installation. NASA/LL media credits remain attached; API metadata/catalog references are not a blanket license to redistribute third-party imagery. API references: [LL docs](https://ll.thespacedevs.com/docs/), [NASA APIs](https://api.nasa.gov/), [Axum](https://docs.rs/axum/latest/axum/).
 
 ## T3 metadata source
 
-`wall-usage` automatically reads the selected home's `.t3/userdata` when present. Configure with `--config collector.toml`:
+`flightday-usage` automatically reads the selected home's `.t3/userdata` when present. Configure with `--config collector.toml`:
 
 ```toml
 [t3]
@@ -298,7 +298,7 @@ Pass visibility is an estimate: at some sampled point elevation must be ≥10°,
 
 Trajectory profiles cover Falcon, Starship, New Glenn, Electron, Atlas/Vulcan and SLS. They use smooth nominal ascent curves and great-circle downrange geometry. Inclination comes from LL numeric metadata, or explicit ISS/SSO/polar/GTO assumptions; unknown LEO inclination is unavailable. The ascending azimuth branch is assumed, and doglegs/range restrictions are not modeled. RTLS returns to the pad vicinity; ASDS defaults to 600 km downrange only when LL explicitly indicates an attempted ASDS landing. MET uses NET, not verified liftoff, and stops at each profile's modeled ascent cutoff. Clients should use an identified published orbital object after ascent; the hub does not guess a launch-to-NORAD association.
 
-Flight Club investigation: its [API documentation](https://api.flightclub.io/swagger-ui/index.html) and mission metadata were publicly readable, but `GET /v3/simulation/{id}?includeData=true` returned **403 Access Denied without authentication** on 2026-11-13. No public unauthenticated trajectory access was established, so the analytic fallback is used.
+Flight Club investigation: its [API documentation](https://api.flightclub.io/swagger-ui/index.html) and mission metadata were publicly readable, but `GET /v3/simulation/{id}?includeData=true` returned **403 Access Denied without authentication**. No public unauthenticated trajectory access was established, so the analytic fallback is used.
 
 Send `{"subscribe":"objects"}` over `/v1/stream` for `{topic:"objects",data:<objects response>}` at 1 Hz; `{"unsubscribe":"objects"}` stops it. No additional upstream requests occur per subscriber. Slow socket writes time out, missed timer ticks are skipped, and existing topics remain compatible. Horizons refreshes broadcast `deep-space`.
 
@@ -306,7 +306,7 @@ Opt-in live smoke: `cargo run --locked --example mission_smoke`. It uses only th
 
 ## Collector transport and memory follow-up
 
-`wall-usage --config` controls T3 title inclusion; it does not disable CLI scanning. Every run scans Claude/Codex JSONL with a bounded line buffer, then validated T3 totals replace corresponding CLI totals. CLI rate-limit metadata survives this replacement. Empty/outdated T3 usage does not replace current CLI totals. Diagnostics separately report scanned files, skipped lines, T3 source selection and serialized upload size. A first scan can take tens of seconds; it is not incremental.
+`flightday-usage --config` controls T3 title inclusion; it does not disable CLI scanning. Every run scans Claude/Codex JSONL with a bounded line buffer, then validated T3 totals replace corresponding CLI totals. CLI rate-limit metadata survives this replacement. Empty/outdated T3 usage does not replace current CLI totals. Diagnostics separately report scanned files, skipped lines, T3 source selection and serialized upload size. A first scan can take tens of seconds; it is not incremental.
 
 T3 usage caches use two streaming JSON passes: a small provider/model index, then individual usage records. Unknown fields and old records are discarded without constructing a whole-file JSON tree. Input remains capped at 128 MiB, and recent deduplication state at 100,000 records; unsupported, changing, or over-budget caches retain CLI fallback. CLI histories already use bounded 4 MiB line reads. SQLite activity remains a private read-only snapshot, separate from usage-cache streaming.
 
@@ -320,27 +320,27 @@ Accounts default to `host:<host>` because session logs do not establish account 
 
 Local inspection found no plan quota fields in T3 scan-cache v15, Cursor account-cache v1, or the allowlisted provider-session runtime metadata. Codex token-count rate-limit observations are collected even when token usage info is null, ordered by observation timestamp, with absolute resets or observation-relative `resets_in`. Claude's explicit `rate_limits` metadata is supported when present. Unlisted message/content fields are skipped by typed deserialization. Cursor/Antigravity (including Gemini Hydrogen) token totals remain supported, but their **plan limits are unavailable** until an explicit quota source is established. No Cursor/Google credential scraping or guessed endpoint is implemented.
 
-Optional fetchers are disabled by default; see `wall-usage.example.toml`. Enabling `limits.claude=true` reads Linux-style `~/.claude/.credentials.json`; macOS Keychain is not implemented. Enabling `limits.codex=true` reads `~/.codex/auth.json`. Only existing access tokens are used; no refresh, sign-in, generation, or account mutation occurs. Hardcoded GET hosts, redirects disabled, system proxies disabled, eight-second request timeout, 1 MiB response bound, and generic error diagnostics prevent credentials or response bodies entering logs. Never place credentials in TOML.
+Optional fetchers are disabled by default; see `flightday-usage.example.toml`. Enabling `limits.claude=true` reads Linux-style `~/.claude/.credentials.json`; macOS Keychain is not implemented. Enabling `limits.codex=true` reads `~/.codex/auth.json`. Only existing access tokens are used; no refresh, sign-in, generation, or account mutation occurs. Hardcoded GET hosts, redirects disabled, system proxies disabled, eight-second request timeout, 1 MiB response bound, and generic error diagnostics prevent credentials or response bodies entering logs. Never place credentials in TOML.
 
 These experimental adapters use:
 - Claude: `https://api.anthropic.com/api/oauth/usage`, OAuth beta header; `five_hour`, `seven_day`, Opus/Sonnet and known app-specific weekly utilization/reset fields. Anthropic does not publish the CLI implementation as open source; shape evidence is the [first-hand Claude Code issue report](https://github.com/anthropics/claude-code/issues/84995). This is not a stable public API guarantee.
 - Codex: `https://chatgpt.com/backend-api/wham/usage`, optional ChatGPT account header; `rate_limit.primary_window/secondary_window`, used percent, duration, reset timestamp/relative seconds. Verified against the [official Codex backend client](https://github.com/openai/codex/blob/main/codex-rs/backend-client/src/client.rs) and [usage request implementation](https://github.com/openai/codex/blob/main/codex-rs/backend-client/src/client/rate_limit_resets.rs). This is the Codex plan allowance; it does not establish quotas for every ChatGPT product.
 
-Fetcher cache lives in `~/.cache/omarchy-wall/limits` and stores only normalized observations and retry deadlines. Every attempt reserves at least five minutes before credential reads/network activity, including failures; longer Retry-After is honored. Fresh local observations take precedence over requesting the provider. Atomic cache replacement and per-provider/account directory locks serialize collectors. After a process crash, remove an orphaned `*.lock` directory only after confirming that no collector is running. Corrupt caches fail closed. No provider HTTP request was needed for the default local dry run.
+Fetcher cache lives in `~/.cache/flightday/limits` and stores only normalized observations and retry deadlines. Every attempt reserves at least five minutes before credential reads/network activity, including failures; longer Retry-After is honored. Fresh local observations take precedence over requesting the provider. Atomic cache replacement and per-provider/account directory locks serialize collectors. After a process crash, remove an orphaned `*.lock` directory only after confirming that no collector is running. Corrupt caches fail closed. No provider HTTP request was needed for the default local dry run.
 
 T3 defaults: `include_titles=false`, `include_details=false`. Details and titles require separate opt-ins; count-only mode suppresses agent IDs, PR URLs and transition toasts. Counts include running and idle activity, completed/failed/cancelled/interrupted runs today and rolling seven days, distinct active threads grouped by provider/model for runs requested today, and reachable unfenced/unexpired peers within ten minutes plus this collector. A thread active under multiple models appears once in each group. Dates use UTC. Missing peer schema yields null. PR counts deduplicate URLs and use snapshot `createdAt/created_at`, never `linked_at`; missing/invalid creation timestamps yield null. An empty PR table yields zero, describing only the local projection's coverage.
 
 For a terminal dry run containing only plan observations and T3 stats:
 
 ```sh
-cargo run --locked --bin wall-usage -- --dry-run --summary-only --no-t3-titles
+cargo run --locked --bin flightday-usage -- --dry-run --summary-only --no-t3-titles
 ```
 
 No real usage is uploaded in dry-run mode. OAuth GETs still require their explicit config opt-in.
 
 ## AI news and daily brief
 
-**Feeds.** `[ai_news]` in `wallhub.toml` has the same keys as `[headlines]` (`feeds`, `max_items` default 20, `ttl_seconds` default 1800) and uses the same fetcher: per-feed backoff, last-good retention across failures and restarts (`ai_news.json`), HTML stripping, URL/title dedupe, round-robin fairness, newest first. A feed may add `keywords = ["LLM", "Hugging Face"]`; then only items whose title contains one of them as a whole word or phrase (case-insensitive) are kept, and an empty filtered result is not an error. Defaults (each checked 2026-11-14 from Omarchy):
+**Feeds.** `[ai_news]` in `wallhub.toml` has the same keys as `[headlines]` (`feeds`, `max_items` default 20, `ttl_seconds` default 1800) and uses the same fetcher: per-feed backoff, last-good retention across failures and restarts (`ai_news.json`), HTML stripping, URL/title dedupe, round-robin fairness, newest first. A feed may add `keywords = ["LLM", "Hugging Face"]`; then only items whose title contains one of them as a whole word or phrase (case-insensitive) are kept, and an empty filtered result is not an error. Defaults:
 
 | Name | URL | Note |
 |---|---|---|
@@ -362,7 +362,6 @@ Every item has `id`: 16 hex digits of SHA-256 over the normalized URL, stable ac
 They queue bounded signals only when `WALLHUB_COMFORT_TRIGGER_DIR` is explicitly set.
 Each allows two requests per local day; house-check returns 409 while pending. A daily
 cap returns 429 with `next_allowed`; absent trigger configuration returns 503.
-House-only generators, units and runbooks are preserved in `deploy/house/` for private export.
 
 ## Flight Day Hub: first run
 
@@ -374,7 +373,7 @@ The image tag is delivered by FE-B2. No config file is required. Expected ready 
 `Flight Day Hub ready on 0.0.0.0:8787 — Home Assistant → Flight Day → Hub`.
 The token is never logged; `/data/prefs-token` is generated with mode 0600. Explicit
 `WALLHUB_PREFS_TOKEN[_FILE]` takes precedence. Keep the volume for restart persistence.
-See `compose.yaml` for the equivalent Compose example. Enter the hub URL in
+Enter the hub URL in
 Home Assistant → Flight Day → Hub; automatic integration pairing belongs to FE-B4.
 
 Optional TOML `[weatherkit]`: `team_id`, `key_id`, `service_id`, `country_code`
@@ -386,9 +385,7 @@ budget zone; otherwise it follows HA home time zone, system `TZ`/zoneinfo, then 
 Existing trigger caps, ledgers and dispatch behavior remain unchanged.
 
 No telemetry, accounts or Flight Day cloud. Traffic is local plus the public APIs
-listed in this README and source. Private house deployment files are quarantined in
-`deploy/house/` for private export; never include that folder in a public release.
-Use the project shared `oss/privacy-guard/` on the exportable hub tree before release.
+listed in this README and source.
 
 ## Agent control
 
@@ -398,4 +395,4 @@ Required `[agent]`: `relay_url` (origin only), `device_key_file`, `ha_token_file
 
 All entity IDs come from private `[agent.entities]`: `climate`, `vacuum`, `[agent.entities.lights.<key>]` (`entity`, `bedroom`) and `[agent.entities.roles]`. Roles are `agents`, `agent_<id>`, `alarm_master`, `sleep_mode`, `launch_state`, `wake_override`, `comfort_status`, `goodnight`, `alarm_<day>`, `wake_<day>` and `temperature_<period>`; days are mon…sun and periods night/wake/day. No real-device defaults. Missing roles refuse safely. Put actual IDs only in your private house configuration.
 
-The `/v1/agent/*` control plane includes durable confirms, activity/Undo, registry/pause, device-approval pairing (`pair/window`, `pair`, `pair/{pendingId}`, plus explicit pending/approve/deny aliases), notes, local hashed bearer-token requests, projection and result public keys. Management uses the existing prefs bearer; local request/result/state routes use per-agent bearers. See [agent-control.md](docs/agent-control.md) for routes, safety behavior, transport alignment, tests and remaining enablement gates.
+The `/v1/agent/*` control plane includes durable confirms, activity/Undo, registry/pause, device-approval pairing (`pair/window`, `pair`, `pair/{pendingId}`, plus explicit pending/approve/deny aliases), notes, local hashed bearer-token requests, projection and result public keys. Management uses the existing prefs bearer; local request/result/state routes use per-agent bearers. See the [agent control contract](../contracts/agent-control.v1.md) for message formats and authorization rules.

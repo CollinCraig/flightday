@@ -1,4 +1,4 @@
-/* Mission-control globe (Space area).
+/* Mission control globe (Space area).
  *
  * globe.gl (WebGL, bundled in vendor/) draws the Earth with a real day/night terminator: NASA's Blue
  * Marble on the lit side, city lights on the dark side, split along today's subsolar point. On top:

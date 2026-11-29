@@ -23,7 +23,6 @@ public struct MissionLogView: View {
                 Text(ThemeCopy.text("about.whats_new.page_title")).font(.title.bold())
                     .accessibilityLabel(ThemeCopy.text("about.whats_new.page_title.a11y"))
                 Text(ThemeCopy.text("about.whats_new.page_title.subtitle"))
-                Text("In development · not yet released").font(.caption)
                 Text("Systems check, Caution and Warning explain what needs attention. Flight Log shows your last 7 mornings.")
                 Text("Space has sourced anniversaries. Notice sound is optional and stays off at night and on bedroom screens.")
             }.padding()

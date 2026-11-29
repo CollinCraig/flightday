@@ -482,7 +482,7 @@
     title: 'ambient · screensaver', topics: ['bg', 'all'],
     meta() { return chip(esc(OW.bg.reason || 'feed'), 'acc'); },
     render() {
-      const cur = OW.bg.current, src = { omarchy: 'Omarchy wallpaper', apod: 'NASA picture of the day', nasa: 'NASA image library', launch: 'Launch Library 2' };
+      const cur = OW.bg.current, src = { bundled: 'Local wallpaper', apod: 'NASA picture of the day', nasa: 'NASA image library', launch: 'Launch Library 2' };
       const pool = OW.bg.pool.length;
       return (OW.bg.currentUrl ? '<div class="sspreview"><img src="' + esc(OW.bg.currentUrl) + '" alt=""><span>on the walls now</span></div>' : '') + '<div class="rows">' +
         '<div class="row two">' + icon('satellite') + '<div class="grow"><b>' + esc(cur ? cur.title : '—') + '</b><span>' + esc(cur ? cur.credit : '') + '</span></div></div>' +

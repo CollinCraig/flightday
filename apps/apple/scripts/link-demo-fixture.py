@@ -40,7 +40,7 @@ def materialize(source, destination):
 
 def prepare(root=ROOT, source=None):
     root = Path(root)
-    choices = [root / '../../fixtures/demo-house', root / '../omarchy-wall/fixtures/demo-house']
+    choices = [root / '../../fixtures/demo-house']
     canonical = Path(source) if source else next((p for p in choices if p.is_dir()), None)
     if canonical is None:
         raise ValueError('Canonical demo fixture missing; pass its path as the first argument')
@@ -48,7 +48,7 @@ def prepare(root=ROOT, source=None):
         canonical = root / canonical
     materialize(canonical, root / 'FlightDayCore/Sources/FlightDayCore/Resources/DemoHouse')
     # Reference the single canonical HYG folder. Do not create another source-data copy.
-    wallpaper = next((p for p in [root / '../../fixtures/wallpaper', root / '../omarchy-wall/fixtures/wallpaper'] if p.is_dir()), None)
+    wallpaper = next((p for p in [root / '../../fixtures/wallpaper'] if p.is_dir()), None)
     if wallpaper is None:
         raise ValueError('Canonical wallpaper fixture missing')
     wallpaper_link = root / 'FlightDayCore/Sources/FlightDayCore/Resources/wallpaper'

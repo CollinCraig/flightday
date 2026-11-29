@@ -1,0 +1,126 @@
+{
+  "home": {
+    "lat": 28,
+    "lon": -81,
+    "time_zone": "America/New_York"
+  },
+  "fixtures": [
+    {
+      "row": {
+        "id": "day",
+        "net": "2026-11-15T17:11:30Z",
+        "window_start": "2026-11-15T17:11:30Z",
+        "window_end": "2026-11-15T17:11:30Z",
+        "status": {
+          "abbrev": "Go",
+          "name": "Go"
+        },
+        "net_precision": {
+          "abbrev": "SEC"
+        },
+        "pad": {
+          "latitude": 28.4,
+          "longitude": -80
+        },
+        "rocket": {
+          "launcher_stage": [
+            {
+              "landing": {
+                "landing_location": {
+                  "abbrev": ""
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "km": 108,
+        "bearing": 65,
+        "compass": "ENE",
+        "clearSec": 65,
+        "twilight": false,
+        "night": false,
+        "boom": false
+      }
+    },
+    {
+      "row": {
+        "id": "twilight",
+        "net": "2026-11-15T23:10:00Z",
+        "window_start": "2026-11-15T23:10:00Z",
+        "window_end": "2026-11-15T23:10:00Z",
+        "status": {
+          "abbrev": "Go",
+          "name": "Go"
+        },
+        "net_precision": {
+          "abbrev": "SEC"
+        },
+        "pad": {
+          "latitude": 28.5,
+          "longitude": -81.5
+        },
+        "rocket": {
+          "launcher_stage": [
+            {
+              "landing": {
+                "landing_location": {
+                  "abbrev": "LZ"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "km": 74,
+        "bearing": 319,
+        "compass": "NW",
+        "clearSec": 55,
+        "twilight": true,
+        "night": true,
+        "boom": true
+      }
+    },
+    {
+      "row": {
+        "id": "night",
+        "net": "2026-11-15T08:00:00Z",
+        "window_start": "2026-11-15T08:00:00Z",
+        "window_end": "2026-11-15T08:00:00Z",
+        "status": {
+          "abbrev": "Go",
+          "name": "Go"
+        },
+        "net_precision": {
+          "abbrev": "SEC"
+        },
+        "pad": {
+          "latitude": 27.9,
+          "longitude": -81.2
+        },
+        "rocket": {
+          "launcher_stage": [
+            {
+              "landing": {
+                "landing_location": {
+                  "abbrev": ""
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "km": 23,
+        "bearing": 241,
+        "compass": "WSW",
+        "clearSec": 30,
+        "twilight": false,
+        "night": true,
+        "boom": false
+      }
+    }
+  ]
+}

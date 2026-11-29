@@ -5,7 +5,7 @@ The canonical source for every app and the site. Edit only here. Builds copy the
 
 | Consumer | Reads |
 |---|---|
-| Web/Android (runtime) | `fixtures/demo-house/`, relative to the web root. `android/build.sh` and the static `/demo` build copy it to `web/fixtures/demo-house/`; that copy is gitignored |
+| Web/Android (runtime) | `fixtures/demo-house/`, relative to the web root. `apps/android/build.sh` and the static `/demo` build copy it to `apps/web/fixtures/demo-house/`; that copy is gitignored |
 | Apple | Resource folder `DemoHouse`, an XcodeGen folder reference to the canonical `fixtures/demo-house/` |
 | Site | `tools/capture-sample.cjs` and the `/demo` build read the canonical `fixtures/demo-house/` |
 | Integration tests (FE-H4) and client conformance tests (FE-W1, FE-A1) | `fixtures/synthetic-homes/*.json` |

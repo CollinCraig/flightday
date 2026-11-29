@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Remove stale PNG orientation metadata after capture.sh rotates framebuffer pixels.
+"""Remove stale PNG orientation metadata after rotating framebuffer pixels.
 
 No pixel data is decoded or changed: IDAT chunks remain byte-for-byte identical.
 """

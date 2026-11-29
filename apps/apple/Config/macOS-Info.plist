@@ -61,9 +61,9 @@
 	<string>Flight Day shows your upcoming events on the dashboard and suggests a wake time from tomorrow's first event.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Flight Day talks to Home Assistant on your home network to control lights, scenes and media.</string>
-	<key>OmarchyAppGroup</key>
-	<string>$(OMARCHY_APP_GROUP)</string>
-	<key>OmarchyKeychainGroup</key>
-	<string>$(OMARCHY_KEYCHAIN_GROUP)</string>
+	<key>FlightDayAppGroup</key>
+	<string>$(FLIGHTDAY_APP_GROUP)</string>
+	<key>FlightDayKeychainGroup</key>
+	<string>$(FLIGHTDAY_KEYCHAIN_GROUP)</string>
 </dict>
 </plist>

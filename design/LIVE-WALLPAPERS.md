@@ -1,10 +1,6 @@
 # Live wallpapers (binding build spec)
 
-*Design lead, 14 November 2026. The maintainer approved this as a full build ("do whatever is best"). It is binding at ticket level:
-Sol builders implement it directly, with no further approval round.*
 
-*Depends on PARITY R2.21, the fixed Ambient clock (bug B), which ships first. Follows BRAND, THEME-LEXICON, the no-fake-data
-rule and COORDINATION's load policy.*
 
 ## 0. Summary
 
@@ -19,7 +15,7 @@ battery, Low Power Mode, thermal pressure and slow hardware. Bedroom screens sho
 
 ## 1. Setting (per screen)
 
-Settings → This screen → Ambient → **Background**. Labels are literal (THEME-LEXICON rule 2).
+Settings → This screen → Ambient → **Background**. Labels are literal.
 
 | Option | What it shows | Today's value it replaces |
 |---|---|---|
@@ -53,7 +49,7 @@ settings follow a screen:
 | Panel | Animated (keeps the panel light). Live wallpaper is opt-in at the panel tier |
 | Sony TV | Still. Live wallpaper is opt-in at the Sony tier |
 
-## 2. Generative scenes (build first)
+## 2. Generative scenes
 
 All four scenes are **deterministic** for a given time, location and data. That makes captures reproducible with `?now=` /
 `-FDNow`. They use no network beyond the data the app already has. They're drawn in the theme's own palette, and Night uses
@@ -86,7 +82,7 @@ behind the clock zone, darkened by the existing scrim.
 - one 1920 × 1080 WebP poster per scene, for widgets and fallbacks (§9);
 - the scene code.
 
-**Star data licence** (amended 14 Nov; the Yale catalogue was wrongly called public domain, which FE-A15 caught):
+**Star data licence** (the Yale catalogue was wrongly called public domain, which FE-A15 caught):
 - **Source:** the HYG database v4.x, from its maintainer's official repository (astronexus). PROVENANCE records the exact URL,
   version and commit, the fetch date, the original's SHA-256, the subset rule (magnitude ≤ 5.0; fields: id, RA, Dec, mag,
   colour index, proper name, Bayer id) and the output SHA-256.
@@ -103,7 +99,7 @@ behind the clock zone, darkened by the existing scrim.
   Star field (not the real sky)`. Never call it tonight's sky.
 - **Yale BSC is not used directly.** NASA HEASARC's licensing note says Yale and the authors may keep copyright.
 
-## 3. Video loops (build second)
+## 3. Video loops
 
 ### 3.1 Content and licences
 
@@ -139,7 +135,7 @@ It goes in `media/packs/<pack>/PROVENANCE.md` in the public repo, and in the pac
 
 
 
-- **Loops** (the lead's decision, 14 Nov): **24–30 s** each, seamless, with a 1 s crossfade at the loop point. When a
+- **Loops**: **24–30 s** each, seamless, with a 1 s crossfade at the loop point. When a
   budget is tight, lower the bitrate rather than shorten the loop. No audio track. SDR, 8-bit, BT.709. Frame rate
   is the source's native rate, capped at **30 fps**.
 - **Variants per clip:**
@@ -156,7 +152,7 @@ It goes in `media/packs/<pack>/PROVENANCE.md` in the public repo, and in the pac
   - **≤ 100 MB per pack** at 1080p HEVC, and **≤ 50 MB** at 720p.
   - When a clip doesn't fit, lower its bitrate within the table's caps (a VMAF floor of 93 at 2160p), then drop the 2160p
     variant. Never raise bitrates.
-- **Earth from orbit quality bar** (the lead's decision, 15 Nov 2026):
+- **Earth from orbit quality bar**:
   - **Why:** VMAF 93 isn't meaningful for this grainy orbital source. The NASA 4K Earth Views top out around VMAF
     84–92 at 1080p on every encoder.
   - **The bar for Earth clips:** **VMAF ≥ 86 at 1080p and 720p**, plus a visual check that there's no banding or
@@ -164,7 +160,7 @@ It goes in `media/packs/<pack>/PROVENANCE.md` in the public repo, and in the pac
     Earth at 1080p.
   - **Clips:** `earth-desert-coast` (VMAF 84–88) is dropped. Earth ships with 6 clips (within the 6–8 range).
   - **Launches and every other pack** keep the table above, including VMAF ≥ 93 at 2160p.
-  - **Per-variant scores:** `oss/reports/2026-11-15-fe-l5-delivery.md`.
+  - Measure each resolution and codec against its pack’s quality threshold.
 
 ### 3.3 Hosting (Website & launch owns it; never hotlink NASA or ESA)
 
@@ -183,8 +179,7 @@ It goes in `media/packs/<pack>/PROVENANCE.md` in the public repo, and in the pac
   - manifests: `max-age=3600`;
   - no cookies.
   - CORS allows `GET`/`HEAD` from exactly `https://flightday.app` and
-    `https://appassets.androidplatform.net` (Android WebViewAssetLoader). The lead dropped `null` on 15 Nov 2026;
-    it receives no ACAO. Apple clients are native, so CORS does not apply to them.
+    `https://appassets.androidplatform.net` (Android WebViewAssetLoader). The `null` origin receives no ACAO. Apple clients are native, so CORS does not apply to them.
 - **Privacy:** no account and no identifiers. `/privacy` gains one line: "Wallpaper video packs download from
   media.flightday.app; requests carry no account or device id."
 - **The house mirror (optional):** when a hub is configured, clients fetch packs through hub `/media/packs/…`. The hub fetches
@@ -318,9 +313,7 @@ pause crossfades to the poster over 900 ms. A resume waits for the condition to 
 A credit is never hidden while the background is visible. On dim night screens it's dimmed with the scene. Generated scenes
 never show weather, rain or the ISS without real data behind them (no fake data).
 
-## 12. Build order
 
-The generative scenes ship first, then the video loops; each part ships on its own. §13 has the acceptance tests.
 
 
 

@@ -52,7 +52,7 @@ public enum OnboardingCopy {
         "s4.non_admin": "Ask a Home Assistant admin to add Flight Day",
         "s4.update": "Update Flight Day for Home Assistant · {min} or later",
         "s4.public_title": "Home Assistant",
-        "s4.coming_soon": "Flight Day for Home Assistant is coming soon. You can use Flight Day on its own now.",
+        "s4.coming_soon": "You can use Flight Day as a standalone alarm clock.",
         "s4.standalone": "Use Flight Day on its own",
         "s4.skip": "Skip for now",
         "tier1.card": "Turn on the launch alarm and Goodnight · Add Flight Day for Home Assistant",

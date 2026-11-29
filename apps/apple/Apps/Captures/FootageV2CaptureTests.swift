@@ -1,6 +1,6 @@
 import XCTest
 
-/// Only run after the coordinator grants MacBook SLOT GO. All images come from XCTest.
+/// XCTest capture of the alarm layout.
 final class FootageV2CaptureTests: XCTestCase {
     @MainActor func testAlarmFootageV2() throws {
         continueAfterFailure = false

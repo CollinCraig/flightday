@@ -1,4 +1,4 @@
-"""Generates omarchy-wall/fixtures/demo-house/*.json (FE-D3). Everything is fictional. See design/DEMO-HOUSE.md."""
+"""Generates fixtures/demo-house/*.json (FE-D3). Everything is fictional. See design/DEMO-HOUSE.md."""
 import json, os, sys, subprocess
 
 OUT = sys.argv[1]

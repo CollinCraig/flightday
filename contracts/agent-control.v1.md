@@ -137,7 +137,7 @@ on decision or closure. No open window means zero pending polls.
 Relay responses follow the merged #694 README's **Device approval API** exactly.
 All pairing-body properties are camelCase; error code values remain snake_case.
 Pending ids are UUIDs. Pending createdAt/expiresAt use ISO timestamps with exactly
-three fractional-second digits and Z, e.g. `2030-01-01T12:00:00.000Z`.
+three fractional-second digits and Z, e.g. `YYYY-MM-DDThh:mm:ss.sssZ`.
 
 | Device route | Request → response |
 |---|---|
@@ -314,7 +314,7 @@ runtimes. Injection vectors serve both layers with separate expectedByStage fiel
 The validator implements the 2020-12 subset used here; production may use strict AJV.
 Contract checks are separate from executor, UI, signature-key and release acceptance.
 
-## Draft.7 changelog — 14 November 2026 (AGX-9)
+## Draft.7 changelog
 
 - Local audit only: action rows require boolean `logbook` (false also when no logbook
   was attempted); delivery codes add `seq_stale` and `not_found`. Pairing codes add

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build serially. Requires the coordinator's MacBook build slot.
+# Build serially. Requires Xcode.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
@@ -26,7 +26,7 @@ build() {
 }
 case "${1:-all}" in
  ios) build FlightDay "platform=iOS Simulator,name=$IPHONE" "${OW_DERIVED:-./build/DerivedData/$TRACK}" ;;
- mac) build FlightDayMac "platform=macOS" "${OW_DERIVED:-./build/DerivedData/$TRACK}" CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= OMARCHY_APP_GROUP= OMARCHY_KEYCHAIN_GROUP= "CODE_SIGN_ENTITLEMENTS=$PWD/scripts/adhoc-mac.entitlements" ;;
+ mac) build FlightDayMac "platform=macOS" "${OW_DERIVED:-./build/DerivedData/$TRACK}" CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= FLIGHTDAY_APP_GROUP= FLIGHTDAY_KEYCHAIN_GROUP= "CODE_SIGN_ENTITLEMENTS=$PWD/scripts/adhoc-mac.entitlements" ;;
  mac-signed)
   : "${APPLE_DEVELOPMENT_TEAM:?Configure Config/Local.xcconfig or APPLE_DEVELOPMENT_TEAM}"
   : "${ASC_KEY_ID:?Configure ASC_KEY_ID}" "${ASC_ISSUER:?Configure ASC_ISSUER}"

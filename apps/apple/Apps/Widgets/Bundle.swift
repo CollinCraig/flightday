@@ -2,7 +2,7 @@ import SwiftUI
 import WidgetKit
 
 @main
-struct OmarchyWidgetBundle: WidgetBundle {
+struct FlightDayWidgetBundle: WidgetBundle {
     var body: some Widget {
         NextLaunchWidget()
         NextEventWidget()

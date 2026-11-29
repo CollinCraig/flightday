@@ -3,7 +3,7 @@ import Testing
 @testable import FlightDayCore
 
 /// Round-trips a merge patch against the real wallhub. Runs only when OMARCHY_PREFS_TOKEN_FILE is set:
-///   OMARCHY_PREFS_TOKEN_FILE=~/.config/omarchy-wall/prefs.token swift test --filter LiveWallhub
+///   OMARCHY_PREFS_TOKEN_FILE=~/.config/flightday/prefs.token swift test --filter LiveWallhub
 /// It adds one clearly named test screen, checks nothing else changed, then deletes it. The token is never printed.
 @Suite(.enabled(if: ProcessInfo.processInfo.environment["OMARCHY_PREFS_TOKEN_FILE"] != nil))
 struct LiveWallhubTests {

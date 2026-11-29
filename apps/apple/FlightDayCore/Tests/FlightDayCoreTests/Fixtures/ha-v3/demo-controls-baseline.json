@@ -1,6 +1,6 @@
 {
   "provenance": "Pre-entity_info canonical demo control lists, recorded for the Apple no-hidden-tiles merge gate. Updating metadata must not shrink these lists.",
-  "source": "omarchy-wall/fixtures/demo-house/model.json",
+  "source": "fixtures/demo-house/model.json",
   "source_sha256": "fb26e62ec84a8b9f0aba950e873fad098a94030993b836a1c9ccdebee90da0a6",
   "scenario": "clear",
   "lists": {

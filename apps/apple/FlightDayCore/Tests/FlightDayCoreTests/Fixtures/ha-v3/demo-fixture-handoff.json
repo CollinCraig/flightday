@@ -1,5 +1,5 @@
 {
-  "source": "omarchy-wall/fixtures/demo-house",
+  "source": "fixtures/demo-house",
   "model_sha256": "82eabd7023660ea2e88285d90641ba9c4d1a20dacd5a18655ebf90aa035137f2",
   "fixture_sha256": "dc60775f3eb2bca54b96964972fd0eb1a1b30da76eabd6333d37b27f74e2c916",
   "tree_digest_recipe": "Sort relative POSIX paths by UTF-8 bytes; SHA256(path + NUL + lowercase-file-sha256 + LF for every file)",
@@ -7,7 +7,7 @@
   "entity_count": 36,
   "control_count": 15,
   "resource_sync_script": "scripts/link-demo-fixture.py",
-  "resource_path": "OmarchyCore/Sources/OmarchyCore/Resources/DemoHouse",
+  "resource_path": "FlightDayCore/Sources/FlightDayCore/Resources/DemoHouse",
   "canonical_verified": true,
   "bundled_verified": true
 }

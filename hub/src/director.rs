@@ -30,7 +30,7 @@ pub fn scene_with_home(
     tz: chrono_tz::Tz,
     launch_hours: i64,
     recent: &[String],
-    theme: &str,
+    _theme: &str,
     home: Option<&crate::home::Home>,
 ) -> Value {
     let tz = home
@@ -180,8 +180,6 @@ pub fn scene_with_home(
     for p in &mut pool {
         p["source"] = json!("nasa");
     }
-    pool.push(json!({"id":"omarchy:liftoff","source":"omarchy","theme":"tokyo-night","src":"img/liftoff-1920.webp","title":"Liftoff","credit":"Omarchy wallpaper","tags":["dusk","dawn","rockets","celebration"]}));
-    pool.push(json!({"id":"omarchy:dawn","source":"omarchy","theme":"starship","src":"img/dawn-1920.webp","title":"Flight 14 at dawn","credit":"Omarchy wallpaper","tags":["dawn","day","rockets"]}));
     let apod = data(cache, "apod");
     if apod["media_type"] == "image" {
         pool.push(json!({"id":"apod","source":"apod","src":apod["url"],"title":apod["title"],"credit":apod["copyright"].as_str().unwrap_or("NASA APOD"),"tags":["night","deepspace"]}));
@@ -227,18 +225,14 @@ pub fn scene_with_home(
         let has = |tag: &str| tags.iter().any(|t| t == tag);
         let source = text(&item, "source");
         let mut w = match source {
-            "omarchy" => 4.0,
             "apod" => 6.0,
             _ => 1.0,
         };
         let mut why = source.to_owned();
-        if source == "omarchy" && item["theme"] == theme {
-            w *= 1.6
-        }
         if has(part) {
             w *= 3.0;
             why = part.into()
-        } else if source != "omarchy" && ["dawn", "day", "dusk", "night"].iter().any(|p| has(p)) {
+        } else if ["dawn", "day", "dusk", "night"].iter().any(|p| has(p)) {
             w *= 0.15
         }
         let storm = weather.contains("lightning") || weather == "hail";

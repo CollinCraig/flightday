@@ -223,7 +223,7 @@ impl App {
             client: reqwest::Client::builder()
                 .timeout(Duration::from_secs(25))
                 .redirect(reqwest::redirect::Policy::none())
-                .user_agent("omarchy-wall/0.1 (+cached dashboard)")
+                .user_agent("FlightDayHub/0.1 (+cached dashboard)")
                 .build()?,
             ai_brief: Arc::new(RwLock::new(ai_brief)),
             sleep: Arc::new(Mutex::new(sleep)),

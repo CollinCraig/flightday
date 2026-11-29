@@ -696,7 +696,7 @@ input { font: inherit; }
 [data-theme="liquid-glass"] .field input { background: rgb(0 0 0 / .25); border-radius: .8cqw; }
 
 /* =====================================================================================
-   THEME: console — retro mission-control telemetry: near-black, phosphor amber/green,
+   THEME: console — retro mission control telemetry: near-black, phosphor amber/green,
    square corners, hairline rules, no glass.
    ===================================================================================== */
 [data-theme="console"] {

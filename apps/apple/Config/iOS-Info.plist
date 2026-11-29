@@ -70,10 +70,10 @@
 	<string>Flight Day talks to Home Assistant on your home network to control lights, scenes and media.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
-	<key>OmarchyAppGroup</key>
-	<string>$(OMARCHY_APP_GROUP)</string>
-	<key>OmarchyKeychainGroup</key>
-	<string>$(OMARCHY_KEYCHAIN_GROUP)</string>
+	<key>FlightDayAppGroup</key>
+	<string>$(FLIGHTDAY_APP_GROUP)</string>
+	<key>FlightDayKeychainGroup</key>
+	<string>$(FLIGHTDAY_KEYCHAIN_GROUP)</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchScreen</key>

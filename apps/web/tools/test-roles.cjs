@@ -1,9 +1,9 @@
 // Pure Node conformance: discover every FE-D5 fixture as it lands. Never talks to HA.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');let count=0,failures=0;
-const O={config:{get:()=>null,on(){}},params:new URLSearchParams()};const c={window:{OW:O},URLSearchParams};vm.createContext(c);vm.runInContext(fs.readFileSync(root+'/web/js/roles.js','utf8'),c);
+const O={config:{get:()=>null,on(){}},params:new URLSearchParams()};const c={window:{OW:O},URLSearchParams};vm.createContext(c);vm.runInContext(fs.readFileSync(root+'/js/roles.js','utf8'),c);
 const clean=v=>JSON.parse(JSON.stringify(v));
-const schema=JSON.parse(fs.readFileSync(root+'/design/contracts/roles.v1.schema.json'));
+const schema=JSON.parse(fs.readFileSync(root+'/../../contracts/roles.v1.schema.json'));
 // Validator for all vocabulary used by this pinned contract (no dependency install).
 function validate(v,s=schema,at='$'){
  if(s.$ref)s=s.$ref.split('/').slice(1).reduce((o,k)=>o[k],schema);
@@ -24,7 +24,7 @@ test('first room match wins',()=>assert.equal(O.roles.kind('Guest bedroom'),'gue
 test('empty home keeps devices off',()=>{const r=O.roles.suggest();assert.equal(r.config.roles.sleep_speaker,null);assert.equal(r.config.roles.thermostat,null);assert.deepEqual(clean(r.config.roles.weather),['open_meteo']);});
 test('one area bedroom, warm light and ring separation',()=>{const r=O.roles.suggest({areas:[{area_id:'studio',name:'Studio'}],states:[{entity_id:'light.lamp',state:'on',attributes:{friendly_name:'Lamp'}}],entities:[{entity_id:'light.lamp',area_id:'studio'}]});assert.equal(r.roles.bedroom.pick,'studio');assert.deepEqual(clean(r.config.roles.wake_lights),['light.lamp']);assert.deepEqual(clean(r.config.roles.ring_lights),[]);});
 test('hidden and diagnostic speakers excluded',()=>{const r=O.roles.suggest({states:[{entity_id:'media_player.test',state:'playing',attributes:{supported_features:516}}],entities:[{entity_id:'media_player.test',hidden_by:'user'}]});assert.equal(r.config.roles.sleep_speaker,null);});
-const dir=root+'/fixtures/synthetic-homes';
+const dir=root+'/../../fixtures/synthetic-homes';
 if(fs.existsSync(dir))for(const file of fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort()){
  const f=JSON.parse(fs.readFileSync(path.join(dir,file))),input=f.ha||f.input||f,expected=f.expected||{},r=O.roles.suggest({...input,location_name:input.config?.location_name});
  for(const [role,want]of Object.entries(expected.roles||{}))test(file+' '+role,()=>{for(const [k,v]of Object.entries(want))assert.deepEqual(clean(r.roles[role][k]),v);});
@@ -35,8 +35,8 @@ if(fs.existsSync(dir))for(const file of fs.readdirSync(dir).filter(f=>f.endsWith
  if(f.accepted_config){test(file+' accepted config schema',()=>validate(f.accepted_config));test(file+' built config equals accepted config',()=>assert.deepEqual(clean(r.config),f.accepted_config));}
  if(expected.modules)test(file+' modules',()=>assert.deepEqual(clean(r.config.modules),expected.modules));
 }
-const house=root+'/web/house.local.json';if(fs.existsSync(house))test('private map explicit null defeats suggestions',()=>{const doc=JSON.parse(fs.readFileSync(house)),config=doc.config||doc;O.config.get=k=>k==='house'?config:null;O.model.local();assert.equal(O.roles.get('sleep_speaker'),config.roles.sleep_speaker);config.roles.thermostat=null;O.model.local({states:[{entity_id:'climate.guess',state:'heat',attributes:{supported_features:1,hvac_modes:['heat','cool']}}]});assert.equal(O.roles.get('thermostat'),null);});
-const demoModel=root+'/fixtures/demo-house/model.json';if(fs.existsSync(demoModel))test('canonical demo model feeds the shared role and screen boundary',()=>{const model=JSON.parse(fs.readFileSync(demoModel));O.demo={active:true,fixture:{model}};O.mode='tv';O.model.local();assert.equal(O.model.source,'v3');assert.equal(O.roles.get('thermostat'),model.config.roles.thermostat);assert.deepEqual(clean(O.model.lists),model.lists);assert.equal(O.model.screen()?.id,model.config.screens.find(s=>s.kind==='tv')?.id);delete O.demo;});
+const house=root+'/house.local.json';if(fs.existsSync(house))test('private map explicit null defeats suggestions',()=>{const doc=JSON.parse(fs.readFileSync(house)),config=doc.config||doc;O.config.get=k=>k==='house'?config:null;O.model.local();assert.equal(O.roles.get('sleep_speaker'),config.roles.sleep_speaker);config.roles.thermostat=null;O.model.local({states:[{entity_id:'climate.guess',state:'heat',attributes:{supported_features:1,hvac_modes:['heat','cool']}}]});assert.equal(O.roles.get('thermostat'),null);});
+const demoModel=root+'/../../fixtures/demo-house/model.json';if(fs.existsSync(demoModel))test('canonical demo model feeds the shared role and screen boundary',()=>{const model=JSON.parse(fs.readFileSync(demoModel));O.demo={active:true,fixture:{model}};O.mode='tv';O.model.local();assert.equal(O.model.source,'v3');assert.equal(O.roles.get('thermostat'),model.config.roles.thermostat);assert.deepEqual(clean(O.model.lists),model.lists);assert.equal(O.model.screen()?.id,model.config.screens.find(s=>s.kind==='tv')?.id);delete O.demo;});
 test('v3 boundary uses supplied helpers/lists without discovery',()=>{const config=O.roles.suggest().config;O.model.accept({contract:3,config,entities:{wake_mon:'time.test'},lists:{lights:[]}});assert.equal(O.model.entity('wake_mon'),'time.test');assert.equal(O.roles.get('thermostat'),null);});
-test('no private device or personal literals in shipped JS',()=>{const files=[root+'/web/data.js',...fs.readdirSync(root+'/web/js').filter(f=>f.endsWith('.js')).map(f=>root+'/web/js/'+f)];const local=path.join(root,'.local/privacy-patterns.json');const banned=fs.existsSync(local)?new RegExp(JSON.parse(fs.readFileSync(local)).pattern):/(?!) /;for(const file of files)assert(!banned.test(fs.readFileSync(file,'utf8')),path.relative(root,file));});
+test('no private device or personal literals in shipped JS',()=>{const files=[root+'/data.js',...fs.readdirSync(root+'/js').filter(f=>f.endsWith('.js')).map(f=>root+'/js/'+f)];const local=path.join(root,'.local/privacy-patterns.json');const banned=fs.existsSync(local)?new RegExp(JSON.parse(fs.readFileSync(local)).pattern):/(?!) /;for(const file of files)assert(!banned.test(fs.readFileSync(file,'utf8')),path.relative(root,file));});
 console.log(count+' role checks passed; '+failures+' failed');process.exitCode=failures?1:0;
