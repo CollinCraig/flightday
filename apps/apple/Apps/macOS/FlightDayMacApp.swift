@@ -130,7 +130,7 @@ struct MenuPanel: View {
         .frame(width: 360)
         .background(t.bg4)
         .environment(router)
-        .omarchy(t)
+        .flightDayTypography(t)
     }
 
     private func open(_ url: String) {

@@ -125,7 +125,7 @@ struct TVRoot: View {
             }
         }
         .onChange(of: night) { _, value in model.comfortScreenNight = !value.isAwake }
-        .omarchy(theme, scale: u)
+        .flightDayTypography(theme, scale: u)
         .safeAreaInset(edge: .bottom) { DemoHouseChip(night: !night.isAwake || router.workspace == .night || houseQuiet) }
         .environment(router)
         .animation(.easeOut(duration: 0.2), value: router.workspace)
@@ -192,7 +192,7 @@ struct TVRoot: View {
             }
         }
         .fullScreenCover(item: $router.sheet) { sheet in
-            TVSheet(sheet: sheet).safeAreaInset(edge: .top) { if sheet != .goodnight { DemoHouseChip(night: model.home.sleepMode) } }.environment(router).environment(model).omarchy(theme, scale: u)
+            TVSheet(sheet: sheet).safeAreaInset(edge: .top) { if sheet != .goodnight { DemoHouseChip(night: model.home.sleepMode) } }.environment(router).environment(model).flightDayTypography(theme, scale: u)
         }
     }
 

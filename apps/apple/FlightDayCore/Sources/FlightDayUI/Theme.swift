@@ -167,7 +167,7 @@ public extension View {
         modifier(OFont(size: size, weight: weight, mono: mono))
     }
 
-    func omarchy(_ theme: Theme, scale: CGFloat = 1) -> some View {
+    func flightDayTypography(_ theme: Theme, scale: CGFloat = 1) -> some View {
         modifier(FlightDayEnvironment(theme: theme, scale: scale))
     }
 }

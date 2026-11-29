@@ -7,7 +7,7 @@
   "entity_count": 36,
   "control_count": 15,
   "resource_sync_script": "scripts/link-demo-fixture.py",
-  "resource_path": "OmarchyCore/Sources/OmarchyCore/Resources/DemoHouse",
+  "resource_path": "FlightDayCore/Sources/FlightDayCore/Resources/DemoHouse",
   "canonical_verified": true,
   "bundled_verified": true
 }

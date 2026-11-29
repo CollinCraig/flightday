@@ -31,7 +31,7 @@ struct FlightDayWatchApp: App {
                     }.padding().accessibilityIdentifier("watch-setup-phone")
                 } else { WatchRoot() }
             }
-            }.environment(model).omarchy(Theme.named(model.themeID), scale: 0.86)
+            }.environment(model).flightDayTypography(Theme.named(model.themeID), scale: 0.86)
                 .onChange(of: model.config.ha != nil) { _, connected in if connected && !AgentCaptureGate.enabled { model.start() } }
         }
     }
@@ -56,7 +56,7 @@ struct WatchRoot: View {
         NavigationStack {
             if inlineAlarm {
                 // Active alarms are root content: no system sheet X over the alarm header.
-                AlarmSheet(previewCountdown: 5).omarchy(Theme.named(model.themeID), scale: 0.8)
+                AlarmSheet(previewCountdown: 5).flightDayTypography(Theme.named(model.themeID), scale: 0.8)
             } else {
             TabView(selection: $page) {
                 HomePage().tag(0)
@@ -99,7 +99,7 @@ struct WatchRoot: View {
                 }
             }
             .environment(router)
-            .omarchy(Theme.named(model.themeID), scale: 0.8)
+            .flightDayTypography(Theme.named(model.themeID), scale: 0.8)
             .safeAreaInset(edge: .top) { if sheet != .goodnight { DemoHouseChip(night: page == 3 || (page == 2 && model.houseBoardQuiet)) } }
         }
     }

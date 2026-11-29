@@ -48,7 +48,7 @@ struct DashboardRoot: View {
                 }
             }
             .safeAreaInset(edge: .top) { HStack { Spacer(); DemoHouseChip(night: !night.isAwake || router.workspace == .night || houseQuiet) }.padding(.horizontal, 8) }
-            .omarchy(theme, scale: scale)
+            .flightDayTypography(theme, scale: scale)
             .simultaneousGesture(TapGesture().onEnded { lastInput = .now })
             .task(id: wide) {
                 // Idle → ambient on wall-sized iPads (never on a Mac window or a phone in the hand).
@@ -78,15 +78,15 @@ struct DashboardRoot: View {
             if !isWallDevice && model.screen.wakeRoom != "bedroom" { router.apply(e, screenID: model.screen.wakeScreenID) }
         }
         #if os(iOS)
-        .fullScreenCover(item: Binding(get: { router.sheet == .goodnight ? nil : router.sheet }, set: { router.sheet = $0 })) { sheet in SheetContent(sheet: sheet).environment(router).omarchy(theme, scale: typeSize.displayScaleFactor) }
+        .fullScreenCover(item: Binding(get: { router.sheet == .goodnight ? nil : router.sheet }, set: { router.sheet = $0 })) { sheet in SheetContent(sheet: sheet).environment(router).flightDayTypography(theme, scale: typeSize.displayScaleFactor) }
         .sheet(isPresented: Binding(get: { router.sheet == .goodnight }, set: { if !$0 { router.sheet = nil } })) {
-            SheetContent(sheet: .goodnight).environment(router).omarchy(theme, scale: typeSize.displayScaleFactor)
+            SheetContent(sheet: .goodnight).environment(router).flightDayTypography(theme, scale: typeSize.displayScaleFactor)
         }
         .statusBarHidden(router.ambient || !night.isAwake)
         .persistentSystemOverlays(router.ambient ? .hidden : .automatic)
         #else
         .sheet(item: $router.sheet) { sheet in
-            SheetContent(sheet: sheet).environment(router).omarchy(theme).frame(minWidth: 760, idealWidth: 980, minHeight: 600, idealHeight: 700)
+            SheetContent(sheet: sheet).environment(router).flightDayTypography(theme).frame(minWidth: 760, idealWidth: 980, minHeight: 600, idealHeight: 700)
         }
         #endif
         .connectionLinkConfirmation(model)

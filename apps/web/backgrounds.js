@@ -4,7 +4,7 @@
  * same engine drives the dashboard, ambient mode and the TV screensaver.
  *
  * Sources (OW.bg.register to add more):
- *   omarchy   bundled Liftoff + Starship wallpapers (always available, offline)
+ *   bundled   bundled Liftoff + Starship wallpapers (always available, offline)
  *   apod      NASA Astronomy Picture of the Day, last ~8 days (key configurable, DEMO_KEY default)
  *   nasa      curated NASA Image Library picks (js/bgsets.js)
  *   launch    the rocket of the launch that put the wall in launch-day mode (Launch Library 2)
@@ -21,7 +21,7 @@
 (function () {
   'use strict';
   const OW = window.OW;
-  OW.bgBundled = window.FLIGHTDAY_HOUSE_WALLPAPERS || [];
+  OW.bgBundled = (window.FLIGHTDAY_HOUSE_WALLPAPERS || []).map(item => ({ ...item, source: 'bundled' }));
   const DAYPARTS = ['dawn', 'day', 'dusk', 'night'];
   const WEATHER_TAGS = ['rain', 'storm'];
 
@@ -38,7 +38,7 @@
   // ---------------------------------------------------------------------------
   B.register = function (source) { B.sources.push(Object.assign({ items: [], loadedAt: 0, ttlMin: 720 }, source)); };
 
-  B.register({ id: 'omarchy', label: 'Omarchy', ttlMin: 1e9, load: async () => OW.bgBundled });
+  B.register({ id: 'bundled', label: 'Local wallpapers', ttlMin: 1e9, load: async () => OW.bgBundled });
 
   B.register({
     id: 'nasa', label: 'NASA Image Library', ttlMin: 1e9,
@@ -126,16 +126,16 @@
   function weigh(item, ctx) {
     const tags = item.tags || [];
     const has = (t) => tags.includes(t);
-    let w = item.source === 'omarchy' ? 4 : item.source === 'apod' ? (item.fresh ? 6 : 3) : 1;
+    let w = item.source === 'bundled' ? 4 : item.source === 'apod' ? (item.fresh ? 6 : 3) : 1;
     let why = null;
 
-    if (item.source === 'omarchy' && (item.themes || [item.theme]).includes(OW.config.get('theme'))) w *= 1.6;
+    if (item.source === 'bundled' && (item.themes || [item.theme]).includes(OW.config.get('theme'))) w *= 1.6;
 
     // time of day
     const parts = tags.filter((t) => DAYPARTS.includes(t));
     if (parts.length) {
       if (has(ctx.daypart)) { w *= 3; why = ctx.daypart; }
-      else if (item.source !== 'omarchy') w *= 0.15;
+      else if (item.source !== 'bundled') w *= 0.15;
     }
     // weather
     const wx = tags.filter((t) => WEATHER_TAGS.includes(t));
@@ -154,7 +154,7 @@
       else if (has('rockets')) { w *= 4; why = 'launch day'; }
     } else if (item.source === 'launch') w = 0;
 
-    return { w, why: why || (item.source === 'apod' ? 'apod' : item.source === 'omarchy' ? 'omarchy' : 'nasa') };
+    return { w, why: why || (item.source === 'apod' ? 'apod' : item.source === 'bundled' ? 'bundled' : 'nasa') };
   }
 
   const recent = [];
@@ -170,7 +170,7 @@
     let total = 0;
     B.pool.forEach((item) => {
       if (failed.get(item.id) > now) return;
-      if (themeOnly && !(item.source === 'omarchy' && (item.themes || [item.theme]).includes(OW.config.get('theme')))) return;
+      if (themeOnly && !(item.source === 'bundled' && (item.themes || [item.theme]).includes(OW.config.get('theme')))) return;
       if (!themeOnly && recent.includes(item.id) && B.pool.length > recent.length + 1) return;
       const r = weigh(item, ctx);
       if (r.w <= 0) return;
@@ -179,7 +179,7 @@
     });
     if (!cands.length) {
       const fallback = OW.bgBundled.find((b) => (b.themes || [b.theme]).includes(OW.config.get('theme'))) || OW.bgBundled[0];
-      return { item: fallback, why: 'omarchy' };
+      return { item: fallback, why: 'bundled' };
     }
     let r = Math.random() * total;
     for (const c of cands) { r -= c.w; if (r <= 0) return c; }
@@ -198,7 +198,7 @@
   }
   function urlFor(item) {
     const w = wantWidth();
-    if (item.source === 'omarchy') return w > 1920 ? item.srcHi : item.src;
+    if (item.source === 'bundled') return w > 1920 ? item.srcHi : item.src;
     // the native proxy downsizes; in a browser stick to the ~1920px rendition
     if (OW.net.native) return OW.net.img(w > 1920 || !/~large\./.test(item.src) ? item.srcHi || item.src : item.src, w);
     return item.src;
@@ -349,7 +349,7 @@
       for (let attempt = 0; attempt < 5; attempt++) {
         const choice = (opts && opts.item) ? { item: opts.item, why: opts.why || 'manual' } : pick(B.context);
         if (!choice || !choice.item) break;
-        if (B.current && choice.item.id === B.current.id && attempt < 2 && !(opts && opts.force) && B.pool.length > 2 && OW.config.get('bg.mode') !== 'theme' && !(B.context.launch && choice.why !== 'omarchy')) continue;
+        if (B.current && choice.item.id === B.current.id && attempt < 2 && !(opts && opts.force) && B.pool.length > 2 && OW.config.get('bg.mode') !== 'theme' && !(B.context.launch && choice.why !== 'bundled')) continue;
         if (B.current && choice.item.id === B.current.id) { B.reason = choice.why; B.emit('change', B.current); break; }
         try { await show(choice.item, choice.why, opts && opts.instant); break; }
         catch (e) {
@@ -401,7 +401,7 @@
       layers[0].style.backgroundImage = 'radial-gradient(ellipse at 50% 100%, #1A2238 0%, #11172A 45%, #0A0E1A 100%)';
     }
     layers[0].classList.add('show');
-    B.current = theme || null; B.reason = theme ? 'omarchy' : ''; B.currentUrl = theme ? theme.src : '';
+    B.current = theme || null; B.reason = theme ? 'bundled' : ''; B.currentUrl = theme ? theme.src : '';
     B.emit('change', B.current);
 
     setTimeout(() => B.next({ instant: false }), OW.isDream ? 600 : 1800);

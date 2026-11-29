@@ -217,7 +217,7 @@ public struct HAClient: Sendable {
         return f.date(from: s)
     }
 
-    // MARK: Omarchy routines (script.goodnight, launch alarm helpers — see ../omarchy-wall/ha)
+    // MARK: Home Assistant routines
 
     public func goodnight(wakeTime: DateComponents?, alarm: Bool, sound: String?, sleepTimer: Int?, volume: Double? = nil) async throws {
         if try await contract == 3 {

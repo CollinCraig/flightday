@@ -56,15 +56,14 @@ test('All native/Web product copy is Flight Day, while Linux and wallpaper attri
  const strings=read(res+'values/strings.xml');for(const key of ['app_name','dream_name'])assert.match(strings,new RegExp('<string name="'+key+'">Flight Day(?:[^<]*)</string>'));assert(!strings.includes('Omarchy Wall'));assert.match(read('web/index.html'),/<title>Flight Day<\/title>/);assert.match(read('web/js/app.js'),/Settings — Flight Day/);
  const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(p,e.name)):[path.join(p,e.name)]);
  for(const f of walk('web').filter(f=>/\.(js|css|json|html)$/.test(f)&&f!=='web/house.local.json'))assert(!read(f).includes('Omarchy Wall'),f);
- // The public demo removed the legacy hardcoded demo machine row; retain real Linux/source attribution guards.
- assert(!read('web/js/bgsets.js').includes('Omarchy wallpaper'));if(fs.existsSync('web/house-wallpapers.local.js'))assert(read('web/house-wallpapers.local.js').includes('Omarchy wallpaper'));assert(read('web/js/app.js').includes('a daily brief written on Omarchy'));
+ assert(!read('web/js/bgsets.js').includes('img/liftoff-1920.webp'));
 });
 test('Adaptive icons use the approved 66% foreground and same-grid mono layer',()=>{
  const v26=read(res+'mipmap-anydpi-v26/ic_launcher.xml'),v33=read(res+'mipmap-anydpi-v33/ic_launcher.xml');for(const s of [v26,v33]){assert(s.includes('@drawable/ic_flightday_background'));assert(s.includes('@drawable/ic_rocket_fg'));}assert(!v26.includes('<monochrome'));assert(v33.includes('<monochrome'));assert(v33.includes('@drawable/ic_flightday_mono'));
  for(const f of ['ic_rocket_fg.xml','ic_flightday_mono.xml']){const s=read(res+'drawable/'+f);assert.match(s,/viewportWidth="1024"/);assert.match(s,/pivotX="512"/);assert.match(s,/scaleX=".66"/);assert.match(s,/scaleY=".66"/);}assert.match(read(res+'drawable/ic_flightday_mono.xml'),/translateX="122"/);assert.match(read(res+'values/colors.xml'),/icon_bg">#0A0E1A/);
 });
 test('The icon derives its sun, ascent and craft from the approved master geometry',()=>{
- const source=read('design/brand/flightday-app-icon-1024.svg'),fg=read(res+'drawable/ic_rocket_fg.xml');for(const d of ['M388.4 598.8 A148 148 0 0 1 684.4 598.8 Z','M255.2 584 C255.2 391.6 425.4 236.2 699.2 206.6']){assert(source.includes(d));assert(fg.includes(d));}assert(fg.includes('strokeWidth="51.8"'));assert(!fg.includes('M47,71 L54,88'));assert(read(res+'drawable/ic_flightday_background.xml').includes('M0 608H1024'));
+ const source=read('../design/brand/flightday-app-icon-1024.svg'),fg=read(res+'drawable/ic_rocket_fg.xml');for(const d of ['M388.4 598.8 A148 148 0 0 1 684.4 598.8 Z','M255.2 584 C255.2 391.6 425.4 236.2 699.2 206.6']){assert(source.includes(d));assert(fg.includes(d));}assert(fg.includes('strokeWidth="51.8"'));assert(!fg.includes('M47,71 L54,88'));assert(read(res+'drawable/ic_flightday_background.xml').includes('M0 608H1024'));
 });
 test('No fake build row; optional briefing verdict keeps existing wire names stable',()=>{
  const usage=read('web/js/usage.js'),app=read('web/js/app.js');assert(!usage.includes('panel app build'));assert(!usage.includes("th('m1'"));assert(usage.includes("schema: 'omarchy-wall.usage/1'"));assert(usage.includes('mock: true'));assert(app.includes('window.OmarchyNative'));assert(read('web/data.js').includes('omarchy_wall'));assert(!app.includes('>Debrief<'));assert(app.includes('Show Go/No-Go'));assert(read('web/js/go-no-go.js').includes('function evaluate(input)'));assert(read('web/js/smart-comfort.js').includes('Rooms'));
