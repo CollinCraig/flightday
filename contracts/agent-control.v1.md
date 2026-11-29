@@ -137,7 +137,7 @@ on decision or closure. No open window means zero pending polls.
 Relay responses follow the merged #694 README's **Device approval API** exactly.
 All pairing-body properties are camelCase; error code values remain snake_case.
 Pending ids are UUIDs. Pending createdAt/expiresAt use ISO timestamps with exactly
-three fractional-second digits and Z, e.g. `2030-01-01T12:00:00.000Z`.
+three fractional-second digits and Z, e.g. `YYYY-MM-DDThh:mm:ss.sssZ`.
 
 | Device route | Request → response |
 |---|---|

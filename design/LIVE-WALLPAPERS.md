@@ -152,7 +152,7 @@ It goes in `media/packs/<pack>/PROVENANCE.md` in the public repo, and in the pac
   - **≤ 100 MB per pack** at 1080p HEVC, and **≤ 50 MB** at 720p.
   - When a clip doesn't fit, lower its bitrate within the table's caps (a VMAF floor of 93 at 2160p), then drop the 2160p
     variant. Never raise bitrates.
-- **Earth from orbit quality bar** (the lead's decision, 15 Nov 2026):
+- **Earth from orbit quality bar**:
   - **Why:** VMAF 93 isn't meaningful for this grainy orbital source. The NASA 4K Earth Views top out around VMAF
     84–92 at 1080p on every encoder.
   - **The bar for Earth clips:** **VMAF ≥ 86 at 1080p and 720p**, plus a visual check that there's no banding or
@@ -179,8 +179,7 @@ It goes in `media/packs/<pack>/PROVENANCE.md` in the public repo, and in the pac
   - manifests: `max-age=3600`;
   - no cookies.
   - CORS allows `GET`/`HEAD` from exactly `https://flightday.app` and
-    `https://appassets.androidplatform.net` (Android WebViewAssetLoader). The lead dropped `null` on 15 Nov 2026;
-    it receives no ACAO. Apple clients are native, so CORS does not apply to them.
+    `https://appassets.androidplatform.net` (Android WebViewAssetLoader). The `null` origin receives no ACAO. Apple clients are native, so CORS does not apply to them.
 - **Privacy:** no account and no identifiers. `/privacy` gains one line: "Wallpaper video packs download from
   media.flightday.app; requests carry no account or device id."
 - **The house mirror (optional):** when a hub is configured, clients fetch packs through hub `/media/packs/…`. The hub fetches
