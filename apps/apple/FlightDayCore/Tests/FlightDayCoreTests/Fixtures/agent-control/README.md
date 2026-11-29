@@ -25,12 +25,9 @@ Injection cases include expectedByStage.relay and expectedByStage.executor. In p
 
 Use --relay for relay-layer expectations; the default is executor. expectationLayer and expectedByStage mark live-state refusals that a relay cannot decide, including medium requests with less than sixty seconds left. Confirm results carry context.requestExpiresAt outside the wire body; the checker compares deadlines exactly. Nudge context supplies house/helper unit, range, step and cumulative movement. The original overlength scene-name injection remains intact and now expects a length refusal; scene-name-short exercises accepted untrusted display text. Unit, expect-path and kid injection vectors cover the new fields. Envelope fixtures include reordered keys with the same JCS hash and a deliberately wrong digest.
 
-## relay.v1 device-request vectors (PUBLIC TEST KEY)
+## Device request verification fixtures
 
-`device-requests/` includes a deliberately published, throwaway Ed25519 PKCS#8 key
-and raw 32-byte public key. Every copy is labelled testOnly. Never register, deploy
-or use it as a credential. The fixture key is intentionally public; production
-keys belong outside repositories with 0600 file / 0700 folder permissions.
+The recorded requests use a synthetic Ed25519 public key and carry a testOnly label. The public key verifies the recorded signatures.
 
 The fixed expected signedString, signature and bodySha256 are independent of JCS.
 post-raw-body preserves whitespace, property order and a literal JSON escape;
