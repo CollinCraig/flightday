@@ -1,7 +1,7 @@
 import AppIntents
 
 /// Siri phrases — available as soon as the app is installed, no setup.
-struct OmarchyShortcuts: AppShortcutsProvider {
+struct FlightDayShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: GoodnightIntent(), phrases: ["Goodnight with \(.applicationName)", "\(.applicationName) goodnight", "Start sleep mode in \(.applicationName)"],
                     shortTitle: "Goodnight", systemImageName: "moon")

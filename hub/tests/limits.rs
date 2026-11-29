@@ -101,7 +101,7 @@ async fn retry_deadline_survives_failed_credentials() {
     let opts: limits::Options = toml::from_str("codex=true").unwrap();
     let mut report = collector::collect(home.path(), "fixture".into(), Utc::now()).0;
     limits::fetch(home.path(), "fixture", &opts, &mut report).await;
-    let file = std::fs::read_dir(home.path().join(".cache/omarchy-wall/limits"))
+    let file = std::fs::read_dir(home.path().join(".cache/flightday/limits"))
         .unwrap()
         .next()
         .unwrap()

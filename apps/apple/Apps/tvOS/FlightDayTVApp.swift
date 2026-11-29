@@ -12,7 +12,7 @@ struct FlightDayTVApp: App {
     private let handoff: Bool
 
     init() {
-        OmarchyFonts.register()
+        FlightDayFonts.register()
         // Read the old-install marker before AppModel creates an identity for a fresh TV.
         let identity = Keychain.hasDeviceItem("screen.id") || SharedContainer.defaults.string(forKey: "screen.id") != nil
         let synced = Keychain.get("connection.v1").flatMap { try? JSONDecoder().decode(ConnectionConfig.self, from: $0) }

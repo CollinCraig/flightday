@@ -82,7 +82,7 @@ public struct Theme: Identifiable, Hashable, Sendable {
         let size = max(16, size)
         #endif
         guard mono || forceMono else { return .system(size: size, weight: weight) }
-        OmarchyFonts.register()
+        FlightDayFonts.register()
         let name: String = switch weight {
         case .medium: "JetBrainsMono-Medium"
         case .semibold: "JetBrainsMono-SemiBold"
@@ -107,7 +107,7 @@ public struct Theme: Identifiable, Hashable, Sendable {
     }
 }
 
-public enum OmarchyFonts {
+public enum FlightDayFonts {
     private static let once: Void = {
         for url in Bundle.module.urls(forResourcesWithExtension: "ttf", subdirectory: nil) ?? [] {
             CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
@@ -141,7 +141,7 @@ public extension EnvironmentValues {
 }
 
 /// Theme, scale and the motion preference for everything inside.
-struct OmarchyEnvironment: ViewModifier {
+struct FlightDayEnvironment: ViewModifier {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let theme: Theme
     let scale: CGFloat
@@ -168,13 +168,13 @@ public extension View {
     }
 
     func omarchy(_ theme: Theme, scale: CGFloat = 1) -> some View {
-        modifier(OmarchyEnvironment(theme: theme, scale: scale))
+        modifier(FlightDayEnvironment(theme: theme, scale: scale))
     }
 }
 
 public extension DynamicTypeSize {
     /// Folded into `uiScale` so custom-font layouts still honour the user's text size.
-    var omarchyFactor: CGFloat {
+    var displayScaleFactor: CGFloat {
         switch self {
         case .xSmall: 0.86
         case .small: 0.92

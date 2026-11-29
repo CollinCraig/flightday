@@ -3,7 +3,7 @@ import Testing
 @testable import FlightDayCore
 
 /// Talks to the real Home Assistant. Runs only when OMARCHY_HA_TOKEN_FILE points at a file holding a long-lived token:
-///   OMARCHY_HA_TOKEN_FILE=~/.config/omarchy-wall/ha.token swift test --filter LiveHomeAssistant
+///   OMARCHY_HA_TOKEN_FILE=~/.config/flightday/ha.token swift test --filter LiveHomeAssistant
 /// It reads states and flips `input_boolean.sleep_mode` on and straight back off — nothing else is called.
 /// The token is never printed.
 private actor Seen {

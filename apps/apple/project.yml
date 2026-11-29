@@ -33,8 +33,8 @@ settings:
     ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: ""
     # Shared storage: read by FlightDayCore from each bundle's Info.plist (never hard-wired in code).
-    OMARCHY_APP_GROUP: group.com.collincraig.omarchywall
-    OMARCHY_KEYCHAIN_GROUP: $(AppIdentifierPrefix)com.collincraig.omarchywall
+    FLIGHTDAY_APP_GROUP: group.com.collincraig.omarchywall
+    FLIGHTDAY_KEYCHAIN_GROUP: $(AppIdentifierPrefix)com.collincraig.omarchywall
 
 packages:
   FlightDayCore:
@@ -53,7 +53,7 @@ targetTemplates:
       - path: FlightDayCore/Sources/FlightDayCore/Resources/DemoHouse
         type: folder
         buildPhase: resources
-      - path: ../omarchy-wall/fixtures/wallpaper
+      - path: ../../fixtures/wallpaper
         type: folder
         buildPhase: resources
 
@@ -82,8 +82,8 @@ targets:
         CFBundleDisplayName: Flight Day
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        OmarchyAppGroup: $(OMARCHY_APP_GROUP)
-        OmarchyKeychainGroup: $(OMARCHY_KEYCHAIN_GROUP)
+        FlightDayAppGroup: $(FLIGHTDAY_APP_GROUP)
+        FlightDayKeychainGroup: $(FLIGHTDAY_KEYCHAIN_GROUP)
         FlightDayBuildTrack: $(FLIGHTDAY_BUILD_TRACK)
         FlightDayDefaultHAURL: $(FLIGHTDAY_DEFAULT_HA_URL)
         FlightDayDefaultHubURL: $(FLIGHTDAY_DEFAULT_HUB_URL)
@@ -109,7 +109,7 @@ targets:
             CFBundleURLSchemes: [omarchywall, flightday]
         LSApplicationQueriesSchemes: [youtube, morrowdock-public]
     entitlements:
-      path: Config/OmarchyWall.entitlements
+      path: Config/FlightDay.entitlements
       properties:
         com.apple.developer.healthkit: true
         com.apple.security.application-groups: [group.com.collincraig.omarchywall]
@@ -140,8 +140,8 @@ targets:
         CFBundleDisplayName: Flight Day
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        OmarchyAppGroup: $(OMARCHY_APP_GROUP)
-        OmarchyKeychainGroup: $(OMARCHY_KEYCHAIN_GROUP)
+        FlightDayAppGroup: $(FLIGHTDAY_APP_GROUP)
+        FlightDayKeychainGroup: $(FLIGHTDAY_KEYCHAIN_GROUP)
         FlightDayBuildTrack: $(FLIGHTDAY_BUILD_TRACK)
         FlightDayDefaultHAURL: $(FLIGHTDAY_DEFAULT_HA_URL)
         FlightDayDefaultHubURL: $(FLIGHTDAY_DEFAULT_HUB_URL)
@@ -176,15 +176,15 @@ targets:
         PRODUCT_NAME: Flight Day
         ENABLE_HARDENED_RUNTIME: YES
         # macOS App Groups use the team-prefixed form (no provisioning profile needed).
-        OMARCHY_APP_GROUP: $(TeamIdentifierPrefix)com.collincraig.omarchywall
+        FLIGHTDAY_APP_GROUP: $(TeamIdentifierPrefix)com.collincraig.omarchywall
     info:
       path: Config/macOS-Info.plist
       properties:
         CFBundleDisplayName: Flight Day
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        OmarchyAppGroup: $(OMARCHY_APP_GROUP)
-        OmarchyKeychainGroup: $(OMARCHY_KEYCHAIN_GROUP)
+        FlightDayAppGroup: $(FLIGHTDAY_APP_GROUP)
+        FlightDayKeychainGroup: $(FLIGHTDAY_KEYCHAIN_GROUP)
         FlightDayBuildTrack: $(FLIGHTDAY_BUILD_TRACK)
         FlightDayDefaultHAURL: $(FLIGHTDAY_DEFAULT_HA_URL)
         FlightDayDefaultHubURL: $(FLIGHTDAY_DEFAULT_HUB_URL)
@@ -202,7 +202,7 @@ targets:
           - CFBundleURLName: com.collincraig.omarchywall
             CFBundleURLSchemes: [omarchywall, flightday]
     entitlements:
-      path: Config/OmarchyWallMac.entitlements
+      path: Config/FlightDayMac.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.network.client: true
@@ -228,15 +228,15 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.collincraig.omarchywall.widgets
         ENABLE_HARDENED_RUNTIME: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: ""
-        OMARCHY_APP_GROUP: $(TeamIdentifierPrefix)com.collincraig.omarchywall
+        FLIGHTDAY_APP_GROUP: $(TeamIdentifierPrefix)com.collincraig.omarchywall
     info:
       path: Config/Widgets-Info-macOS.plist
       properties:
         CFBundleDisplayName: Flight Day
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        OmarchyAppGroup: $(OMARCHY_APP_GROUP)
-        OmarchyKeychainGroup: $(OMARCHY_KEYCHAIN_GROUP)
+        FlightDayAppGroup: $(FLIGHTDAY_APP_GROUP)
+        FlightDayKeychainGroup: $(FLIGHTDAY_KEYCHAIN_GROUP)
         FlightDayBuildTrack: $(FLIGHTDAY_BUILD_TRACK)
         FlightDayDefaultHAURL: $(FLIGHTDAY_DEFAULT_HA_URL)
         FlightDayDefaultHubURL: $(FLIGHTDAY_DEFAULT_HUB_URL)
@@ -279,8 +279,8 @@ targets:
         CFBundleDisplayName: Flight Day
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        OmarchyAppGroup: $(OMARCHY_APP_GROUP)
-        OmarchyKeychainGroup: $(OMARCHY_KEYCHAIN_GROUP)
+        FlightDayAppGroup: $(FLIGHTDAY_APP_GROUP)
+        FlightDayKeychainGroup: $(FLIGHTDAY_KEYCHAIN_GROUP)
         FlightDayBuildTrack: $(FLIGHTDAY_BUILD_TRACK)
         FlightDayDefaultHAURL: $(FLIGHTDAY_DEFAULT_HA_URL)
         FlightDayDefaultHubURL: $(FLIGHTDAY_DEFAULT_HUB_URL)
@@ -299,7 +299,7 @@ targets:
             CFBundleURLSchemes: [omarchywall, flightday]
         LSApplicationQueriesSchemes: [youtube]
     entitlements:
-      path: Config/OmarchyWallTV.entitlements
+      path: Config/FlightDayTV.entitlements
       properties:
         com.apple.security.application-groups: [group.com.collincraig.omarchywall]
         keychain-access-groups: [$(AppIdentifierPrefix)com.collincraig.omarchywall]
@@ -322,8 +322,8 @@ targets:
         CFBundleDisplayName: Flight Day
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        OmarchyAppGroup: $(OMARCHY_APP_GROUP)
-        OmarchyKeychainGroup: $(OMARCHY_KEYCHAIN_GROUP)
+        FlightDayAppGroup: $(FLIGHTDAY_APP_GROUP)
+        FlightDayKeychainGroup: $(FLIGHTDAY_KEYCHAIN_GROUP)
         FlightDayBuildTrack: $(FLIGHTDAY_BUILD_TRACK)
         FlightDayDefaultHAURL: $(FLIGHTDAY_DEFAULT_HA_URL)
         FlightDayDefaultHubURL: $(FLIGHTDAY_DEFAULT_HUB_URL)
@@ -362,8 +362,8 @@ targets:
         CFBundleDisplayName: Flight Day
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        OmarchyAppGroup: $(OMARCHY_APP_GROUP)
-        OmarchyKeychainGroup: $(OMARCHY_KEYCHAIN_GROUP)
+        FlightDayAppGroup: $(FLIGHTDAY_APP_GROUP)
+        FlightDayKeychainGroup: $(FLIGHTDAY_KEYCHAIN_GROUP)
         FlightDayBuildTrack: $(FLIGHTDAY_BUILD_TRACK)
         FlightDayDefaultHAURL: $(FLIGHTDAY_DEFAULT_HA_URL)
         FlightDayDefaultHubURL: $(FLIGHTDAY_DEFAULT_HUB_URL)
@@ -378,7 +378,7 @@ targets:
         NSCalendarsFullAccessUsageDescription: Flight Day shows your next event on your wrist.
         NSLocalNetworkUsageDescription: Flight Day talks to Home Assistant on your home network.
     entitlements:
-      path: Config/OmarchyWallWatch.entitlements
+      path: Config/FlightDayWatch.entitlements
       properties:
         com.apple.security.application-groups: [group.com.collincraig.omarchywall]
         keychain-access-groups: [$(AppIdentifierPrefix)com.collincraig.omarchywall]
@@ -406,8 +406,8 @@ targets:
         CFBundleDisplayName: Flight Day
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        OmarchyAppGroup: $(OMARCHY_APP_GROUP)
-        OmarchyKeychainGroup: $(OMARCHY_KEYCHAIN_GROUP)
+        FlightDayAppGroup: $(FLIGHTDAY_APP_GROUP)
+        FlightDayKeychainGroup: $(FLIGHTDAY_KEYCHAIN_GROUP)
         FlightDayBuildTrack: $(FLIGHTDAY_BUILD_TRACK)
         FlightDayDefaultHAURL: $(FLIGHTDAY_DEFAULT_HA_URL)
         FlightDayDefaultHubURL: $(FLIGHTDAY_DEFAULT_HUB_URL)

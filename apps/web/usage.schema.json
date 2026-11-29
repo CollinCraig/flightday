@@ -69,7 +69,7 @@
       "properties": {
         "host": {
           "type": "string",
-          "description": "machine name, e.g. mac-mini"
+          "description": "machine name, e.g. demo-host"
         },
         "generated_at": {
           "type": "string",

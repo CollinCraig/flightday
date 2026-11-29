@@ -2,11 +2,11 @@ import Foundation
 import Security
 
 /// Storage shared between an app and its extensions (widgets, Top Shelf, complications).
-/// The App Group id comes from the bundle's Info.plist (`OmarchyAppGroup`) so nothing is hard-wired; when it is
+/// The App Group id comes from the bundle's Info.plist (`FlightDayAppGroup`) so nothing is hard-wired; when it is
 /// missing (ad-hoc builds) everything falls back to the process's own container and still works, just unshared.
 public enum SharedContainer {
     public static let groupID: String? = {
-        guard let g = Bundle.main.object(forInfoDictionaryKey: "OmarchyAppGroup") as? String, !g.isEmpty, !g.contains("$(") else { return nil }
+        guard let g = Bundle.main.object(forInfoDictionaryKey: "FlightDayAppGroup") as? String, !g.isEmpty, !g.contains("$(") else { return nil }
         return g
     }()
 
@@ -36,7 +36,7 @@ public enum Keychain {
     static let service = "com.collincraig.omarchywall"
 
     static let accessGroup: String? = {
-        guard let g = Bundle.main.object(forInfoDictionaryKey: "OmarchyKeychainGroup") as? String, !g.isEmpty, !g.contains("$("), !g.hasPrefix(".") else { return nil }
+        guard let g = Bundle.main.object(forInfoDictionaryKey: "FlightDayKeychainGroup") as? String, !g.isEmpty, !g.contains("$("), !g.hasPrefix(".") else { return nil }
         return g
     }()
 

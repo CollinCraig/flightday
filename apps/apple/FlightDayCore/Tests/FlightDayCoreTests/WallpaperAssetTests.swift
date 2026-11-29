@@ -8,7 +8,7 @@ import CoreGraphics
     @Test func bundledHYGMatchesCanonicalBytes() throws {
         var root = URL(fileURLWithPath: #filePath)
         for _ in 0..<4 { root.deleteLastPathComponent() }
-        let canonical = root.appendingPathComponent("../omarchy-wall/fixtures/wallpaper/stars-hyg-v4-mag5.json").standardizedFileURL
+        let canonical = root.appendingPathComponent("../../fixtures/wallpaper/stars-hyg-v4-mag5.json").standardizedFileURL
         let resourceLink = root.appendingPathComponent("FlightDayCore/Sources/FlightDayCore/Resources/wallpaper")
         #expect(resourceLink.resolvingSymlinksInPath().standardizedFileURL.path == canonical.deletingLastPathComponent().resolvingSymlinksInPath().standardizedFileURL.path)
         let expected = try Data(contentsOf: canonical)

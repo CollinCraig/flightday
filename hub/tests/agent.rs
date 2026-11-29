@@ -31,7 +31,7 @@ fn audit_tempdir() -> AuditDir {
     AuditDir(tempfile::tempdir().unwrap())
 }
 fn base() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../omarchy-wall/fixtures/agent-control")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../apps/apple/FlightDayCore/Tests/FlightDayCoreTests/Fixtures/agent-control")
 }
 #[test]
 fn all_executor_fixtures() {
@@ -48,7 +48,7 @@ fn all_executor_fixtures() {
     ] {
         let name = format!("agent-control.v1.{kind}.schema.json");
         let canonical = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../omarchy-wall/design/contracts")
+            .join("../contracts")
             .join(&name);
         let embedded = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join("assets/agent-control")

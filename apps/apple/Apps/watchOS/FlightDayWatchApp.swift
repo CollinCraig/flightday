@@ -9,11 +9,11 @@ struct FlightDayWatchApp: App {
     @State private var model = AppModel.shared
 
     init() {
-        OmarchyFonts.register()
+        FlightDayFonts.register()
         if AgentCaptureGate.enabled { return }
-        OmarchyShortcuts.updateAppShortcutParameters()
+        FlightDayShortcuts.updateAppShortcutParameters()
         let model = AppModel.shared
-        ClockPreferences.shared.installChangeHandler { WidgetCenter.shared.reloadAllTimelines(); OmarchyShortcuts.updateAppShortcutParameters() }
+        ClockPreferences.shared.installChangeHandler { WidgetCenter.shared.reloadAllTimelines(); FlightDayShortcuts.updateAppShortcutParameters() }
         model.space.onPrefsChanged = { _ in WidgetCenter.shared.reloadAllTimelines() }
         model.home.onAlarmChanged = { _ in WidgetCenter.shared.reloadAllTimelines() }
         if !PlatformSetupPolicy.watchNeedsPhone(hasConnection: model.config.ha != nil || !Keychain.allowsFirstRun, demo: model.isDemo) { model.start() }

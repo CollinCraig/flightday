@@ -40,7 +40,7 @@ public actor NetCache {
         let cfg = URLSessionConfiguration.default
         cfg.timeoutIntervalForRequest = 20
         cfg.waitsForConnectivity = false
-        cfg.httpAdditionalHeaders = ["User-Agent": "OmarchyWall/1.0 (Apple)"]
+        cfg.httpAdditionalHeaders = ["User-Agent": "FlightDay/1.0 (Apple)"]
         session = URLSession(configuration: cfg)
     }
 

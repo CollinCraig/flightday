@@ -32,7 +32,7 @@ import FlightDayUI
             #expect(!entry.event.isEmpty && !entry.mission.isEmpty && !entry.source.isEmpty)
         }
         let apple = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        let candidates = [apple.appendingPathComponent("../omarchy-wall/fixtures/on-this-day.json"), apple.appendingPathComponent("../../fixtures/on-this-day.json")]
+        let candidates = [apple.appendingPathComponent("../../fixtures/on-this-day.json")]
         let canonical = try #require(candidates.first { FileManager.default.fileExists(atPath: $0.path) })
         let data = try Data(contentsOf: canonical)
         let expected = try JSONDecoder().decode([String: SpaceAnniversary?].self, from: data)

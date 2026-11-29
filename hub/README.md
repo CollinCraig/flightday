@@ -33,7 +33,7 @@ the returned `attribution_url` whenever Apple data is shown. This includes chart
 forecasts. Follow [Apple's attribution guidance](https://developer.apple.com/weatherkit/)
 and [legal attribution](https://weatherkit.apple.com/legal-attribution.html).
 
-`wallhub` is a shared, cached space-data service and background director for Flight Day screens. `wall-usage` summarizes local Claude Code and Codex CLI logs without sending conversation content. MIT OR Apache-2.0.
+`wallhub` is a shared, cached space-data service and background director for Flight Day screens. `flightday-usage` summarizes local Claude Code and Codex CLI logs without sending conversation content. MIT OR Apache-2.0.
 
 ```mermaid
 flowchart LR
@@ -41,7 +41,7 @@ flowchart LR
   HA[Home Assistant calendars / weather / sun] --> Director[Shared director]
   Cache --> Director
   Prefs[Stored mission preferences] --> Director
-  Logs[Local AI logs] --> Collector[wall-usage allowlisted summary]
+  Logs[Local AI logs] --> Collector[flightday-usage allowlisted summary]
   Collector -->|Authenticated POST| Hub[wallhub]
   Cache --> Hub
   Director --> Hub
@@ -56,7 +56,7 @@ Rust 1.95 or newer; no external native TLS library needed. Binaries are native t
 cargo build --locked --release --bins
 cp wallhub.example.toml wallhub.toml
 ./target/release/wallhub --config wallhub.toml
-./target/release/wall-usage --dry-run --host example-host
+./target/release/flightday-usage --dry-run --host example-host
 ```
 
 By default Flight Day Hub binds to loopback, uses `data/`, UTC and the production Launch Library API. A durable rolling-hour budget allows at most 15 requests across all LL feeds; failures retain cache and back off, honoring Retry-After. Configuration: TOML plus overrides `WALLHUB_CONFIG`, `WALLHUB_BIND`, `WALLHUB_DATA_DIR`, `WALLHUB_LL_BASE`, `WALLHUB_TIMEZONE`, `WALLHUB_HA_URL`, `WALLHUB_COLLECTOR_TOKENS_FILE`. Set an IANA timezone; do not depend on the container's local timezone. See `.env.example` (not automatically loaded).
@@ -207,7 +207,7 @@ HA is optional: configure `ha_url`, `calendars` and `HA_TOKEN_FILE`. Reads `/api
 ## Collector semantics and privacy
 
 ```sh
-wall-usage --host example-host --url https://wallhub.example/v1/usage \
+flightday-usage --host example-host --url https://wallhub.example/v1/usage \
   --token-file /path/to/private-token --interval 300
 ```
 
@@ -244,7 +244,7 @@ See [VALIDATION.md](VALIDATION.md) for observed results. Choose the production A
 
 ## T3 metadata source
 
-`wall-usage` automatically reads the selected home's `.t3/userdata` when present. Configure with `--config collector.toml`:
+`flightday-usage` automatically reads the selected home's `.t3/userdata` when present. Configure with `--config collector.toml`:
 
 ```toml
 [t3]
@@ -306,7 +306,7 @@ Opt-in live smoke: `cargo run --locked --example mission_smoke`. It uses only th
 
 ## Collector transport and memory follow-up
 
-`wall-usage --config` controls T3 title inclusion; it does not disable CLI scanning. Every run scans Claude/Codex JSONL with a bounded line buffer, then validated T3 totals replace corresponding CLI totals. CLI rate-limit metadata survives this replacement. Empty/outdated T3 usage does not replace current CLI totals. Diagnostics separately report scanned files, skipped lines, T3 source selection and serialized upload size. A first scan can take tens of seconds; it is not incremental.
+`flightday-usage --config` controls T3 title inclusion; it does not disable CLI scanning. Every run scans Claude/Codex JSONL with a bounded line buffer, then validated T3 totals replace corresponding CLI totals. CLI rate-limit metadata survives this replacement. Empty/outdated T3 usage does not replace current CLI totals. Diagnostics separately report scanned files, skipped lines, T3 source selection and serialized upload size. A first scan can take tens of seconds; it is not incremental.
 
 T3 usage caches use two streaming JSON passes: a small provider/model index, then individual usage records. Unknown fields and old records are discarded without constructing a whole-file JSON tree. Input remains capped at 128 MiB, and recent deduplication state at 100,000 records; unsupported, changing, or over-budget caches retain CLI fallback. CLI histories already use bounded 4 MiB line reads. SQLite activity remains a private read-only snapshot, separate from usage-cache streaming.
 
@@ -320,20 +320,20 @@ Accounts default to `host:<host>` because session logs do not establish account 
 
 Local inspection found no plan quota fields in T3 scan-cache v15, Cursor account-cache v1, or the allowlisted provider-session runtime metadata. Codex token-count rate-limit observations are collected even when token usage info is null, ordered by observation timestamp, with absolute resets or observation-relative `resets_in`. Claude's explicit `rate_limits` metadata is supported when present. Unlisted message/content fields are skipped by typed deserialization. Cursor/Antigravity (including Gemini Hydrogen) token totals remain supported, but their **plan limits are unavailable** until an explicit quota source is established. No Cursor/Google credential scraping or guessed endpoint is implemented.
 
-Optional fetchers are disabled by default; see `wall-usage.example.toml`. Enabling `limits.claude=true` reads Linux-style `~/.claude/.credentials.json`; macOS Keychain is not implemented. Enabling `limits.codex=true` reads `~/.codex/auth.json`. Only existing access tokens are used; no refresh, sign-in, generation, or account mutation occurs. Hardcoded GET hosts, redirects disabled, system proxies disabled, eight-second request timeout, 1 MiB response bound, and generic error diagnostics prevent credentials or response bodies entering logs. Never place credentials in TOML.
+Optional fetchers are disabled by default; see `flightday-usage.example.toml`. Enabling `limits.claude=true` reads Linux-style `~/.claude/.credentials.json`; macOS Keychain is not implemented. Enabling `limits.codex=true` reads `~/.codex/auth.json`. Only existing access tokens are used; no refresh, sign-in, generation, or account mutation occurs. Hardcoded GET hosts, redirects disabled, system proxies disabled, eight-second request timeout, 1 MiB response bound, and generic error diagnostics prevent credentials or response bodies entering logs. Never place credentials in TOML.
 
 These experimental adapters use:
 - Claude: `https://api.anthropic.com/api/oauth/usage`, OAuth beta header; `five_hour`, `seven_day`, Opus/Sonnet and known app-specific weekly utilization/reset fields. Anthropic does not publish the CLI implementation as open source; shape evidence is the [first-hand Claude Code issue report](https://github.com/anthropics/claude-code/issues/84995). This is not a stable public API guarantee.
 - Codex: `https://chatgpt.com/backend-api/wham/usage`, optional ChatGPT account header; `rate_limit.primary_window/secondary_window`, used percent, duration, reset timestamp/relative seconds. Verified against the [official Codex backend client](https://github.com/openai/codex/blob/main/codex-rs/backend-client/src/client.rs) and [usage request implementation](https://github.com/openai/codex/blob/main/codex-rs/backend-client/src/client/rate_limit_resets.rs). This is the Codex plan allowance; it does not establish quotas for every ChatGPT product.
 
-Fetcher cache lives in `~/.cache/omarchy-wall/limits` and stores only normalized observations and retry deadlines. Every attempt reserves at least five minutes before credential reads/network activity, including failures; longer Retry-After is honored. Fresh local observations take precedence over requesting the provider. Atomic cache replacement and per-provider/account directory locks serialize collectors. After a process crash, remove an orphaned `*.lock` directory only after confirming that no collector is running. Corrupt caches fail closed. No provider HTTP request was needed for the default local dry run.
+Fetcher cache lives in `~/.cache/flightday/limits` and stores only normalized observations and retry deadlines. Every attempt reserves at least five minutes before credential reads/network activity, including failures; longer Retry-After is honored. Fresh local observations take precedence over requesting the provider. Atomic cache replacement and per-provider/account directory locks serialize collectors. After a process crash, remove an orphaned `*.lock` directory only after confirming that no collector is running. Corrupt caches fail closed. No provider HTTP request was needed for the default local dry run.
 
 T3 defaults: `include_titles=false`, `include_details=false`. Details and titles require separate opt-ins; count-only mode suppresses agent IDs, PR URLs and transition toasts. Counts include running and idle activity, completed/failed/cancelled/interrupted runs today and rolling seven days, distinct active threads grouped by provider/model for runs requested today, and reachable unfenced/unexpired peers within ten minutes plus this collector. A thread active under multiple models appears once in each group. Dates use UTC. Missing peer schema yields null. PR counts deduplicate URLs and use snapshot `createdAt/created_at`, never `linked_at`; missing/invalid creation timestamps yield null. An empty PR table yields zero, describing only the local projection's coverage.
 
 For a terminal dry run containing only plan observations and T3 stats:
 
 ```sh
-cargo run --locked --bin wall-usage -- --dry-run --summary-only --no-t3-titles
+cargo run --locked --bin flightday-usage -- --dry-run --summary-only --no-t3-titles
 ```
 
 No real usage is uploaded in dry-run mode. OAuth GETs still require their explicit config opt-in.

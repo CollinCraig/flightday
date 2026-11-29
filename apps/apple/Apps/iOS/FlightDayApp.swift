@@ -11,11 +11,11 @@ struct FlightDayApp: App {
     @State private var model = AppModel.shared
 
     init() {
-        OmarchyFonts.register()
+        FlightDayFonts.register()
         if AgentCaptureGate.enabled || AgentProductionCapture.enabled { return }
-        OmarchyShortcuts.updateAppShortcutParameters()
+        FlightDayShortcuts.updateAppShortcutParameters()
         let model = AppModel.shared
-        ClockPreferences.shared.installChangeHandler { WidgetCenter.shared.reloadAllTimelines(); OmarchyShortcuts.updateAppShortcutParameters() }
+        ClockPreferences.shared.installChangeHandler { WidgetCenter.shared.reloadAllTimelines(); FlightDayShortcuts.updateAppShortcutParameters() }
         // Tracked mission / priorities changed → widgets, Live Activity, alerts and the Watch follow.
         model.space.onPrefsChanged = { _ in
             WidgetCenter.shared.reloadAllTimelines()

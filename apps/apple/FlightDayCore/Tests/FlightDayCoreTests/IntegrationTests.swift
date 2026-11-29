@@ -12,7 +12,7 @@ import AppKit
     }
     @Test func semanticIconsMatchCanonicalVocabularyAndUnknownIconsStayAbsent() throws {
         let apple = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        let choices = [apple.appendingPathComponent("../omarchy-wall/design/contracts/icons.v1.json"), apple.appendingPathComponent("../../design/contracts/icons.v1.json")]
+        let choices = [apple.appendingPathComponent("../../design/contracts/icons.v1.json")]
         let url = try #require(choices.first { FileManager.default.fileExists(atPath: $0.path) })
         let raw = try JSONValue.parse(Data(contentsOf: url))
         #expect(FlightDayIcons.symbols == raw["icons"].object.compactMapValues { $0["sf"].string })

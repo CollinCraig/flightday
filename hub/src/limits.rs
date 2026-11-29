@@ -258,7 +258,7 @@ async fn fetch_one(
     report: &mut crate::usage::Report,
 ) -> anyhow::Result<()> {
     use sha2::Digest;
-    let dir = home.join(".cache/omarchy-wall/limits");
+    let dir = home.join(".cache/flightday/limits");
     std::fs::create_dir_all(&dir)?;
     let key = format!("{provider}-{:x}", sha2::Sha256::digest(account.as_bytes()));
     let path = dir.join(format!("{key}.json"));

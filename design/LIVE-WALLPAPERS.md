@@ -3,8 +3,7 @@
 *Design lead, 14 November 2026. The maintainer approved this as a full build ("do whatever is best"). It is binding at ticket level:
 Sol builders implement it directly, with no further approval round.*
 
-*Depends on PARITY R2.21, the fixed Ambient clock (bug B), which ships first. Follows BRAND, THEME-LEXICON, the no-fake-data
-rule and COORDINATION's load policy.*
+
 
 ## 0. Summary
 
@@ -19,7 +18,7 @@ battery, Low Power Mode, thermal pressure and slow hardware. Bedroom screens sho
 
 ## 1. Setting (per screen)
 
-Settings → This screen → Ambient → **Background**. Labels are literal (THEME-LEXICON rule 2).
+Settings → This screen → Ambient → **Background**. Labels are literal.
 
 | Option | What it shows | Today's value it replaces |
 |---|---|---|

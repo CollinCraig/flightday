@@ -48,7 +48,7 @@ and never shows a missing device as a problem.
 | `cameras` | Cameras | Camera stills and tap-to-view, doorbell popup | `cameras`, `doorbell` | On if any camera was found |
 | `vacuum` | Robot vacuum | Status, start/pause/dock, map. **Room cleaning through adapters** (Roborock first) | `vacuum`, `vacuum_map` | On if a vacuum was found |
 | `countdowns` | Countdowns (**core**) | "<title> in N days" | — | On |
-| `house_check` | **Systems check** (THEME-LEXICON) | What needs attention, from **checks** (§4.3). Severity is shown as **Caution** (`attention`) and **Warning** (`problem`). An optional AI summary needs `ai` | — (`ai` optional) | Off |
+| `house_check` | **Systems check** | What needs attention, from **checks** (§4.3). Severity is shown as **Caution** (`attention`) and **Warning** (`problem`). An optional AI summary needs `ai` | — (`ai` optional) | Off |
 | `ai_brief` | AI brief | One AI-made line in the briefing, labelled AI-made | `ai` | Off |
 | `flight_plan` | Flight Plan (AI planner) | An AI-made plan for the day from the calendar and routines | `ai` | Off |
 | `builder_desk` | Builder desk | AI plan limits, agents and machines, from a hub with the usage collector | (hub) | Off |

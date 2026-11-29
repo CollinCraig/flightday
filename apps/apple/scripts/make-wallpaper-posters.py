@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Original static scene illustrations. Run image encoding on Omarchy through omarchy-heavy.
+"""Original static scene illustrations. Run image encoding on a system with the image encoder installed.
 No weather, star catalogue, map imagery, ISS or location observations are invented by these posters.
 """
 import argparse

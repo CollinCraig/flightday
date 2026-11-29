@@ -3,8 +3,8 @@
 Run `xcodegen generate` from the Apple app directory. Every Xcode command must use
 `DEVELOPER_DIR` (the build scripts default to `/Applications/Xcode.app/Contents/Developer`).
 Generation prepares the canonical demo and recorded v3 fixture folders. Before invoking SwiftPM
-directly, run `python3 scripts/link-demo-fixture.py` too. This also copies the canonical
-space-anniversary dataset and original Quindar tone; `scripts/copy-theme-assets.py` can refresh just those assets. Run builds/tests only in an approved load slot.
+directly, run `python3 scripts/link-demo-fixture.py` too. This also checks the bundled
+space-anniversary dataset and original Quindar tone; `scripts/copy-theme-assets.py` checks just those assets.
 
 Copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` and set your development team.
 `Config/Project.xcconfig` includes that optional ignored file. Bundle and shared-storage IDs are
@@ -16,9 +16,6 @@ and optional `ASC_KEY_PATH` from the environment. For private local defaults, co
 Without `ASC_KEY_PATH`, the standard App Store Connect private-key directory is used.
 `APPLE_DEVELOPMENT_TEAM` overrides the local signing team for script-driven signed builds.
 `python3 scripts/local_config.py --check` validates configuration without printing its values.
-
-House capture endpoints use `OMARCHY_HA_URL` / `OMARCHY_WALLHUB_URL` from the same private
-configuration or environment. Demo and onboarding captures never load household token files.
 
 `scripts/build.sh mac-signed` performs a development-signed build without distribution.
 `scripts/testflight.sh` is a separate release operation; its default remains upload. Do not run it

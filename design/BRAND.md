@@ -33,9 +33,6 @@ could come later as its own design ticket. It is not part of the rename.
 "Flight Day" has 10 characters. That fits the Watch app name, the Android TV launcher label, the Siri phrase
 ("Flight Day goodnight") and a 30-character App Store name, so no short form is needed.
 
-**Don't confuse with Omarchy.** Omarchy is the Linux distribution on the maintainer's laptop. The "Omarchy laptop" device
-row, the "Omarchy wallpaper" credits and "a daily brief written on Omarchy" refer to that OS. They are **not** the
-product name and stay as written.
 
 ## 2. Voice
 
@@ -55,8 +52,7 @@ Principles:
 
 ### 2.1 Mission vocabulary: where each word may appear
 
-*Extended by [THEME-LEXICON.md](THEME-LEXICON.md) (14 Nov), which adds Systems check, Caution/Warning, Cabin climate, Flight Log,
-Mission Log, Pre-launch checklist, Solo flight and Comms, and rules on every other candidate.*
+Use Systems check, Caution/Warning, Cabin climate, Flight Log, Mission Log, Pre-launch checklist, Solo flight and Comms consistently across screens.
 
 These extend the glossary in `PARITY.md` §3, which still binds. The five areas keep their names:
 **Home · Space · House · Night · Status**.

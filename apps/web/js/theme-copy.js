@@ -1,4 +1,4 @@
-/* THEME-LEXICON §5.1. Wire names remain unchanged. */
+/* Wire names remain unchanged. */
 window.OW.themeCopy = {
   "integrations.house_check.name": "Systems check",
   "checks.severity.attention": "Caution",

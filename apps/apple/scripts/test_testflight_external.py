@@ -1,4 +1,4 @@
-"""Offline release guard tests. No ASC credentials, networking or MacBook heavy job."""
+"""Offline release guard tests. Offline test."""
 import contextlib
 import importlib.util
 import io

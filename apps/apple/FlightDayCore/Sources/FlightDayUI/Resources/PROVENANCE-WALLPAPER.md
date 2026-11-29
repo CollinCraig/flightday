@@ -3,14 +3,14 @@
 ## Star data (separately licensed CC BY-SA 4.0)
 
 Canonical source and generator, owned by FE-W16:
-- omarchy-wall/tools/build-stars-hyg.cjs
-- omarchy-wall/fixtures/wallpaper/stars-hyg-v4-mag5.json
-- omarchy-wall/fixtures/wallpaper/PROVENANCE.md
-- omarchy-wall/fixtures/wallpaper/LICENSE-DATA and NOTICE
+- tools/build-stars-hyg.cjs
+- fixtures/wallpaper/stars-hyg-v4-mag5.json
+- fixtures/wallpaper/PROVENANCE.md
+- fixtures/wallpaper/LICENSE-DATA and NOTICE
 
 The canonical provenance records the maintainer, exact version/commit, original
 source URL/hash, processing rule and output hash. Apple bundles identical bytes
-with a folder reference to ../omarchy-wall/fixtures/wallpaper; SwiftPM reads that same
+with a folder reference to ../../fixtures/wallpaper; SwiftPM reads that same
 canonical folder through a resource symlink; no Apple-specific source-data copy exists. Apple has no generator
 or adapted catalogue of its own. The old Yale BSC subset has been removed.
 
@@ -36,5 +36,5 @@ These have no observed weather, ISS position, real star chart or geographical ma
 The star poster is explicitly a generated field, not tonight's sky. Sky widgets
 render a static solar-position poster from their hourly timeline entry instead.
 Encoding: SVG rasterization to 1920x1080 WebP, quality 76, metadata stripped, on
-Omarchy through omarchy-heavy. Output hashes are in WallpaperPosters/poster-hashes.json.
+a system with the image encoder installed. Output hashes are in WallpaperPosters/poster-hashes.json.
 No external artwork, video, insignia or logos. App code/art remains separately licensed.

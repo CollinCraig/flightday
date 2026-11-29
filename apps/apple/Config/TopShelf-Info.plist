@@ -42,9 +42,9 @@
 		<key>NSExtensionPrincipalClass</key>
 		<string>$(PRODUCT_MODULE_NAME).ContentProvider</string>
 	</dict>
-	<key>OmarchyAppGroup</key>
-	<string>$(OMARCHY_APP_GROUP)</string>
-	<key>OmarchyKeychainGroup</key>
-	<string>$(OMARCHY_KEYCHAIN_GROUP)</string>
+	<key>FlightDayAppGroup</key>
+	<string>$(FLIGHTDAY_APP_GROUP)</string>
+	<key>FlightDayKeychainGroup</key>
+	<string>$(FLIGHTDAY_KEYCHAIN_GROUP)</string>
 </dict>
 </plist>
