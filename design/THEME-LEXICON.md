@@ -40,4 +40,3 @@ Use “On this day in {year}: {event}” for a sourced spaceflight anniversary i
 - **Cabin climate** is a card heading. The integration is **Smart Comfort** and its schedule is **Comfort schedule**. “Life support offline” would turn a routine configuration problem into an alarming message.
 - Keep **Diagnostics**, **Integrations** and **Robot vacuum** literal. “Anomaly report” obscures the action, “modules” is a wire name, and “rover” already has a meaning in Space.
 - **Telemetry** labels room readings, **Flight Director** is the pre-stream launch screen, and **Crew** means people who live here. Home Assistant friendly names stay literal except for per-day Crew selections and the Systems check module with its house-check description.
-

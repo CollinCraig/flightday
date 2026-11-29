@@ -20,7 +20,7 @@ import FlightDayUI
         #expect(ThemeCopy.format("onboarding.progress", ["i": "3", "n": "8"]) == "Pre-launch checklist · Step 3 of 8")
     }
 
-    @Test func bundledDatasetMatchesCanonicalAndEveryNonNullRecordHasASource() throws {
+    @Test func bundledDatasetMatchesPackageSourceAndEveryNonNullRecordHasASource() throws {
         let days = FlightDayThemeAssets.anniversaries
         #expect(days.count == 365)
         #expect(days.keys.contains("02-29") == false)
@@ -31,10 +31,12 @@ import FlightDayUI
             #expect(entry.sourceURL.host == "nssdc.gsfc.nasa.gov")
             #expect(!entry.event.isEmpty && !entry.mission.isEmpty && !entry.source.isEmpty)
         }
-        let apple = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        let candidates = [apple.appendingPathComponent("../../fixtures/on-this-day.json")]
-        let canonical = try #require(candidates.first { FileManager.default.fileExists(atPath: $0.path) })
-        let data = try Data(contentsOf: canonical)
+        let packageRoot = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent() // FlightDayCoreTests
+            .deletingLastPathComponent() // Tests
+            .deletingLastPathComponent() // FlightDayCore
+        let source = packageRoot.appendingPathComponent("Sources/FlightDayUI/Resources/on-this-day.json")
+        let data = try Data(contentsOf: source)
         let expected = try JSONDecoder().decode([String: SpaceAnniversary?].self, from: data)
         #expect(days == expected)
     }
