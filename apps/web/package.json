@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "test": "node tools/test-regressions.cjs",
-    "test:integration": "node tools/test-regressions.cjs --integration"
+    "test:legacy": "node tools/test-regressions.cjs --legacy"
   },
   "engines": {
     "node": ">=22"

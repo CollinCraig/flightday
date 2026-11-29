@@ -24,8 +24,8 @@ WebSocket `/v1/stream` includes `snapshot.data.weather_nowcast`; subsequent
 `{topic:"weather_nowcast",data:<same response>}` messages report summary/availability changes.
 Clients may GET every five minutes for fresh minutes even when the summary stays unchanged.
 
-Compose mounts `deploy/secrets/weatherkit.p8` as `/run/secrets/weatherkit_key`, selected by
-`WEATHERKIT_KEY_FILE`. Provision it for container uid 65532, mode 600; keep it out of Git and
+Mount your WeatherKit signing key as a read-only secret and set
+`WEATHERKIT_KEY_FILE` to its path in the container. Provision it for container uid 65532, mode 600; keep it out of Git and
 the build context. JWTs use ES256 and the configured `[weatherkit]` identifiers, Apple's required header `id`, and one-hour expiry.
 
 **Apple Weather attribution required:** show the official **Apple Weather** mark and link to
@@ -204,6 +204,8 @@ The director uses the dashboard's curated NASA catalog and weights: theme, time,
 
 HA is optional: configure `ha_url`, `calendars` and `HA_TOKEN_FILE`. Reads `/api/states` every minute and each selected calendar's REST events every five minutes. Sun/weather fields inform scenes; without sun data, explicit 06:00/18:00 local fallback times are used. Calendar raw payloads stay in private local cache and never enter public REST/WS snapshots; background exposes the matched rule and event start, not its title. No HA service calls or alarm/TV controls are performed.
 
+For collector upgrades, see the [hub changelog](CHANGELOG.md).
+
 ## Collector semantics and privacy
 
 ```sh
@@ -225,8 +227,7 @@ Mount your TOML at `/etc/wallhub.toml` and set `WALLHUB_CONFIG` to that path.
 Mount private credential files separately and ensure uid 65532 can read them.
 Back up the named volume to retain preferences and usage. Corrupt stored usage or
 preferences fail startup rather than being overwritten. `examples/wallhub.service`
-is a generic systemd alternative. Private household collector/AI templates live in
-`deploy/house/` and are excluded from public exports.
+is a generic systemd alternative.
 
 ## Verification and release limits
 
@@ -235,12 +236,11 @@ cargo fmt --all --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
 cargo build --locked --bins
-python3 deploy/house/scripts/smoke.py  # opt-in real APIs + real local dry-run, localhost only
 ```
 
-The smoke script uses cached responses across runs, tests REST, WebSocket snapshot/preferences pushes, synthetic authenticated upload, then runs the local collector without uploading real results. It writes sanitized status results to ignored `.local/`. CI runs Rust checks on Linux/macOS/Windows plus Docker build; CI has not run remotely. Docker and Linux/Windows runtime validation remain deployment gates.
+Run the commands above from `hub/`. The root CI workflow runs the locked Rust tests on Linux.
 
-See [VALIDATION.md](VALIDATION.md) for observed results. Choose the production API/NASA key, home timezone, HA calendar/weather entities, client CORS origins and optional price table before installation. NASA/LL media credits remain attached; API metadata/catalog references are not a blanket license to redistribute third-party imagery. API references: [LL docs](https://ll.thespacedevs.com/docs/), [NASA APIs](https://api.nasa.gov/), [Axum](https://docs.rs/axum/latest/axum/). The supplied local `SPEC.md` is ignored and excluded from Docker because it contains private deployment context.
+Choose the production API/NASA key, home timezone, HA calendar/weather entities, client CORS origins and optional price table before installation. NASA/LL media credits remain attached; API metadata/catalog references are not a blanket license to redistribute third-party imagery. API references: [LL docs](https://ll.thespacedevs.com/docs/), [NASA APIs](https://api.nasa.gov/), [Axum](https://docs.rs/axum/latest/axum/).
 
 ## T3 metadata source
 
@@ -362,7 +362,6 @@ Every item has `id`: 16 hex digits of SHA-256 over the normalized URL, stable ac
 They queue bounded signals only when `WALLHUB_COMFORT_TRIGGER_DIR` is explicitly set.
 Each allows two requests per local day; house-check returns 409 while pending. A daily
 cap returns 429 with `next_allowed`; absent trigger configuration returns 503.
-House-only generators, units and runbooks are preserved in `deploy/house/` for private export.
 
 ## Flight Day Hub: first run
 
@@ -374,7 +373,7 @@ The image tag is delivered by FE-B2. No config file is required. Expected ready 
 `Flight Day Hub ready on 0.0.0.0:8787 — Home Assistant → Flight Day → Hub`.
 The token is never logged; `/data/prefs-token` is generated with mode 0600. Explicit
 `WALLHUB_PREFS_TOKEN[_FILE]` takes precedence. Keep the volume for restart persistence.
-See `compose.yaml` for the equivalent Compose example. Enter the hub URL in
+Enter the hub URL in
 Home Assistant → Flight Day → Hub; automatic integration pairing belongs to FE-B4.
 
 Optional TOML `[weatherkit]`: `team_id`, `key_id`, `service_id`, `country_code`
@@ -386,9 +385,7 @@ budget zone; otherwise it follows HA home time zone, system `TZ`/zoneinfo, then 
 Existing trigger caps, ledgers and dispatch behavior remain unchanged.
 
 No telemetry, accounts or Flight Day cloud. Traffic is local plus the public APIs
-listed in this README and source. Private house deployment files are quarantined in
-`deploy/house/` for private export; never include that folder in a public release.
-Use the project shared `oss/privacy-guard/` on the exportable hub tree before release.
+listed in this README and source.
 
 ## Agent control
 
@@ -398,4 +395,4 @@ Required `[agent]`: `relay_url` (origin only), `device_key_file`, `ha_token_file
 
 All entity IDs come from private `[agent.entities]`: `climate`, `vacuum`, `[agent.entities.lights.<key>]` (`entity`, `bedroom`) and `[agent.entities.roles]`. Roles are `agents`, `agent_<id>`, `alarm_master`, `sleep_mode`, `launch_state`, `wake_override`, `comfort_status`, `goodnight`, `alarm_<day>`, `wake_<day>` and `temperature_<period>`; days are mon…sun and periods night/wake/day. No real-device defaults. Missing roles refuse safely. Put actual IDs only in your private house configuration.
 
-The `/v1/agent/*` control plane includes durable confirms, activity/Undo, registry/pause, device-approval pairing (`pair/window`, `pair`, `pair/{pendingId}`, plus explicit pending/approve/deny aliases), notes, local hashed bearer-token requests, projection and result public keys. Management uses the existing prefs bearer; local request/result/state routes use per-agent bearers. See [agent-control.md](docs/agent-control.md) for routes, safety behavior, transport alignment, tests and remaining enablement gates.
+The `/v1/agent/*` control plane includes durable confirms, activity/Undo, registry/pause, device-approval pairing (`pair/window`, `pair`, `pair/{pendingId}`, plus explicit pending/approve/deny aliases), notes, local hashed bearer-token requests, projection and result public keys. Management uses the existing prefs bearer; local request/result/state routes use per-agent bearers. See the [agent control contract](../contracts/agent-control.v1.md) for message formats and authorization rules.

@@ -1,16 +1,14 @@
-// Run the offline public dashboard suites. Run with --integration to include the
-// integration-track suites that also exercise house provisioning and hardware UI.
 const { spawnSync } = require('node:child_process');
 const path = require('node:path');
 
-const suites = [
+const dashboard = [
   'briefing', 'demo-polish', 'demo-wake-path', 'house-check', 'hub-nowcast',
-  'part107', 'polish', 'rain-nowcast', 'rename', 'roborock', 'roles',
+  'onboarding', 'part107', 'polish', 'rain-nowcast', 'rename', 'roborock', 'roles',
   'sleep-schedule', 'time-format', 'wake', 'weather-link', 'weather-source',
 ];
-if (process.argv.includes('--integration')) {
-  suites.push('climate', 'ha-client', 'onboarding', 'parity', 'smart-comfort');
-}
+// Historical suites that need private inputs or older UI and transport behavior.
+const legacy = ['alarm', 'climate', 'ha-client', 'house-roles', 'parity', 'smart-comfort'];
+const suites = process.argv.includes('--legacy') ? legacy : dashboard;
 
 for (const suite of suites) {
   const result = spawnSync(process.execPath, [path.join(__dirname, `test-${suite}.cjs`)], {

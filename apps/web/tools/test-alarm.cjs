@@ -1,4 +1,4 @@
-/* Run with NODE_PATH pointing to jsdom + @sinonjs/fake-timers (see docs/launch-alarm.md).
+/* Historical alarm controller harness.
  * Real app/focus/data code; fake native bridge, HA transport, clock, and layout. No LAN calls or sound. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -6,7 +6,7 @@ const path = require('node:path');
 const { JSDOM } = require('jsdom');
 const FakeTimers = require('@sinonjs/fake-timers');
 const root = path.resolve(__dirname, '..');
-const source = (p) => fs.readFileSync(path.join(root, 'web', p), 'utf8');
+const source = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 let count = 0;
 function screen({ mode = 'tv', audio = 'auto', room = 'living room', behavior = 'off', retained, now = Date.parse('2026-11-14T12:00:00Z') } = {}) {
   const dom = new JSDOM(source('index.html').replace(/<script[^>]*src=[^>]*><\/script>/g, ''), { url: 'https://wall.test/?mode=' + mode, runScripts: 'outside-only', pretendToBeVisual: true });
