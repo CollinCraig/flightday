@@ -1,8 +1,5 @@
 # The demo house (FE-D3)
 
-*Design lead, 14 November 2026. Binding for FE-W5, FE-A4, FE-W10, FE-S3, FE-S7, FE-L1 and FE-A8. Staging HA (FE-H2) may load
-the same data.*
-
 - **Fixture (canonical):** [`../fixtures/demo-house/`](../fixtures/demo-house/). The fixture root and how each consumer copies
   it are in [`../fixtures/README.md`](../fixtures/README.md).
 - **Contracts it follows:** roles v1 ([ROLES.md](ROLES.md)), HA API v3 ([HA-API-V3.md](HA-API-V3.md)), integrations
@@ -225,11 +222,11 @@ The demo is opt-in and always labelled. That's the no-fake-data rule at work.
 
 | Platform | Recipe |
 |---|---|
-| Web / Android (Playwright in Docker) | `index.html?mode=panel&demo=1&scenario=alarm&now=2026-11-16T06:41&space=snapshot&theme=tokyo-night` |
-| Android device hook | `am start … --es q 'demo=1&scenario=alarm&now=2026-11-16T06:41&space=snapshot'` (the existing hook mechanism) |
-| Apple (CaptureTests on a Mac) | Launch arguments `-FDDemo YES -FDScenario alarm -FDNow 2026-11-16T06:41 -FDSpace snapshot` |
+| Web / Android (Playwright in Docker) | `index.html?mode=panel&demo=1&scenario=alarm&now=YYYY-MM-DDT06:41&space=snapshot&theme=tokyo-night` |
+| Android device hook | `am start … --es q 'demo=1&scenario=alarm&now=YYYY-MM-DDT06:41&space=snapshot'` (the existing hook mechanism) |
+| Apple (CaptureTests on a Mac) | Launch arguments `-FDDemo YES -FDScenario alarm -FDNow YYYY-MM-DDT06:41 -FDSpace snapshot` |
 
-- **Pick a Monday or Tuesday date** (for example 2026-11-16) for weekday-alarm scenes, and a **Wednesday** for the
+- **Pick a Monday or Tuesday date** for weekday-alarm scenes, and a **Wednesday** for the
   quiet-launch scene.
 - **Before publishing, re-run the wallpaper audit** (flightday-site README). Demo mode hides no backgrounds by itself.
   Captures for the site use NASA backgrounds, or hide photo layers as `capture-sample.cjs` does.

@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "omarchy-wall"
+rootProject.name = "flightday-android"
 include(":app")

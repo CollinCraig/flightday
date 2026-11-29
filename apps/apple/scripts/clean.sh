@@ -1,6 +1,6 @@
 #!/bin/sh
 # Remove what this project created on this Mac. Never touches anything else.
-#   scripts/clean.sh               ./build (project DerivedData + archives), the package's .build, and Omarchy Wall in the simulators
+#   scripts/clean.sh               ./build (project DerivedData + archives), the package's .build, and Flight Day in the simulators
 #   scripts/clean.sh --erase-sims  …and also erase the four stock simulators it ran in (frees their data; they stay installed)
 # Simulator runtimes and the simulators themselves came with Xcode, not this project, so they are left alone.
 set -u

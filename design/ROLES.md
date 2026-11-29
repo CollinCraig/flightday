@@ -1,7 +1,5 @@
 # Roles v1: the house config contract (FE-D1)
 
-*Design lead, 14 November 2026. This contract is binding for FE-H3, FE-H4, FE-W1 and FE-A1.*
-
 - **Schema:** `contracts/roles.v1.schema.json` (JSON Schema 2020-12).
 - **Conformance fixtures:** [`../fixtures/synthetic-homes/`](../fixtures/synthetic-homes/) (FE-D5).
 - **API:** [Home Assistant API](HA-API-V3.md).
@@ -75,7 +73,7 @@ The demo house, abridged. The full file is `fixtures/demo-house/model.json` (FE-
   "modules": { "launch_alarm": true, "goodnight": true, "comfort_schedule": false, "smart_comfort": false,
                "space": true, "cameras": true, "vacuum": true, "countdowns": true, "builder_desk": false,
                "ai_brief": false, "flight_plan": false },
-  "countdowns": [{ "id": "cd_trip01", "title": "Trip to Yellowstone", "date": "2026-12-20", "show": ["briefing", "night"] }]
+  "countdowns": [{ "id": "cd_trip01", "title": "Trip to Yellowstone", "date": "YYYY-MM-DD", "show": ["briefing", "night"] }]
 }
 ```
 
@@ -83,7 +81,7 @@ The demo house, abridged. The full file is `fixtures/demo-house/model.json` (FE-
 
 ### 3.1 `home`, `people`, `rooms`
 
-**Display term: Crew** (the maintainer, 14 Nov). `people[]` is shown as **Crew** and each entry as a **crew member**. The
+**Display term: Crew**. `people[]` is shown as **Crew** and each entry as a **crew member**. The
 wire key stays `people`, because `crew` already means *who wakes on a given launch* (`crew_<day>`, the event's `crew`).
 
 **Shared by default.** The house's alarm schedule, TVs, rooms, comfort and Goodnight belong to the whole crew. Per-person data
@@ -188,7 +186,7 @@ Schema validation comes first. Then the integration checks the rules below and a
 
 ## 5. Core and optional integrations
 
-**The core needs zero roles** (the maintainer's product principle, 14 Nov: "it can start as an alarm clock with a bunch of
+**The core needs zero roles** ("it can start as an alarm clock with a bunch of
 other integrations"). With only a screen, and HA optional, Flight Day is a complete alarm-clock dashboard:
 
 | Core | How it works with no roles |
@@ -316,7 +314,7 @@ score; ties go to the lower `entity_id` or `area_id`.
 | `ai` | `ai_task.*` | **Never pre-selected:** `pick: null`. `confidence: low`, `ask: true` when there are candidates (opt-in); `none` otherwise |
 | `hidden` | — | `[]` |
 
-**Clarifications (14 Nov, from the FE-H4 build):**
+**Clarifications:**
 1. **Per-role rules win** over the general derived-role rule. `alarm_speaker` is always `null` with `high`;
    `sleep_sound_on` is `speaker` or `screens`, both with `high`.
 2. **Penalties don't stack.** For `weather`, the −30 unavailable penalty replaces the common −10.

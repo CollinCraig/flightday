@@ -1,8 +1,5 @@
 # Go / No-Go: the morning briefing verdict (FE-D7)
 
-*Design lead, 14 November 2026. Binding for FD-W6 / FD-A8 (RENAME-PLAN follow-ups), FE-W13 / FE-A11 where they render
-checks, and the Concept frames.*
-
 - **Voice:** BRAND §2.1 (Go/No-Go row).
 - **Test vectors:** [`../fixtures/go-no-go/cases.json`](../fixtures/go-no-go/cases.json). Web and Apple must produce
   identical `verdict` and `text` for every case.

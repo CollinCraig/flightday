@@ -25,7 +25,7 @@ Yale BSC is not bundled or claimed public domain. HYG's adaptation is separately
 
 ## Bundled posters
 
-Original scene renders at 1920×1080, demo time 2026-11-14T17:00Z, home 40° N / 100° W. Captured through the authorised heavy-job gate, converted PNG → WebP with ImageMagick quality 72, no resize except enforcing 1920×1080. Star poster uses HYG data (CC BY-SA 4.0 adaptation); NASA Earth texture attribution above applies to Earth poster. Other posters are original generated art.
+Original scene renders at 1920×1080, home 40° N / 100° W. Converted PNG → WebP with ImageMagick quality 72, no resize except enforcing 1920×1080. Star poster uses HYG data (CC BY-SA 4.0 adaptation); NASA Earth texture attribution above applies to Earth poster. Other posters are original generated art.
 
 | Output | Bytes | SHA-256 |
 |---|---:|---|
@@ -49,7 +49,6 @@ Original scene renders at 1920×1080, demo time 2026-11-14T17:00Z, home 40° N /
       "terms_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "licence": "NASA public domain (United States); NASA media usage guidelines",
       "credit": "Generated Flight Day scene; NASA / NASA Earth Observatory; Reto Stöckli",
-      "fetched_utc": "2026-11-14T21:59:00.653800+00:00",
       "derivation": "Generated globe poster (WebGL sphere shader, tools/capture-wallpaper.cjs then tools/verify-wallpaper-gated.sh) using the bundled NASA Blue Marble texture web/img/earth-day.jpg (sha256 9b89238783cd170f558e8272e68fbd8bd14ab1c1f0256f8246c79a8c035a856d)."
     }
   ]

@@ -1,7 +1,5 @@
 # Flight Day integrations (FE-D8)
 
-*Design lead, 14 November 2026. Binding for FE-H17, FE-W13, FE-A11, FE-S10 and FE-O8.*
-
 > "We're building **integrations** that other people can decide to use or not, or build their own. That's why it's open
 > source." — the maintainer
 

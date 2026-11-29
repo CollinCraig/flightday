@@ -9,4 +9,4 @@ Flight Day is in development. iPhone, iPad and Apple Watch are in private testin
 - A labelled synthetic demo house with simulated controls.
 - Accessibility support, adaptive layouts and reduced-motion behavior.
 
-See the [project README](../../../README.md) for development status and the [setup design](../../../design/ONBOARDING.md) for planned setup behavior.
+See the [project README](../../../README.md) for development status and the [setup design](../../../design/ONBOARDING.md) for setup behavior.

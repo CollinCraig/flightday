@@ -314,7 +314,7 @@ runtimes. Injection vectors serve both layers with separate expectedByStage fiel
 The validator implements the 2020-12 subset used here; production may use strict AJV.
 Contract checks are separate from executor, UI, signature-key and release acceptance.
 
-## Draft.7 changelog — 14 November 2026 (AGX-9)
+## Draft.7 changelog
 
 - Local audit only: action rows require boolean `logbook` (false also when no logbook
   was attempted); delivery codes add `seq_stale` and `not_found`. Pairing codes add

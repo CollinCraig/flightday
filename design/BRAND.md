@@ -1,7 +1,5 @@
 # Flight Day — brand kit
 
-*Design lead, 14 November 2026. Replaces the name "Omarchy Wall".*
-
 **Flight Day** is launch control for your home and yourself: the launch alarm and countdown, the morning briefing,
 the Goodnight routine, Smart Comfort, the space feed and AI planning. It runs on an Android wall panel, Sony Google
 TVs and native Apple apps.
@@ -165,7 +163,7 @@ Morrowdock's Source Serif 4.
   no perspective or cutaway sections (the cutaway look belongs to Morrowdock).
 - No mascot or character. No rocket-body drawings. The ascent trail and craft dot are the only "vehicle" in the
   brand.
-- **Ads and motion pieces** (amended 14 Nov 2026, maintainer's decision) may show generic, non-branded launch vehicles and launch
+- **Ads and motion pieces** may show generic, non-branded launch vehicles and launch
   imagery: our own 3D or animation, or the real in-app rocket. Nothing identifiable as a real company's or agency's
   vehicle, and no logos. The mark, logo, icon and lockup stay rocket-free: dawn, trail and craft. The bullet above still
   governs brand marks and brand pages.

@@ -13,7 +13,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -23,7 +22,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -33,7 +31,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -43,7 +40,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -53,7 +49,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -63,7 +58,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -73,7 +67,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -83,7 +76,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -93,7 +85,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -103,7 +94,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -113,7 +103,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -123,7 +112,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -133,7 +121,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -143,7 +130,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -153,7 +139,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -163,7 +148,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -173,7 +157,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -183,7 +166,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -193,7 +175,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -203,7 +184,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -213,7 +193,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -223,7 +202,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -233,7 +211,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -243,7 +220,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -253,7 +229,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -263,7 +238,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -273,7 +247,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -283,7 +256,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-icons.swift",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -293,7 +265,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-wallpaper-posters.py",
       "licence": "Apache-2.0",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -303,7 +274,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-wallpaper-posters.py",
       "licence": "Apache-2.0",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -313,7 +283,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-wallpaper-posters.py",
       "licence": "Apache-2.0",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -323,7 +292,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-wallpaper-posters.py",
       "licence": "Apache-2.0",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -333,7 +301,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "apps/apple/scripts/make-wallpaper-posters.py",
       "licence": "Apache-2.0",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -343,7 +310,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "hand-made brand asset",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -353,7 +319,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "hand-made brand asset",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -363,7 +328,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "hand-made brand asset",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -373,7 +337,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "hand-made brand asset",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -383,7 +346,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "hand-made brand asset",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -393,7 +355,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "hand-made brand asset",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -403,7 +364,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "origin": "created for Flight Day by the project's own pipeline",
       "source": "hand-made brand asset",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "note": "Origin verified from the project source; verification date is not a claimed creation date. Guard ORIGINALS does not admit this asset role."
     },
     {
@@ -412,7 +372,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "creator": "the Flight Day project",
       "source": "tools/render-flight-day-assets.cjs (private source, not exported)",
       "licence": "brand asset, see TRADEMARKS.md",
-      "verified_utc": "2026-11-16",
       "evidence_limit": "Project-owned pipeline identified; individual output not independently regenerated or matched to original capture receipt",
       "status": "First-party pipeline evidence; individual output acceptance pending. ASSETS.md does not waive guard or prove mixed-capture rights."
     },
@@ -422,7 +381,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "creator": "the Flight Day project",
       "source": "tools/generate-quindar.py; apps/web/audio/CREDITS.md (master/CAF synthesis declaration)",
       "licence": "Apache-2.0 (project contribution; separately licensed depicted materials retain their terms)",
-      "verified_utc": "2026-11-16",
       "evidence_limit": "Project-owned pipeline identified; individual output not independently regenerated or matched to original capture receipt",
       "status": "First-party pipeline evidence; individual output acceptance pending. ASSETS.md does not waive guard or prove mixed-capture rights."
     },
@@ -432,7 +390,6 @@ Dates are verification dates, not claimed creation dates. Pipeline evidence is d
       "creator": "the Flight Day project",
       "source": "tools/generate-quindar.py; apps/web/audio/CREDITS.md (master/CAF synthesis declaration)",
       "licence": "Apache-2.0 (project contribution; separately licensed depicted materials retain their terms)",
-      "verified_utc": "2026-11-16",
       "evidence_limit": "Project-owned pipeline identified; individual output not independently regenerated or matched to original capture receipt",
       "status": "First-party pipeline evidence; individual output acceptance pending. ASSETS.md does not waive guard or prove mixed-capture rights."
     }

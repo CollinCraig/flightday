@@ -1,8 +1,5 @@
 # Live wallpapers (binding build spec)
 
-*Design lead, 14 November 2026. The maintainer approved this as a full build ("do whatever is best"). It is binding at ticket level:
-Sol builders implement it directly, with no further approval round.*
-
 
 
 ## 0. Summary
@@ -52,7 +49,7 @@ settings follow a screen:
 | Panel | Animated (keeps the panel light). Live wallpaper is opt-in at the panel tier |
 | Sony TV | Still. Live wallpaper is opt-in at the Sony tier |
 
-## 2. Generative scenes (build first)
+## 2. Generative scenes
 
 All four scenes are **deterministic** for a given time, location and data. That makes captures reproducible with `?now=` /
 `-FDNow`. They use no network beyond the data the app already has. They're drawn in the theme's own palette, and Night uses
@@ -85,7 +82,7 @@ behind the clock zone, darkened by the existing scrim.
 - one 1920 × 1080 WebP poster per scene, for widgets and fallbacks (§9);
 - the scene code.
 
-**Star data licence** (amended 14 Nov; the Yale catalogue was wrongly called public domain, which FE-A15 caught):
+**Star data licence** (the Yale catalogue was wrongly called public domain, which FE-A15 caught):
 - **Source:** the HYG database v4.x, from its maintainer's official repository (astronexus). PROVENANCE records the exact URL,
   version and commit, the fetch date, the original's SHA-256, the subset rule (magnitude ≤ 5.0; fields: id, RA, Dec, mag,
   colour index, proper name, Bayer id) and the output SHA-256.
@@ -102,7 +99,7 @@ behind the clock zone, darkened by the existing scrim.
   Star field (not the real sky)`. Never call it tonight's sky.
 - **Yale BSC is not used directly.** NASA HEASARC's licensing note says Yale and the authors may keep copyright.
 
-## 3. Video loops (build second)
+## 3. Video loops
 
 ### 3.1 Content and licences
 
@@ -138,7 +135,7 @@ It goes in `media/packs/<pack>/PROVENANCE.md` in the public repo, and in the pac
 
 
 
-- **Loops** (the lead's decision, 14 Nov): **24–30 s** each, seamless, with a 1 s crossfade at the loop point. When a
+- **Loops**: **24–30 s** each, seamless, with a 1 s crossfade at the loop point. When a
   budget is tight, lower the bitrate rather than shorten the loop. No audio track. SDR, 8-bit, BT.709. Frame rate
   is the source's native rate, capped at **30 fps**.
 - **Variants per clip:**
@@ -163,7 +160,7 @@ It goes in `media/packs/<pack>/PROVENANCE.md` in the public repo, and in the pac
     Earth at 1080p.
   - **Clips:** `earth-desert-coast` (VMAF 84–88) is dropped. Earth ships with 6 clips (within the 6–8 range).
   - **Launches and every other pack** keep the table above, including VMAF ≥ 93 at 2160p.
-  - **Per-variant scores:** `oss/reports/2026-11-15-fe-l5-delivery.md`.
+  - **Per-variant scores:** `oss/reports/YYYY-MM-DD-fe-l5-delivery.md`.
 
 ### 3.3 Hosting (Website & launch owns it; never hotlink NASA or ESA)
 
@@ -317,9 +314,7 @@ pause crossfades to the poster over 900 ms. A resume waits for the condition to 
 A credit is never hidden while the background is visible. On dim night screens it's dimmed with the scene. Generated scenes
 never show weather, rain or the ISS without real data behind them (no fake data).
 
-## 12. Build order
 
-The generative scenes ship first, then the video loops; each part ships on its own. §13 has the acceptance tests.
 
 
 

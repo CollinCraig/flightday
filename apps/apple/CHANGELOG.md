@@ -21,10 +21,10 @@ Flight Day is in development. These notes describe development changes, not publ
 - Ambient clocks stay fixed during refreshes, and alarm controls leave room for the illustration.
 - Quiet Night behavior preserves an Off thermostat and suppresses wallpaper on sleeping-area screens.
 
-## [202611151423] - 2026-11-15
+## Development build ? video wallpapers
 
 - Added wake delay and cancellation controls and improved Goodnight and briefing copy.
 
-## [202611141950] - 2026-11-14
+## Development build ? theme updates
 
 - Added a labelled synthetic demo house and optional Home Assistant setup.
