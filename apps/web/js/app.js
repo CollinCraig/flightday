@@ -1025,7 +1025,7 @@
     const colMe =
       (OW.integrations?group('Integrations','plug',OW.integrations.settingsHtml()+(OW.agents?.settingsHtml()||'')):'') +
       group('Screens', 'tv', screensHtml()) +
-      group('About','home','<details><summary data-focus aria-label="What&#39;s new">What’s new</summary><article aria-label="What&#39;s new"><h2>Mission Log</h2><p>What’s new in each release</p><p>2026-11-14 · Flight Day terminology, sourced spaceflight anniversaries and an optional notice sound.</p></article></details><details><summary data-focus>Acknowledgements</summary><p>Star data: HYG database by David Nash (astronexus), CC BY-SA 4.0, adapted: subset to magnitude 5.0</p><p><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 licence</a></p></details>') +
+      group('About','home','<details><summary data-focus aria-label="What&#39;s new">What’s new</summary><article aria-label="What&#39;s new"><h2>Mission Log</h2><p>What’s new in each release</p><p>Flight Day terminology, sourced spaceflight anniversaries and an optional notice sound.</p></article></details><details><summary data-focus>Acknowledgements</summary><p>Star data: HYG database by David Nash (astronexus), CC BY-SA 4.0, adapted: subset to magnitude 5.0</p><p><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 licence</a></p></details>') +
       group('Storage', 'grid', OW.wallpaper?.video?.html() || '') +
       group('Sounds','music',row('Notice sound',seg('sounds.notice',[['off','Off'],['quindar','Quindar tone']]),'The Apollo radio beep before notices. Never at night')) +
       (OW.standalone?.active()?group('Connection','home','<p aria-label="Standalone mode">Solo flight</p><p>This device only, no Home Assistant</p>'):'') +

@@ -194,7 +194,7 @@ final class AgentControlCaptureTests: XCTestCase {
             "model": env["SIMULATOR_MODEL_IDENTIFIER"] ?? "unavailable",
             "os": ProcessInfo.processInfo.operatingSystemVersionString,
             "capturedAt": ISO8601DateFormatter().string(from: Date()),
-            "route": "scripts/capture.sh → AgentControlCaptureTests/testAgentCards → XCUIScreen",
+            "route": "AgentControlCaptureTests/testAgentCards → XCUIScreen",
             "data": "sample-only", "voiceOver": "accessibility-label and element assertions; no speech claim"]
         try JSONSerialization.data(withJSONObject: metadata, options: [.prettyPrinted, .sortedKeys])
             .write(to: directory.appendingPathComponent("capture-metadata.json"))

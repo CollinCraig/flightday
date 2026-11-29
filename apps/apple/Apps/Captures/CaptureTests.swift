@@ -1,8 +1,8 @@
 import XCTest
 
-/// Drives the app for screenshots: `scripts/capture.sh` runs this one test with a list of steps.
+/// Drives the app through CAP_STEPS and saves screenshots to CAP_DIR.
 ///
-/// Environment (set by the script through `TEST_RUNNER_…`):
+/// Environment (use the TEST_RUNNER_ prefix when invoking xcodebuild):
 ///   CAP_DIR    folder on the Mac for the PNGs (the simulator's test runner can write there)
 ///   CAP_STEPS  steps separated by ";" — wait:<s> · shot:<name> · tap:<label> · press:<label>:<s> · swipeUp · swipeDown ·
 ///              swipeLeft · swipeRight · landscape · portrait · remote:<up|down|left|right|select|menu|playPause> ·
@@ -235,12 +235,9 @@ final class CaptureTests: XCTestCase {
         }
     }
 
-    /// Adds every Flight Day widget size to the Home Screen through the system's own widget gallery and photographs
-    /// each one once it has loaded (`scripts/capture.sh ios widgets`). CAP_WIDGETS = how many gallery pages there are.
     #if os(iOS)
     /// Places the Lock Screen (accessory) widgets through the system's Lock Screen editor, a few at a time because the
-    /// area only holds four small or two wide ones, and photographs the Lock Screen after each round
-    /// (`scripts/capture.sh ios lockwidgets`). CAP_ROUND picks one round (1…3); default is all.
+    /// area only holds four small or two wide ones, and photographs the Lock Screen after each round. CAP_ROUND picks one round (1…3); default is all.
     @MainActor func testLockScreenWidgets() throws {
         let env = ProcessInfo.processInfo.environment
         let dir = URL(fileURLWithPath: env["CAP_DIR"] ?? NSTemporaryDirectory())
@@ -315,6 +312,7 @@ final class CaptureTests: XCTestCase {
         }
     }
 
+    /// Photographs Home Screen widgets through the system gallery. CAP_WIDGETS sets the number of gallery pages.
     @MainActor func testPlaceWidgets() throws {
         let env = ProcessInfo.processInfo.environment
         let dir = URL(fileURLWithPath: env["CAP_DIR"] ?? NSTemporaryDirectory())

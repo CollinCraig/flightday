@@ -1,7 +1,7 @@
 import Foundation
 
 public enum GoodnightPolicy {
-    // Choices moved to House → Cabin climate (owner-approved, 15 November 2026).
+    // Choices moved to House → Cabin climate.
     public static let goodnightClimateInConfirmation = false
     public static let groups = ["wake", "sound", "house", "screen", "try", "alarm_settings"]
     public static let minimumTarget = 44.0

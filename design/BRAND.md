@@ -50,7 +50,7 @@ Principles:
 
 ### 2.1 Mission vocabulary: where each word may appear
 
-Use Systems check, Caution/Warning, Cabin climate, Flight Log, Mission Log, Pre-launch checklist, Solo flight and Comms consistently across screens.
+See the [theme lexicon](THEME-LEXICON.md) for the plain subtitles and accessibility labels. Use Systems check, Caution/Warning, Cabin climate, Flight Log, Mission Log, Pre-launch checklist, Solo flight and Comms consistently across screens.
 
 These extend the glossary in `PARITY.md` §3, which still binds. The five areas keep their names:
 **Home · Space · House · Night · Status**.

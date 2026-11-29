@@ -1,6 +1,6 @@
 # Apple app features
 
-Flight Day is in development. iPhone, iPad and Apple Watch are in private testing; Mac and Apple TV are in development. Platform support varies.
+Flight Day combines an alarm clock, countdown and daily briefing. Features vary by Apple platform.
 
 - Alarms and launch-style countdowns, with quiet wake controls.
 - A morning briefing with weather, calendars and Space.

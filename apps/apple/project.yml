@@ -490,7 +490,7 @@ schemes:
     build: { targets: { FlightDayWatch: all } }
     run: { config: Debug }
 
-  # Screenshot runs only (scripts/capture.sh); the app schemes above stay free of test bundles.
+  # Screenshot runs only; the app schemes above stay free of test bundles.
   FlightDayCapturesiOS:
     build: { targets: { FlightDay: all, FlightDayCaptures: [test] } }
     test: { config: Debug, targets: [FlightDayCaptures] }

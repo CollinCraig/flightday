@@ -160,7 +160,7 @@ It goes in `media/packs/<pack>/PROVENANCE.md` in the public repo, and in the pac
     Earth at 1080p.
   - **Clips:** `earth-desert-coast` (VMAF 84–88) is dropped. Earth ships with 6 clips (within the 6–8 range).
   - **Launches and every other pack** keep the table above, including VMAF ≥ 93 at 2160p.
-  - **Per-variant scores:** `oss/reports/YYYY-MM-DD-fe-l5-delivery.md`.
+  - Measure each resolution and codec against its pack’s quality threshold.
 
 ### 3.3 Hosting (Website & launch owns it; never hotlink NASA or ESA)
 

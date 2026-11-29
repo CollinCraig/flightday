@@ -38,7 +38,7 @@ private final class PortfolioFrames: @unchecked Sendable {
         lock.lock(); let captured = rows; lock.unlock()
         let manifest: [String: Any] = ["frames": captured, "duration": captured.last?["capture_completed"] as? Double ?? min(duration, elapsed), "requested_duration": duration, "events": events,
             "timestamp_basis": "monotonic screenshot request midpoint; start/end retained", "launch_arguments": arguments,
-            "demo": true, "audio": "none", "route": "scripts/capture.sh → XCTest XCUIScreen.main.screenshot", "label": "Real app · sample data"]
+            "demo": true, "audio": "none", "route": "XCTest XCUIScreen.main.screenshot", "label": "Real app · sample data"]
         try JSONSerialization.data(withJSONObject: manifest, options: [.prettyPrinted, .sortedKeys]).write(to: directory.appendingPathComponent("frames.json"))
     }
 }
