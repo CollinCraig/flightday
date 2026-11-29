@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const [schemaPath, docPath, ptr] = process.argv.slice(2);
 const root = JSON.parse(readFileSync(schemaPath, 'utf8'));
-let doc = JSON.parse(readFileSync(docPath, 'utf8'));
+let doc = JSON.parse(readFileSync(docPath === '-' ? 0 : docPath, 'utf8'));
 if (ptr) for (const k of ptr.split('/').filter(Boolean)) doc = doc[k];
 
 const errors = [];
@@ -61,4 +61,4 @@ function check(s, v, path) {
 }
 check(root, doc, '');
 if (errors.length) { console.log('INVALID ' + docPath + (ptr ? ' ' + ptr : '')); errors.forEach((e) => console.log('  ' + e)); process.exit(1); }
-console.log('valid ' + docPath + (ptr ? ' ' + ptr : ''));
+console.log('valid ' + (docPath === '-' ? 'input document' : docPath) + (ptr ? ' ' + ptr : ''));

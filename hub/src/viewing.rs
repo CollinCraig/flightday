@@ -529,7 +529,7 @@ pub async fn receive(
 mod tests {
     use super::*;
     fn fixtures() -> Value {
-        serde_json::from_str(include_str!("../docs/hub-r2/parity.json")).unwrap()
+        serde_json::from_str(include_str!("../tests/fixtures/viewing-parity.json")).unwrap()
     }
     fn setup() -> (Value, Home, DateTime<Utc>) {
         let f = fixtures();

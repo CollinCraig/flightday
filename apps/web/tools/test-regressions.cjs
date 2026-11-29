@@ -1,6 +1,23 @@
-// Current v2 regression suite. v1.3.1 test-alarm.cjs is historical (docs/launch-alarm.md).
-const {spawnSync}=require('node:child_process'),fs=require('node:fs');
-const suites=['theme-lexicon','go-no-go','go-no-go-ui','ha-client','switchover-adapters','switchover-binding','switchover-version','heartbeat','rotation','credential-native','roles','remote','wake','briefing','parity','weather-link','weather-source','briefing-weather','rain-nowcast','hub-nowcast','climate','sleep-schedule','wake-delay-web','goodnight-web','goodnight-browser','agent','time-format','smart-comfort','roborock','part107','polish','rename','house-check','demo','demo-transport','demo-polish','demo-audio','demo-core-client','demo-display','space-live','demo-wake-path','integrations','wallpaper','wallpaper-runtime','video','video-player','flicker'],reports=[];
-const dir=process.env.OW_TEST_OUTPUT||'screenshots/smart-comfort';fs.mkdirSync(dir,{recursive:true});
-for(const suite of suites){const p=spawnSync(process.execPath,['tools/test-'+suite+'.cjs'],{encoding:'utf8',env:process.env});fs.writeFileSync(dir+'/'+suite+'-tests.log',p.stdout+p.stderr);const checks=p.stdout.split('\n').filter(l=>l.startsWith('PASS ')).length;reports.push({suite,checks,exit:p.status});console.log(suite,checks,p.status===0?'PASS':'FAIL');}
-const passed=reports.every(r=>r.exit===0);fs.writeFileSync(dir+'/regressions.json',JSON.stringify({at:new Date().toISOString(),suites:reports,total:reports.reduce((n,r)=>n+r.checks,0),passed,historical:'test-alarm.cjs is the superseded v1.3.1 harness; see docs/launch-alarm.md. It does not load wake.js and fails before a current behavior check.'},null,2)+'\n');process.exitCode=passed?0:1;
+// Run the offline public dashboard suites. Run with --integration to include the
+// integration-track suites that also exercise house provisioning and hardware UI.
+const { spawnSync } = require('node:child_process');
+const path = require('node:path');
+
+const suites = [
+  'briefing', 'demo-polish', 'demo-wake-path', 'house-check', 'hub-nowcast',
+  'part107', 'polish', 'rain-nowcast', 'rename', 'roborock', 'roles',
+  'sleep-schedule', 'time-format', 'wake', 'weather-link', 'weather-source',
+];
+if (process.argv.includes('--integration')) {
+  suites.push('climate', 'ha-client', 'onboarding', 'parity', 'smart-comfort');
+}
+
+for (const suite of suites) {
+  const result = spawnSync(process.execPath, [path.join(__dirname, `test-${suite}.cjs`)], {
+    cwd: path.resolve(__dirname, '../..'),
+    env: { ...process.env, TZ: 'America/New_York' },
+    stdio: 'inherit',
+  });
+  if (result.error) throw result.error;
+  if (result.status !== 0) process.exitCode = 1;
+}

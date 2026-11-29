@@ -1,7 +1,7 @@
 // WEB-R1: real views/controller/provider, fixture receiver, intercepted fetch/HA. No LAN or devices.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {screen,source}=require('./test-wake.cjs');
-const fixture=name=>JSON.parse(fs.readFileSync(path.join(__dirname,'../web/test/fixtures/house_check',name+'.json'),'utf8'));
+const fixture=name=>JSON.parse(fs.readFileSync(path.join(__dirname,'../test/fixtures/house_check',name+'.json'),'utf8'));
 const states=name=>({'sensor.house_check':fixture(name),'script.house_check_dismiss':{state:'off'},'input_number.house_check_battery_low':{state:'20',attributes:{min:5,max:50,step:5}},'input_text.house_check_ignore':{state:'',attributes:{max:255}},'input_text.house_check_dismissed':{state:fixture(name).attributes.dismissed.map(d=>typeof d==='string'?d:d.fid+':'+Date.parse(d.until)/1000).join(',')},'sensor.porch_battery':{state:'19',attributes:{friendly_name:'Porch battery'}}});
 function setup(s,name='ok-three') {s.model.target.label='Tomorrow';s.O.space.updated={};s.O.space.stale={};s.O.space.error={};s.O.space.via={};s.w.eval(source('js/house-check.js'));const st=states(name);s.O.data.state.houseCheck=s.O.houseCheck.read(st,true,{},[{id:'device-one',name:'Porch device'}]);return st;}
 function click(s,action,arg='') {const b=s.w.document.createElement('button');b.dataset.act=action;b.dataset.arg=arg;s.w.document.getElementById('stage').append(b);b.click();return b;}

@@ -1,0 +1,15 @@
+{
+  "name": "flightday-web",
+  "private": true,
+  "scripts": {
+    "test": "node tools/test-regressions.cjs",
+    "test:integration": "node tools/test-regressions.cjs --integration"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@sinonjs/fake-timers": "13.0.5",
+    "jsdom": "26.1.0"
+  }
+}
